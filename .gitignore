@@ -1,3 +1,15 @@
+# Local study database and SQLite's temporary files
 *.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
 
+# Python bytecode
+__pycache__/
+*.pyc
 
+# Local Python virtual environment
+.venv/
+
+# Local settings if we store an API key here later
+.env
