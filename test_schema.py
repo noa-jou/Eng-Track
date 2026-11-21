@@ -1,0 +1,200 @@
+import sqlite3
+import tempfile
+import unittest
+from contextlib import closing
+from pathlib import Path
+
+
+SCHEMA = Path(__file__).with_name("schema.sql").read_text(encoding="utf-8")
+
+
+class SchemaTests(unittest.TestCase):
+    def setUp(self):
+        self.db = sqlite3.connect(":memory:")
+        self.addCleanup(self.db.close)
+        self.db.execute("PRAGMA foreign_keys = ON")
+        self.db.executescript(SCHEMA)
+
+    def card(self, spelling, hint="A quiz clue", level=2):
+        return self.db.execute(
+            "INSERT INTO cards (spelling, pre_quiz_hint, level) VALUES (?, ?, ?)",
+            (spelling, hint, level),
+        ).lastrowid
+
+    def link(self, card_id, spelling):
+        self.db.execute(
+            "INSERT INTO related_words (card_id, related_spelling) VALUES (?, ?)",
+            (card_id, spelling),
+        )
+
+    def related(self, card_id):
+        return self.db.execute(
+            """
+            SELECT spelling, related_card_id
+            FROM card_related_words
+            WHERE card_id = ?
+            ORDER BY spelling
+            """,
+            (card_id,),
+        ).fetchall()
+
+    def test_study_lifecycle(self):
+        study = self.card("study")
+        self.link(study, "studying")
+
+        self.assertEqual(self.related(study), [("studying", None)])
+        self.assertEqual(
+            self.db.execute("SELECT spelling FROM cards").fetchall(),
+            [("study",)],
+        )
+
+        studying = self.card("studying")
+        self.assertEqual(self.related(study), [("studying", studying)])
+        self.assertEqual(self.related(studying), [("study", study)])
+
+        self.db.execute("DELETE FROM cards WHERE id = ?", (studying,))
+        self.assertEqual(self.related(study), [("studying", None)])
+        self.assertEqual(
+            self.db.execute("SELECT spelling FROM cards").fetchall(),
+            [("study",)],
+        )
+
+    def test_multiple_matches_and_deleting_from_either_end(self):
+        first = self.card("study")
+        second = self.card("student")
+        for source in (first, second):
+            self.link(source, "studying")
+
+        target = self.card("studying")
+        third = self.card("learn")
+        self.link(target, "Learn")
+
+        self.assertEqual(
+            self.related(target),
+            [("learn", third), ("student", second), ("study", first)],
+        )
+
+        self.db.execute("DELETE FROM cards WHERE id = ?", (target,))
+        for survivor in (first, second, third):
+            self.assertEqual(self.related(survivor), [("studying", None)])
+
+    def test_edit_card_and_optional_hint(self):
+        study = self.card("study")
+        read = """
+            SELECT pre_quiz_hint, post_answer_hint, level
+            FROM cards WHERE id = ?
+        """
+        self.assertEqual(
+            self.db.execute(read, (study,)).fetchone(),
+            ("A quiz clue", None, 2),
+        )
+
+        self.db.execute(
+            """
+            UPDATE cards
+            SET pre_quiz_hint = ?, post_answer_hint = ?, level = 3
+            WHERE id = ?
+            """,
+            ("To learn", "Verb", study),
+        )
+        self.assertEqual(
+            self.db.execute(read, (study,)).fetchone(),
+            ("To learn", "Verb", 3),
+        )
+
+        self.db.execute("UPDATE cards SET post_answer_hint = NULL WHERE id = ?", (study,))
+        self.assertIsNone(self.db.execute(read, (study,)).fetchone()[1])
+
+    def test_invalid_cards_and_links(self):
+        study = self.card("study")
+        learn = self.card("learn")
+        self.link(study, "learn")
+        self.link(study, "studying")
+
+        for args in (("Study",), ("  ",), ("read", " "), ("read", "clue", 4)):
+            with self.subTest(args=args), self.assertRaises(sqlite3.IntegrityError):
+                self.card(*args)
+
+        for source, spelling in (
+            (study, "Study"),      # Self-link
+            (learn, "study"),      # Existing link in reverse
+            (study, "Studying"),   # Duplicate text reference
+        ):
+            with self.subTest(spelling=spelling), self.assertRaises(sqlite3.IntegrityError):
+                self.link(source, spelling)
+
+        insert = """
+            INSERT INTO related_words (card_id, related_card_id, related_spelling)
+            VALUES (?, ?, ?)
+        """
+        for row in (
+            (study, None, None),     # Missing target
+            (study, learn, "learn"), # Two targets supplied
+            (study, 999, None),      # Unknown card ID
+        ):
+            with self.subTest(row=row), self.assertRaises(sqlite3.IntegrityError):
+                self.db.execute(insert, row)
+
+    def test_edit_unlink_and_rename(self):
+        study = self.card("study")
+        other = self.card("studing")
+        self.link(study, "studing")
+        self.link(study, "studying")
+
+        # Correcting the typo brings two references together into one link.
+        self.db.execute("UPDATE cards SET spelling = 'studying' WHERE id = ?", (other,))
+        self.assertEqual(self.related(study), [("studying", other)])
+
+        # Edit a relation by removing it and entering its replacement together.
+        with self.db:
+            self.db.execute(
+                "DELETE FROM related_words WHERE card_id = ? AND related_card_id = ?",
+                (study, other),
+            )
+            self.link(study, "studied")
+
+        self.assertEqual(self.related(other), [])
+        self.assertEqual(self.related(study), [("studied", None)])
+
+    def test_failed_creation_rolls_back_and_can_be_retried(self):
+        study = self.card("study")
+        self.link(study, "studying")
+        self.db.commit()
+
+        with self.assertRaises(sqlite3.IntegrityError):
+            with self.db:
+                self.card("studying")
+                self.card("STUDYING")  # Force a failure before commit.
+
+        self.assertEqual(self.related(study), [("studying", None)])
+
+        target = self.card("studying")
+        self.assertEqual(self.related(study), [("studying", target)])
+
+    def test_reopen_populated_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "test.sqlite"
+
+            with closing(sqlite3.connect(path)) as db:
+                self.db.backup(db)
+                with db:
+                    db.execute("""
+                        INSERT INTO cards (id, spelling, pre_quiz_hint, level)
+                        VALUES (1, 'study', 'To learn', 1)
+                    """)
+                    db.execute("""
+                        INSERT INTO related_words (card_id, related_spelling)
+                        VALUES (1, 'studying')
+                    """)
+                before = db.execute("SELECT * FROM cards").fetchall()
+
+            with closing(sqlite3.connect(path)) as db:
+                self.assertEqual(db.execute("SELECT * FROM cards").fetchall(), before)
+                self.assertEqual(
+                    db.execute("SELECT * FROM card_related_words").fetchall(),
+                    [(1, None, "studying")],
+                )
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
