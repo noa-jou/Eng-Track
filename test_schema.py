@@ -195,6 +195,110 @@ class SchemaTests(unittest.TestCase):
                     [(1, None, "studying")],
                 )
 
+    def start_test_quiz(self, card_ids, source_quiz_id=None):
+        with self.db:
+            quiz_id = self.db.execute(
+                "INSERT INTO quizzes (source_quiz_id) VALUES (?)",
+                (source_quiz_id,),
+            ).lastrowid
+
+            for card_id in card_ids:
+                self.db.execute("""
+                    INSERT INTO quiz_items (quiz_id, card_id, spelling_at_start)
+                    SELECT ?, id, spelling FROM cards WHERE id = ?
+                """, (quiz_id, card_id))
+
+        return quiz_id
+
+    def test_old_quiz_survives_rename_delete_and_recreation(self):
+        study_id = self.card("study")
+        self.link(study_id, "studying")
+        form_id = self.card("studying")
+        quiz_id = self.start_test_quiz([form_id])
+        self.db.execute(
+            "UPDATE quiz_items SET result = 1 WHERE quiz_id = ?", (quiz_id,)
+        )
+
+        # The quiz should remember the spelling used on the day of the quiz.
+        self.db.execute(
+            "UPDATE cards SET spelling = 'studied' WHERE id = ?", (form_id,)
+        )
+        history = """
+            SELECT spelling_at_start, card_id, result
+            FROM quiz_items WHERE quiz_id = ?
+        """
+        self.assertEqual(
+            self.db.execute(history, (quiz_id,)).fetchall(),
+            [("studying", form_id, 1)],
+        )
+
+        # Deleting the card leaves its latest spelling on the study card.
+        self.db.execute("DELETE FROM cards WHERE id = ?", (form_id,))
+        self.assertEqual(self.related(study_id), [("studied", None)])
+
+        # Recreating it restores the reminder link. The old quiz stays historical.
+        new_id = self.card("studied")
+        self.assertEqual(self.related(study_id), [("studied", new_id)])
+        self.assertEqual(
+            self.db.execute(history, (quiz_id,)).fetchall(),
+            [("studying", None, 1)],
+        )
+
+    def test_remaining_words_get_an_independent_quiz(self):
+        study_id = self.card("study")
+        learn_id = self.card("learn")
+        first_id = self.start_test_quiz([study_id, learn_id])
+
+        stats = """
+            SELECT COUNT(*), COUNT(result), AVG(result)
+            FROM quiz_items WHERE quiz_id = ?
+        """
+        self.assertEqual(
+            self.db.execute(stats, (first_id,)).fetchone(),
+            (2, 0, None),
+        )
+
+        # Answer "study" incorrectly and leave "learn" unanswered.
+        mark = "UPDATE quiz_items SET result = ? WHERE quiz_id = ? AND card_id = ?"
+        self.db.execute(mark, (0, first_id, study_id))
+
+        remaining = self.db.execute("""
+            SELECT card_id FROM quiz_items
+            WHERE quiz_id = ? AND result IS NULL AND card_id IS NOT NULL
+        """, (first_id,)).fetchall()
+        self.assertEqual(remaining, [(learn_id,)])
+
+        # Answer "learn" correctly in a new quiz.
+        retry_id = self.start_test_quiz([row[0] for row in remaining], first_id)
+        self.assertNotEqual(first_id, retry_id)
+        self.db.execute(mark, (1, retry_id, learn_id))
+
+        self.assertEqual(
+            self.db.execute(stats, (first_id,)).fetchone(),
+            (2, 1, 0.0),
+        )
+        self.assertEqual(
+            self.db.execute(stats, (retry_id,)).fetchone(),
+            (1, 1, 1.0),
+        )
+
+    def test_duplicate_word_rolls_back_quiz_creation(self):
+        study_id = self.card("study")
+        original_id = self.start_test_quiz([study_id])
+
+        # The second copy fails after the new quiz and its first item were inserted.
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.start_test_quiz([study_id, study_id], original_id)
+
+        self.assertEqual(
+            self.db.execute("SELECT id FROM quizzes").fetchall(),
+            [(original_id,)],
+        )
+        self.assertEqual(
+            self.db.execute("SELECT quiz_id, card_id FROM quiz_items").fetchall(),
+            [(original_id, study_id)],
+        )
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
