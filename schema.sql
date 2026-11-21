@@ -18,6 +18,21 @@ CREATE TABLE related_words (
     CHECK (card_id <> related_card_id)
 );
 
+CREATE TABLE quizzes (
+    id INTEGER PRIMARY KEY,
+    started_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    source_quiz_id INTEGER REFERENCES quizzes(id)
+);
+
+CREATE TABLE quiz_items (
+    quiz_id INTEGER NOT NULL REFERENCES quizzes(id) ON DELETE CASCADE,
+    card_id INTEGER REFERENCES cards(id) ON DELETE SET NULL,
+    spelling_at_start TEXT NOT NULL COLLATE NOCASE,
+    result INTEGER CHECK (result IN (0, 1)),
+
+    PRIMARY KEY (quiz_id, spelling_at_start)
+);
+
 -- A and B share one link, whichever card the learner entered it from.
 CREATE UNIQUE INDEX unique_card_pair
 ON related_words (min(card_id, related_card_id), max(card_id, related_card_id))
@@ -105,3 +120,4 @@ BEGIN
     WHERE related_card_id = OLD.id
        OR (card_id = OLD.id AND related_card_id IS NOT NULL);
 END;
+
