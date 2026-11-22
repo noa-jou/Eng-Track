@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from contextlib import closing
 from pathlib import Path
+from quiz import record_answer, start_quiz, overall_performance, unanswered_cards, missed_cards
 
 
 SCHEMA = Path(__file__).with_name("schema.sql").read_text(encoding="utf-8")
@@ -196,19 +197,7 @@ class SchemaTests(unittest.TestCase):
                 )
 
     def start_test_quiz(self, card_ids, source_quiz_id=None):
-        with self.db:
-            quiz_id = self.db.execute(
-                "INSERT INTO quizzes (source_quiz_id) VALUES (?)",
-                (source_quiz_id,),
-            ).lastrowid
-
-            for card_id in card_ids:
-                self.db.execute("""
-                    INSERT INTO quiz_items (quiz_id, card_id, spelling_at_start)
-                    SELECT ?, id, spelling FROM cards WHERE id = ?
-                """, (quiz_id, card_id))
-
-        return quiz_id
+        return start_quiz(self.db, card_ids, source_quiz_id)
 
     def test_old_quiz_survives_rename_delete_and_recreation(self):
         study_id = self.card("study")
@@ -299,6 +288,92 @@ class SchemaTests(unittest.TestCase):
             [(original_id, study_id)],
         )
 
+    def test_deleted_card_prevents_partial_quiz(self):
+        study_id = self.card("study")
+        learn_id = self.card("learn")
+        self.db.execute("DELETE FROM cards WHERE id = ?", (learn_id,))
+        self.db.commit()
+
+        with self.assertRaisesRegex(ValueError, "no longer exists"):
+            start_quiz(self.db, [study_id, learn_id])
+
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM quizzes").fetchone(), (0,))
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM quiz_items").fetchone(), (0,))
+        self.assertEqual(self.db.execute("SELECT spelling FROM cards").fetchall(), [("study",)])
+
+    def test_each_answer_is_saved_once(self):
+        study = self.card("study")
+        studying = self.card("studying")
+        quiz_id = start_quiz(self.db, [study, studying])
+
+        record_answer(self.db, quiz_id, "studying", correct=False)
+
+        with self.assertRaises(ValueError):
+            record_answer(self.db, quiz_id, "studying", correct=True)
+
+        results = dict(self.db.execute(
+            "SELECT spelling_at_start, result FROM quiz_items WHERE quiz_id = ?",
+            (quiz_id,),
+        ))
+        self.assertEqual(results, {"study": None, "studying": 0})
+
+        record_answer(self.db, quiz_id, "study", correct=True)
+        totals = self.db.execute(
+            "SELECT COUNT(result), SUM(result) FROM quiz_items WHERE quiz_id = ?",
+            (quiz_id,),
+        ).fetchone()
+        self.assertEqual(totals, (2, 1))
+        
+    def test_overall_performance_across_quizzes(self):
+        study = self.card("study")
+        confident = self.card("confident")
+
+        first = start_quiz(self.db, [study, confident])
+        self.assertEqual(overall_performance(self.db), (0, 0))
+
+        record_answer(self.db, first, "study", correct=True)
+        # "confident" stays unanswered in the first quiz.
+
+        second = start_quiz(self.db, [study, confident])
+        record_answer(self.db, second, "study", correct=False)
+        record_answer(self.db, second, "confident", correct=True)
+
+        self.assertEqual(overall_performance(self.db), (3, 2))
+        
+    def test_unanswered_preview_uses_only_surviving_cards(self):
+        study = self.card("study")
+        studying = self.card("studying")
+        confident = self.card("confident")
+        original = start_quiz(self.db, [study, studying, confident])
+
+        record_answer(self.db, original, "study", correct=False)
+        with self.db:
+            self.db.execute("DELETE FROM cards WHERE id = ?", (studying,))
+
+        self.assertEqual(unanswered_cards(self.db, original), [
+            (confident, "confident"),
+        ])
+
+    def test_missed_cards_are_available_before_quiz_is_complete(self):
+        study = self.card("study")
+        studying = self.card("studying")
+        confident = self.card("confident")
+        quiz_id = start_quiz(self.db, [study, studying, confident])
+
+        record_answer(self.db, quiz_id, "study", correct=False)
+        self.assertEqual(missed_cards(self.db, quiz_id), [(study, "study")])
+
+        record_answer(self.db, quiz_id, "confident", correct=True)
+        self.assertEqual(missed_cards(self.db, quiz_id), [(study, "study")])
+        
+        with self.db:
+            self.db.execute("DELETE FROM cards WHERE id = ?", (studying,))
+        self.assertEqual(missed_cards(self.db, quiz_id), [(study, "study")])
+        
+        with self.db:
+            self.db.execute("DELETE FROM cards WHERE id = ?", (study,))
+        self.assertEqual(missed_cards(self.db, quiz_id), [])
+                
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
