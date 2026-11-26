@@ -151,6 +151,13 @@ def configure_translation(messages, path=SETTINGS_FILE):
                     continue
                 save_setting(SOURCE if choice == "1" else TARGET, value, path)
             break
+        
+def show_api_guide(messages):
+    print()
+    print(messages["api_guide_option"])
+    print()
+    print("\n".join(messages["api_guide_lines"]))
+    print()
 
 
 def configure_api_key(messages, path=SETTINGS_FILE):
@@ -197,11 +204,16 @@ def open_settings(path=SETTINGS_FILE):
         print(f"1. {messages['language_option']}")
         print(f"2. {messages['api_key_option']}")
         print(f"3. {messages['translation_option']}")
+        print(f"4. {messages['api_guide_option']}")
         print(f"0. {messages['back']}")
 
         choice = input(messages["settings_prompt"]).strip()
         if choice == "0":
             return
+        if choice == "4":
+            show_api_guide(messages)
+            input(messages["press_enter_to_return"])
+            continue
         if choice == "3":
             configure_translation(messages, path)
             continue
