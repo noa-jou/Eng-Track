@@ -373,7 +373,215 @@ class SchemaTests(unittest.TestCase):
         with self.db:
             self.db.execute("DELETE FROM cards WHERE id = ?", (study,))
         self.assertEqual(missed_cards(self.db, quiz_id), [])
-                
+        
+        
+import json
+from contextlib import closing
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from card_transfer import export_cards, import_cards
+from database import open_database
+from unittest.mock import patch
+
+from settings import load_messages
+from word_list import inspect_word_list, review_word_list
+
+
+class CardTransferTests(unittest.TestCase):
+    def setUp(self):
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.folder = Path(directory.name)
+        self.export_path = self.folder / "cards.json"
+
+        self.db = open_database(":memory:")
+        self.addCleanup(self.db.close)
+
+    def card(self, spelling, clue, level=1, note=None):
+        with self.db:
+            return self.db.execute(
+                """
+                INSERT INTO cards (spelling, pre_quiz_hint, post_answer_hint, level)
+                VALUES (?, ?, ?, ?)
+                """,
+                (spelling, clue, note, level),
+            ).lastrowid
+
+    def link(self, card_id, spelling):
+        with self.db:
+            self.db.execute(
+                "INSERT INTO related_words (card_id, related_spelling) VALUES (?, ?)",
+                (card_id, spelling),
+            )
+
+    def related(self, db, spelling):
+        return db.execute(
+            """
+            SELECT r.spelling, r.related_card_id
+            FROM card_related_words AS r
+            JOIN cards AS c ON c.id = r.card_id
+            WHERE c.spelling = ?
+            ORDER BY r.spelling
+            """,
+            (spelling,),
+        ).fetchall()
+
+    def test_deleted_related_card_survives_transfer_as_a_spelling(self):
+        study = self.card("study", "學習", level=2, note="I study English.")
+        self.link(study, "studying")
+        studying = self.card("studying", "學習+ing")
+
+        with self.db:
+            self.db.execute("DELETE FROM cards WHERE id = ?", (studying,))
+
+        self.assertEqual(export_cards(self.db, self.export_path), 1)
+
+        with closing(open_database(":memory:")) as target:
+            self.assertEqual(import_cards(target, self.export_path), 1)
+            self.assertEqual(self.related(target, "study"), [("studying", None)])
+
+            row = target.execute(
+                "SELECT pre_quiz_hint, post_answer_hint, level FROM cards"
+            ).fetchone()
+            self.assertEqual(row, ("學習", "I study English.", 2))
+
+            # Creating the missing card later should reconnect both ends.
+            with target:
+                new_id = target.execute(
+                    """
+                    INSERT INTO cards (spelling, pre_quiz_hint, level)
+                    VALUES ('studying', '正在學習', 1)
+                    """
+                ).lastrowid
+            study_id = target.execute(
+                "SELECT id FROM cards WHERE spelling = 'study'"
+            ).fetchone()[0]
+
+            self.assertEqual(self.related(target, "study"), [("studying", new_id)])
+            self.assertEqual(self.related(target, "studying"), [("study", study_id)])
+
+    def test_import_merges_links_and_keeps_my_existing_hint(self):
+        confident = self.card("confident", "有自信的")
+        self.card("confidence", "自信")
+        self.link(confident, "confidence")
+        export_cards(self.db, self.export_path)
+
+        with closing(open_database(":memory:")) as target:
+            with target:
+                local_id = target.execute(
+                    """
+                    INSERT INTO cards (spelling, pre_quiz_hint, level)
+                    VALUES ('confident', 'My own adjective clue', 3)
+                    """
+                ).lastrowid
+                target.execute(
+                    "INSERT INTO related_words (card_id, related_spelling) VALUES (?, ?)",
+                    (local_id, "certain"),
+                )
+
+            self.assertEqual(import_cards(target, self.export_path), 1)
+            self.assertEqual(import_cards(target, self.export_path), 0)
+
+            row = target.execute(
+                "SELECT pre_quiz_hint, level FROM cards WHERE id = ?", (local_id,)
+            ).fetchone()
+            self.assertEqual(row, ("My own adjective clue", 3))
+
+            confidence_id = target.execute(
+                "SELECT id FROM cards WHERE spelling = 'confidence'"
+            ).fetchone()[0]
+            self.assertEqual(
+                self.related(target, "confident"),
+                [("certain", None), ("confidence", confidence_id)],
+            )
+            self.assertEqual(
+                self.related(target, "confidence"), [("confident", local_id)]
+            )
+
+    def test_invalid_second_card_rolls_back_the_whole_import(self):
+        self.card("banana", "香蕉")
+        self.card("study", "學習")
+        export_cards(self.db, self.export_path)
+
+        data = json.loads(self.export_path.read_text(encoding="utf-8"))
+        data["cards"][1]["level"] = 99
+        self.export_path.write_text(json.dumps(data), encoding="utf-8")
+
+        with closing(open_database(":memory:")) as target:
+            with target:
+                target.execute(
+                    """
+                    INSERT INTO cards (spelling, pre_quiz_hint, level)
+                    VALUES ('apple', '蘋果', 1)
+                    """
+                )
+
+            with self.assertRaises(ValueError):
+                import_cards(target, self.export_path)
+
+            self.assertEqual(
+                target.execute("SELECT spelling FROM cards").fetchall(),
+                [("apple",)],
+            )
+
+    def test_txt_reports_all_duplicate_lines_and_blocks_the_batch(self):
+        path = self.folder / "words.txt"
+        path.write_text(
+            "study\nSTUDY\nBANANA\nsTuDy\nbanana\ndon't\nThank you\n",
+            encoding="utf-8-sig",
+        )
+
+        report = inspect_word_list(path, self.db)
+
+        self.assertEqual(
+            [[entry.line for entry in group] for group in report.repeated],
+            [[1, 2, 4], [3, 5]],
+        )
+        self.assertEqual([e.line for e in report.punctuation], [6])
+        self.assertEqual([e.line for e in report.spaces], [7])
+
+        with patch("builtins.print"), patch("builtins.input") as prompt:
+            self.assertEqual(review_word_list(report, load_messages("en")), [])
+            prompt.assert_not_called()
+
+    def test_txt_warnings_require_confirmation_and_preserve_the_text(self):
+        self.card("study", "學習")
+        path = self.folder / "words.txt"
+        path.write_text("STUDY\n\nl’été\nThank you\n", encoding="utf-8")
+
+        report = inspect_word_list(path, self.db)
+        messages = load_messages("en")
+
+        self.assertFalse(report.has_errors)
+        self.assertEqual([e.line for e in report.existing], [1])
+
+        with patch("builtins.print"), patch("builtins.input", return_value=""):
+            self.assertEqual(review_word_list(report, messages), [])
+
+        with patch("builtins.print"), patch("builtins.input", return_value="y"):
+            approved = review_word_list(report, messages)
+
+        self.assertEqual(
+            [(e.line, e.text) for e in approved],
+            [(3, "l’été"), (4, "Thank you")],
+        )
+
+    def test_txt_checks_length_including_spaces_and_reports_tabs(self):
+        path = self.folder / "words.txt"
+        path.write_text(
+            "甲" * 20 + "\n"              # Exactly 20: accepted.
+            + "乙" * 10 + " " + "丙" * 10 + "\n"  # 21: blocked.
+            + "word\tmeaning\n",
+            encoding="utf-8",
+        )
+
+        report = inspect_word_list(path, self.db)
+
+        self.assertEqual([e.line for e in report.candidates], [1])
+        self.assertEqual([e.line for e in report.too_long], [2])
+        self.assertEqual([e.line for e in report.controls], [3])     
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

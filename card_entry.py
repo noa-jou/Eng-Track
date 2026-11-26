@@ -31,11 +31,12 @@ def enter_card(db):
     while level not in ("1", "2", "3"):
         level = input("Please type 1, 2, or 3: ").strip()
 
-    print(f"\nYou can link '{spelling}' to another form or a word you mix it up with.")
-    print("The other word can have its own card later. Add one word per line.")
+    print(f"\nYou can link '{spelling}' to another form or a word you often confuse it with.")
+    print("Type one related word and press Enter to add it. It can have its own card later.")
+    print("When you're done, leave the line empty and press Enter to save the card.")
     related_words = []
     while True:
-        word = input("Related word (press Enter to save the card): ").strip()
+        word = input("Related word: ").strip()
         if not word:
             break
         if word.casefold() == spelling.casefold():
