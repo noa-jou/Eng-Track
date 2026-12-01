@@ -1,0 +1,31 @@
+{
+  "format": "eng-track-cards",
+  "version": 1,
+  "cards": [
+    {
+      "spelling": "pencil",
+      "pre_quiz_hint": "[demo] pencil",
+      "post_answer_hint": null,
+      "level": 2,
+      "related_words": []
+    },
+    {
+      "spelling": "study",
+      "pre_quiz_hint": "s+tudy",
+      "post_answer_hint": null,
+      "level": 1,
+      "related_words": [
+        "studying"
+      ]
+    },
+    {
+      "spelling": "studying",
+      "pre_quiz_hint": "[demo] studying",
+      "post_answer_hint": "She is studying English.",
+      "level": 2,
+      "related_words": [
+        "study"
+      ]
+    }
+  ]
+}

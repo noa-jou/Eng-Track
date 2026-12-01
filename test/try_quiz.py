@@ -2,9 +2,9 @@ from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from card_entry import enter_card
-from database import open_database
-from quiz import record_answer, start_quiz
+from card.add.card_entry import enter_card
+from data.open import open_database
+from quiz.quiz import record_answer, start_quiz
 
 
 def ask_question(db, quiz_id, card):

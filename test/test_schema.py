@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from contextlib import closing
 from pathlib import Path
-from quiz import record_answer, start_quiz, overall_performance, unanswered_cards, missed_cards
+from ..quiz.quiz import record_answer, start_quiz, overall_performance, unanswered_cards, missed_cards
 
 
 SCHEMA = Path(__file__).with_name("schema.sql").read_text(encoding="utf-8")

@@ -7,15 +7,15 @@ from tempfile import TemporaryDirectory
 from urllib.error import URLError
 from zoneinfo import ZoneInfo
 
-from database import open_database
-from settings import (
+from data.open import open_database
+from setting.settings import (
     load_api_key,
     load_language,
     load_messages,
     load_translation_settings,
 )
-from try_translation import BILLING_URL, DB_PATH, reserve_word, translate_word
-from word_list import inspect_word_list, review_word_list, show_entries
+from .try_translation import BILLING_URL, DB_PATH, reserve_word, translate_word
+from card.add.word_list import inspect_word_list, review_word_list, show_entries
 
 
 def remaining_words(db, limit):

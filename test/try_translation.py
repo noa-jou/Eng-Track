@@ -7,11 +7,11 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
-from database import open_database
-from settings import load_api_key, load_translation_settings
+from data.open import open_database
+from setting.settings import load_api_key, load_translation_settings
 
 
-DB_PATH = Path(__file__).with_name("eng-track.sqlite")
+DB_PATH = Path(__file__).resolve().parents[1] / "data" / "eng-track.sqlite"
 TRANSLATE_URL = "https://translation.googleapis.com/language/translate/v2"
 QUOTAS_URL = "https://console.cloud.google.com/apis/api/translate.googleapis.com/quotas"
 BILLING_URL = "https://console.cloud.google.com/billing/reports"

@@ -119,6 +119,24 @@ def import_cards(db, path):
                 added += 1
             else:
                 card_id = row[0]
+                db.execute(
+                    """
+                    UPDATE cards
+                    SET pre_quiz_hint = CASE
+                            WHEN trim(coalesce(pre_quiz_hint, '')) = ''
+                                 AND trim(coalesce(?, '')) <> ''
+                            THEN ? ELSE pre_quiz_hint
+                        END,
+                        post_answer_hint = CASE
+                            WHEN trim(coalesce(post_answer_hint, '')) = ''
+                                 AND trim(coalesce(?, '')) <> ''
+                            THEN ? ELSE post_answer_hint
+                        END,
+                        level = max(level, ?)
+                    WHERE id = ?
+                    """,
+                    (clue, clue, note, note, level, card_id),
+                )
 
             pending_links.append((card_id, related))
 
