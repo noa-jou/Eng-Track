@@ -1,0 +1,12 @@
+{
+  "home_title": "Eng-Track",
+  "home_settings": "Settings",
+  "home_add": "Create flashcards",
+  "home_exit": "Exit",
+  "add_manual": "Enter a card manually",
+  "add_translate": "Create a card with Google Translate",
+  "add_batch": "Create flashcards from a TXT word list with Google Translate",
+  "menu_invalid": "Please choose one of the listed options.",
+  "back": "Back",
+  "choose_option": "Choose an option: "
+}

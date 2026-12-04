@@ -5,7 +5,7 @@ import re
 from tempfile import NamedTemporaryFile
 
 
-SETTINGS_FILE = Path(__file__).with_name(".env")
+SETTINGS_FILE = Path(__file__).resolve().parent.parent / ".env"
 DEFAULT_LANGUAGE = "en"
 LANG_DIR = Path(__file__).with_name("lang")
 
@@ -17,8 +17,22 @@ DEFAULT_MONTHLY_WORD_LIMIT = 2000
 
 
 def load_messages(language):
-    path = LANG_DIR / f"{language}.json"
-    return json.loads(path.read_text(encoding="utf-8"))
+    folders = {"en": "en", "zh-TW": "zh"}
+    folder = LANG_DIR / folders[language]
+    messages = {}
+
+    for name in ("menus", "settings", "manual", "single", "batch"):
+        path = folder / f"{name}.json"
+        section = json.loads(path.read_text(encoding="utf-8"))
+
+        duplicates = messages.keys() & section.keys()
+        if duplicates:
+            keys = ", ".join(sorted(duplicates))
+            raise ValueError(f"Duplicate message keys in {path}: {keys}")
+
+        messages.update(section)
+
+    return messages
 
 
 def read_setting(name, path):
@@ -114,7 +128,7 @@ def configure_translation(messages, path=SETTINGS_FILE):
     while True:
         source, target, limit = load_translation_settings(path)
 
-        print(f"\n{messages['translation_option']}")
+        print(f"{messages['translation_option']}")
         print(f"1. {messages['source']} ({source})")
         print(f"2. {messages['target']} ({target})")
         print(f"3. {messages['limit']} ({limit or messages['unset']})")
@@ -151,9 +165,9 @@ def configure_translation(messages, path=SETTINGS_FILE):
                     continue
                 save_setting(SOURCE if choice == "1" else TARGET, value, path)
             break
+
         
 def show_api_guide(messages):
-    print()
     print(messages["api_guide_option"])
     print()
     print("\n".join(messages["api_guide_lines"]))
@@ -163,7 +177,7 @@ def show_api_guide(messages):
 def configure_api_key(messages, path=SETTINGS_FILE):
     has_key = bool(load_api_key(path))
 
-    print(f"\n{messages['api_key_option']}")
+    print(f"{messages['api_key_option']}")
     status = "api_key_saved_status" if has_key else "api_key_missing_status"
     print(messages[status])
     print(messages["api_key_explanation"])
@@ -200,7 +214,7 @@ def open_settings(path=SETTINGS_FILE):
     messages = load_messages(language)
 
     while True:
-        print(f"\n{messages['settings_title']}")
+        print(f"\n--\n{messages['settings_title']}")
         print(f"1. {messages['language_option']}")
         print(f"2. {messages['api_key_option']}")
         print(f"3. {messages['translation_option']}")
@@ -208,6 +222,9 @@ def open_settings(path=SETTINGS_FILE):
         print(f"0. {messages['back']}")
 
         choice = input(messages["settings_prompt"]).strip()
+        if choice in ("1", "2", "3","4"):
+            print("\n---")
+            
         if choice == "0":
             return
         if choice == "4":
@@ -223,7 +240,7 @@ def open_settings(path=SETTINGS_FILE):
         if choice != "1":
             continue
 
-        print("\n1. English")
+        print("1. English")
         print("2. 繁體中文")
         while True:
             choice = input("Choose / 請選擇 (1/2): ").strip()

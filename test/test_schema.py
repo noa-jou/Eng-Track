@@ -381,12 +381,12 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from card_transfer import export_cards, import_cards
-from database import open_database
+from data.transfer import export_cards, import_cards
+from data.open import open_database
 from unittest.mock import patch
 
-from settings import load_messages
-from word_list import inspect_word_list, review_word_list
+from setting.settings import load_messages
+from card.add.api_translation.txt_review import inspect_word_list, review_word_list
 
 
 class CardTransferTests(unittest.TestCase):

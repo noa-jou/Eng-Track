@@ -3,6 +3,7 @@ from pathlib import Path
 
 
 SCHEMA_PATH = Path(__file__).with_name("schema.sql")
+DB_PATH = Path(__file__).with_name("eng-track.sqlite")
 APPLICATION_ID = 0x4554524B  # The letters ETRK (short for Eng-Track)
 SCHEMA_VERSION = 1
 

@@ -2,7 +2,7 @@ from contextlib import closing
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from card.add.card_entry import enter_card
+from card.add.card_manual_entry import enter_card
 from data.open import open_database
 from quiz.quiz import record_answer, start_quiz
 

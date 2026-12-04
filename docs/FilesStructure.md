@@ -1,52 +1,75 @@
 # Eng-Track file guide
 
-Updated 1 December 2026.
+Updated 4 December 2026.
 
-## Start the app
+From the project root, run `python3 eng-start.py`. The home menu opens Settings and Create flashcards. Create flashcards offers manual entry, single-word Google translation, and TXT batch translation.
 
-From the project root, run:
+## Menus and settings
 
-    python3 eng-start.py
-
-The home menu opens Settings or Create flashcards. The card menu offers manual entry, single-word translation, and TXT batch translation.
-
-## Where to make a change
-
-| To change… | Open | What it handles |
+| To change… | Open | What it controls |
 | --- | --- | --- |
-| The home menu or card menu | `eng-start.py` | Connects menu choices to Settings and the three card-entry flows. Reloads the interface language after returning from Settings. |
-| Settings | `setting/settings.py` | Manages the interface language, optional API key, translation languages, and local monthly word limit. |
-| English or Traditional Chinese wording | `setting/lang/en.json`, `setting/lang/zh-TW.json` | Keep matching message keys in both files. The home menu, Settings, and manual card entry use these files. |
-| Manual card entry | `card/add/card_entry.py` | Checks for duplicates, asks for hints, level, and related words, and passes the finished card to `create_card()`. Entering `0` cancels the unfinished card. |
-| Saving a card and its related words | `card/add/cards.py` | `create_card()` saves the card and its related words together. |
-| TXT file validation | `card/add/word_list.py` | Checks entries before lookup and reports problems using the original line numbers. |
-| Single-word translation | `test/try_translation.py` | Runs the single-word entry flow and provides the Google lookup function, monthly allowance counter, and card database path. |
-| TXT batch creation | `test/try_batch.py` | `run_batch()` previews the list, asks for one level, saves successful entries, and reports failures. |
-| Opening a database | `data/open.py` | `open_database()` opens an Eng-Track database and applies `data/schema.sql` when creating one. |
-| Tables and automatic word links | `data/schema.sql` | Defines the tables, views, and triggers. A related spelling becomes a two-way link when its card is created. |
-| JSON export and import | `data/transfer.py` | Exports cards and related words. On import, an existing card keeps its filled hints, gains missing hints and links, and takes the higher level. |
-| Quiz logic and history | `quiz/quiz.py` | Creates quizzes, records results, identifies missed or unanswered words, and calculates performance. |
+| The home menu | `eng-start.py` | Starts the app, opens Settings or Create flashcards, and reloads the interface language when the user returns. |
+| The Create flashcards menu | `card/add/menu.py` | Opens the three creation modes and displays their menu-depth markers. |
+| Settings and language loading | `setting/settings.py` | Manages the interface language, API key, translation direction, and local monthly limit. `load_messages()` combines the five files for the selected interface language. |
 
-## Data and tests
+A line of dashes marks the current depth. The home menu shows `-`, the card menu shows `--`, and each card creation page starts with `---`. Single-word translation shows `----` when it asks for the next word.
 
-| Path | Contents |
+## Card creation
+
+| To change… | Open | What it controls |
+| --- | --- | --- |
+| Manual spelling and clue entry | `card/add/card_manual_entry.py` | `enter_card()` asks for a new spelling and a pre-quiz clue, then calls `finish_card()`. |
+| Rules shared by the three creation modes | `card/add/card_helpers.py` | Handles `0` to cancel, difficulty choices, duplicate checks, and saving a new card. `finish_card()` asks for the optional note, difficulty, and related words in both interactive single-card flows. |
+| Single-word Google translation | `card/add/api_translation/single.py` | Checks for an existing card, shows the character count, and asks before sending the word. The user can accept the translation, append a clue with `+`, or replace it. This file also contains `translate_word()` and `reserve_word()`, which batch mode uses. |
+| TXT file checks and warnings | `card/add/api_translation/txt_review.py` | Reads one entry per line and reports the original line numbers. It identifies repeated entries, existing cards, invalid lines, and entries that need confirmation. |
+| TXT batch creation | `card/add/api_translation/batch.py` | `add_from_txt()` asks for the path. `run_batch()` previews the entries, checks the remaining allowance, asks for one difficulty for the batch, and reports created, skipped, failed, or unsent entries. |
+| How a card and its related words are written to SQLite | `data/create_card.py` | `create_card()` saves the card and its relationships in one transaction. A related spelling can be saved before it has a card of its own. |
+
+For example, to change what happens when a user enters a related word, open `card_helpers.py`. To change how that relationship is stored, open `data/create_card.py`.
+
+## Interface wording
+
+English messages are in `setting/lang/en/`. Traditional Chinese messages are in `setting/lang/zh/`. The `zh-TW` interface setting loads the `zh/` folder. The Google translation target is configured separately.
+
+| File in each language folder | Contents |
 | --- | --- |
-| `data/eng-track.sqlite` | The card database used by the app. |
-| `data/export/` | Default location for timestamped JSON card exports. |
-| `test/test_schema.py` | Automated tests for the database, word links, quiz history, JSON transfer, and TXT validation. |
-| `test/try_quiz.py` | Interactive quiz demo. |
-| `test/batch-test.txt` | Sample input for the TXT batch demo. |
-| `test/step1.sqlite`, `test/step2-words.txt` | Local data used to check automatic linking after batch creation. |
-| `test/restore-*/`, `test/merge-*/` | Local databases and JSON files from restore and merge checks. |
+| `menus.json` | Home and card menu labels, navigation, and invalid-choice messages. |
+| `settings.json` | Settings menus, API key prompts, translation settings, and the Google Cloud guide. |
+| `manual.json` | Manual entry and shared card prompts, including notes, difficulty, related words, cancellation, and save confirmation. |
+| `single.json` | Single-word translation prompts, request confirmation, translation errors, and clue editing. |
+| `batch.json` | TXT path prompts, file checks, warnings, preview, batch difficulty, and results. |
 
-The current home menu imports `test/try_translation.py` and `test/try_batch.py`. Both are still needed to run the app. Move their app code into `card/add/translation/` and update the imports before leaving `test/` out of a release.
+Keep message keys and formatting fields such as `{word}` and `{count}` aligned across both languages. For example, the TXT option in the card menu belongs in `menus.json`, while the prompt asking for the TXT path belongs in `batch.json`.
 
-## Documentation
+## Data, quizzes, and transfer
 
 | Path | Purpose |
 | --- | --- |
-| `README.md`, `README.zh-TW.md` | Project introductions in English and Traditional Chinese. |
-| `docs/Desktop-vs-Terminal.md` | Comparison of the original desktop app and the terminal edition. |
-| `docs/DevelopmentJournal.md` | Development decisions and results verified during each work session. |
-| `docs/FilesStructure.md` | This guide. |
-| `docs/assets/eng-track-logo.png` | Project logo. |
+| `data/open.py` | Opens the SQLite database and initialises a new database when needed. |
+| `data/schema.sql` | Defines tables, constraints, views, and triggers, including automatic linking when a related spelling gets its own card. |
+| `data/transfer.py` | Provides `export_cards()` and `import_cards()` for JSON backup, restore, and merging card data. |
+| `quiz/quiz.py` | Contains quiz, retry, scoring, and history logic. |
+| `.env` | Stores local settings and the optional Google Cloud API key. Keep this file private. |
+| `data/eng-track.sqlite` | Stores the cards, relationships, quiz history, and local translation usage for this copy of Eng-Track. |
+| `data/export/` | Holds timestamped JSON card exports. |
+
+## Development checks
+
+Run these commands from the project root.
+
+| Command | What it exercises |
+| --- | --- |
+| `python3 eng-start.py` | The normal user workflow, including language switching, menu navigation, and the three card creation modes. |
+| `python3 -m test.try_batch test/step2-words.txt --demo` | Runs `studying` and `pencil` through batch creation using a temporary database and simulated translations. Choosing `2` should create two Level 2 cards. |
+| `python3 -m test.try_batch test/batch-test.txt --demo` | Exercises a longer TXT list. Original line 4 simulates an empty translation and line 8 simulates a connection failure. |
+
+`test/test_schema.py` contains checks for card storage, related words, quiz history, JSON transfer, and TXT validation. `test/try_quiz.py` and `test/try_translation.py` are development scripts. The user-facing translation flows live under `card/add/api_translation/`.
+
+## Other documentation
+
+| Path | Purpose |
+| --- | --- |
+| `README.md` and `README.zh-TW.md` | Project introductions in English and Traditional Chinese. |
+| `docs/Desktop-vs-Terminal.md` | Comparison of the original desktop edition and the terminal edition. |
+| `docs/DevelopmentJournal.md` | Dated decisions and test results. |
+| `docs/assets/eng-track-logo.png` | Project logo used in the README. |
