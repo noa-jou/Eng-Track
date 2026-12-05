@@ -1,9 +1,11 @@
+from quiz.new_quiz import open_new_quiz
 from card.add.menu import open_add_menu
 from setting.settings import (
     load_language,
     load_messages,
     open_settings,
 )
+from card.edit.menu import open_edit_menu
 
 
 def main():
@@ -14,6 +16,8 @@ def main():
         print(f"\n-\n{messages['home_title']}")
         print(f"1. {messages['home_settings']}")
         print(f"2. {messages['home_add']}")
+        print(f"3. {messages['home_edit']}")
+        print(f"4. {messages['home_quiz']}")
         print(f"0. {messages['home_exit']}")
 
         choice = input(messages["choose_option"]).strip()
@@ -24,6 +28,10 @@ def main():
             open_settings()
         elif choice == "2":
             open_add_menu(messages)
+        elif choice == "3":
+            open_edit_menu(messages)
+        elif choice == "4":
+            open_new_quiz(messages)
         else:
             print(messages["menu_invalid"])
 

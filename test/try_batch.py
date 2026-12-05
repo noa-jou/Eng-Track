@@ -1,3 +1,4 @@
+from setting.settings import SETTINGS_FILE
 import argparse
 from contextlib import closing
 from pathlib import Path
@@ -51,7 +52,8 @@ def main():
         return translate_word(entry.text, source, target, key)
 
     with closing(open_database(DB_PATH)) as db:
-        run_batch(db, args.file, messages, source, target, limit, lookup)
+        run_batch(db, args.file, messages, source, target, limit, lookup,
+                  quota_path=SETTINGS_FILE)
 
 
 if __name__ == "__main__":

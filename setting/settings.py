@@ -12,7 +12,7 @@ LANG_DIR = Path(__file__).with_name("lang")
 API_KEY_SETTING = "GOOGLE_CLOUD_TRANSLATION_API_KEY"
 SOURCE = "ENG_TRACK_TRANSLATION_SOURCE"
 TARGET = "ENG_TRACK_TRANSLATION_TARGET"
-LIMIT = "ENG_TRACK_MONTHLY_WORD_LIMIT"
+LIMIT = "ENG_TRACK_MONTHLY_API_TRANS_WORD_LIMIT"
 DEFAULT_MONTHLY_WORD_LIMIT = 2000
 
 
@@ -21,7 +21,7 @@ def load_messages(language):
     folder = LANG_DIR / folders[language]
     messages = {}
 
-    for name in ("menus", "settings", "manual", "single", "batch"):
+    for name in ("menus", "settings", "manual", "single", "batch", "edit"):
         path = folder / f"{name}.json"
         section = json.loads(path.read_text(encoding="utf-8"))
 

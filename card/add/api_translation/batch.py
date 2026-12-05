@@ -1,9 +1,7 @@
 from contextlib import closing
-from datetime import datetime
 from http.client import HTTPException
 from pathlib import Path
 from urllib.error import URLError
-from zoneinfo import ZoneInfo
 
 from card.add.card_helpers import (
     CardCancelled,
@@ -13,9 +11,10 @@ from card.add.card_helpers import (
     save_new_card,
 )
 from data.open import DB_PATH, open_database
-from setting.settings import load_api_key, load_translation_settings
+from setting.settings import SETTINGS_FILE, load_api_key, load_translation_settings
 
-from .single import BILLING_URL, reserve_word, translate_word
+from .quota import count_success, remaining_words
+from .single import BILLING_URL, translate_word
 from .txt_review import inspect_word_list, review_word_list, show_entries
 
 
@@ -48,32 +47,13 @@ def add_from_txt(messages):
             target,
             limit,
             lookup,
+            quota_path=SETTINGS_FILE,
         )
 
 
-def remaining_words(db, limit):
-    # reserve_word() creates this table on the first translation attempt.
-    exists = db.execute(
-        """
-        SELECT 1 FROM sqlite_master
-        WHERE type = 'table' AND name = 'monthly_translation_words'
-        """
-    ).fetchone()
-
-    if not exists:
-        return limit
-
-    month = datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%Y-%m")
-    row = db.execute(
-        "SELECT words FROM monthly_translation_words WHERE month = ?",
-        (month,),
-    ).fetchone()
-
-    used = row[0] if row else 0
-    return max(0, limit - used)
 
 
-def run_batch(db, path, messages, source, target, limit, lookup):
+def run_batch(db, path, messages, source, target, limit, lookup, *, quota_path=None):
     try:
         report = inspect_word_list(path, db)
     except (OSError, UnicodeError) as error:
@@ -100,7 +80,8 @@ def run_batch(db, path, messages, source, target, limit, lookup):
             )
         )
 
-    remaining = remaining_words(db, limit)
+    # Offline demos keep their allowance in memory.
+    remaining = limit if quota_path is None else remaining_words(quota_path)
     print(messages["batch_remaining"].format(count=remaining))
 
     if len(entries) > remaining:
@@ -125,7 +106,9 @@ def run_batch(db, path, messages, source, target, limit, lookup):
             skipped.append(entry)
             continue
 
-        if not reserve_word(db, limit):
+        if quota_path is not None:
+            remaining = remaining_words(quota_path)
+        if remaining < 1:
             unsent = entries[index:]
             break
 
@@ -147,6 +130,12 @@ def run_batch(db, path, messages, source, target, limit, lookup):
             failed.append(entry)
             continue
 
+        if quota_path is None:
+            remaining -= 1
+        else:
+            count_success(quota_path)
+            remaining = remaining_words(quota_path)
+
         card_id = save_new_card(db, entry.text, translation.strip(), level)
         if card_id is None:
             skipped.append(entry)
@@ -154,6 +143,7 @@ def run_batch(db, path, messages, source, target, limit, lookup):
             created += 1
 
     print(messages["batch_summary"].format(count=created, level=level))
+    print(messages["batch_remaining"].format(count=remaining))
     show_entries(messages["batch_failed"], failed)
     show_entries(messages["batch_skipped"], skipped)
 

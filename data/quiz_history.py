@@ -79,3 +79,45 @@ def missed_cards(db, quiz_id):
         """,
         (quiz_id,),
     ).fetchall()
+
+def load_quiz_cards(db, card_ids):
+    """Load the selected cards in quiz order."""
+    cards = []
+    for card_id in card_ids:
+        card = db.execute(
+            """
+            SELECT id, spelling, pre_quiz_hint, post_answer_hint, level
+            FROM cards WHERE id = ?
+            """,
+            (card_id,),
+        ).fetchone()
+        if card is None:
+            raise ValueError(f"Card {card_id} no longer exists.")
+        cards.append(card)
+    return cards
+
+
+def quiz_related_words(db, card_id):
+    rows = db.execute(
+        """
+        SELECT spelling FROM card_related_words
+        WHERE card_id = ? ORDER BY spelling
+        """,
+        (card_id,),
+    )
+    return [word for (word,) in rows]
+
+
+def update_card_level(db, card_id, level):
+    with db:
+        db.execute("UPDATE cards SET level = ? WHERE id = ?", (level, card_id))
+
+
+def quiz_results(db, quiz_id):
+    return db.execute(
+        """
+        SELECT spelling_at_start, result FROM quiz_items
+        WHERE quiz_id = ? ORDER BY spelling_at_start
+        """,
+        (quiz_id,),
+    ).fetchall()

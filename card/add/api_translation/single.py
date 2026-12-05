@@ -1,13 +1,12 @@
 import json
 from contextlib import closing
-from datetime import datetime
 from html import unescape
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
-from zoneinfo import ZoneInfo
 
 from card.add.card_helpers import CardCancelled, ask, card_exists, finish_card
 from data.open import DB_PATH, open_database
+from .quota import count_success, remaining_words
 from setting.settings import (
     load_api_key,
     load_language,
@@ -21,33 +20,6 @@ QUOTAS_URL = "https://console.cloud.google.com/apis/api/translate.googleapis.com
 BILLING_URL = "https://console.cloud.google.com/billing/reports"
 
 
-def reserve_word(db, limit):
-    """Count one translation attempt if the local monthly limit allows it."""
-    with db:
-        db.execute("BEGIN IMMEDIATE")
-        month = datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%Y-%m")
-
-        db.execute(
-            """
-            CREATE TABLE IF NOT EXISTS monthly_translation_words (
-                month TEXT PRIMARY KEY,
-                words INTEGER NOT NULL CHECK (words >= 0)
-            )
-            """
-        )
-        db.execute(
-            "INSERT OR IGNORE INTO monthly_translation_words VALUES (?, 0)",
-            (month,),
-        )
-        updated = db.execute(
-            """
-            UPDATE monthly_translation_words
-            SET words = words + 1
-            WHERE month = ? AND words < ?
-            """,
-            (month, limit),
-        )
-        return updated.rowcount == 1
 
 
 def translate_word(word, source, target, key):
@@ -88,13 +60,13 @@ def main(messages=None):
         return
 
     print(messages["single_direction"].format(source=source, target=target))
-    print(messages["single_limit"].format(limit=limit))
     print(messages["manual_cancel_help"])
 
     try:
         with closing(open_database(DB_PATH)) as db:
             while True:
                 print("\n----")
+                print(messages["single_limit"].format(limit=remaining_words()))
                 word = ask(messages["single_word"])
 
                 if not word or any(character.isspace() for character in word):
@@ -118,7 +90,7 @@ def main(messages=None):
                 if answer not in ("y", "yes"):
                     continue
 
-                if not reserve_word(db, limit):
+                if remaining_words() < 1:
                     print(messages["single_limit_reached"].format(limit=limit))
                     print(QUOTAS_URL)
                     print(BILLING_URL)
@@ -133,6 +105,11 @@ def main(messages=None):
                     print(messages["single_connection_error"])
                     return
 
+                if not suggestion.strip():
+                    print(messages["single_empty_translation"])
+                    continue
+
+                count_success()
                 print(messages["single_suggestion"].format(suggestion=suggestion))
                 edited = ask(messages["single_clue"])
 

@@ -2,7 +2,7 @@
   "single_intro": "輸入一個單字。經你確認後，Eng-Track 會用 Google Cloud Translation API 翻譯，並把譯文帶入考前提示。",
   "single_settings": "請先到「設定」填寫 Google Cloud Translation API 金鑰，並設定每月翻譯字數上限。",
   "single_direction": "翻譯方向：{source} → {target}",
-  "single_limit": "Eng-Track 每月翻譯上限：{limit} 個單字",
+  "single_limit": "Eng-Track 自訂API使用限額剩餘：{limit} 個單字",
   "single_word": "要翻譯哪個單字？ ",
   "single_one_word": "請一次輸入一個單字。",
   "single_confirm": "將「{word}」（{count} 個字元）送到 Google 翻譯？[y/N] ",
@@ -10,6 +10,7 @@
   "single_limit_reached": "已達你設定的每月翻譯上限（{limit} 個單字）。調高上限前，可先查看 Google Cloud 的配額與帳單。",
   "single_http_error": "Google 翻譯請求失敗（HTTP {code}）。",
   "single_connection_error": "未能取得 Google 的回應，請檢查網路連線。",
-  "single_suggestion": "Google 譯文：{suggestion}",
-  "single_clue": "考前提示：按 Enter 採用譯文，輸入 + 開頭的線索可附加在譯文後，或輸入完整的新提示："
+  "single_suggestion": "Google 譯文 = 考前提示 ： {suggestion}",
+  "single_clue": "直接按 Enter，採用譯文作為考前提示。\n想補充另一個意思，可以用 + 開頭。例如，若 light 譯成「光」，輸入「+輕的」，提示就會變成「光+輕的」。\n想不採用譯文，可以直接輸入自己的提示。\n你的選擇是︰",
+  "single_empty_translation": "Google 沒有傳回譯文，這次不扣額度。"
 }

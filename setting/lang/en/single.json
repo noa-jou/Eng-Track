@@ -2,7 +2,7 @@
   "single_intro": "Enter one word. After you confirm, Eng-Track will translate it using the Google Cloud Translation API and use the translation as your pre-quiz hint.",
   "single_settings": "Open Settings to enter your Google Cloud Translation API key and set a monthly word limit.",
   "single_direction": "Translation direction: {source} → {target}",
-  "single_limit": "Eng-Track monthly translation limit: {limit} words",
+  "single_limit": "Remaining Eng-Track API allowance: {limit} words",
   "single_word": "Which word would you like to translate? ",
   "single_one_word": "Please enter one word at a time.",
   "single_confirm": "Send '{word}' ({count} characters) to Google for translation? [y/N] ",
@@ -10,6 +10,7 @@
   "single_limit_reached": "You have reached your monthly limit of {limit} words. Check your Google Cloud quota and billing before increasing it.",
   "single_http_error": "The Google translation request failed (HTTP {code}).",
   "single_connection_error": "Could not get a response from Google. Check your connection.",
-  "single_suggestion": "Google translation: {suggestion}",
-  "single_clue": "Pre-quiz hint: press Enter to keep the translation, start with + to append a clue, or type a replacement: "
+  "single_suggestion": "Google translation = Pre-quiz hint: {suggestion}",
+  "single_clue": "Press Enter to use the translation as your pre-quiz hint.\nTo add another meaning, start with +. \nFor example, if light is translated as 光, type +輕的 to get 光+輕的.\nTo replace the translation, type your own hint.\nYour choice: ",
+  "single_empty_translation": "Google returned an empty translation. Your allowance was not reduced."
 }

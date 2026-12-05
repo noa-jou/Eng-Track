@@ -7,7 +7,7 @@
   "batch_file_error": "無法讀取 TXT 檔案：{error}",
   "batch_settings_missing": "請先在設定中儲存 API 金鑰和每月單字上限。",
   "batch_preview": "這一批將查詢 {count} 筆（{source} → {target}）。清單如下：",
-  "batch_remaining": "本機設定的本月剩餘查詢額度：{count} 筆。",
+  "batch_remaining": "Eng-Track 自訂API使用限額剩餘：{count} 個單字",
   "batch_limit": "本機剩餘額度不足。調高上限前，請先查看 Google Cloud 帳單：",
   "batch_level": "請為整批選擇難度：1 簡單、2 中等、3 困難，或 0 放棄。選擇難度後即開始：",
   "batch_cancelled": "已放棄整批，沒有送出查詢。",
