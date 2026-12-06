@@ -11,6 +11,7 @@
   "choose_option": "Choose an option: ",
   "home_edit": "Edit flashcards",
   "home_quiz": "Spelling quiz",
+  "home_retry": "Retry a quiz",
   "quiz_empty": "Create a flashcard first to start a quiz.",
   "quiz_count": "How many words? (1–{max}, or 0 to go back): ",
   "quiz_quota": "How many Level {level} words? (0–{max}): ",
@@ -28,4 +29,5 @@
   "quiz_no_match": "No more matching cards.\nTry another search.",
   "quiz_page": "Page {page} of {pages}",
   "quiz_pick": "N: next page | U: previous page | 0: search again\nCard number or command: "
+
 }

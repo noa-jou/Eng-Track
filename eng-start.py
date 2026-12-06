@@ -6,6 +6,7 @@ from setting.settings import (
     open_settings,
 )
 from card.edit.menu import open_edit_menu
+from quiz.retry import open_retry_quiz
 
 
 def main():
@@ -18,6 +19,7 @@ def main():
         print(f"2. {messages['home_add']}")
         print(f"3. {messages['home_edit']}")
         print(f"4. {messages['home_quiz']}")
+        print(f"5. {messages['home_retry']}")
         print(f"0. {messages['home_exit']}")
 
         choice = input(messages["choose_option"]).strip()
@@ -32,6 +34,8 @@ def main():
             open_edit_menu(messages)
         elif choice == "4":
             open_new_quiz(messages)
+        elif choice == "5":
+            open_retry_quiz(messages)
         else:
             print(messages["menu_invalid"])
 

@@ -11,6 +11,7 @@
   "choose_option": "請選擇：",
   "home_edit": "修改字卡",
   "home_quiz": "小考",
+  "home_retry": "重考",
   "quiz_empty": "目前還沒有字卡。先建立一張字卡，就能開始小考。",
   "quiz_count": "這次考幾個單字？（1–{max}，0 返回）：",
   "quiz_quota": "想指定幾題等級 {level}？（0–{max}）：",

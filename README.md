@@ -2,39 +2,38 @@
   <img src="docs/assets/eng-track-logo.png"
        width="100"
        height="100"
-       alt="An inky cat paw print on an open English–Chinese dictionary">
+       alt="logo">
 </p>
 
 # Eng-Track
 
 [繁體中文版](README.zh-TW.md)
 
-Eng-Track began with a familiar experience. I would see an English word and think, "I know this one." Then I would try to write it and discover that I couldn't spell it. The word had left a trace in my memory. I wanted somewhere to keep it and a reason to come back and try again.
+Eng-Track began with a familiar moment. I would see an English word and think, “I know this one.” Then I would try to write it and realise I couldn’t spell it. The word had left a trace in my memory. I wanted somewhere to write it down and a reason to come back and try again.
 
-Eng-Track was my first GitHub project and the first project that made me feel like a software engineer. I showed it at job interviews, and it helped me get my first job offer as a software engineer. It also earned me the **Arctic Code Vault Contributor** badge through the 2020 GitHub Archive Program. I'm grateful for what this little program brought into my life.
+Eng-Track was my first GitHub project and the first one that made me feel like a software engineer. I showed it at job interviews, and it helped me get my first software engineering job offer. It also earned me the **Arctic Code Vault Contributor** badge through the 2020 GitHub Archive Program. I’m still grateful for the opportunities this little program gave me.
 
-I'm now rebuilding Eng-Track as a personal spelling notebook for the terminal. The idea is simple: save a word, write a clue that means something to you, and see if you can spell it the next time it comes up.
+When I came back to Eng-Track years later, I could see how much I could improve.
 
-## Planned features
+## Why I’m rebuilding Eng-Track
 
-- **Build your own collection.** Enter a word and write your own clue, or use your Google Cloud Translation API key to get a translation you can edit. To add several words at once, put them in a plain-text file, one word per line.
-- **Find and refine your cards.** Search by word, clue, related word, or creation date. If a clue gives away the answer, you can rewrite it. You can also record a related word before it has a card of its own.
-- **Practise spelling in short sessions.** Choose up to 50 words based on how well you know them, when you added them, or how often you've been quizzed on them. You can also select individual words yourself. After each answer, press Enter to keep the word's current familiarity level, or enter a new level.
-- **Keep your progress when you stop.** Eng-Track will save each answer as you go. If you stop halfway through, your accuracy will be based on the questions you answered. Later, you can start a new quiz with the words you didn't reach or retry the words you missed in a completed quiz.
-- **Take your collection with you.** Import and export your cards and the links between them as JSON. Your API key stays out of the export.
+[Compare the original desktop edition with the new terminal edition](docs/Desktop-vs-Terminal.md)
 
-## How the terminal edition is designed to run
-
-The terminal edition is being developed for **Linux, macOS, and Windows**. On each platform, the same Python program will display prompts in a terminal and read what you type. Python's `sqlite3` module will store your cards in a local database file, so you can add cards by hand and practise spelling offline without setting up a database server. Only automatic translation will need an internet connection.
-
-I plan to test the application on all three operating systems to verify support. The interface will be available in Traditional Chinese (the default) and English.
-
-## Why I'm rebuilding Eng-Track
-
-Returning to Eng-Track years later, I can see plenty of room for improvement. I still want to keep track of the words I come across. What has changed is my understanding of what would make me open the app again tomorrow.
-
-[Compare the old desktop and this new terminal editions](docs/Desktop-vs-Terminal.md)
-
-With help from ChatGPT, I'm also keeping a development journal as I rebuild the project. It records the decisions I make, what I try, and how I check that each part works.
+With help from ChatGPT, I’m keeping a development journal as I rebuild Eng-Track. It records what I decided, what I tried, and how I checked that each part worked.
 
 [Development journal and database milestones](docs/DevelopmentJournal.md)
+
+## Features
+
+- **Run on Linux, macOS, and Windows.** The terminal edition is designed for all three platforms. The same Python program stores your cards locally using `sqlite3`. You can create cards by hand and practise spelling offline. Only Google translation needs an internet connection.
+- **Build your own word collection.** Write your own quiz clue or get a translation with your Google Cloud Translation API key. Press Enter to keep the translation, start with `+` to add a clue, or type a replacement. To create cards in batches, put one word per line in a TXT file and review the list before translation.
+- **Choose your practice language.** In Settings, you can change both the source and target languages to any pair Google Translation supports. For manual cards, you can write the word and clue in the languages of your choice. The interface is available in English and Traditional Chinese, independently of the languages you practise.
+- **Find a card and refine its clues.** Search by spelling, clue, related word, or creation date, then choose the field you want to edit. For example, you can add `studying` as a related word on your `study` card. If you later create a card for `studying`, the two cards link automatically.
+- **Practise spelling in short sessions.** Each quiz includes up to 50 words. Set counts for Easy, Medium, and Hard words, or pick individual cards yourself. Eng-Track fills the remaining places and can favour older or newer cards, or words you’ve practised more or less often. After each answer, you can review your note and related words and adjust the difficulty.
+- **Keep your progress when you stop.** Each answer is saved as you go. Words you haven’t reached stay marked as unanswered, and accuracy counts only answered questions. The retry menu is in development. It will let you repeat a whole quiz, practise mistakes from a completed quiz, or try the words you didn’t reach in an unfinished one. Each retry gets a new quiz ID, so the original result stays intact.
+- **Take your collection with you.** Export your cards and related words together as JSON and import them on another computer. Overlapping backups merge matching cards, so importing the same file twice won’t create duplicates. Your API key stays on your device.
+
+## Modifications and commercial use
+
+Copyright © Noa Jou. 
+You’re welcome to modify Eng-Track for personal use, including translating the interface or adding another interface language. But, if you plan to use the original or a modified version for commercial purposes, please notify me first.
