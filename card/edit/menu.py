@@ -23,6 +23,7 @@ def open_edit_menu(messages):
     with closing(open_database(DB_PATH)) as db:
         while True:
             print(f"\n--\n{messages['home_edit']}")
+            print()
             query = input(messages["edit_search_prompt"]).strip()
             if query == "0":
                 return
@@ -49,12 +50,14 @@ def show_results(db, query, messages):
         for number, (_, spelling, clue) in enumerate(items, start=1):
             print(f"{number}. {spelling} — {clue}")
 
+        print()
         if page > 0:
             print(messages["edit_previous"])
         if page + 1 < pages:
             print(messages["edit_next"])
         print(messages["edit_back_search"])
 
+        print()
         choice = input(messages["choose_option"]).strip().upper()
         if choice == "0":
             return
@@ -76,16 +79,17 @@ def show_card(db, card_id, messages):
             return
 
         print(f"\n----\n{messages['home_edit']} · {card['spelling']}")
+        print(f"{messages['edit_created']}: {card['created']}\n")
         for number, (field, label) in FIELDS.items():
             value = card[field] if card[field] is not None else messages["edit_empty"]
             print(f"{number}. {messages[label]}: {value}")
 
         related = ", ".join(card["related"]) or messages["edit_empty"]
         print(f"5. {messages['edit_related']}: {related}")
-        print(f"{messages['edit_created']}: {card['created']}")
         print(messages["edit_delete_option"])
         print(messages["edit_back_results"])
 
+        print()
         choice = input(messages["edit_choose_field"]).strip().upper()
         if choice == "0":
             return

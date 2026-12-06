@@ -1,0 +1,12 @@
+{
+  "stats_overall": "* Overall record",
+  "stats_today": "* Today's progress",
+  "stats_cards": "Total flashcards = {count}",
+  "stats_cards_added": "Flashcards added = {count}",
+  "stats_quiz_counts": "Quizzes = {total}\nComplete = {completed} | Incomplete = {unfinished}",
+  "stats_answered": "Questions answered = {count}",
+  "stats_correct": "Correct = {correct}/{answered} ({percent}%)",
+  "stats_no_answers": "Accuracy = No answers yet",
+  "stats_back_prompt": "Enter or 0 = return home\nChoice: ",
+  "stats_back_invalid": "Press Enter or type 0."
+}

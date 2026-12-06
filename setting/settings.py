@@ -21,7 +21,7 @@ def load_messages(language):
     folder = LANG_DIR / folders[language]
     messages = {}
 
-    for name in ("menus", "settings", "manual", "single", "batch", "edit"):
+    for name in ("menus", "settings", "manual", "single", "batch", "edit", "quiz", "retry", "statistics"):
         path = folder / f"{name}.json"
         section = json.loads(path.read_text(encoding="utf-8"))
 
@@ -129,11 +129,13 @@ def configure_translation(messages, path=SETTINGS_FILE):
         source, target, limit = load_translation_settings(path)
 
         print(f"{messages['translation_option']}")
+        print()
         print(f"1. {messages['source']} ({source})")
         print(f"2. {messages['target']} ({target})")
         print(f"3. {messages['limit']} ({limit or messages['unset']})")
         print(f"0. {messages['back']}")
 
+        print()
         choice = input(messages["choose_option"]).strip()
         if choice == "0":
             return
@@ -177,22 +179,28 @@ def show_api_guide(messages):
 def configure_api_key(messages, path=SETTINGS_FILE):
     has_key = bool(load_api_key(path))
 
-    print(f"{messages['api_key_option']}")
+    print(f"{messages['api_key_option']}\n")
+    print(messages["api_key_explanation"])
     status = "api_key_saved_status" if has_key else "api_key_missing_status"
     print(messages[status])
-    print(messages["api_key_explanation"])
+    print()
 
     if not has_key:
+        print("----")
         print(messages["key_guide"])
+        print("----")
+        print()
 
     action = messages["replace_key"] if has_key else messages["add_key"]
     print(f"1. {action}")
+    
     if has_key:
         print(f"2. {messages['remove_key']}")
     print(f"0. {messages['back']}")
 
     allowed = ("0", "1", "2") if has_key else ("0", "1")
     while True:
+        print()
         choice = input(messages["choose_option"]).strip()
         if choice in allowed:
             break
@@ -215,12 +223,14 @@ def open_settings(path=SETTINGS_FILE):
 
     while True:
         print(f"\n--\n{messages['settings_title']}")
+        print()
         print(f"1. {messages['language_option']}")
         print(f"2. {messages['api_key_option']}")
         print(f"3. {messages['translation_option']}")
         print(f"4. {messages['api_guide_option']}")
         print(f"0. {messages['back']}")
 
+        print()
         choice = input(messages["settings_prompt"]).strip()
         if choice in ("1", "2", "3","4"):
             print("\n---")
@@ -240,6 +250,7 @@ def open_settings(path=SETTINGS_FILE):
         if choice != "1":
             continue
 
+        print()
         print("1. English")
         print("2. 繁體中文")
         while True:

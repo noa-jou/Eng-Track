@@ -1,0 +1,12 @@
+{
+  "stats_overall": "* 整體紀錄",
+  "stats_today": "* 今天的進度",
+  "stats_cards": "字卡總數 = {count} 張",
+  "stats_cards_added": "新增字卡 = {count} 張",
+  "stats_quiz_counts": "小考 = {total} 份\n已完成 = {completed} 份 | 未完成 = {unfinished} 份",
+  "stats_answered": "已作答 = {count} 題",
+  "stats_correct": "答對 = {correct}/{answered} 題（{percent}%）",
+  "stats_no_answers": "正確率 = 尚未作答",
+  "stats_back_prompt": "Enter 或 0 = 返回首頁\n請選擇：",
+  "stats_back_invalid": "請按 Enter 或輸入 0。"
+}
