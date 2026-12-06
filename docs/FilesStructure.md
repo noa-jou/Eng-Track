@@ -1,96 +1,103 @@
-# Eng-Track file guide
+# Eng-Track file structure
 
-Updated 5 December 2026.
+Updated 6 December 2026.
 
-From the project root, run `python3 eng-start.py`. The home menu opens Settings, Create flashcards, Edit flashcards, and Spelling quiz.
+## Project root
 
-## Menus and settings
-
-| To change… | Open | What it controls |
-| --- | --- | --- |
-| The home menu | `eng-start.py` | Starts the app, opens each feature, and reloads the interface language when the user returns. |
-| The Create flashcards menu | `card/add/menu.py` | Opens manual entry, single-word Google translation, or TXT batch translation. |
-| Settings and language loading | `setting/settings.py` | Manages the interface language, API key, translation direction, and monthly word limit. `load_messages()` brings together the message files for the selected language. |
-
-A line of dashes marks the current depth. The home menu shows `-`. Feature menus show `--`. Within quiz setup, each selection stage starts with `---`, and the final preview starts with `----`.
-
-## Creating flashcards
-
-| To change… | Open | What it controls |
-| --- | --- | --- |
-| Manual spelling and clue entry | `card/add/card_manual_entry.py` | `enter_card()` asks for the spelling and pre-quiz clue, then calls `finish_card()`. |
-| Shared card-entry rules | `card/add/card_helpers.py` | Handles cancellation, difficulty choices, duplicate checks, and saving. `finish_card()` collects the optional note, difficulty, and related words for manual and single-word entry. |
-| Single-word Google translation | `card/add/api_translation/single.py` | Shows the character count and asks before sending a word. The user can keep the translation, append a clue with `+`, or replace it. Batch mode also uses `translate_word()`. |
-| Monthly API allowance | `card/add/api_translation/quota.py` | Calculates the remaining allowance from the configured limit and the current month's successful translations. Single-word and batch translation share this count. |
-| TXT file checks | `card/add/api_translation/txt_review.py` | Reads one entry per line. Reports original line numbers, duplicates, existing cards, invalid lines, and entries needing confirmation. |
-| TXT batch creation | `card/add/api_translation/batch.py` | `add_from_txt()` asks for the path. `run_batch()` previews the entries, checks the allowance, asks for one difficulty, and reports the results. |
-| Saving a card and its links | `data/create_card.py` | `create_card()` saves the card and its relationships in one transaction. A related spelling can be saved before it has its own card. |
-
-## Finding and editing flashcards
-
-| To change… | Open | What it controls |
-| --- | --- | --- |
-| Card searches | `data/find_cards.py` | Finds cards by spelling, hint, related word, or creation date. A date can be a year, month, or day (`YYYY`, `YYYYMM`, or `YYYYMMDD`). |
-| Browsing and editing | `card/edit/menu.py` | Shows up to nine cards per page. Selecting a card opens its numbered fields. The user can edit a field, manage related words, or confirm deletion of the card. |
-
-## Spelling quizzes
-
-| To change… | Open | What it controls |
-| --- | --- | --- |
-| The questions asked before a quiz | `quiz/new_quiz.py` | Asks for the quiz size, optional difficulty counts, and any words the user wants to pick. It then asks about age and practice frequency for the places still open. |
-| Which cards fill the quiz | `data/quiz_selection.py` | Looks up the available cards and selects a set of distinct words using the user's chosen cards, difficulty counts, and preferences. |
-| The preview and the quiz itself | `quiz/session.py` | `run_quiz()` previews the words, starts the attempt, presents each clue, records answers, offers a difficulty change, and displays the results. A retry can use the same session with a source quiz ID. |
-| Saved attempts and results | `data/quiz_history.py` | Starts a quiz, records submitted answers, reads results, and retrieves missed or unanswered words. A retry gets its own ID linked to the original quiz. |
-
-For example, to change **when** the quiz asks about older cards, open `quiz/new_quiz.py`. To change **how** that preference affects the draw, open `data/quiz_selection.py`.
-
-The retry history and shared session have been tested together. Home-menu option 5, where the user will find an earlier quiz and choose what to retake, is the next feature to build.
-
-## Interface wording
-
-English messages live in `setting/lang/en/`. Traditional Chinese messages live in `setting/lang/zh/`. The `zh-TW` interface setting selects the `zh/` folder. The Google translation target is configured separately.
-
-| File in each language folder | Contents |
+| File | Purpose |
 | --- | --- |
-| `menus.json` | Home and card menu labels, navigation, and invalid-choice messages. |
-| `settings.json` | Settings menus, API key prompts, translation settings, and the Google Cloud guide. |
-| `manual.json` | Manual entry and shared prompts for notes, difficulty, related words, cancellation, and saving. |
-| `single.json` | Single-word translation, request confirmation, remaining allowance, errors, and clue editing. |
-| `batch.json` | TXT paths, file checks, warnings, preview, allowance, batch difficulty, and results. |
-| `edit.json` | Card search, result pages, editable fields, related-word actions, and deletion. |
-| `quiz.json` | Quiz size, difficulty, word selection, random preferences, preview, questions, feedback, and results. |
+| `eng-start.py` | Application entry point. Displays the home menu and opens Settings, Create flashcards, Edit flashcards, Spelling quiz, Retry a quiz, and Statistics. |
+| `README.md` | English project overview. |
+| `README.zh-TW.md` | Traditional Chinese project overview. |
+| `.gitignore` | Defines which local files Git should ignore. |
 
-Keep message keys and placeholders such as `{word}` and `{count}` aligned across both languages. Use `\n` to put a question and its choices on separate lines when a prompt would otherwise wrap awkwardly.
+## `card/`
 
-## Storage and transfer
+The `add/` folder contains the three card creation flows. The `edit/` folder contains the card editor.
 
 | Path | Purpose |
 | --- | --- |
-| `data/open.py` | Opens the SQLite database and initialises a new one when needed. |
-| `data/schema.sql` | Defines tables, constraints, views, and triggers. This includes linking a related spelling when it gets its own card. |
-| `data/eng-track.sqlite` | Stores flashcards, relationships, quiz attempts, and results. |
-| `.env` | Stores local settings and the optional API key. The remaining translation allowance is `ENG_TRACK_MONTHLY_API_TRANS_WORD_LIMIT` minus the current month's `ENG_TRACK_MONTHLY_API_USED_WORD_YYYYMM`. Only successful translations count. Keep this file private. |
-| `data/transfer.py` | Provides `export_cards()` and `import_cards()` for JSON backup, restore, and merging card data. |
-| `data/export/` | Holds timestamped JSON card exports. |
+| `add/menu.py` | Displays the Create flashcards menu and opens the selected creation mode. |
+| `add/card_manual_entry.py` | Collects the spelling and pre-quiz clue for a manually entered card. |
+| `add/card_helpers.py` | Shares cancellation, difficulty, duplicate checks, and saving logic across creation modes. `finish_card()` collects the note, difficulty, and related words for manual and single-word entry. |
+| `add/api_translation/single.py` | Handles single-word translation, request confirmation, and editing the translated clue. Provides `translate_word()` for batch mode as well. |
+| `add/api_translation/batch.py` | Coordinates TXT file selection, preview, allowance checks, batch translation, and the results summary. |
+| `add/api_translation/txt_review.py` | Checks TXT entries for duplicates, existing cards, invalid lines, and entries needing confirmation. Preserves the original line numbers. |
+| `add/api_translation/quota.py` | Counts successful translations for the current month and calculates the allowance shared by single-word and batch translation. |
+| `edit/menu.py` | Displays card search results in pages of nine. Handles field edits, related-word changes, and deletion confirmation. |
 
-## Development checks
+## `data/`
 
-Run these commands from the project root.
+Contains the database schema and the functions that store, retrieve, and transfer application data.
 
-| Command | What it exercises |
+| File | Purpose |
 | --- | --- |
-| `python3 eng-start.py` | The normal user workflow. Choose `4` to set up and take a spelling quiz. |
-| `python3 -m unittest -v test.test_edit_cards` | Nine-card pagination, selection on later pages, deletion confirmation, and preservation of related spellings and quiz history. |
-| `python3 -m test.try_batch test/step2-words.txt --demo` | Creates cards for `studying` and `pencil` in a temporary database using simulated translations. |
-| `python3 -m test.try_batch test/batch-test.txt --demo` | Exercises a longer TXT list. Line 4 simulates an empty translation and line 8 a connection failure. |
+| `open.py` | Opens the database and initialises a new one from `schema.sql`. |
+| `schema.sql` | Defines tables, views, constraints, and triggers, including the rule that links a related spelling when it gets its own card. |
+| `create_card.py` | Saves a flashcard and its related words in one transaction. |
+| `find_cards.py` | Finds flashcards by spelling, hint, related word, or creation date. Supports year, month, and day searches. |
+| `quiz_selection.py` | Selects distinct cards for a new quiz using manual choices, difficulty counts, card age, and practice frequency. |
+| `quiz_history.py` | Creates quiz attempts, records answers, and retrieves results. Links each retry to its source quiz while preserving both sets of results. |
+| `find_quizzes.py` | Finds saved quizzes by year, month, date, or full quiz ID. Supplies the total, answered, and correct counts for each search result. |
+| `statistics.py` | Calculates overall statistics and today's progress. Accuracy uses submitted answers. Daily quiz counts use the date each quiz started. |
+| `transfer.py` | Exports flashcards and related words to JSON. Restores a backup or merges it with existing cards. |
 
-`test/test_schema.py` covers card storage, related words, quiz history, JSON transfer, and TXT validation. `test/try_quiz.py` and `test/try_translation.py` are development scripts.
+## `quiz/`
 
-## Other documentation
+Contains the terminal screens for new quizzes, retries, and statistics.
+
+| File | Purpose |
+| --- | --- |
+| `new_quiz.py` | Collects the quiz size, difficulty counts, manually chosen words, and selection preferences. Passes the selected cards to the quiz session. |
+| `retry.py` | Displays quiz history and the original correct, incorrect, and unanswered words. Offers retry choices for groups containing at least one word. |
+| `session.py` | Runs the preview, spelling questions, feedback, difficulty changes, and results summary for both new quizzes and retries. |
+| `statistics_view.py` | Displays the figures calculated by `data/statistics.py` using labels from `statistics.json`. |
+
+## `setting/`
 
 | Path | Purpose |
 | --- | --- |
-| `README.md` and `README.zh-TW.md` | Project introductions in English and Traditional Chinese. |
-| `docs/Desktop-vs-Terminal.md` | Comparison of the original desktop edition and the terminal edition. |
-| `docs/DevelopmentJournal.md` | Dated design decisions and test results. |
-| `docs/assets/eng-track-logo.png` | Project logo used in the README. |
+| `settings.py` | Manages the Settings screens, reads and writes preferences, and loads messages for the selected interface language. |
+| `lang/en/` | English interface messages. |
+| `lang/zh/` | Traditional Chinese interface messages for the `zh-TW` setting. |
+
+Both language folders contain the same nine files.
+
+| File | Messages |
+| --- | --- |
+| `menus.json` | Home menu, Create flashcards menu, and shared navigation labels. |
+| `settings.json` | Interface language, API key, translation languages, monthly limit, and Google Cloud setup guide. |
+| `manual.json` | Manual card entry and shared prompts for notes, difficulty, related words, cancellation, and saving. |
+| `single.json` | Single-word translation, request confirmation, remaining allowance, errors, and suggested clues. |
+| `batch.json` | TXT file selection, validation warnings, preview, batch difficulty, and results. |
+| `edit.json` | Card searches, paged results, field editing, related words, and deletion. |
+| `quiz.json` | Quiz setup, word selection, preview, spelling questions, feedback, and results. |
+| `retry.json` | Quiz history search, progress and scores, original results, and retry choices. |
+| `statistics.json` | Headings and labels for overall statistics and today's progress. |
+
+## `test/`
+
+Contains automated tests, development scripts, and sample data.
+
+| Path | Purpose |
+| --- | --- |
+| `__init__.py` | Marks `test` as a Python package. |
+| `test_schema.py` | Checks card storage, related words, quiz history, JSON transfer, and TXT validation. |
+| `test_edit_cards.py` | Checks pagination, selection on later pages, deletion confirmation, and preservation of related spellings and quiz history after deletion. |
+| `try_batch.py` | Exercises batch creation with an offline translation demo. |
+| `try_quiz.py` | Exercises quiz sessions and saved answers. |
+| `try_translation.py` | Exercises single-word translation during development. |
+| `batch-test.txt` | Sample entries for TXT validation and simulated translation failures. |
+| `step2-words.txt` | Contains `studying` and `pencil` for checking batch creation and automatic linking. |
+| `pagination-20.txt` | Twenty-word sample for manual pagination checks. |
+| `merge-*/` | Saved merge checks. `small.json` and `large.json` are overlapping inputs. `merged.json` and `repeated.json` capture the results before and after repeating the import. |
+| `restore-*/` | Saved restore check. `cards.json` is the original backup. `new-machine/` contains the copied backup and `after-restore.json` for comparison. |
+
+## `docs/`
+
+| Path | Purpose |
+| --- | --- |
+| `Desktop-vs-Terminal.md` | Compares the original desktop edition with the terminal edition. |
+| `DevelopmentJournal.md` | Records dated design decisions, implementation changes, and test results. |
+| `FilesStructure.md` | Describes the project folders and files. |
+| `assets/eng-track-logo.png` | Project logo used in the README. |
