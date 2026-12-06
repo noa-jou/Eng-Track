@@ -27,7 +27,7 @@ def main():
         print()
         choice = input(messages["choose_option"]).strip()
 
-        if choice == "0":
+        if choice in ("0",""):
             return
         if choice == "1":
             open_settings()

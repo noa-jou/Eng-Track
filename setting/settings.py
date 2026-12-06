@@ -128,6 +128,7 @@ def configure_translation(messages, path=SETTINGS_FILE):
     while True:
         source, target, limit = load_translation_settings(path)
 
+        print("\n---")
         print(f"{messages['translation_option']}")
         print()
         print(f"1. {messages['source']} ({source})")
@@ -137,15 +138,18 @@ def configure_translation(messages, path=SETTINGS_FILE):
 
         print()
         choice = input(messages["choose_option"]).strip()
-        if choice == "0":
+        if choice in ("", "0"):
             return
         if choice not in ("1", "2", "3"):
             continue
 
+        print("\n----")
         is_limit = choice == "3"
         if is_limit:
             print(messages["billing_note"])
             print("https://console.cloud.google.com/billing/reports")
+            print("https://cloud.google.com/translate/pricing")
+            print()
         else:
             print("https://cloud.google.com/translate/docs/languages")
 
@@ -170,6 +174,7 @@ def configure_translation(messages, path=SETTINGS_FILE):
 
         
 def show_api_guide(messages):
+    print("\n---")
     print(messages["api_guide_option"])
     print()
     print("\n".join(messages["api_guide_lines"]))
@@ -179,17 +184,17 @@ def show_api_guide(messages):
 def configure_api_key(messages, path=SETTINGS_FILE):
     has_key = bool(load_api_key(path))
 
-    print(f"{messages['api_key_option']}\n")
+    print(f"\n---\n{messages['api_key_option']}\n")
     print(messages["api_key_explanation"])
     status = "api_key_saved_status" if has_key else "api_key_missing_status"
+    print()
     print(messages[status])
     print()
 
     if not has_key:
         print("----")
         print(messages["key_guide"])
-        print("----")
-        print()
+        print("----\n")
 
     action = messages["replace_key"] if has_key else messages["add_key"]
     print(f"1. {action}")
@@ -197,23 +202,29 @@ def configure_api_key(messages, path=SETTINGS_FILE):
     if has_key:
         print(f"2. {messages['remove_key']}")
     print(f"0. {messages['back']}")
-
-    allowed = ("0", "1", "2") if has_key else ("0", "1")
+    
     while True:
+        allowed = ("1", "2") if has_key else ("1")
         print()
         choice = input(messages["choose_option"]).strip()
         if choice in allowed:
             break
-
+        else: 
+            return
+        
     if choice == "1":
+        print()
         key = getpass(messages["enter_key"]).strip()
         if key:
             save_setting(API_KEY_SETTING, key, path)
+            print()
             print(messages["key_saved"])
-            # if not has_key:
-            #     configure_translation(messages, path)
+        else:
+            return
+        
     elif choice == "2":
         save_setting(API_KEY_SETTING, None, path)
+        print()
         print(messages["key_removed"])
 
 
@@ -232,10 +243,8 @@ def open_settings(path=SETTINGS_FILE):
 
         print()
         choice = input(messages["settings_prompt"]).strip()
-        if choice in ("1", "2", "3","4"):
-            print("\n---")
             
-        if choice == "0":
+        if choice in ("", "0"):
             return
         if choice == "4":
             show_api_guide(messages)
