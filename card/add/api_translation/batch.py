@@ -28,11 +28,8 @@ def add_from_txt(messages):
 
     print(messages["batch_file_intro"])
 
-    try:
-        path_text = ask(messages["batch_path_prompt"])
-        while not path_text:
-            path_text = ask(messages["batch_path_prompt"])
-    except CardCancelled:
+    path_text = ask(messages["batch_path_prompt"])
+    if path_text in ("","0"):
         return
 
     def lookup(entry):

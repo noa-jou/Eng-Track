@@ -6,10 +6,10 @@
   "manual_duplicate": "「{word}」已經有字卡了。\n請輸入其他單字。",
   "manual_clue": "作答前顯示的提示：",
   "manual_clue_required": "請輸入提示，例如字義或翻譯：",
-  "manual_note": "作答後想看到什麼？\nEnter = 略過\n筆記或例句：",
+  "manual_note": "作答後想看到什麼？\n(Enter = 略過)\n\n筆記或例句：",
   "manual_level": "這個字對你來說有多難拼？\n1 = 簡單 | 2 = 中等 | 3 = 困難\n難度：",
   "manual_level_retry": "請輸入 1、2 或 3：",
-  "manual_related_help": "「{word}」的關聯字\n可以填其他詞形，或你容易混淆的字。\n每行輸入一個關聯字。\n留空並按 Enter，即可儲存這張字卡。",
+  "manual_related_help": "「{word}」的關聯字\n\n可以填其他詞形(e.g.過去式)或你容易混淆的字。\n\n每行輸入一個關聯字。(Enter = 輸入完成 > 請給新的一行。)\n但： 留空 + Enter = 輸入 「全部」 完成 > 儲存字卡。",
   "manual_related_word": "關聯字：",
   "manual_self_link": "字卡不能連到自己。",
   "manual_saved": "已儲存「{word}」的字卡。"

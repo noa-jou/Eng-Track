@@ -12,16 +12,17 @@ def enter_card(db, messages=None):
 
     try:
         while True:
+            print()
             spelling = ask(messages["manual_word"])
 
-            if not spelling:
-                print(messages["manual_word_required"])
-                continue
+            if spelling in ("", "0"):
+                return None
 
             if card_exists(db, spelling):
                 print(messages["manual_duplicate"].format(word=spelling))
                 continue
 
+            print()
             clue = ask(messages["manual_clue"])
             while not clue:
                 clue = ask(messages["manual_clue_required"])

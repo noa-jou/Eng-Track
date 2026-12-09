@@ -51,6 +51,7 @@ def main(messages=None):
 
     print(messages["add_translate"])
     print(messages["single_intro"])
+    print()
 
     source, target, limit = load_translation_settings()
     key = load_api_key()
@@ -60,6 +61,7 @@ def main(messages=None):
         return
 
     print(messages["single_direction"].format(source=source, target=target))
+    print()
     print(messages["manual_cancel_help"])
 
     try:
@@ -69,9 +71,8 @@ def main(messages=None):
                 print(messages["single_limit"].format(limit=remaining_words()))
                 word = ask(messages["single_word"])
 
-                if not word or any(character.isspace() for character in word):
-                    print(messages["single_one_word"])
-                    continue
+                if word in ("", "0"):
+                    return
 
                 if card_exists(db, word):
                     print(messages["manual_duplicate"].format(word=word))
@@ -87,7 +88,7 @@ def main(messages=None):
                     print(messages["single_yes_no"])
                     answer = ask(prompt).casefold()
 
-                if answer not in ("y", "yes"):
+                if answer not in ("y", "yes", ""):
                     continue
 
                 if remaining_words() < 1:
@@ -110,7 +111,9 @@ def main(messages=None):
                     continue
 
                 count_success()
+                print()
                 print(messages["single_suggestion"].format(suggestion=suggestion))
+                print()
                 edited = ask(messages["single_clue"])
 
                 if edited.startswith("+"):
@@ -118,6 +121,7 @@ def main(messages=None):
                 else:
                     clue = edited or suggestion
 
+                print()
                 finish_card(db, word, clue, messages)
 
     except CardCancelled:

@@ -45,11 +45,17 @@ def save_new_card(db, spelling, clue, level, note=None, related_words=()):
 
 def finish_card(db, spelling, clue, messages):
     """Collect the remaining details and save one interactive card."""
+    
+    print()
     note = ask(messages["manual_note"]) or None
+    
+    print()
     level = ask_level(messages["manual_level"], messages["manual_level_retry"])
 
     print()
     print(messages["manual_related_help"].format(word=spelling))
+    print()
+    
     related_words = []
     while True:
         word = ask(messages["manual_related_word"])
@@ -60,7 +66,10 @@ def finish_card(db, spelling, clue, messages):
             continue
         related_words.append(word)
 
+
     card_id = save_new_card(db, spelling, clue, level, note, related_words)
     key = "manual_duplicate" if card_id is None else "manual_saved"
+    
+    print()
     print(messages[key].format(word=spelling))
     return card_id

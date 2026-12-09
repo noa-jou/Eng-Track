@@ -17,7 +17,7 @@ def open_add_menu(messages):
         if choice in ("1", "2", "3"):
             print("\n---")
 
-        if choice == "0":
+        if choice in ("","0"):
             return
         if choice == "1":
             with closing(open_database(DB_PATH)) as db:
