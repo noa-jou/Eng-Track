@@ -43,16 +43,19 @@ def save_new_card(db, spelling, clue, level, note=None, related_words=()):
         raise
 
 
-def finish_card(db, spelling, clue, messages):
+def finish_card(db, spelling, clue, messages, dash=3):
     """Collect the remaining details and save one interactive card."""
     
     print()
+    print("-"*(dash+1))
     note = ask(messages["manual_note"]) or None
     
     print()
+    print("-"*(dash+2))
     level = ask_level(messages["manual_level"], messages["manual_level_retry"])
 
     print()
+    print("-"*(dash+3))
     print(messages["manual_related_help"].format(word=spelling))
     print()
     
@@ -71,5 +74,7 @@ def finish_card(db, spelling, clue, messages):
     key = "manual_duplicate" if card_id is None else "manual_saved"
     
     print()
+    print("-"*(dash+4))
     print(messages[key].format(word=spelling))
+
     return card_id

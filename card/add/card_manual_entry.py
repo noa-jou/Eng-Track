@@ -7,11 +7,11 @@ def enter_card(db, messages=None):
     if messages is None:
         messages = load_messages(load_language())
 
-    print(messages["manual_title"])
-    print(messages["manual_cancel_help"])
-
     try:
         while True:
+            print("\n---")
+            print(messages["manual_title"])
+            print(messages["manual_cancel_help"])
             print()
             spelling = ask(messages["manual_word"])
 
@@ -23,13 +23,16 @@ def enter_card(db, messages=None):
                 continue
 
             print()
+            
             clue = ask(messages["manual_clue"])
             while not clue:
                 clue = ask(messages["manual_clue_required"])
 
             card_id = finish_card(db, spelling, clue, messages)
             if card_id is not None:
-                return card_id
+                continue
+            else:
+                print(messages["manual_unsaved"])
 
     except CardCancelled:
         return None

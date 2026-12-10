@@ -1,9 +1,9 @@
 {
   "manual_title": "手動建立字卡",
-  "manual_cancel_help": "在任何欄位單獨輸入 0，即可放棄這張字卡。",
+  "manual_cancel_help": "(在任何欄位單獨輸入 0，即可放棄這張字卡。)",
   "manual_word": "想練習拼寫的單字：",
   "manual_word_required": "請先輸入單字。",
-  "manual_duplicate": "「{word}」已經有字卡了。\n請輸入其他單字。",
+  "manual_duplicate": "「{word}」已經有字卡了。\n\n請輸入其他單字。",
   "manual_clue": "作答前顯示的提示：",
   "manual_clue_required": "請輸入提示，例如字義或翻譯：",
   "manual_note": "作答後想看到什麼？\n(Enter = 略過)\n\n筆記或例句：",
@@ -12,5 +12,6 @@
   "manual_related_help": "「{word}」的關聯字\n\n可以填其他詞形(e.g.過去式)或你容易混淆的字。\n\n每行輸入一個關聯字。(Enter = 輸入完成 > 請給新的一行。)\n但： 留空 + Enter = 輸入 「全部」 完成 > 儲存字卡。",
   "manual_related_word": "關聯字：",
   "manual_self_link": "字卡不能連到自己。",
-  "manual_saved": "已儲存「{word}」的字卡。"
+  "manual_saved": "已儲存「{word}」的字卡。",
+  "manual_unsaved": "無法儲存 '{word}'."
 }

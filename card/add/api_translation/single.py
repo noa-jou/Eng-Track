@@ -51,25 +51,29 @@ def main(messages=None):
         
     source, target, limit = load_translation_settings()
     key = load_api_key()
-
-    print(messages["add_translate"])
-    print()
-    print(messages["single_direction"].format(source=source, target=target))
-    print(messages["single_limit"].format(limit=remaining_words()))
-    
-
     if not key or limit is None:
         print()
         print(messages["single_settings"])
         return
-
-    print()
-    print(messages["single_intro"])
-    print(messages["manual_cancel_help"])
+    
+    if remaining_words() < 1:
+        print(messages["single_limit_reached"].format(limit=limit))
+        print(QUOTAS_URL)
+        print(BILLING_URL)
+        return
 
     try:
         with closing(open_database(DB_PATH)) as db:
             while True:
+                print("\n---")
+                print(messages["add_translate"])
+                print()
+                print(messages["single_direction"].format(source=source, target=target))
+                print(messages["single_limit"].format(limit=remaining_words()))
+                print()
+                print(messages["single_intro"])
+                print(messages["manual_cancel_help"])
+
                 print("\n----")
                 word = ask(messages["single_word"])
 
@@ -81,11 +85,11 @@ def main(messages=None):
                     print(messages["manual_duplicate"].format(word=word))
                     continue
                 
+                print()
                 prompt = messages["single_confirm"].format(
                     word=word,
                     count=len(word),
                 )
-                print()
                 answer = ask(prompt).casefold()
 
                 while answer not in ("", "n", "no", "y", "yes"):
@@ -93,14 +97,8 @@ def main(messages=None):
                     print()
                     answer = ask(prompt).casefold()
 
-                if answer not in ("y", "yes", ""):
+                if answer in ("n", "no"):
                     continue
-
-                if remaining_words() < 1:
-                    print(messages["single_limit_reached"].format(limit=limit))
-                    print(QUOTAS_URL)
-                    print(BILLING_URL)
-                    return
 
                 try:
                     suggestion = translate_word(word, source, target, key)
@@ -113,13 +111,13 @@ def main(messages=None):
 
                 if not suggestion.strip():
                     print(messages["single_empty_translation"])
-                    continue
-
-                count_success()
+                else:
+                    count_success()
+                    
                 print()
-                print("-----")
                 print(messages["single_suggestion"].format(suggestion=suggestion))
                 print()
+                print("-----")
                 edited = ask(messages["single_clue"])
 
                 if edited.startswith("+"):
@@ -127,7 +125,7 @@ def main(messages=None):
                 else:
                     clue = edited or suggestion
 
-                finish_card(db, word, clue, messages)
+                finish_card(db, word, clue, messages, 5)
 
     except CardCancelled:
         return

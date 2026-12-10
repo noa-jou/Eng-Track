@@ -1,16 +1,16 @@
 {
-  "single_intro": "You can edit the translation before saving it as your pre-quiz clue.",
+  "single_intro": "You can edit the translation before saving it as your quiz clue.",
   "single_settings": "Open Settings first.\nAdd your API key and set a monthly word limit.",
   "single_direction": "Translation direction = {source} → {target}",
   "single_limit": "Remaining Eng-Track API allowance = {limit} words",
   "single_word": "Word to translate: ",
   "single_one_word": "Enter one word at a time.",
-  "single_confirm": "Send '{word}' to Google translate? Characters = {count} \n Y or Enter = send | N = no\n\nChoice: ",
+  "single_confirm": "Send '{word}' to Google translate? (Characters = {count}) \nY or Enter = send | N = no\n\nChoice: ",
   "single_yes_no": "Type Y or N, or press Enter for Yes.",
   "single_limit_reached": "Monthly limit reached ({limit} words).\nCheck your Google Cloud quota and billing before raising it.",
   "single_http_error": "Google translation failed (HTTP {code}).",
   "single_connection_error": "No response from Google.\nCheck your connection.",
   "single_suggestion": "Google translation = {suggestion}",
-  "single_clue": "Choose your quiz clue.\n\nEnter = keep the translation\nStart with + to add another meaning.\n(e.g. light translates as 光, type +輕的 to get 光+輕的.)\nOr type a new clue to replace the translation.\n\nYour choice for pre-quiz clue is: ",
+  "single_clue": "Choose your quiz clue.\n\nEnter = keep the translation\nStart with + to add another meaning.\n(e.g. light translates as 光, type +輕的 to get 光+輕的.)\nOr type a new clue to replace the translation.\n\nYour choice for quiz clue is: ",
   "single_empty_translation": "Google returned an empty translation.\nYour remaining allowance is unchanged."
 }

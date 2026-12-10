@@ -5,7 +5,7 @@
   "single_limit": "Eng-Track 自訂 API 使用限額剩餘 = {limit} 個單字",
   "single_word": "要翻譯的單字：",
   "single_one_word": "每次請輸入一個單字。",
-  "single_confirm": "將 「{word}」 送到 Google 翻譯？ 字元數 = {count} \n Y 或 Enter = 送出 | N = 否\n\n請選擇：",
+  "single_confirm": "將 「{word}」 送到 Google 翻譯？ (字元數 = {count}) \nY 或 Enter = 送出 | N = 否\n\n請選擇：",
   "single_yes_no": "請輸入 Y 或 N。\n直接按 Enter 表示 Yes。",
   "single_limit_reached": "已達每月上限（{limit} 個單字）。\n調高上限前，請先查看 Google Cloud 配額和帳單。",
   "single_http_error": "Google 翻譯失敗（HTTP {code}）。",

@@ -16,9 +16,6 @@ def open_add_menu(messages):
         print()
         choice = input(messages["choose_option"]).strip()
         
-        if choice in ("1", "2", "3"):
-            print("\n---")
-
         if choice in ("","0"):
             return
         if choice == "1":
