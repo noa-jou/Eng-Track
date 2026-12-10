@@ -48,44 +48,49 @@ def translate_word(word, source, target, key):
 def main(messages=None):
     if messages is None:
         messages = load_messages(load_language())
-
-    print(messages["add_translate"])
-    print(messages["single_intro"])
-    print()
-
+        
     source, target, limit = load_translation_settings()
     key = load_api_key()
 
+    print(messages["add_translate"])
+    print()
+    print(messages["single_direction"].format(source=source, target=target))
+    print(messages["single_limit"].format(limit=remaining_words()))
+    
+
     if not key or limit is None:
+        print()
         print(messages["single_settings"])
         return
 
-    print(messages["single_direction"].format(source=source, target=target))
     print()
+    print(messages["single_intro"])
     print(messages["manual_cancel_help"])
 
     try:
         with closing(open_database(DB_PATH)) as db:
             while True:
                 print("\n----")
-                print(messages["single_limit"].format(limit=remaining_words()))
                 word = ask(messages["single_word"])
 
                 if word in ("", "0"):
                     return
 
                 if card_exists(db, word):
+                    print()
                     print(messages["manual_duplicate"].format(word=word))
                     continue
-
+                
                 prompt = messages["single_confirm"].format(
                     word=word,
                     count=len(word),
                 )
+                print()
                 answer = ask(prompt).casefold()
 
                 while answer not in ("", "n", "no", "y", "yes"):
                     print(messages["single_yes_no"])
+                    print()
                     answer = ask(prompt).casefold()
 
                 if answer not in ("y", "yes", ""):
@@ -112,6 +117,7 @@ def main(messages=None):
 
                 count_success()
                 print()
+                print("-----")
                 print(messages["single_suggestion"].format(suggestion=suggestion))
                 print()
                 edited = ask(messages["single_clue"])
@@ -121,7 +127,6 @@ def main(messages=None):
                 else:
                     clue = edited or suggestion
 
-                print()
                 finish_card(db, word, clue, messages)
 
     except CardCancelled:
