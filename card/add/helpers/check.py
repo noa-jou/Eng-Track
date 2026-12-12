@@ -1,20 +1,17 @@
 from contextlib import closing
 from sqlite3 import Error
-from data.open import DB_PATH, open_database
+
+from data.open import normalize_spelling, open_database
 
 from setting.helpers.dict import URLS
+
 from setting.helpers.load import (
     load_api_key,
     load_translation_settings,
 )
+
 from setting.helpers.save import remaining_words
-import unicodedata
 
-
-def comparison_key(text):
-    """Normalize text for case-insensitive word comparison."""
-
-    return unicodedata.normalize("NFC", text).casefold()
 
 def card_exists(db, spelling):
     """Check whether a flashcard already exists."""
@@ -23,18 +20,24 @@ def card_exists(db, spelling):
         """
         SELECT 1
         FROM cards
-        WHERE spelling = ? COLLATE NOCASE
+        WHERE spelling = ?
         """,
-        (spelling,),
+        (normalize_spelling(spelling),),
     ).fetchone() is not None
 
 
+def check_card_exists(spelling):
+    """Check one spelling using a short database connection."""
+
+    with closing(open_database()) as db:
+        return card_exists(db, spelling)
+
+
 def card_duplicate(spelling, messages):
-    """Check whether a flashcard already exists."""
+    """Check for duplicate flashcards and display a warning."""
 
     try:
-        with closing(open_database(DB_PATH)) as db:
-            exists = card_exists(db, spelling)
+        exists = check_card_exists(spelling)
 
     except (Error, OSError, ValueError):
         print()
@@ -55,14 +58,13 @@ def card_duplicate(spelling, messages):
     return exists
 
 
-def check_env_setting(messages):
-    """Check the settings required for Google translation."""
+def check_env_setting(messages) -> bool:
+    """Check whether the translation settings are ready."""
 
     try:
         source, target, limit = load_translation_settings()
-        key = load_api_key()
 
-        if not key:
+        if not load_api_key():
             notice = messages["key_settings_missing"]
 
         elif not source:
@@ -85,7 +87,7 @@ def check_env_setting(messages):
             ))
 
         else:
-            return source, target, key
+            return True
 
     except (OSError, UnicodeError):
         notice = messages["settings_file_error"]
@@ -93,4 +95,4 @@ def check_env_setting(messages):
     print("\n---")
     print(notice)
 
-    return None
+    return False

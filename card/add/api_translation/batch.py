@@ -1,22 +1,23 @@
-from contextlib import closing
 from http.client import HTTPException
+from json import JSONDecodeError
 from pathlib import Path
 from sqlite3 import Error
-
-from data.open import DB_PATH, open_database
+from urllib.error import HTTPError, URLError
 
 from setting.helpers.dict import URLS
-from setting.helpers.env import SETTINGS_FILE
 
 from setting.helpers.save import (
     count_success,
     remaining_words,
 )
 
-from ..helpers.api import translate_word
+from ..helpers.api import (
+    MissingAPIKeyError,
+    Translator,
+)
 
 from ..helpers.check import (
-    card_exists,
+    check_card_exists,
     check_env_setting,
 )
 
@@ -34,18 +35,48 @@ from ..helpers.txt import (
 )
 
 
+def show_limit(messages):
+    """Display the local translation limit notice."""
+
+    print(messages["batch_limit"].format(**URLS))
+    print(URLS["quotas_url"])
+    print(URLS["billing_url"])
+
+
 def add_from_txt(messages):
-    """Create flashcards from a TXT word list."""
+    """Prepare a batch of flashcards from a TXT file."""
 
-    config = check_env_setting(messages)
-
-    if not config:
+    # Check translation settings before starting.
+    if not check_env_setting(messages):
         return
 
-    source, target, key = config
+    try:
+        translator = Translator()
+        remain = remaining_words()
 
+    except (OSError, ValueError):
+        print(messages["settings_file_error"])
+        return
+
+    # Display translation settings.
     print("\n---")
     print(messages["batch_file_intro"])
+    print()
+
+    print(
+        messages["single_direction"].format(
+            source=translator.source,
+            target=translator.target,
+        )
+    )
+
+    print(
+        messages["batch_remaining"].format(
+            count=remain
+        )
+    )
+
+    # Read and inspect the TXT file.
     print()
 
     try:
@@ -56,85 +87,16 @@ def add_from_txt(messages):
 
         path = Path(path_text).expanduser()
 
+        report = inspect_word_list(path)
+
     except CardCancelled:
         return
 
-    except RuntimeError as error:
-        print(
-            messages["batch_file_error"].format(
-                error=error
-            )
-        )
-        return
-
-    def lookup(entry):
-        return translate_word(
-            entry.text,
-            source,
-            target,
-            key,
-        )
-
-    # Open the database before sending any requests.
-    try:
-        db = open_database(DB_PATH)
-
-    except (Error, OSError, ValueError):
-        print()
-        print(messages["batch_database_error"])
-        return
-
-    with closing(db):
-        try:
-            remain = remaining_words()
-
-        except (OSError, ValueError):
-            print(messages["settings_file_error"])
-            return
-
-        run_batch(
-            db,
-            path,
-            messages,
-            source,
-            target,
-            remain,
-            lookup,
-            quota_path=SETTINGS_FILE,
-        )
-
-
-def show_limit(messages):
-    """Display the local translation limit notice."""
-
-    print(messages["batch_limit"].format(**URLS))
-    print(URLS["quotas_url"])
-    print(URLS["billing_url"])
-
-
-def run_batch(
-    db,
-    path,
-    messages,
-    source,
-    target,
-    remain,
-    lookup,
-    *,
-    quota_path=None,
-):
-    """Review, translate and save a batch of flashcards."""
-
-    # Inspect the TXT file and existing cards.
-    try:
-        report = inspect_word_list(path, db)
-
     except Error:
-        print()
         print(messages["batch_database_error"])
         return
 
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, RuntimeError) as error:
         print(
             messages["batch_file_error"].format(
                 error=error
@@ -142,19 +104,24 @@ def run_batch(
         )
         return
 
+    # Review errors, warnings and existing cards.
     entries = review_word_list(report, messages)
 
     if not entries:
         return
 
-    # Display the translation preview.
-    title = messages["batch_preview"].format(
-        count=len(entries),
-        source=source,
-        target=target,
+    # Preview the selected entries.
+    print("\n----")
+
+    print(
+        messages["batch_preview"].format(
+            count=len(entries),
+            source=translator.source,
+            target=translator.target,
+        )
     )
 
-    print(f"\n{title}")
+    print()
 
     for number, entry in enumerate(entries, start=1):
         print(
@@ -165,35 +132,51 @@ def run_batch(
             )
         )
 
-    # Offline demos use the supplied allowance.
-    if quota_path is not None:
-        try:
-            remain = remaining_words(quota_path)
+    # Check the allowance before confirming the batch.
+    try:
+        remain = remaining_words()
 
-        except (OSError, ValueError):
-            print(messages["settings_file_error"])
+        print()
+
+        print(
+            messages["batch_remaining"].format(
+                count=remain
+            )
+        )
+
+        if len(entries) > remain:
+            show_limit(messages)
             return
 
-    print(
-        messages["batch_remaining"].format(
-            count=remain
-        )
-    )
-
-    # Check the entire batch before sending any requests.
-    if len(entries) > remain:
-        show_limit(messages)
-        return
-
-    try:
+        # Choosing a level confirms the batch.
         level = ask_level(
             messages["batch_level"],
             messages["batch_level"],
         )
 
+        # The allowance may have changed during confirmation.
+        if len(entries) > remaining_words():
+            show_limit(messages)
+            return
+
     except CardCancelled:
         print(messages["batch_cancelled"])
         return
+
+    except (OSError, ValueError):
+        print(messages["settings_file_error"])
+        return
+
+    run_batch(
+        entries,
+        level,
+        translator,
+        messages,
+    )
+
+
+def run_batch(entries, level, translator, messages):
+    """Translate and save the confirmed entries."""
 
     created = 0
 
@@ -202,84 +185,106 @@ def run_batch(
     unsaved = []
     unsent = []
 
-    stop_reason = None
+    reason = None
 
     for index, entry in enumerate(entries):
 
-        # Check for cards created after the preview.
+        # A card may have been created after the preview.
         try:
-            exists = card_exists(db, entry.text)
+            if check_card_exists(entry.text):
+                skipped.append(entry)
+                continue
 
-        except (Error, OSError):
-            stop_reason = "batch_check_error"
+        except (Error, OSError, ValueError):
+            reason = "batch_check_error"
             unsent = entries[index:]
             break
 
-        if exists:
-            skipped.append(entry)
-            continue
-
-        # Check the remaining allowance.
-        if quota_path is not None:
-            try:
-                remain = remaining_words(quota_path)
-
-            except (OSError, ValueError):
-                stop_reason = "settings_file_error"
+        # Check the allowance before each request.
+        try:
+            if remaining_words() < 1:
+                reason = "batch_limit"
                 unsent = entries[index:]
                 break
 
-        if remain < 1:
-            stop_reason = "batch_limit"
+        except (OSError, ValueError):
+            reason = "settings_file_error"
             unsent = entries[index:]
             break
 
-        # Request a translation.
+        # Request a translation from Google.
         try:
-            translation = lookup(entry)
+            translation = translator.translate_word(
+                entry.text
+            )
 
-        except (
-            OSError,
-            HTTPException,
-            ValueError,
-            KeyError,
-            IndexError,
-            TypeError,
-        ):
+        except MissingAPIKeyError:
+            reason = "key_settings_missing"
+            unsent = entries[index:]
+            break
+
+        except HTTPError as error:
             failed.append(entry)
-            continue
 
-        if (
-            not isinstance(translation, str)
-            or not translation.strip()
-        ):
-            failed.append(entry)
-            continue
+            if (
+                error.code in (401, 403, 429)
+                or error.code >= 500
+            ):
+                print(
+                    messages["single_http_error"].format(
+                        code=error.code
+                    )
+                )
 
-        # Count the successful translation.
-        if quota_path is not None:
-            try:
-                count_success(quota_path)
-
-            except (OSError, ValueError):
-                stop_reason = "batch_usage_error"
-                unsaved.append(entry)
                 unsent = entries[index + 1:]
                 break
 
-        remain -= 1
+            continue
+
+        except (
+            URLError,
+            TimeoutError,
+            ConnectionError,
+            HTTPException,
+        ):
+            failed.append(entry)
+            reason = "single_connection_error"
+            unsent = entries[index + 1:]
+            break
+
+        except JSONDecodeError:
+            failed.append(entry)
+            continue
+
+        except (OSError, ValueError):
+            failed.append(entry)
+            unsent = entries[index + 1:]
+            break
+
+        if not translation:
+            failed.append(entry)
+            continue
+
+        # Count each successful translation once.
+        try:
+            count_success()
+
+        except (OSError, ValueError):
+            reason = "batch_usage_error"
+            unsaved.append(entry)
+            unsent = entries[index + 1:]
+            break
 
         # Save the translated flashcard.
         try:
             card_id = save_new_card(
                 entry.text,
-                translation.strip(),
+                translation,
                 level,
-                db=db,
             )
 
-        except (Error, OSError):
-            stop_reason = "batch_save_error"
+        except (Error, OSError, ValueError):
+            reason = "batch_save_error"
             unsaved.append(entry)
             unsent = entries[index + 1:]
             break
@@ -290,16 +295,16 @@ def run_batch(
             created += 1
 
     # Display the reason for stopping.
-    if stop_reason:
-        print("\n---")
+    print("\n---")
 
-        if stop_reason == "batch_limit":
-            show_limit(messages)
-        else:
-            print(messages[stop_reason])
+    if reason == "batch_limit":
+        show_limit(messages)
+
+    elif reason:
+        print(messages[reason])
 
     # Display the batch summary.
-    print("\n---")
+    print()
 
     print(
         messages["batch_summary"].format(
@@ -308,32 +313,21 @@ def run_batch(
         )
     )
 
-    if stop_reason not in (
-        "settings_file_error",
+    if reason not in (
         "batch_usage_error",
+        "settings_file_error",
     ):
-        print(
-            messages["batch_remaining"].format(
-                count=remain
+        try:
+            print(
+                messages["batch_remaining"].format(
+                    count=remaining_words()
+                )
             )
-        )
 
-    show_entries(
-        messages["batch_failed"],
-        failed,
-    )
+        except (OSError, ValueError):
+            print(messages["settings_file_error"])
 
-    show_entries(
-        messages["batch_skipped"],
-        skipped,
-    )
-
-    show_entries(
-        messages["batch_unsaved"],
-        unsaved,
-    )
-
-    show_entries(
-        messages["batch_unsent"],
-        unsent,
-    )
+    show_entries(messages["batch_failed"], failed)
+    show_entries(messages["batch_skipped"], skipped)
+    show_entries(messages["batch_unsaved"], unsaved)
+    show_entries(messages["batch_unsent"], unsent)

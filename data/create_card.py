@@ -1,46 +1,76 @@
-from .open import DB_PATH, open_database
-from contextlib import closing
+from .open import normalize_spelling
+
 
 def create_card(
-    db, spelling, pre_quiz_hint, level, post_answer_hint=None, *, related_words=()
+    db,
+    spelling,
+    pre_quiz_hint,
+    level,
+    post_answer_hint=None,
+    *,
+    related_words=(),
 ):
     """Save a flashcard and its related words together."""
-    with closing(open_database(DB_PATH)) as db:
+
+    spelling = normalize_spelling(spelling)
+
+    with db:
+        # Create the flashcard.
         cursor = db.execute(
             """
-            INSERT INTO cards (spelling, pre_quiz_hint, level, post_answer_hint)
+            INSERT INTO cards (
+                spelling,
+                pre_quiz_hint,
+                level,
+                post_answer_hint
+            )
             VALUES (?, ?, ?, ?)
             """,
-            (spelling, pre_quiz_hint, level, post_answer_hint),
+            (
+                spelling,
+                pre_quiz_hint,
+                level,
+                post_answer_hint,
+            ),
         )
+
         card_id = cursor.lastrowid
 
-        for word in related_words:
-            linked = db.execute(
+        # Prevent self-links and duplicate relations.
+        seen = {spelling}
+
+        # Existing references may already have been linked
+        # automatically by the database trigger.
+        seen.update(
+            row[0]
+            for row in db.execute(
                 """
-                SELECT 1 FROM card_related_words
-                WHERE card_id = ? AND spelling = ? COLLATE NOCASE
+                SELECT spelling
+                FROM card_related_words
+                WHERE card_id = ?
                 """,
-                (card_id, word),
-            ).fetchone()
-            if linked is not None:
+                (card_id,),
+            )
+        )
+
+        # Save additional related words.
+        for word in related_words:
+            word = normalize_spelling(word)
+
+            if word in seen:
                 continue
 
-            target = db.execute(
-                "SELECT id FROM cards WHERE spelling = ? COLLATE NOCASE",
-                (word,),
-            ).fetchone()
+            db.execute(
+                """
+                INSERT INTO related_words (
+                    card_id,
+                    related_spelling
+                )
+                VALUES (?, ?)
+                """,
+                (card_id, word),
+            )
 
-            if target is None:
-                db.execute(
-                    "INSERT INTO related_words (card_id, related_spelling) VALUES (?, ?)",
-                    (card_id, word),
-                )
-            else:
-                first_id, second_id = sorted((card_id, target[0]))
-                db.execute(
-                    "INSERT INTO related_words (card_id, related_card_id) VALUES (?, ?)",
-                    (first_id, second_id),
-                )
+            seen.add(word)
 
     return card_id

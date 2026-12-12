@@ -62,3 +62,24 @@
 2. **Statistics.** I added an overall summary and a separate view of today’s progress. Accuracy uses the words I actually answered. I decided that a quiz belongs to the day I started it, even if I finish it after midnight.
 3. **Terminal wording.** I reviewed all nine English and Traditional Chinese message files side by side. I shortened prompts for narrow terminal windows and used `=` for labels and key meanings. A colon at the end of a prompt now tells me where the app is waiting for input. I also prepared a 20-word TXT list for manual testing so I can check navigation across three pages of nine cards each.
 
+## 7-12 December 2026
+
+1. **Code organisation.** I reorganised Settings and flashcard creation into smaller modules. Shared functions now handle input, validation, database access, translation requests, and configuration. ChatGPT helped me review the dependencies and resolve circular imports, outdated function calls, and duplicated logic.
+
+2. **Google API settings.** I centralised Google Cloud URLs and environment variable names. Eng-Track now checks a new API key by requesting Google's supported language list before saving it. A failed verification leaves the existing key unchanged. I also updated the setup instructions in English and Traditional Chinese.
+
+3. **Translation requests.** I wanted to keep API keys out of the card creation screens. A shared `Translator` class now loads the key when the first translation is requested and reuses it during the session. Both translation modes display the translation direction and remaining monthly allowance.
+
+4. **Database connections.** I was concerned about keeping SQLite connections open while waiting for user input or Google API responses. Database connections now remain open only for the relevant database operations. Saving a card and its related words uses a single transaction.
+
+5. **Spelling rules.** I decided to preserve letter case because words such as `Apple` and `apple` can have different meanings. Card creation, duplicate checks, and related words now use case-sensitive comparisons and Unicode NFC normalisation. I also decided that spelling quizzes should follow the same rule.
+
+6. **Flashcard search.** Searching should be more forgiving than practising spelling. I revised the search function to ignore letter case and prioritise exact matches, followed by case-insensitive matches, partial spellings, and matches in clues, notes, or related words.
+
+7. **TXT processing.** I questioned whether loading every saved spelling into memory was necessary for a short TXT list. The revised implementation uses SQLite's existing unique index to check only the submitted words. It automatically trims surrounding whitespace and preserves original line numbers for error reports.
+
+8. **Batch translation.** I removed the offline demo logic from the production workflow. Eng-Track checks whether the entire batch fits within the remaining allowance before starting and checks again before each request. Database failures stop further translations. The summary distinguishes failed translations, existing cards, unsaved translations, and unsent entries.
+
+9. **Interface messages.** I reviewed the English and Traditional Chinese card creation messages, aligned their placeholders, and removed unused entries. I restored the missing database error messages after discussing what should happen when a card cannot be saved.
+
+10. **Testing.** ChatGPT ran isolated SQLite checks and simulated translation requests, including duplicate detection, transaction rollback, allowance handling, and batch failures. I removed my old development database so the next run can initialise the revised schema. Full integration testing on my Chromebook is still pending.

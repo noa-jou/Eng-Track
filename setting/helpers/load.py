@@ -18,7 +18,7 @@ from .env import (
     read_setting,
 )
 
-from .save import remaining_words, save_setting
+from .save import save_setting
 
 
 MESSAGE_FILES = (
@@ -109,18 +109,6 @@ def load_api_key(path=SETTINGS_FILE):
         return None
 
     return key
-
-
-def load_monthly_word_limit(path=SETTINGS_FILE):
-    """Return the monthly limit and remaining allowance."""
-
-    ensure_settings_file(path)
-
-    limit = parse_word_limit(
-        read_setting(LIMIT, path)
-    )
-
-    return limit, remaining_words(path)
 
 
 def load_translation_settings(path=SETTINGS_FILE):

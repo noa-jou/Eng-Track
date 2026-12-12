@@ -26,11 +26,11 @@
   "txt_blank_lines": "略過的空白行數 = {count}\n原檔行號 = {lines}",
 
   "txt_repeated": "錯誤 — 項目重複",
-  "txt_too_long": "錯誤 — 超過 20 個字元（含空格）",
+  "txt_too_long": "錯誤 — 移除首尾空白後仍超過 20 個字元",
   "txt_controls": "錯誤 — 含 Tab 或其他控制字元",
 
   "txt_punctuation": "提醒 — 含標點或符號",
-  "txt_spaces": "提醒 — 含空格",
+  "txt_spaces": "提醒 — 單字內含空格",
   "txt_no_letters": "提醒 — 不含任何字母",
 
   "txt_existing": "以下單字已有字卡，已略過",

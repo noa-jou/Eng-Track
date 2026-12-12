@@ -2,13 +2,13 @@ from contextlib import closing
 from sqlite3 import Error, IntegrityError
 
 from data.create_card import create_card
-from data.open import DB_PATH, open_database
+from data.open import normalize_spelling, open_database
 
 from .check import card_exists
 
 
 class CardCancelled(Exception):
-    """The user entered 0 / DB Error > leave the current card flow."""
+    """Stop the current card creation flow."""
 
 
 def ask(prompt):
@@ -37,11 +37,15 @@ def ask_level(prompt, retry_prompt):
 def finish_card(spelling, clue, messages, dash=3):
     """Collect the remaining details and save one flashcard."""
 
+    spelling = normalize_spelling(spelling)
+
+    # Collect an optional post-answer note.
     print()
     print("-" * (dash + 1))
 
     note = ask(messages["manual_note"]) or None
 
+    # Select the spelling difficulty.
     print()
     print("-" * (dash + 2))
 
@@ -50,6 +54,7 @@ def finish_card(spelling, clue, messages, dash=3):
         messages["manual_level_retry"],
     )
 
+    # Collect related words.
     print()
     print("-" * (dash + 3))
 
@@ -62,7 +67,6 @@ def finish_card(spelling, clue, messages, dash=3):
     print()
 
     related_words = []
-    seen = set()
 
     while True:
         word = ask(messages["manual_related_word"])
@@ -70,32 +74,13 @@ def finish_card(spelling, clue, messages, dash=3):
         if not word:
             break
 
-        normalized = word.casefold()
-
-        if normalized == spelling.casefold():
+        if normalize_spelling(word) == spelling:
             print(messages["manual_self_link"])
             continue
 
-        if normalized in seen:
-            continue
-
-        seen.add(normalized)
         related_words.append(word)
 
-    card_id = save_new_card(
-        spelling,
-        clue,
-        level,
-        note,
-        related_words,
-    )
-
-    message_key = (
-        "manual_duplicate"
-        if card_id is None
-        else "manual_saved"
-    )
-
+    # Save the completed flashcard.
     print()
     print("-" * (dash + 4))
 
@@ -138,34 +123,22 @@ def save_new_card(
     level,
     note=None,
     related_words=(),
-    *,
-    db=None,
-):
-    """Save a flashcard using a new or existing connection."""
+    ):
+    """Save one flashcard using a short database connection."""
 
-    if db is None:
-        with closing(open_database(DB_PATH)) as connection:
-            return save_new_card(
+    with closing(open_database()) as db:
+        try:
+            return create_card(
+                db,
                 spelling,
                 clue,
                 level,
-                note,
-                related_words,
-                db=connection,
+                post_answer_hint=note,
+                related_words=related_words,
             )
 
-    try:
-        return create_card(
-            db,
-            spelling,
-            clue,
-            level,
-            post_answer_hint=note,
-            related_words=related_words,
-        )
+        except IntegrityError:
+            if card_exists(db, spelling):
+                return None
 
-    except IntegrityError:
-        if card_exists(db, spelling):
-            return None
-
-        raise
+            raise

@@ -1,6 +1,6 @@
 CREATE TABLE cards (
     id INTEGER PRIMARY KEY,
-    spelling TEXT NOT NULL COLLATE NOCASE UNIQUE
+    spelling TEXT NOT NULL UNIQUE
         CHECK (spelling <> '' AND spelling = trim(spelling)),
     pre_quiz_hint TEXT NOT NULL CHECK (trim(pre_quiz_hint) <> ''),
     post_answer_hint TEXT CHECK (trim(post_answer_hint) <> ''),
@@ -11,7 +11,7 @@ CREATE TABLE cards (
 CREATE TABLE related_words (
     card_id INTEGER NOT NULL REFERENCES cards(id) ON DELETE CASCADE,
     related_card_id INTEGER REFERENCES cards(id) ON DELETE CASCADE,
-    related_spelling TEXT COLLATE NOCASE
+    related_spelling TEXT
         CHECK (related_spelling <> '' AND related_spelling = trim(related_spelling)),
 
     CHECK ((related_card_id IS NULL) <> (related_spelling IS NULL)),
@@ -27,7 +27,7 @@ CREATE TABLE quizzes (
 CREATE TABLE quiz_items (
     quiz_id INTEGER NOT NULL REFERENCES quizzes(id) ON DELETE CASCADE,
     card_id INTEGER REFERENCES cards(id) ON DELETE SET NULL,
-    spelling_at_start TEXT NOT NULL COLLATE NOCASE,
+    spelling_at_start TEXT NOT NULL,
     result INTEGER CHECK (result IN (0, 1)),
 
     PRIMARY KEY (quiz_id, spelling_at_start)

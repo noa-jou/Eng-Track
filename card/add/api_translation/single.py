@@ -1,5 +1,8 @@
 from http.client import HTTPException
-from urllib.error import HTTPError
+from json import JSONDecodeError
+from urllib.error import HTTPError, URLError
+
+from data.open import normalize_spelling
 
 from setting.helpers.load import (
     load_language,
@@ -11,7 +14,10 @@ from setting.helpers.save import (
     remaining_words,
 )
 
-from ..helpers.api import translate_word
+from ..helpers.api import (
+    MissingAPIKeyError,
+    Translator,
+)
 
 from ..helpers.check import (
     card_duplicate,
@@ -26,30 +32,30 @@ from ..helpers.save import (
 
 
 def main(messages=None):
-    """Create flashcards using Google translation."""
+    """Create flashcards using Google Cloud Translation."""
 
     if messages is None:
         messages = load_messages(load_language())
 
+    # Check translation settings before starting.
+    if not check_env_setting(messages):
+        return
+
     try:
+        translator = Translator()
+
         while True:
-            config = check_env_setting(messages)
-
-            if not config:
-                return
-
-            source, target, key = config
-
             remain = remaining_words()
 
+            # Display translation settings.
             print("\n---")
             print(messages["add_translate"])
             print()
 
             print(
                 messages["single_direction"].format(
-                    source=source,
-                    target=target,
+                    source=translator.source,
+                    target=translator.target,
                 )
             )
 
@@ -59,25 +65,33 @@ def main(messages=None):
                 )
             )
 
+            if remain < 1:
+                return
+
             print()
             print(messages["single_intro"])
             print(messages["manual_cancel_help"])
 
+            # Read and normalize the spelling.
             print("\n----")
 
-            word = ask(messages["single_word"])
+            word = normalize_spelling(
+                ask(messages["single_word"])
+            )
 
             if not word:
                 return
 
+            # Check for an existing flashcard.
             duplicate = card_duplicate(word, messages)
 
-            if duplicate is None: # DB Error
+            if duplicate is None:
                 return
 
             if duplicate:
                 continue
 
+            # Confirm the translation request.
             print()
 
             prompt = messages["single_confirm"].format(
@@ -85,34 +99,33 @@ def main(messages=None):
                 count=len(word),
             )
 
-            answer = ask(prompt).casefold()
+            answer = ask(prompt).lower()
 
-            while answer not in (
-                "",
-                "n",
-                "no",
-                "y",
-                "yes",
-            ):
+            while answer not in ("", "y", "yes", "n", "no"):
                 print(messages["single_yes_no"])
                 print()
 
-                answer = ask(prompt).casefold()
+                answer = ask(prompt).lower()
 
             if answer in ("n", "no"):
                 continue
 
             # Check the allowance immediately before sending.
             if remaining_words() < 1:
-                continue
-
-            try:
-                suggestion = translate_word(
-                    word,
-                    source,
-                    target,
-                    key,
+                print(
+                    messages["single_limit"].format(
+                        remain=0
+                    )
                 )
+                return
+
+            # Request a translation from Google.
+            try:
+                suggestion = translator.translate_word(word)
+
+            except MissingAPIKeyError:
+                print(messages["key_settings_missing"])
+                return
 
             except HTTPError as error:
                 print(
@@ -122,20 +135,22 @@ def main(messages=None):
                 )
                 return
 
-            except (OSError, HTTPException):
+            except (
+                URLError,
+                TimeoutError,
+                ConnectionError,
+                HTTPException,
+                JSONDecodeError,
+                UnicodeDecodeError,
+            ):
                 print(messages["single_connection_error"])
                 return
-
-            except ValueError:
-                suggestion = ""
 
             if not suggestion:
                 print(messages["single_empty_translation"])
                 return
 
-            # Count a successful translation only once.
-            count_success()
-
+            # Display the successful translation.
             print()
 
             print(
@@ -144,6 +159,10 @@ def main(messages=None):
                 )
             )
 
+            # Count the successful translation once.
+            count_success()
+
+            # Let the user customize the pre-quiz clue.
             print()
             print("-----")
 
@@ -154,6 +173,7 @@ def main(messages=None):
             else:
                 clue = edited or suggestion
 
+            # Collect the remaining details and save the card.
             finish_card(
                 word,
                 clue,

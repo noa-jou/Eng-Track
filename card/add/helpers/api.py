@@ -5,43 +5,64 @@ from urllib.request import Request, urlopen
 
 from setting.helpers.dict import TRANSLATE_URL
 
+from setting.helpers.load import (
+    load_api_key,
+    load_translation_settings,
+)
 
-def translate_word(word, source, target, key):
-    """Translate one entry using Google Cloud Translation."""
 
-    payload = {
-        "q": word,
-        "source": source,
-        "target": target,
-        "format": "text",
-    }
+class MissingAPIKeyError(Exception):
+    """No Google Cloud Translation API key is available."""
 
-    request = Request(
-        TRANSLATE_URL,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Content-Type": "application/json",
-        },
-        method="POST",
-    )
 
-    request.add_unredirected_header(
-        "X-Goog-Api-Key",
-        key,
-    )
+class Translator:
+    """Manage translation settings and Google API requests."""
 
-    with urlopen(request, timeout=20) as response:
-        data = json.load(response)
+    def __init__(self):
+        self.source, self.target, _ = load_translation_settings()
+        self._key = None
 
-    try:
-        translation = (
-            data["data"]["translations"][0]["translatedText"]
+    def translate_word(self, word):
+        """Translate one entry using Google Cloud Translation."""
+
+        # Load the API key only when first needed.
+        if self._key is None:
+            self._key = load_api_key()
+
+            if not self._key:
+                raise MissingAPIKeyError
+
+        payload = {
+            "q": word,
+            "source": self.source,
+            "target": self.target,
+            "format": "text",
+        }
+
+        request = Request(
+            TRANSLATE_URL,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+            },
+            method="POST",
         )
 
-    except (KeyError, IndexError, TypeError):
-        return ""
+        request.add_unredirected_header(
+            "X-Goog-Api-Key",
+            self._key,
+        )
 
-    if not isinstance(translation, str):
-        return ""
+        with urlopen(request, timeout=20) as response:
+            data = json.load(response)
 
-    return unescape(translation).strip()
+        try:
+            text = data["data"]["translations"][0]["translatedText"]
+
+        except (KeyError, IndexError, TypeError):
+            return ""
+
+        if not isinstance(text, str):
+            return ""
+
+        return unescape(text).strip()
