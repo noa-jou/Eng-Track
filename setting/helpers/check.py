@@ -1,0 +1,78 @@
+import json
+import re
+
+from http.client import HTTPException
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+from .dict import VALIDATE_KEY_URL
+
+
+def validate_language_code(value: str) -> bool:
+    """Check the format of a translation language code."""
+
+    pattern = r"[A-Za-z]{2,3}(?:-[A-Za-z0-9]{1,8})*"
+
+    return bool(re.fullmatch(pattern, value))
+
+
+def validate_api_key(api_key: str) -> str:
+    """Check whether an API key can access Google Cloud Translation."""
+
+    api_key = api_key.strip()
+
+    # Reject empty keys and invalid characters.
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", api_key):
+        return "key_invalid_format"
+
+    request = Request(
+        VALIDATE_KEY_URL,
+        method="GET",
+    )
+
+    # Do not forward the API key during redirects.
+    request.add_unredirected_header(
+        "X-Goog-Api-Key",
+        api_key,
+    )
+
+    try:
+        with urlopen(request, timeout=5) as response:
+            result = json.load(response)
+
+        languages = result.get("data", {}).get("languages")
+
+        if (
+            isinstance(languages, list)
+            and languages
+            and all(
+                isinstance(item, dict)
+                and isinstance(item.get("language"), str)
+                and item["language"].strip()
+                for item in languages
+            )
+        ):
+            return "key_valid"
+
+        return "key_unknown_error"
+
+    except HTTPError as error:
+        if error.code in (400, 401):
+            return "key_invalid"
+
+        if error.code == 403:
+            return "key_access_denied"
+
+        if error.code == 429:
+            return "key_quota_exceeded"
+
+        if error.code >= 500:
+            return "key_server_error"
+
+        return "key_unknown_error"
+
+    except (OSError, HTTPException):
+        return "key_network_error"
+
+    except (ValueError, AttributeError):
+        return "key_unknown_error"

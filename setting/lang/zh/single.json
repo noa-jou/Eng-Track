@@ -1,16 +1,19 @@
 {
-  "single_intro": "儲存前，你可以修改 Google 翻譯譯文，作為考前提示。",
-  "single_settings": "請先開啟「設定」。\n加入 API 金鑰，並設定每月翻譯上限。",
+  "single_intro": "儲存字卡前，你可以修改 Google 譯文，作為考前提示。",
+
   "single_direction": "翻譯方向 = {source} → {target}",
-  "single_limit": "Eng-Track 自訂 API 使用限額剩餘 = {limit} 個單字",
+  "single_limit": "本月剩餘翻譯額度 = {remain} 個單字",
+
   "single_word": "要翻譯的單字：",
-  "single_one_word": "每次請輸入一個單字。",
-  "single_confirm": "將 「{word}」 送到 Google 翻譯？ (字元數 = {count}) \nY 或 Enter = 送出 | N = 否\n\n請選擇：",
-  "single_yes_no": "請輸入 Y 或 N。\n直接按 Enter 表示 Yes。",
-  "single_limit_reached": "已達每月上限（{limit} 個單字）。\n調高上限前，請先查看 Google Cloud 配額和帳單。",
+  "single_confirm": "將「{word}」傳送至 Google 翻譯嗎？（字元數 = {count}）\nY 或 Enter = 送出 | N = 取消本次翻譯\n\n請選擇：",
+  "single_yes_no": "請輸入 Y 或 N，直接按 Enter 表示同意。",
+
   "single_http_error": "Google 翻譯失敗（HTTP {code}）。",
   "single_connection_error": "未收到 Google 的回應。\n請檢查網路連線。",
+
   "single_suggestion": "Google 譯文 = {suggestion}",
-  "single_clue": "要用什麼當作考前提示？\n\nEnter = 採用譯文\n以 + 開頭可補上另一個字義。\n(如: light 譯成 「光」，輸入 「+輕的」 就會得到 「光+輕的」。)\n也可以直接輸入別的新提示來完全替代Google譯文。\n\n你的考前提示選擇是︰",
-  "single_empty_translation": "Google 傳回空白譯文。\n這次沒有扣除額度。"
+
+  "single_clue": "請選擇你的考前提示。\n\n直接按 Enter 採用原本的譯文。\n以 + 開頭可追加其他字義。\n直接輸入新提示可取代原本的譯文。\n\n例如：light 譯為「光」，\n輸入「+輕的」即可得到「光+輕的」。\n\n考前提示：",
+
+  "single_empty_translation": "Google 傳回空白譯文。\n本次未扣除翻譯額度。\n你可以改用手動建卡。"
 }

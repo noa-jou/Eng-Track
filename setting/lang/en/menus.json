@@ -7,9 +7,9 @@
   "home_retry": "Retry a quiz",
   "home_statistics": "Statistics",
   "home_exit": "Exit",
-  "add_manual": "Create a card by hand",
+  "add_manual": "Create one card by hand typing",
   "add_translate": "Create one card with Google Translate",
-  "add_batch": "Batch-create cards from TXT with Google Translate",
+  "add_batch": "Batch-create cards from a TXT file with Google Translate",
   "back": "Back",
   "choose_option": "Choice: ",
   "menu_invalid": "Please use one of the options shown."

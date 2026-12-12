@@ -1,16 +1,19 @@
 {
-  "single_intro": "You can edit the translation before saving it as your quiz clue.",
-  "single_settings": "Open Settings first.\nAdd your API key and set a monthly word limit.",
+  "single_intro": "You can edit the translation before saving it as your pre-quiz clue.",
+
   "single_direction": "Translation direction = {source} → {target}",
-  "single_limit": "Remaining Eng-Track API allowance = {limit} words",
+  "single_limit": "Remaining monthly word allowance = {remain}",
+
   "single_word": "Word to translate: ",
-  "single_one_word": "Enter one word at a time.",
-  "single_confirm": "Send '{word}' to Google translate? (Characters = {count}) \nY or Enter = send | N = no\n\nChoice: ",
+  "single_confirm": "Send '{word}' to Google for translation? (Characters = {count})\nY or Enter = send | N = cancel\n\nChoice: ",
   "single_yes_no": "Type Y or N, or press Enter for Yes.",
-  "single_limit_reached": "Monthly limit reached ({limit} words).\nCheck your Google Cloud quota and billing before raising it.",
+
   "single_http_error": "Google translation failed (HTTP {code}).",
-  "single_connection_error": "No response from Google.\nCheck your connection.",
+  "single_connection_error": "No response from Google.\nCheck your internet connection.",
+
   "single_suggestion": "Google translation = {suggestion}",
-  "single_clue": "Choose your quiz clue.\n\nEnter = keep the translation\nStart with + to add another meaning.\n(e.g. light translates as 光, type +輕的 to get 光+輕的.)\nOr type a new clue to replace the translation.\n\nYour choice for quiz clue is: ",
-  "single_empty_translation": "Google returned an empty translation.\nYour remaining allowance is unchanged."
+
+  "single_clue": "Choose your pre-quiz clue.\n\nPress Enter to keep the translation.\nStart with + to add another meaning.\nType a new clue to replace the translation.\n\nExample: If light is translated as 光,\nenter +輕的 to get 光+輕的.\n\nPre-quiz clue: ",
+
+  "single_empty_translation": "Google returned an empty translation.\nYour remaining allowance is unchanged.\nYou can create this flashcard manually."
 }

@@ -2,6 +2,7 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 import unicodedata
+from .check import comparison_key
 
 
 @dataclass(frozen=True)
@@ -25,10 +26,6 @@ class WordListReport:
     @property
     def has_errors(self):
         return bool(self.repeated or self.too_long or self.controls)
-
-
-def comparison_key(text):
-    return unicodedata.normalize("NFC", text).casefold()
 
 
 def inspect_word_list(path, db):
@@ -125,10 +122,27 @@ def review_word_list(report, messages):
 
     if report.punctuation or report.spaces or report.no_letters:
         while True:
-            answer = input(messages["txt_keep_warnings"]).strip().casefold()
+            answer = input(
+                messages["txt_keep_warnings"]
+            ).strip().casefold()
+
             if answer in ("y", "yes"):
                 break
-            if answer in ("", "n", "no"):
+
+            if answer == "0":
                 return []
+
+            if answer in ("", "n", "no"):
+                flagged = set(
+                    report.punctuation
+                    + report.spaces
+                    + report.no_letters
+                )
+
+                return [
+                    entry
+                    for entry in report.candidates
+                    if entry not in flagged
+                ]
 
     return report.candidates

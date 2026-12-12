@@ -2,27 +2,40 @@
   "batch_file_intro": "Each line in the TXT file is one entry.\nEach entry can create at most one flashcard.",
   "batch_path_prompt": "0 = back\nTXT file path: ",
   "batch_file_error": "Could not read the TXT file.\n{error}",
-  "batch_settings_missing": "Open Settings first.\nAdd your API key and set a monthly word limit.",
+
   "batch_preview": "Entries to translate = {count}\nTranslation direction = {source} → {target}",
   "batch_preview_item": "  {number:>2}. {text} (file line {line})",
-  "batch_remaining": "Remaining Eng-Track API allowance = {count} words",
-  "batch_limit": "Your remaining allowance is too low for this batch.\nCheck Google Cloud billing before raising your limit.",
+
+  "batch_remaining": "Remaining monthly word allowance = {count}",
+  "batch_limit": "Your remaining allowance is too low for this batch.\nCheck your Google Cloud quota and billing before raising your limit.",
+
   "batch_level": "\nChoose one difficulty for the whole batch.\nChoosing a level starts translation.\n1 = Easy | 2 = Medium | 3 = Hard | 0 = cancel\nLevel: ",
   "batch_cancelled": "Batch cancelled. No words sent.",
+
   "batch_summary": "Cards created = {count}\nDifficulty = Level {level}",
-  "batch_failed": "Translation failed for these entries.\nRetry them individually or create their cards by hand.",
-  "batch_skipped": "Skipped because the cards already exist",
-  "batch_unsent": "Entries left unsent after reaching the monthly limit",
+  "batch_failed": "Translation failed for these entries.\nRetry them individually or create their flashcards manually.",
+  "batch_skipped": "Skipped because the flashcards already exist",
+  "batch_unsaved": "Translated entries that could not be saved",
+  "batch_unsent": "Entries not sent to Google",
+
+  "batch_database_error": "Unable to open or read the flashcard database.\nBatch cancelled. \nNo words sent.",
+  "batch_check_error": "Unable to check for existing flashcards.\nBatch stopped. \nPreviously saved cards have been kept.",
+  "batch_save_error": "Unable to save the translated flashcard.\nBatch stopped. \nPreviously saved cards have been kept.\nPlease check the database and available disk space.",
+  "batch_usage_error": "The translation succeeded, but Eng-Track could not update your local usage.\nBatch stopped. \nPlease check the settings file before retrying.",
+
   "txt_blank_lines": "Blank lines skipped = {count}\nFile lines = {lines}",
+
   "txt_repeated": "Error — repeated entries",
   "txt_too_long": "Error — over 20 characters, including spaces",
   "txt_controls": "Error — contains a tab or control character",
+
   "txt_punctuation": "Warning — contains punctuation or symbols",
   "txt_spaces": "Warning — contains spaces",
-  "txt_no_letters": "Warning — these entries contain no letters.",
-  "txt_existing": "Skipped because the cards already exist",
+  "txt_no_letters": "Warning — contains no letters",
+
+  "txt_existing": "Skipped because the flashcards already exist",
   "txt_fix_errors": "Fix the TXT file and try again.\nNo words sent.",
   "txt_no_new": "No new entries to translate.",
-  "txt_keep_warnings": "Include the flagged entries?\nY = include | N or Enter = skip\nChoice: ",
-  "batch_demo": "Demo mode uses a temporary database.\nNo requests go to Google.\nLine 4 = empty translation\nLine 8 = connection failure"
+
+  "txt_keep_warnings": "Include the flagged entries?\nY = include | N or Enter = skip flagged entries | 0 = cancel batch\n\nChoice: "
 }

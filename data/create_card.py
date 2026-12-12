@@ -1,8 +1,11 @@
+from .open import DB_PATH, open_database
+from contextlib import closing
+
 def create_card(
     db, spelling, pre_quiz_hint, level, post_answer_hint=None, *, related_words=()
 ):
     """Save a flashcard and its related words together."""
-    with db:
+    with closing(open_database(DB_PATH)) as db:
         cursor = db.execute(
             """
             INSERT INTO cards (spelling, pre_quiz_hint, level, post_answer_hint)

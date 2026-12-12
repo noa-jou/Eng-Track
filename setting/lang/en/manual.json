@@ -1,17 +1,23 @@
 {
-  "manual_title": "Create a flashcard",
+  "manual_title": "Create a flashcard manually",
   "manual_cancel_help": "(Type 0 at any prompt to discard this card.)",
+
   "manual_word": "Word to practise: ",
-  "manual_word_required": "Enter a word.",
   "manual_duplicate": "A card for '{word}' already exists.\n\nTry another word.",
-  "manual_clue": "Pre-quiz clue to show before you answer: ",
+
+  "manual_clue": "Pre-quiz clue: ",
   "manual_clue_required": "Enter a clue, such as a meaning or translation: ",
+
   "manual_note": "What would you like to see after you answer?\n(Enter = skip)\n\nNote or example: ",
+
   "manual_level": "How hard is this word to spell?\n1 = Easy | 2 = Medium | 3 = Hard\nLevel: ",
   "manual_level_retry": "Choose 1, 2, or 3: ",
-  "manual_related_help": "Related words for '{word}'\n\nAdd another form (e.g. past tense)\nOr a word you mix it up with.\n\nType one word per line. (Enter = Input finish > a new line please.)\nBUT: Leave the line blank + Enter = finish all input(s) > save the card.",
+
+  "manual_related_help": "Related words for '{word}'\n\nAdd another form of the word (e.g. its past tense)\nor a word you often confuse it with.\n\nEnter one related word per line.\nPress Enter to add another word.\nLeave the line blank and press Enter to save the card.",
   "manual_related_word": "Related word: ",
   "manual_self_link": "A card cannot link to itself.",
+
   "manual_saved": "Saved '{word}'.",
-  "manual_unsaved": "Unable to save '{word}'."
+  "manual_unsaved": "Unable to save '{word}'.\nPlease check the database and available disk space.",
+  "card_check_error": "Unable to check whether '{word}' already exists.\nPlease check the database and try again."
 }

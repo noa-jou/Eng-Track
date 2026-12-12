@@ -1,28 +1,41 @@
 {
-  "batch_file_intro": "TXT 檔中每一行算一筆。\n每筆最多建立一張字卡。",
+  "batch_file_intro": "TXT 檔中每一行算一筆資料。\n每筆最多建立一張字卡。",
   "batch_path_prompt": "0 = 返回\nTXT 檔案路徑：",
   "batch_file_error": "無法讀取 TXT 檔。\n{error}",
-  "batch_settings_missing": "請先開啟「設定」。\n加入 API 金鑰，並設定每月翻譯上限。",
+
   "batch_preview": "待翻譯筆數 = {count}\n翻譯方向 = {source} → {target}",
   "batch_preview_item": "  {number:>2}. {text}（原檔第 {line} 行）",
-  "batch_remaining": "Eng-Track 自訂 API 使用限額剩餘 = {count} 個單字",
-  "batch_limit": "剩餘額度不足以翻譯這一批。\n調高上限前，請先查看 Google Cloud 帳單。",
+
+  "batch_remaining": "本月剩餘翻譯額度 = {count} 個單字",
+  "batch_limit": "剩餘額度不足以翻譯這一批。\n調高上限前，請先檢查 Google Cloud 的配額及帳單。",
+
   "batch_level": "\n整批字卡使用同一個難度。\n選好難度就會開始翻譯。\n1 = 簡單 | 2 = 中等 | 3 = 困難 | 0 = 取消\n難度：",
   "batch_cancelled": "已取消。這批單字尚未送出。",
-  "batch_summary": "已建字卡 = {count} 張\n難度 = 等級 {level}",
-  "batch_failed": "以下項目未取得譯文。\n可以逐字重試，或手動建卡。",
+
+  "batch_summary": "已建立字卡 = {count} 張\n難度 = 等級 {level}",
+  "batch_failed": "以下項目未取得譯文。\n可以逐字重試，或手動建立字卡。",
   "batch_skipped": "以下單字已有字卡，已略過",
-  "batch_unsent": "已達每月上限，以下項目尚未送出",
+  "batch_unsaved": "以下項目已完成翻譯，但未能儲存字卡",
+  "batch_unsent": "以下項目尚未傳送至 Google",
+
+  "batch_database_error": "無法開啟或讀取字卡資料庫。\n已取消批次建卡，尚未送出任何單字。",
+  "batch_check_error": "無法檢查是否已有相同字卡。\n已停止批次建卡，先前儲存的字卡已保留。",
+  "batch_save_error": "無法儲存已翻譯的字卡。\n已停止批次建卡，先前儲存的字卡已保留。\n請檢查資料庫及磁碟剩餘空間。",
+  "batch_usage_error": "翻譯成功，但 Eng-Track 無法更新本機用量。\n已停止批次建卡，請檢查設定檔後再試。",
+
   "txt_blank_lines": "略過的空白行數 = {count}\n原檔行號 = {lines}",
+
   "txt_repeated": "錯誤 — 項目重複",
   "txt_too_long": "錯誤 — 超過 20 個字元（含空格）",
   "txt_controls": "錯誤 — 含 Tab 或其他控制字元",
+
   "txt_punctuation": "提醒 — 含標點或符號",
   "txt_spaces": "提醒 — 含空格",
-  "txt_no_letters": "提醒 — 以下項目沒有字母。",
+  "txt_no_letters": "提醒 — 不含任何字母",
+
   "txt_existing": "以下單字已有字卡，已略過",
   "txt_fix_errors": "請修正 TXT 檔後再試。\n這批單字尚未送出。",
   "txt_no_new": "沒有需要翻譯的新項目。",
-  "txt_keep_warnings": "要一併翻譯有提醒的項目嗎？\nY = 一併翻譯 | N 或 Enter = 略過\n請選擇：",
-  "batch_demo": "模擬模式使用暫存資料庫。\n不會連線到 Google。\n第 4 行 = 模擬空白譯文\n第 8 行 = 模擬連線失敗"
+
+  "txt_keep_warnings": "要一併翻譯有提醒的項目嗎？\nY = 一併翻譯 | N 或 Enter = 略過提醒項目 | 0 = 取消整批\n\n請選擇："
 }

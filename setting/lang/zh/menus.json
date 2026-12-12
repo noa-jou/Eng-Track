@@ -7,9 +7,9 @@
   "home_retry": "重考",
   "home_statistics": "統計",
   "home_exit": "離開程式",
-  "add_manual": "手動建立字卡",
+  "add_manual": "以打字輸入建立單張字卡",
   "add_translate": "用 Google 翻譯建立單張字卡",
-  "add_batch": "用 Google 翻譯 TXT 單字清單並批次建卡",
+  "add_batch": "讀 TXT 檔單字清單，並用 Google 翻譯批次建卡",
   "back": "返回",
   "choose_option": "請選擇：",
   "menu_invalid": "請使用本頁列出的選項。"

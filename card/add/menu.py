@@ -1,35 +1,36 @@
-from contextlib import closing
+from .api_translation.batch import add_from_txt
+from .api_translation.single import main as translate_single
+from .manual_entry import enter_card
 
-from card.add.api_translation.batch import add_from_txt
-from card.add.api_translation.single import main as translate_single
-from card.add.card_manual_entry import enter_card
-from data.open import DB_PATH, open_database
 
 def open_add_menu(messages):
+    """Open the flashcard creation menu."""
+
     while True:
-        print(f"\n--\n{messages['home_add']}")
+        print("\n---")
+        print(messages["home_add"])
+        print()
+
         print(f"1. {messages['add_manual']}")
         print(f"2. {messages['add_translate']}")
         print(f"3. {messages['add_batch']}")
         print(f"0. {messages['back']}")
 
         print()
+
         choice = input(messages["choose_option"]).strip()
-        
-        if choice in ("","0"):
+
+        if choice in ("", "0"):
             return
+
         if choice == "1":
-            with closing(open_database(DB_PATH)) as db:
-                card_id = enter_card(db, messages)
-            if card_id is None:
-                continue
-            return
-        if choice == "2":
+            enter_card(messages)
+
+        elif choice == "2":
             translate_single(messages)
-            continue
-        if choice == "3":
+
+        elif choice == "3":
             add_from_txt(messages)
-            continue
 
-        print(messages["menu_invalid"])
-
+        else:
+            print(messages["menu_invalid"])

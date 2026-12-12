@@ -30,7 +30,7 @@ def main():
         if choice in ("0",""):
             return
         if choice == "1":
-            open_settings()
+            open_settings(messages)
         elif choice == "2":
             open_add_menu(messages)
         elif choice == "3":
