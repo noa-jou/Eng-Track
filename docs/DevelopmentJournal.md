@@ -83,3 +83,11 @@
 9. **Interface messages.** I reviewed the English and Traditional Chinese card creation messages, aligned their placeholders, and removed unused entries. I restored the missing database error messages after discussing what should happen when a card cannot be saved.
 
 10. **Testing.** ChatGPT ran isolated SQLite checks and simulated translation requests, including duplicate detection, transaction rollback, allowance handling, and batch failures. I removed my old development database so the next run can initialise the revised schema. Full integration testing on my Chromebook is still pending.
+
+## 13 December 2026
+
+1. **Project structure.** I reorganised the Settings, flashcard creation, quiz and statistics modules. I renamed `statistics/` to `stats/` to avoid a conflict with Python’s standard library and centralised Google Cloud URLs in `settings/helpers/link.py`.
+2. **Settings.** I simplified configuration handling by removing unnecessary file path arguments and reusing the same monthly word limit validation. I also reviewed first-run initialisation and interface language switching.
+3. **API key management.** I separated local key retrieval from online verification. New keys are verified before saving, with separate messages for verification and storage failures. A failed verification returns the user to the settings menu.
+4. **Translation allowance.** Single-word and batch translation now share the same function for displaying local allowance warnings and links to Google Cloud quotas, pricing and billing.
+5. **Documentation.** I updated the project file structure and continued working on the English and Traditional Chinese user guides and Google Cloud API setup instructions.

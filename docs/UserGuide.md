@@ -1,149 +1,154 @@
 # Eng-Track User Guide
 
-Eng-Track is a terminal-based flashcard application designed to help you practise spelling, organise vocabulary, and review your progress.
+Eng-Track is a terminal-based flashcard application that helps you build your own vocabulary collection, practise spelling, and keep track of your learning progress.
 
-You can create flashcards and practise spelling entirely offline.
+You decide which words to learn, how to remember them, and when to practise them again.
 
-Automatic translation is optional. All other learning features are available without an API key.
+All learning features are available offline. Automatic translation is optional and provided by Google Cloud Translation.
 
 ## Contents
 
 1. [Getting started](#1-getting-started)
-2. [Navigation](#2-navigation)
-3. [Settings](#3-settings)
-4. [Creating flashcards manually](#4-creating-flashcards-manually)
-5. [Single-word translation](#5-single-word-translation)
-6. [Batch translation from a TXT file](#6-batch-translation-from-a-txt-file)
-7. [Related words](#7-related-words)
-8. [Finding and editing flashcards](#8-finding-and-editing-flashcards)
-9. [Spelling quizzes](#9-spelling-quizzes)
-10. [Retrying a quiz](#10-retrying-a-quiz)
-11. [Statistics](#11-statistics)
-12. [Local translation allowance](#12-local-translation-allowance)
-13. [Local data and privacy](#13-local-data-and-privacy)
+2. [Settings](#2-settings)
+3. [Creating flashcards](#3-creating-flashcards)
+4. [Finding and editing flashcards](#4-finding-and-editing-flashcards)
+5. [Spelling quizzes](#5-spelling-quizzes)
+6. [Retrying a quiz](#6-retrying-a-quiz)
+7. [Statistics](#7-statistics)
+8. [Backups and privacy](#8-backups-and-privacy)
 
 ## 1. Getting started
 
 For installation instructions, see [Installation](Installation.md).
 
-Open a terminal in the Eng-Track project folder and run the following command.
+Open a terminal in the Eng-Track project folder and run:
 
 ```bash
 python3 eng-start.py
 ```
 
-The home menu provides access to the following features.
+The home menu provides six main features.
 
-- Settings
-- Create flashcards
-- Edit flashcards
-- Spelling quiz
-- Retry a quiz
-- Statistics
+| Menu | Feature | Purpose |
+| --- | --- | --- |
+| 1 | Settings | Manage your preferences, translation settings, and flashcard transfers. |
+| 2 | Create flashcards | Add words manually or through automatic translation. |
+| 3 | Edit flashcards | Find, update, or delete flashcards. |
+| 4 | Spelling quiz | Create a personalised spelling quiz. |
+| 5 | Retry a quiz | Practise words from previous quizzes. |
+| 6 | Statistics | Review your learning progress. |
 
-You can start creating flashcards manually immediately after installation.
+### Navigation
 
-## 2. Navigation
+Follow the instructions displayed in the terminal.
 
-Enter the number or command shown beside an option and press Enter.
+Enter the number or command beside an option and press Enter.
 
-| Input | Action |
-| --- | --- |
-| `0` | Go back or cancel the current operation where indicated. |
-| `Enter` | Confirm, skip, or keep the current value, depending on the prompt. |
-| `Y` | Confirm a choice. |
-| `N` | Decline a choice. |
-| `Ctrl+C` | Exit the application. |
+- Enter `0` to go back or cancel where indicated.
+- Press Enter to accept a default value or skip an optional field.
+- Enter `Y` or `N` to answer confirmation questions.
+- Press `Ctrl+C` to exit the application.
 
-During interactive flashcard creation, entering `0` at any prompt discards the current unsaved card.
+You can start by creating a few flashcards manually and taking your first spelling quiz.
 
-Previously saved flashcards remain available.
+## 2. Settings
 
-## 3. Settings
+Open Settings to customise Eng-Track and manage your flashcard collection.
 
 ### Interface language
 
 Eng-Track supports English and Traditional Chinese.
 
-Changing the interface language does not change the translation languages.
-
-### Default settings
-
-| Setting | Default |
-| --- | --- |
-| Interface language | English |
-| Translate from | English (`en`) |
-| Translate into | Traditional Chinese (`zh-TW`) |
-| Monthly word limit | 2,000 |
-| Google API key | Not set |
+You can change the interface language at any time without affecting your flashcards or translation languages.
 
 ### Automatic translation
 
-Eng-Track supports optional automatic translation through Google Cloud Translation.
+If you prefer to look up translations automatically, you can connect Eng-Track to Google Cloud Translation using your own API key.
 
-This feature requires an internet connection and your own API key.
+From Settings, you can:
 
-If you would like to read about my experience setting up the service, see [How I Connected Eng-Track to Google Cloud Translation](GoogleAPISetUpGuide.md).
+- Read the built-in setup instructions.
+- Add, replace, or remove an API key.
+- Change the source and target languages.
+- Adjust your monthly translation limit.
 
-Third-party services may involve additional charges.
+Eng-Track verifies your API key before saving it.
 
-### Managing your API key
+The default translation settings are:
 
-To add an API key:
-
-1. Open Settings.
-2. Select Google Cloud Translation API key.
-3. Choose Add key.
-4. Paste your API key when prompted.
-5. Wait for Eng-Track to verify the key.
-
-Your input is hidden while you enter the key.
-
-Eng-Track verifies the key before saving it.
-
-If verification fails while replacing an existing key, the previously saved key is preserved.
-
-You can replace or remove your saved key at any time.
-
-Removing a key from Eng-Track only removes the locally saved copy. It does not revoke the key or close your third-party account.
-
-### Translation languages and monthly limit
-
-You can change the source language, target language, and monthly word limit independently of the interface language.
-
-Examples of language codes include the following.
-
-| Language | Code |
+| Setting | Default |
 | --- | --- |
-| English | `en` |
-| Traditional Chinese | `zh-TW` |
-| Simplified Chinese | `zh-CN` |
-| Japanese | `ja` |
-| French | `fr` |
-| German | `de` |
-| Spanish | `es` |
+| Translate from | English (`en`) |
+| Translate into | Traditional Chinese (`zh-TW`) |
+| Monthly word limit | 2,000 words |
+| API key | Not set |
 
-For details about the local monthly word limit, see [Local translation allowance](#12-local-translation-allowance).
+Single-word and batch translations share the same local monthly allowance.
 
-## 4. Creating flashcards manually
+The allowance is calculated on your device. It cannot determine your remaining free usage or actual charges with the translation provider.
 
-Open Create flashcards and select manual entry.
+Google Cloud Translation is a third-party service and may involve additional charges.
 
-Enter the following information.
+For instructions on setting up an API key, managing translation quotas, and reviewing potential charges, see the [Google Cloud Translation Setup Guide](GoogleAPISetUpGuide.md).
 
-| Field | Required | Example |
-| --- | --- | --- |
-| Spelling | Yes | `study` |
-| Pre-quiz clue | Yes | `學習` |
-| Post-answer note | No | `I study English every day.` |
-| Difficulty | Yes | `2` |
-| Related words | No | `studying`, `studied` |
+### Exporting flashcards
 
-The pre-quiz clue helps you recall the spelling during a quiz.
+Use Export to save your flashcard collection as a JSON file.
 
-The post-answer note appears after you answer. You can use it for example sentences, grammar notes, or additional meanings.
+The exported collection includes your flashcards, their contents, difficulty levels, and related words.
+
+You can use this file to:
+
+- Keep a copy of your vocabulary collection.
+- Transfer flashcards to another computer.
+- Share vocabulary collections with other learners.
+- Combine collections from different installations of Eng-Track.
+
+Exported files are stored in `data/export/`.
+
+Your API key, personal settings, and quiz history are excluded from the export.
+
+### Importing flashcards
+
+Use Import to load a JSON collection previously exported from Eng-Track.
+
+You can import flashcards into an empty collection or combine them with your existing collection.
+
+Eng-Track checks existing flashcards, merges relevant information, and skips unchanged entries.
+
+For example, if you already have a flashcard for `study` and the imported collection contains additional related words, Eng-Track can add those relationships to your existing card.
+
+You do not need to delete your current collection before importing another one.
+
+## 3. Creating flashcards
+
+Open Create flashcards to add new vocabulary.
+
+Eng-Track provides three ways to create flashcards.
+
+- Manual entry.
+- Single-word translation.
+- Batch translation from a TXT file.
+
+### Understanding a flashcard
+
+Each flashcard contains information that helps you remember and practise a word.
+
+| Field | Example |
+| --- | --- |
+| Spelling | `study` |
+| Pre-quiz clue | `學習` |
+| Post-answer note | `I study English every day.` |
+| Difficulty | `2` |
+| Related words | `studying`, `studied`, `studies` |
+
+The **pre-quiz clue** appears before you answer a spelling question.
+
+The **post-answer note** appears afterwards. You can use it for example sentences, grammar explanations, pronunciation notes, or anything else you find helpful.
 
 ### Difficulty levels
+
+Choose a difficulty based on how familiar you are with the spelling.
 
 | Level | Difficulty |
 | --- | --- |
@@ -151,58 +156,49 @@ The post-answer note appears after you answer. You can use it for example senten
 | 2 | Medium |
 | 3 | Hard |
 
-Choose a difficulty based on how challenging the word is for you to spell.
+You can change the difficulty later as you become more familiar with the word.
 
-### Letter case
+### Manual entry
 
-Eng-Track preserves uppercase and lowercase letters.
+Enter the spelling, write your own clue, and choose a difficulty level.
 
-For example, the following spellings can be stored as separate flashcards.
+You can also add a post-answer note and related words.
 
-- `Apple` and `apple`
-- `May` and `may`
-- `US` and `us`
-- `Polish` and `polish`
+Your clue does not have to be a translation. It can be a definition, a personal reminder, or a question.
 
-Enter each word using the spelling you want to learn.
+For example:
 
-## 5. Single-word translation
+| Field | Content |
+| --- | --- |
+| Spelling | `umbrella` |
+| Pre-quiz clue | `Something you carry when it rains.` |
+| Post-answer note | `Remember the double l.` |
 
-Open Create flashcards and select single-word translation.
+Manual entry works entirely offline.
 
-Eng-Track displays the translation direction and your remaining local monthly allowance.
+### Single-word translation (by Google)
 
-1. Enter a word.
-2. Review the spelling and character count.
-3. Confirm whether to send the word for translation.
-4. Review the suggested translation.
-5. Keep, extend, or replace the translation.
-6. Complete the remaining flashcard fields.
+Enter a word and review the translation direction and remaining monthly allowance.
 
-### Customising a translated clue
+After you confirm the request, Eng-Track retrieves a suggested translation from Google Cloud Translation and uses it as the pre-quiz clue.
 
-Suppose the suggested translation for `light` is `光`.
+You can accept, extend, or replace the suggestion.
+
+For example, suppose `light` is translated as `光`.
 
 | Your input | Saved clue |
 | --- | --- |
 | Press Enter | `光` |
 | `+輕的` | `光+輕的` |
-| `+輕的+淺色的` | `光+輕的+淺色的` |
 | `光線` | `光線` |
 
-Starting with `+` appends your text to the suggested translation.
+Complete the remaining fields to personalise your flashcard.
 
-Entering a new clue without `+` replaces the translation.
+### Batch translation (by Google) from a TXT file
 
-You can review and customise the suggested translation before saving the flashcard.
+If you already have a vocabulary list, you can create multiple flashcards at once.
 
-## 6. Batch translation from a TXT file
-
-Use batch translation to create multiple flashcards from a plain-text file.
-
-### Preparing a word list
-
-Save the file using UTF-8 encoding and enter one word per line.
+Prepare a UTF-8 plain-text file with one word per line.
 
 ```text
 apple
@@ -213,281 +209,311 @@ study
 studying
 ```
 
-Each non-empty line represents one entry.
+Enter the file path when prompted.
 
-Leading and trailing whitespace is removed automatically.
+Eng-Track checks the file, identifies existing flashcards, and highlights entries that may need your attention.
 
-### File validation
+Review the results and choose a difficulty level for the batch to begin translation.
 
-Eng-Track checks the file before submitting any translation requests.
+Each successful translation is used as the pre-quiz clue for a new flashcard.
 
-| Condition | Action |
-| --- | --- |
-| Empty line | Skip |
-| Leading or trailing whitespace | Remove automatically |
-| Existing flashcard | Skip |
-| Repeated spelling in the TXT file | Stop and request correction |
-| More than 20 characters after trimming | Stop and request correction |
-| Internal tabs or control characters | Stop and request correction |
-| Internal spaces | Ask for confirmation |
-| Punctuation or symbols | Ask for confirmation |
-| No letters | Ask for confirmation |
+Successfully created flashcards are saved as the batch progresses.
 
-The validation report includes the original line numbers so you can locate entries in the TXT file.
+If the process is interrupted, you can submit the same file again. Eng-Track skips flashcards that already exist.
 
-### Reviewing warnings
+You can personalise the newly created flashcards later through Edit flashcards.
 
-| Input | Action |
-| --- | --- |
-| `Y` | Include the flagged entries. |
-| `N` or Enter | Skip the flagged entries and keep the remaining valid entries. |
-| `0` | Cancel the entire batch. |
+### About translation quality
 
-### Starting translation
+All automatic translations are provided by Google Cloud Translation.
 
-1. Enter the TXT file path.
-2. Review the validation report.
-3. Confirm whether to include flagged entries.
-4. Review the list of words and remaining local allowance.
-5. Choose a difficulty level for the entire batch.
+Eng-Track does not independently verify these translations and makes no guarantee regarding their accuracy, completeness, or suitability for your learning needs.
 
-Selecting the difficulty level confirms the batch and starts translation.
+A word may have several meanings depending on its context, and an automatically generated translation may not reflect the meaning you intend to learn.
 
-If the selected entries exceed your remaining monthly allowance, Eng-Track stops before sending any translation requests.
+You are encouraged to review the suggested translations and adjust them using your own knowledge or other reference materials.
 
-### Understanding the results
+### Related words
 
-| Result | Meaning |
-| --- | --- |
-| Created | The flashcard was saved successfully. |
-| Failed | Eng-Track could not obtain a usable translation. |
-| Skipped | The flashcard already exists. |
-| Unsaved | A translation was received, but the flashcard could not be saved. |
-| Unsent | The entry was not submitted for translation. |
+Related words help you organise vocabulary in a way that makes sense to you.
 
-If a database error interrupts the batch, previously saved flashcards remain available.
+You might want to connect:
 
-You can correct the problem and submit the same TXT file again. Eng-Track skips flashcards that already exist.
+- Different forms of a word, such as `study`, `studied`, and `studying`.
+- Words with similar meanings, such as `large` and `big`.
+- Words with opposite meanings, such as `accept` and `reject`.
+- Words you often confuse, such as `affect` and `effect`.
 
-Previously translated but unsaved entries may require another translation request.
-
-## 7. Related words
-
-Related words help you connect different forms of a word or distinguish words you often confuse.
-
-For example, a flashcard for `study` can include the following related words.
-
-```text
-studying
-studied
-studies
-```
-
-Enter one related word per line.
-
-Press Enter after each word. Leave the line blank and press Enter to finish and save the flashcard.
-
-### Automatic linking
+Enter one related word per line. Leave the line blank and press Enter when you have finished.
 
 A related word does not need to have its own flashcard.
 
-If you add `studying` to the `study` card and later create a separate `studying` card, Eng-Track automatically links them.
+For example, you can add `studying` as a related word on the `study` flashcard today and create a separate `studying` flashcard next week.
 
-The relationship works in both directions.
+Eng-Track automatically connects the two flashcards when both are available.
 
-If you delete the `studying` card, its spelling remains visible as a related word on the `study` card.
+You can gradually build your own network of vocabulary as your collection grows.
 
-A flashcard cannot link to itself.
+## 4. Finding and editing flashcards
 
-## 8. Finding and editing flashcards
+Open Edit flashcards to browse and organise your collection.
 
-Open Edit flashcards to browse or search your collection.
+### Finding a flashcard
 
-You can search by the following information.
+You can search by:
 
-- Spelling
-- Pre-quiz clue
-- Post-answer note
-- Related word
-- Creation date
+- Spelling.
+- Pre-quiz clue.
+- Post-answer note.
+- Related word.
+- Creation date.
 
-Press Enter without entering a search term to browse all flashcards.
+Leave the search field blank and press Enter to browse all flashcards.
 
-### Search behaviour
+You do not need to remember the complete spelling.
 
-Search ignores letter case and supports partial matches.
+For example, searching for `apple` can help you find `apple`, `Apple`, and `pineapple`.
 
-For example, searching for `apple` can find `apple`, `Apple`, and `pineapple`.
-
-Search results are prioritised in the following order.
-
-1. Exact spelling matches.
-2. Exact spelling matches ignoring letter case.
-3. Partial spelling matches.
-4. Matches in clues, notes, related words, or creation dates.
-
-Newer flashcards appear first within each group.
-
-### Searching by date
+You can also search using part of a date.
 
 | Search | Results |
 | --- | --- |
-| `2026` | Cards created in 2026 |
-| `202612` | Cards created in December 2026 |
-| `20261212` | Cards created on 12 December 2026 |
+| `2026` | Flashcards created in 2026 |
+| `202612` | Flashcards created in December 2026 |
+| `20261212` | Flashcards created on 12 December 2026 |
+
+Browse the results and select the flashcard you want to review.
 
 ### Editing a flashcard
 
-Select a flashcard from the search results to change its spelling, clue, note, difficulty, or related words.
+You can update any of the following information.
 
-You can also delete a flashcard after confirming your choice.
+- Spelling.
+- Pre-quiz clue.
+- Post-answer note.
+- Difficulty level.
+- Related words.
 
-Editing a flashcard does not rewrite the spelling recorded in previous quiz attempts.
+For example, you might add an example sentence after encountering a familiar word in a book, or lower its difficulty after learning how to spell it confidently.
 
-## 9. Spelling quizzes
+You can also add or remove relationships between flashcards.
 
-Open Spelling quiz to practise words from your collection.
+### Deleting a flashcard
 
-You can configure the quiz by choosing the following options.
+Select a flashcard and confirm that you want to delete it.
 
-- Number of words
-- Number of words from each difficulty level
-- Individual flashcards
-- Preference for older or newer flashcards
-- Preference for frequently or less frequently practised words
+If its spelling appears as a related word on another flashcard, that word can remain there even after the connection is removed.
 
-A quiz can contain up to 50 words, depending on the size of your collection.
+Changes to your flashcards do not rewrite the answers recorded in previous quizzes.
 
-### Selecting words
+## 5. Spelling quizzes
 
-You can select individual words before Eng-Track fills the remaining places.
+Open Spelling quiz to create a personalised practice session.
 
-A flashcard already selected for the current quiz is excluded from subsequent selection results.
+### Choosing what to practise
 
-If a difficulty group contains too few cards, Eng-Track can fill the remaining places from other groups.
+You can include up to 50 words in a quiz, depending on the size of your collection.
 
-### Taking a quiz
+Choose:
 
-Review the selected words and difficulty distribution before starting.
+- How many words to practise.
+- How many words to include from each difficulty level.
+- Whether to favour older or newer flashcards.
+- Whether to favour frequently or less frequently practised words.
+- Whether to select individual flashcards yourself.
 
-During the quiz, use the displayed clue to recall each spelling.
+You can combine these options to suit your learning goals.
 
-After answering, review the correct spelling, additional notes, and related words.
+For example, you could create a ten-word quiz containing:
 
-Eng-Track saves each recorded answer so that completed questions remain available in your quiz history if the session is interrupted.
+| Difficulty | Number of words |
+| --- | ---: |
+| Easy | 2 |
+| Medium | 3 |
+| Hard | 5 |
 
-## 10. Retrying a quiz
+Alternatively, you could select a few words you particularly want to practise and let Eng-Track choose the remaining words.
 
-Open Retry a quiz to find a previous attempt.
+### Before the quiz
 
-You can search by year, month, date, or quiz ID.
+Eng-Track displays the selected words and their difficulty distribution before the quiz begins.
 
-Each result shows your progress and the number of correct answers.
+Take a moment to review them.
+
+Each quiz receives an ID so that you can find it again later.
+
+For example, the first quiz created on 13 December 2026 may have the following ID.
+
+```text
+20261213-01
+```
+
+Press Enter when you are ready to begin.
+
+### During the quiz
+
+Eng-Track displays the pre-quiz clue and asks you to spell the word.
+
+After submitting your answer, you can review:
+
+- Whether your answer was correct.
+- The correct spelling.
+- Your post-answer note.
+- Related words.
+
+You can also reassess the difficulty of the word after answering.
+
+Enter a new difficulty level or press Enter to keep the existing one.
+
+This allows your collection to reflect your progress as you learn.
+
+### After the quiz
+
+Review your results and identify the words that need more practice.
+
+Eng-Track saves your answers as you progress through the quiz.
+
+If you leave before finishing, your recorded answers remain available, and the remaining questions are marked as unanswered.
+
+You can return to those words through Retry a quiz.
+
+## 6. Retrying a quiz
+
+Open Retry a quiz to revisit a previous practice session.
+
+You can search for a quiz using its year, month, date, or complete quiz ID.
 
 For example:
+
+| Search | Results |
+| --- | --- |
+| `2026` | Quizzes from 2026 |
+| `202612` | Quizzes from December 2026 |
+| `20261213` | Quizzes from 13 December 2026 |
+| `20261213-01` | A specific quiz |
+
+Each result shows how many questions you answered and how many answers were correct.
 
 ```text
 5/10 answered | 2/5 correct
 ```
 
-You can review words according to their original results.
+Select a quiz to review its words and their previous results.
 
-- Correct
-- Incorrect
-- Unanswered
+Depending on the available results, you can choose to practise:
 
-Choose an available group to practise again.
+- All words.
+- Incorrect and unanswered words.
+- Unanswered words only.
+- Incorrect words only.
 
-Each retry creates a separate quiz attempt. Your original results remain unchanged.
+For example, if you answered eight out of ten questions and made three mistakes, you can focus on the three mistakes, finish the two unanswered questions, or practise all ten words again.
 
-## 11. Statistics
+Each retry creates a new quiz with its own ID.
 
-Open Statistics to review your overall progress or today's activity.
+Your original results remain available so that you can compare your attempts over time.
 
-Accuracy is calculated using submitted answers.
+## 7. Statistics
 
-For example, if a quiz contains ten words and you answer six correctly, two incorrectly, and leave two unanswered, your accuracy is calculated as follows.
+Open Statistics to review your overall progress and today's learning activity.
 
-```text
-6 correct / 8 answered = 75%
-```
+### Overall progress
 
-Unanswered questions are excluded from the accuracy calculation.
+You can review:
+
+- The size of your flashcard collection.
+- The total number of quizzes.
+- Completed and incomplete quizzes.
+- The number of spelling questions answered.
+- Your overall spelling accuracy.
+
+### Today's activity
+
+You can also see how much you have accomplished today, including:
+
+- New flashcards.
+- New relationships between words.
+- Quizzes started and completed.
+- Spelling questions answered.
+- Spelling accuracy.
+
+### Understanding your accuracy
+
+Eng-Track calculates accuracy using the questions you have answered.
+
+For example, suppose a ten-word quiz has the following results.
+
+| Result | Words |
+| --- | ---: |
+| Correct | 6 |
+| Incorrect | 2 |
+| Unanswered | 2 |
+
+Your accuracy is 75% because you answered six of the eight attempted questions correctly.
+
+Unanswered questions do not reduce your accuracy.
 
 A quiz belongs to the day it started, even if you finish it after midnight.
 
-## 12. Local translation allowance
+## 8. Backups and privacy
 
-Eng-Track provides a monthly word limit to help you manage automatic translation usage on your device.
+Eng-Track stores your learning data locally on your computer.
 
-The default limit is 2,000 words per month.
+You can choose how much information you want to preserve or transfer.
 
-You can change this limit in Settings.
+### Backing up your flashcards
 
-Single-word and batch translations share the same allowance.
+Use Export in Settings to create a JSON copy of your flashcard collection.
 
-### How words are counted
+You can restore or combine these flashcards later using Import.
 
-| Activity | Counts towards the local allowance |
-| --- | --- |
-| Manual flashcard creation | No |
-| API key verification | No |
-| Cancelling before sending a word | No |
-| Skipping an existing flashcard | No |
-| Receiving an empty translation | No |
-| Receiving a successful translation | Yes |
-| Cancelling after receiving a translation | Yes |
-| Editing a translated clue | No additional usage |
+This is useful when moving vocabulary between computers or sharing a collection with another learner.
 
-The local counter follows the calendar month on your device.
+### Backing up your learning history
 
-For example, if your monthly limit is 2,000 words and you successfully translate 15 words, your remaining allowance is 1,985 words.
+If you want to preserve your flashcards, related words, quiz history, and previous results together, make a backup of your SQLite database.
 
-### Limitations
+Close Eng-Track before copying the database file.
 
-Eng-Track only tracks translation usage recorded locally.
+```text
+data/eng-track.sqlite
+```
 
-It cannot determine:
+Keep the copy in a safe location outside the application folder.
 
-- Your remaining third-party free allowance.
-- Your actual third-party account balance.
-- Translation requests made by other applications or devices.
-- Your final third-party translation charges.
+### Choosing a backup method
 
-A request may reach the translation provider even if Eng-Track does not receive a successful response.
+| Information | JSON export | Database backup |
+| --- | :---: | :---: |
+| Flashcards | Yes | Yes |
+| Clues and notes | Yes | Yes |
+| Difficulty levels | Yes | Yes |
+| Related words | Yes | Yes |
+| Quiz history | No | Yes |
+| Previous answers and results | No | Yes |
+| Application preferences | No | No |
+| API key | No | No |
 
-The local monthly word limit does not guarantee a maximum bill or prevent all third-party charges.
+### Personal settings
 
-## 13. Local data and privacy
+Eng-Track stores your application preferences, API key, and local translation usage in:
 
-Eng-Track stores your flashcards, related words, quiz history, and results in a local SQLite database.
+```text
+.env
+```
 
-| Location | Contents |
-| --- | --- |
-| `data/eng-track.sqlite` | Flashcards and quiz history |
-| `.env` | Preferences, API key, and translation usage |
-| `data/export/` | Exported flashcard collections |
+Your API key is stored in plain text.
 
-### Offline use
+Keep this file private and avoid including it in public repositories, screenshots, or shared project archives.
 
-Manual flashcard creation, editing, spelling practice, and reviewing your progress can be used offline.
+### Privacy and third-party services
 
-### Automatic translation
+You can create, edit, and practise flashcards without an internet connection.
 
-When you use automatic translation, the submitted words and translation language settings are sent to Google Cloud Translation.
+When you use automatic translation, the words you submit and your translation language settings are sent to Google Cloud Translation.
 
-Avoid submitting confidential or sensitive information.
+The availability, pricing, translation quality, and data handling practices of this external service are controlled by Google and may change over time.
 
-### Protecting your API key
+Avoid submitting confidential or sensitive information to an external translation service.
 
-Your API key is stored locally in plain text.
-
-Keep the `.env` file private.
-
-Do not include it in public repositories, screenshots, shared project archives, or public support requests.
-
-### Backups
-
-Keep regular backups of `data/eng-track.sqlite` if you want to preserve both your flashcards and quiz history.
-
-Store your backups in a safe location.
+Remember to make regular backups of your learning data.

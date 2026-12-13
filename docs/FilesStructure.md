@@ -1,6 +1,4 @@
-# Eng-Track file structure
-
-Updated 12 December 2026.
+# Eng-Track — File Structure
 
 ## Project root
 
@@ -30,7 +28,7 @@ Updated 12 December 2026.
 | `save.py` | Shared input handling, cancellation, difficulty selection, and flashcard saving. |
 | `txt.py` | TXT parsing, entry validation, duplicate detection, and inspection reports. |
 
-### `card/add/api_translation/`
+### `card/add/api_entry/`
 
 | File | Purpose |
 | --- | --- |
@@ -78,28 +76,33 @@ Updated 12 December 2026.
 
 | File | Purpose |
 | --- | --- |
-| `new_quiz.py` | Quiz configuration, word selection, and selection preferences. |
+| `new.py` | Quiz configuration, word selection, and selection preferences. |
 | `retry.py` | Quiz history browsing and retry configuration. |
 | `session.py` | Quiz preview, spelling questions, answer feedback, and results. |
-| `statistics_view.py` | Terminal display of overall and daily statistics. |
 
-## `setting/`
-
-| File | Purpose |
-| --- | --- |
-| `settings.py` | Settings menu and configuration screens. |
-
-### `setting/helpers/`
+## `stats/`
 
 | File | Purpose |
 | --- | --- |
-| `env.py` | File paths, environment variable names, default values, and basic setting readers. |
-| `dict.py` | Google Cloud API endpoints, console URLs, and documentation links. |
-| `check.py` | API key verification and language code validation. |
-| `load.py` | Default setting initialisation, configuration loading, and interface message loading. |
-| `save.py` | Configuration persistence and monthly translation usage management. |
+| `view.py` | Terminal display of overall and daily statistics. |
 
-### `setting/lang/`
+## `settings/`
+
+| File | Purpose |
+| --- | --- |
+| `menus.py` | Settings menus, interface language selection, API key management, and translation configuration. |
+
+### `settings/helpers/`
+
+| File | Purpose |
+| --- | --- |
+| `env.py` | File paths, environment variable names, default values, and basic setting retrieval. |
+| `link.py` | Google Cloud API endpoints, console URLs, and documentation links. |
+| `check.py` | API key verification, language code validation, and monthly word limit validation. |
+| `load.py` | Configuration loading, interface message loading, and translation guidance. |
+| `save.py` | Default setting initialisation, configuration persistence, API key storage, and monthly translation usage management. |
+
+### `settings/lang/`
 
 | Folder | Language |
 | --- | --- |
@@ -120,23 +123,6 @@ Both language folders contain the same nine files.
 | `retry.json` | Quiz history and retry options. |
 | `statistics.json` | Statistics headings and labels. |
 
-## `test/`
-
-| Path | Purpose |
-| --- | --- |
-| `__init__.py` | Python package marker. |
-| `test_schema.py` | Database, flashcard, quiz history, transfer, and TXT validation tests. |
-| `test_edit_cards.py` | Flashcard editing, pagination, and deletion tests. |
-| `try_batch.py` | Batch creation development script. |
-| `try_quiz.py` | Quiz session development script. |
-| `try_translation.py` | Translation development script. |
-| `batch-test.txt` | TXT validation sample. |
-| `step1.sqlite` | Early development database. |
-| `step2-words.txt` | Batch creation and automatic linking sample. |
-| `pagination-20.txt` | Pagination test sample. |
-| `merge-*/` | JSON merge test inputs and results. |
-| `restore-*/` | Database restoration test inputs and results. |
-
 ## `docs/`
 
 | Path | Purpose |
@@ -144,7 +130,10 @@ Both language folders contain the same nine files.
 | `Desktop-vs-Terminal.md` | Comparison of the desktop and terminal editions. |
 | `DevelopmentJournal.md` | Development history, design decisions, and test results. |
 | `FilesStructure.md` | Project structure and file responsibilities. |
+| `GoogleAPISetUpGuide.md` | English Google Cloud Translation setup and billing guide. |
+| `GoogleAPISetUpGuide.zh-TW.md` | Traditional Chinese Google Cloud Translation setup and billing guide. |
 | `Installation.md` | English installation instructions. |
 | `Installation.zh-TW.md` | Traditional Chinese installation instructions. |
-| `UserGuide.md` | Application features and usage instructions. |
+| `UserGuide.md` | English application features and usage instructions. |
+| `UserGuide.zh-TW.md` | Traditional Chinese application features and usage instructions. |
 | `assets/eng-track-logo.png` | Project logo. |
