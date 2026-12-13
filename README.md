@@ -23,17 +23,39 @@ With help from ChatGPT, I’m keeping a development journal as I rebuild Eng-Tra
 
 [Development journal and database milestones](docs/DevelopmentJournal.md)
 
+[Current File Structure of this project](docs/FilesStructure.md)
+
 ## Features
 
-- **Run on Linux, macOS, and Windows.** The terminal edition is designed for all three platforms. The same Python program stores your cards locally using `sqlite3`. You can create cards by hand and practise spelling offline. Only Google translation needs an internet connection.
-- **Build your own word collection.** Write your own quiz clue or get a translation with your Google Cloud Translation API key. Press Enter to keep the translation, start with `+` to add a clue, or type a replacement. To create cards in batches, put one word per line in a TXT file and review the list before translation.
-- **Choose your practice language.** In Settings, you can change both the source and target languages to any pair Google Translation supports. For manual cards, you can write the word and clue in the languages of your choice. The interface is available in English and Traditional Chinese, independently of the languages you practise.
-- **Find a card and refine its clues.** Search by spelling, clue, related word, or creation date, then choose the field you want to edit. For example, you can add `studying` as a related word on your `study` card. If you later create a card for `studying`, the two cards link automatically.
-- **Practise spelling in short sessions.** Each quiz includes up to 50 words. Set counts for Easy, Medium, and Hard words, or pick individual cards yourself. Eng-Track fills the remaining places and can favour older or newer cards, or words you’ve practised more or less often. After each answer, you can review your note and related words and adjust the difficulty.
-- **Keep your progress when you stop.** Each answer is saved as you go. Words you haven’t reached stay marked as unanswered, and accuracy counts only answered questions. The retry menu is in development. It will let you repeat a whole quiz, practise mistakes from a completed quiz, or try the words you didn’t reach in an unfinished one. Each retry gets a new quiz ID, so the original result stays intact.
-- **Take your collection with you.** Export your cards and related words together as JSON and import them on another computer. Overlapping backups merge matching cards, so importing the same file twice won’t create duplicates. Your API key stays on your device.
+- **Cross-platform support —**  
+The terminal version is designed for Linux, macOS, and Windows. The same Python codebase uses `sqlite3` to store flashcards locally. You can create flashcards manually and practise spelling offline. Only Google Cloud Translation requires an internet connection.
+
+- **Choose the languages you want to practise —**  
+You can change the source and target languages independently in Settings and practise with languages supported by Google Cloud Translation. When creating flashcards manually, you can write both words and clues in the languages of your choice.
+
+- **Build your own vocabulary collection —**  
+Write your own pre-quiz clues or use your Google Cloud Translation API key to retrieve translations. To create flashcards in batches, prepare a TXT file with one word per line and review the list before translation begins.
+
+- **Find your flashcards and refine your clues over time —**  
+Search by spelling, clue, related word, or creation date, then select the field you want to edit. For example, you can add `studying` as a related word to `study`. When you later create a flashcard for `studying`, the two cards are automatically linked.
+
+- **Practise spelling whenever you have a few minutes —**  
+Handpick words for each quiz and let Eng-Track select the rest. You can also favour easier or harder words, older or newer flashcards, and frequently or less frequently practised words. Review your notes and related words after each answer.
+
+- **Take a break without losing your progress —**  
+Each answer is recorded immediately. Unanswered questions are marked as such and excluded from your accuracy calculation. The retry menu lets you repeat an entire quiz, revisit your mistakes, or practise only the words you have yet to answer.
+
+- **Take your vocabulary collection with you —**  
+Export your flashcards and related words together as a JSON file and import them on another computer. When importing overlapping collections, matching flashcards are merged. Importing the same collection again will not create duplicates.
 
 ## Modifications and commercial use
 
-Copyright © Noa Jou. 
-You’re welcome to modify Eng-Track for personal use, including translating the interface or adding another interface language. But, if you plan to use the original or a modified version for commercial purposes, please notify me first.
+Copyright © Shin Jou (Noa). 
+
+You’re welcome to modify Eng-Track for personal use, including translating the interface or adding another interface language. 
+
+But, if you plan to use the original or a modified version for commercial purposes, notify me first.
+
+## How to use 
+
+Please follow the User Guide [here](docs/UserGuide.md).

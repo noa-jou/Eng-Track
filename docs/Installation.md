@@ -128,3 +128,8 @@ When an update is available, you can get it from the same folder:
 ```bash
 git pull --ff-only
 ```
+
+
+---
+
+[Return to the Eng-Track User Guide](UserGuide.md)
