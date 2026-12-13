@@ -2,7 +2,9 @@
 
 Eng-Track is a terminal-based flashcard application designed to help you practise spelling, organise vocabulary, and review your progress.
 
-You can create flashcards and practise spelling offline. Google Cloud Translation is an optional service for generating translations.
+You can create flashcards and practise spelling entirely offline.
+
+Automatic translation is optional. All other learning features are available without an API key.
 
 ## Contents
 
@@ -17,7 +19,7 @@ You can create flashcards and practise spelling offline. Google Cloud Translatio
 9. [Spelling quizzes](#9-spelling-quizzes)
 10. [Retrying a quiz](#10-retrying-a-quiz)
 11. [Statistics](#11-statistics)
-12. [Translation usage and charges](#12-translation-usage-and-charges)
+12. [Local translation allowance](#12-local-translation-allowance)
 13. [Local data and privacy](#13-local-data-and-privacy)
 
 ## 1. Getting started
@@ -39,7 +41,7 @@ The home menu provides access to the following features.
 - Retry a quiz
 - Statistics
 
-You can start creating flashcards manually without a Google Cloud account or an API key.
+You can start creating flashcards manually immediately after installation.
 
 ## 2. Navigation
 
@@ -75,27 +77,41 @@ Changing the interface language does not change the translation languages.
 | Monthly word limit | 2,000 |
 | Google API key | Not set |
 
-### Google Cloud Translation API key
+### Automatic translation
 
-Automatic translation requires a Google Cloud Translation API key.
+Eng-Track supports optional automatic translation through Google Cloud Translation.
 
-1. [Create or select a Google Cloud project](https://console.cloud.google.com/cloud-resource-manager).
-2. [Enable the Cloud Translation API](https://console.cloud.google.com/apis/library/translate.googleapis.com).
-3. Open [Credentials](https://console.cloud.google.com/apis/credentials).
-4. Create an API key and restrict it to the Cloud Translation API.
-5. Open Settings in Eng-Track.
-6. Select Google Cloud Translation API key.
-7. Choose Add key and paste your key when prompted.
+This feature requires an internet connection and your own API key.
 
-Eng-Track verifies the key before saving it. Input is hidden while you enter the key.
+If you would like to read about my experience setting up the service, see [How I Connected Eng-Track to Google Cloud Translation](GoogleAPISetUpGuide.md).
+
+Third-party services may involve additional charges.
+
+### Managing your API key
+
+To add an API key:
+
+1. Open Settings.
+2. Select Google Cloud Translation API key.
+3. Choose Add key.
+4. Paste your API key when prompted.
+5. Wait for Eng-Track to verify the key.
+
+Your input is hidden while you enter the key.
+
+Eng-Track verifies the key before saving it.
 
 If verification fails while replacing an existing key, the previously saved key is preserved.
 
-You can replace or remove your key at any time.
+You can replace or remove your saved key at any time.
 
-### Translation languages
+Removing a key from Eng-Track only removes the locally saved copy. It does not revoke the key or close your third-party account.
 
-Choose the source and target languages independently.
+### Translation languages and monthly limit
+
+You can change the source language, target language, and monthly word limit independently of the interface language.
+
+Examples of language codes include the following.
 
 | Language | Code |
 | --- | --- |
@@ -107,7 +123,7 @@ Choose the source and target languages independently.
 | German | `de` |
 | Spanish | `es` |
 
-See [Google Cloud Translation language support](https://cloud.google.com/translate/docs/languages) for the complete list.
+For details about the local monthly word limit, see [Local translation allowance](#12-local-translation-allowance).
 
 ## 4. Creating flashcards manually
 
@@ -123,7 +139,7 @@ Enter the following information.
 | Difficulty | Yes | `2` |
 | Related words | No | `studying`, `studied` |
 
-The pre-quiz clue helps you recall the spelling.
+The pre-quiz clue helps you recall the spelling during a quiz.
 
 The post-answer note appears after you answer. You can use it for example sentences, grammar notes, or additional meanings.
 
@@ -154,18 +170,18 @@ Enter each word using the spelling you want to learn.
 
 Open Create flashcards and select single-word translation.
 
-Eng-Track displays the translation direction and your remaining monthly allowance.
+Eng-Track displays the translation direction and your remaining local monthly allowance.
 
 1. Enter a word.
 2. Review the spelling and character count.
-3. Confirm whether to send it to Google.
+3. Confirm whether to send the word for translation.
 4. Review the suggested translation.
 5. Keep, extend, or replace the translation.
 6. Complete the remaining flashcard fields.
 
 ### Customising a translated clue
 
-Suppose Google translates `light` as `光`.
+Suppose the suggested translation for `light` is `光`.
 
 | Your input | Saved clue |
 | --- | --- |
@@ -177,6 +193,8 @@ Suppose Google translates `light` as `光`.
 Starting with `+` appends your text to the suggested translation.
 
 Entering a new clue without `+` replaces the translation.
+
+You can review and customise the suggested translation before saving the flashcard.
 
 ## 6. Batch translation from a TXT file
 
@@ -201,7 +219,7 @@ Leading and trailing whitespace is removed automatically.
 
 ### File validation
 
-Eng-Track checks the file before sending any words to Google.
+Eng-Track checks the file before submitting any translation requests.
 
 | Condition | Action |
 | --- | --- |
@@ -215,7 +233,7 @@ Eng-Track checks the file before sending any words to Google.
 | Punctuation or symbols | Ask for confirmation |
 | No letters | Ask for confirmation |
 
-The report includes the original line numbers so you can locate entries in the TXT file.
+The validation report includes the original line numbers so you can locate entries in the TXT file.
 
 ### Reviewing warnings
 
@@ -230,7 +248,7 @@ The report includes the original line numbers so you can locate entries in the T
 1. Enter the TXT file path.
 2. Review the validation report.
 3. Confirm whether to include flagged entries.
-4. Review the list of words and remaining allowance.
+4. Review the list of words and remaining local allowance.
 5. Choose a difficulty level for the entire batch.
 
 Selecting the difficulty level confirms the batch and starts translation.
@@ -245,7 +263,7 @@ If the selected entries exceed your remaining monthly allowance, Eng-Track stops
 | Failed | Eng-Track could not obtain a usable translation. |
 | Skipped | The flashcard already exists. |
 | Unsaved | A translation was received, but the flashcard could not be saved. |
-| Unsent | The entry was not sent to Google. |
+| Unsent | The entry was not submitted for translation. |
 
 If a database error interrupts the batch, previously saved flashcards remain available.
 
@@ -398,17 +416,17 @@ Unanswered questions are excluded from the accuracy calculation.
 
 A quiz belongs to the day it started, even if you finish it after midnight.
 
-## 12. Translation usage and charges
+## 12. Local translation allowance
 
-Eng-Track is free to use. Google Cloud Translation may charge for translation requests.
+Eng-Track provides a monthly word limit to help you manage automatic translation usage on your device.
 
-### Local monthly allowance
+The default limit is 2,000 words per month.
 
-Eng-Track provides a monthly word limit for the current device.
-
-The default limit is 2,000 words. You can change it in Settings.
+You can change this limit in Settings.
 
 Single-word and batch translations share the same allowance.
+
+### How words are counted
 
 | Activity | Counts towards the local allowance |
 | --- | --- |
@@ -423,19 +441,22 @@ Single-word and batch translations share the same allowance.
 
 The local counter follows the calendar month on your device.
 
-### Google Cloud billing
+For example, if your monthly limit is 2,000 words and you successfully translate 15 words, your remaining allowance is 1,985 words.
 
-Google Cloud calculates translation usage separately. Its billing may depend on the number of characters processed and the translation service used.
+### Limitations
 
-Eng-Track's local word limit does not guarantee a maximum bill.
+Eng-Track only tracks translation usage recorded locally.
 
-A request may reach Google even if your device does not receive a successful response.
+It cannot determine:
 
-Review your Google Cloud account before increasing the local limit.
+- Your remaining third-party free allowance.
+- Your actual third-party account balance.
+- Translation requests made by other applications or devices.
+- Your final third-party translation charges.
 
-- [Translation pricing](https://cloud.google.com/translate/pricing)
-- [Translation quotas](https://console.cloud.google.com/apis/api/translate.googleapis.com/quotas)
-- [Billing reports](https://console.cloud.google.com/billing/reports)
+A request may reach the translation provider even if Eng-Track does not receive a successful response.
+
+The local monthly word limit does not guarantee a maximum bill or prevent all third-party charges.
 
 ## 13. Local data and privacy
 
@@ -447,12 +468,26 @@ Eng-Track stores your flashcards, related words, quiz history, and results in a 
 | `.env` | Preferences, API key, and translation usage |
 | `data/export/` | Exported flashcard collections |
 
-Manual flashcard creation and spelling practice can be used offline.
+### Offline use
 
-When automatic translation is selected, the submitted words and translation language settings are sent to Google Cloud Translation.
+Manual flashcard creation, editing, spelling practice, and reviewing your progress can be used offline.
 
-Your API key is stored locally in plain text. Keep the `.env` file private and exclude it from public repositories and shared project archives.
+### Automatic translation
 
-Restrict your API key to the Cloud Translation API.
+When you use automatic translation, the submitted words and translation language settings are sent to Google Cloud Translation.
 
-Keep regular backups of your database if you want to preserve both your flashcards and quiz history.
+Avoid submitting confidential or sensitive information.
+
+### Protecting your API key
+
+Your API key is stored locally in plain text.
+
+Keep the `.env` file private.
+
+Do not include it in public repositories, screenshots, shared project archives, or public support requests.
+
+### Backups
+
+Keep regular backups of `data/eng-track.sqlite` if you want to preserve both your flashcards and quiz history.
+
+Store your backups in a safe location.

@@ -1,19 +1,17 @@
-from quiz.new_quiz import open_new_quiz
+from quiz.new import open_quiz_menu
 from card.add.menu import open_add_menu
-from setting.settings import (
-    load_language,
-    load_messages,
-    open_settings,
-)
+from settings.menus import open_setting_menu
 from card.edit.menu import open_edit_menu
-from quiz.retry import open_retry_quiz
-from quiz.statistics_view import open_statistics
+from quiz.retry import open_retry_menu
+from stats.view import open_statistics_menu
+
+from settings.helpers.load import load_ui_language, load_messages
 
 
 def main():
     while True:
         # Reload the language when returning from Settings.
-        messages = load_messages(load_language())
+        messages = load_messages(load_ui_language())
 
         print(f"\n-\n{messages['home_title']}\n")
         print(f"1. {messages['home_settings']}")
@@ -30,17 +28,17 @@ def main():
         if choice in ("0",""):
             return
         if choice == "1":
-            open_settings(messages)
+            open_setting_menu(messages)
         elif choice == "2":
             open_add_menu(messages)
         elif choice == "3":
             open_edit_menu(messages)
         elif choice == "4":
-            open_new_quiz(messages)
+            open_quiz_menu(messages)
         elif choice == "5":
-            open_retry_quiz(messages)
+            open_retry_menu(messages)
         elif choice == "6":
-            open_statistics(messages)
+            open_statistics_menu(messages)
         else:
             print(messages["menu_invalid"])
 

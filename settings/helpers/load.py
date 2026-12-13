@@ -1,25 +1,23 @@
 import json
-from pathlib import Path
 
 from .env import (
     API_KEY_SETTING,
     APP_UI_LANG,
     DEFAULT_LANGUAGE,
-    DEFAULT_MONTHLY_WORD_LIMIT,
-    DEFAULT_SOURCE,
-    DEFAULT_TARGET,
     LANG_DIR,
     LANGUAGE_FOLDERS,
     LIMIT,
-    SETTINGS_FILE,
     SOURCE,
     TARGET,
-    parse_word_limit,
     read_setting,
 )
 
-from .save import save_setting
+from .check import (
+    validate_api_key
+)
+    
 
+from .dict import URLS 
 
 MESSAGE_FILES = (
     "menus",
@@ -33,22 +31,14 @@ MESSAGE_FILES = (
     "statistics",
 )
 
+def load_limit(notice):
+    """Display a translation allowance notice and related URLs."""
 
-def ensure_settings_file(path=SETTINGS_FILE):
-    """Create missing settings without replacing existing values."""
-
-    path = Path(path)
-
-    defaults = {
-        APP_UI_LANG: DEFAULT_LANGUAGE,
-        SOURCE: DEFAULT_SOURCE,
-        TARGET: DEFAULT_TARGET,
-        LIMIT: str(DEFAULT_MONTHLY_WORD_LIMIT),
-    }
-
-    for name, value in defaults.items():
-        if read_setting(name, path) in (None, ""):
-            save_setting(name, value, path)
+    print(notice)
+    print()
+    print(URLS["quotas_url"])
+    print(URLS["price_url"])
+    print(URLS["billing_url"])
 
 
 def load_messages(language):
@@ -87,12 +77,10 @@ def load_messages(language):
     return messages
 
 
-def load_language(path=SETTINGS_FILE):
+def load_ui_language():
     """Load the current interface language."""
 
-    ensure_settings_file(path)
-
-    language = read_setting(APP_UI_LANG, path)
+    language = read_setting(APP_UI_LANG)
 
     if language in LANGUAGE_FOLDERS:
         return language
@@ -100,27 +88,38 @@ def load_language(path=SETTINGS_FILE):
     return DEFAULT_LANGUAGE
 
 
-def load_api_key(path=SETTINGS_FILE):
+def load_api_key():
     """Load the saved Google Cloud Translation API key."""
 
-    key = read_setting(API_KEY_SETTING, path)
+    key = read_setting(API_KEY_SETTING)
 
-    if key in (None, "", "0"):
-        return None
+    if "key_valid" == validate_api_key(key):
+        return key
+    else:
+        return False
 
-    return key
 
-
-def load_translation_settings(path=SETTINGS_FILE):
+def load_translation_settings():
     """Return the source language, target language and limit."""
 
-    ensure_settings_file(path)
-
-    source = read_setting(SOURCE, path)
-    target = read_setting(TARGET, path)
-
-    limit = parse_word_limit(
-        read_setting(LIMIT, path)
-    )
+    source = read_setting(SOURCE)
+    target = read_setting(TARGET)
+    limit =  read_setting(LIMIT)
 
     return source, target, limit
+
+
+def load_api_guide(messages):
+    """Display the Google Cloud Translation setup guide."""
+
+    print("\n---")
+    print(messages["api_guide_option"])
+    print()
+
+    print(
+        "\n".join(
+            messages["api_guide_lines"]
+        ).format(**URLS)
+    )
+
+    print()

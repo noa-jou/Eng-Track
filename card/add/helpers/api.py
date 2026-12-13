@@ -3,9 +3,9 @@ import json
 from html import unescape
 from urllib.request import Request, urlopen
 
-from setting.helpers.dict import TRANSLATE_URL
+from settings.helpers.dict import TRANSLATE_URL
 
-from setting.helpers.load import (
+from settings.helpers.load import (
     load_api_key,
     load_translation_settings,
 )

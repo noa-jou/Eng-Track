@@ -4,12 +4,13 @@ from urllib.error import HTTPError, URLError
 
 from data.open import normalize_spelling
 
-from setting.helpers.load import (
-    load_language,
+from settings.helpers.load import (
+    load_ui_language,
     load_messages,
+    load_limit
 )
 
-from setting.helpers.save import (
+from settings.helpers.save import (
     count_success,
     remaining_words,
 )
@@ -31,11 +32,8 @@ from ..helpers.save import (
 )
 
 
-def main(messages=None):
+def enter_single(messages):
     """Create flashcards using Google Cloud Translation."""
-
-    if messages is None:
-        messages = load_messages(load_language())
 
     # Check translation settings before starting.
     if not check_env_setting(messages):
@@ -59,14 +57,15 @@ def main(messages=None):
                 )
             )
 
-            print(
-                messages["single_limit"].format(
-                    remain=remain
-                )
+            allowance = messages["single_limit"].format(
+                remain=remain
             )
 
             if remain < 1:
+                load_limit(allowance)
                 return
+
+            print(allowance)
 
             print()
             print(messages["single_intro"])
@@ -112,7 +111,7 @@ def main(messages=None):
 
             # Check the allowance immediately before sending.
             if remaining_words() < 1:
-                print(
+                load_limit(
                     messages["single_limit"].format(
                         remain=0
                     )

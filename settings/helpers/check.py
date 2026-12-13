@@ -4,8 +4,23 @@ import re
 from http.client import HTTPException
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
+from pathlib import Path
 
 from .dict import VALIDATE_KEY_URL
+
+
+def check_limit_input(value):
+    """Return a valid monthly word limit or None."""
+
+    if not isinstance(value, str):
+        return None
+
+    if not re.fullmatch(r"[0-9]{1,18}", value):
+        return None
+
+    limit = int(value)
+
+    return limit if limit > 0 else None
 
 
 def validate_language_code(value: str) -> bool:

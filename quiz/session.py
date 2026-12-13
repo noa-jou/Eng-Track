@@ -1,6 +1,3 @@
-import json
-from pathlib import Path
-
 from data.quiz_history import (
     load_quiz_cards,
     quiz_related_words,
@@ -9,17 +6,6 @@ from data.quiz_history import (
     start_quiz,
     update_card_level,
 )
-from setting.settings import load_language
-
-
-def load_session_messages():
-    language = load_language()
-    folder = {"en": "en", "zh-TW": "zh"}[language]
-    project = Path(__file__).resolve().parents[1]
-    path = project / "setting" / "lang" / folder / "quiz.json"
-
-    with path.open(encoding="utf-8") as file:
-        return json.load(file)
 
 
 def ask_question(db, quiz_id, card, messages):
@@ -82,13 +68,12 @@ def show_results(results, messages):
             print(messages[key].format(words=", ".join(words)))
 
 
-def run_quiz(db, card_ids, source_quiz_id=None):
+def run_quiz(messages, db, card_ids, source_quiz_id=None):
     """Run a new attempt. Return None if the user leaves at the preview."""
     card_ids = list(card_ids)
     if not 1 <= len(card_ids) <= 50 or len(set(card_ids)) != len(card_ids):
         raise ValueError("Select between 1 and 50 different cards.")
 
-    messages = load_session_messages()
     cards = load_quiz_cards(db, card_ids)
 
     print()

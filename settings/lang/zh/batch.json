@@ -7,7 +7,7 @@
   "batch_preview_item": "  {number:>2}. {text}（原檔第 {line} 行）",
 
   "batch_remaining": "本月剩餘翻譯額度 = {count} 個單字",
-  "batch_limit": "剩餘額度不足以翻譯這一批。\n調高上限前，請先檢查 Google Cloud 的配額及帳單。",
+  "batch_limit": "剩餘額度不足以翻譯這一批。\n在 「設定」 中調高上限前，請先檢查 Google Cloud 的配額及帳單。",
 
   "batch_level": "\n整批字卡使用同一個難度。\n選好難度就會開始翻譯。\n1 = 簡單 | 2 = 中等 | 3 = 困難 | 0 = 取消\n難度：",
   "batch_cancelled": "已取消。這批單字尚未送出。",

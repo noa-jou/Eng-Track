@@ -4,12 +4,11 @@ from pathlib import Path
 from sqlite3 import Error
 from urllib.error import HTTPError, URLError
 
-from setting.helpers.dict import URLS
-
-from setting.helpers.save import (
+from settings.helpers.save import (
     count_success,
     remaining_words,
 )
+from settings.helpers.load import load_limit
 
 from ..helpers.api import (
     MissingAPIKeyError,
@@ -18,7 +17,7 @@ from ..helpers.api import (
 
 from ..helpers.check import (
     check_card_exists,
-    check_env_setting,
+    check_env_setting
 )
 
 from ..helpers.save import (
@@ -35,15 +34,7 @@ from ..helpers.txt import (
 )
 
 
-def show_limit(messages):
-    """Display the local translation limit notice."""
-
-    print(messages["batch_limit"].format(**URLS))
-    print(URLS["quotas_url"])
-    print(URLS["billing_url"])
-
-
-def add_from_txt(messages):
+def enter_batch(messages):
     """Prepare a batch of flashcards from a TXT file."""
 
     # Check translation settings before starting.
@@ -145,7 +136,7 @@ def add_from_txt(messages):
         )
 
         if len(entries) > remain:
-            show_limit(messages)
+            load_limit(messages["batch_limit"])
             return
 
         # Choosing a level confirms the batch.
@@ -153,11 +144,6 @@ def add_from_txt(messages):
             messages["batch_level"],
             messages["batch_level"],
         )
-
-        # The allowance may have changed during confirmation.
-        if len(entries) > remaining_words():
-            show_limit(messages)
-            return
 
     except CardCancelled:
         print(messages["batch_cancelled"])
@@ -298,7 +284,7 @@ def run_batch(entries, level, translator, messages):
     print("\n---")
 
     if reason == "batch_limit":
-        show_limit(messages)
+        load_limit(messages["batch_limit"])
 
     elif reason:
         print(messages[reason])

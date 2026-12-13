@@ -1,5 +1,5 @@
-from .api_translation.batch import add_from_txt
-from .api_translation.single import main as translate_single
+from .api_entry.batch import enter_batch
+from .api_entry.single import enter_single
 from .manual_entry import enter_card
 
 
@@ -27,10 +27,10 @@ def open_add_menu(messages):
             enter_card(messages)
 
         elif choice == "2":
-            translate_single(messages)
+            enter_single(messages)
 
         elif choice == "3":
-            add_from_txt(messages)
+            enter_batch(messages)
 
         else:
             print(messages["menu_invalid"])

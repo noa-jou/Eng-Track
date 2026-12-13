@@ -1,14 +1,9 @@
 from .helpers.check import card_duplicate
 from .helpers.save import CardCancelled, ask, finish_card
 
-from setting.helpers.load import load_language, load_messages
 
-
-def enter_card(messages=None):
+def enter_card(messages):
     """Create flashcards manually, one at a time."""
-
-    if messages is None:
-        messages = load_messages(load_language())
 
     try:
         while True:

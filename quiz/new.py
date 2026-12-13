@@ -1,31 +1,14 @@
-import json
 import random
 from collections import Counter
 from contextlib import closing
-from pathlib import Path
-
 from data.open import DB_PATH, open_database
 from data.quiz_selection import quiz_candidates, search_quiz_cards
 from quiz.session import run_quiz
-from setting.settings import load_language
 
 
 LEVELS = (1, 2, 3)
 PAGE_SIZE = 9
 MAX_QUIZ_WORDS = 50
-
-
-def load_quiz_messages(messages):
-    """Also support settings loaders that use a fixed list of language files."""
-    if "quiz_random_title" in messages:
-        return messages
-
-    folder = {"en": "en", "zh-TW": "zh"}[load_language()]
-    project = Path(__file__).resolve().parents[1]
-    path = project / "setting" / "lang" / folder / "quiz.json"
-
-    with path.open(encoding="utf-8") as file:
-        return {**messages, **json.load(file)}
 
 
 def show_heading(depth, title):
@@ -235,8 +218,7 @@ def assemble_quiz(cards, count, quotas, chosen, date_pref, usage_pref):
     return result
 
 
-def open_new_quiz(messages):
-    messages = load_quiz_messages(messages)
+def open_quiz_menu(messages):
 
     with closing(open_database(DB_PATH)) as db:
         cards = quiz_candidates(db)
@@ -343,7 +325,7 @@ def open_new_quiz(messages):
                     totals = Counter(level_by_id[card_id] for card_id in ids)
                     show_level_counts(totals, messages)
 
-                if run_quiz(db, ids) is not None:
+                if run_quiz(messages, db, ids) is not None:
                     return
                 page = preview_back
     messages = load_quiz_messages(messages)
@@ -413,4 +395,4 @@ def open_new_quiz(messages):
             totals = Counter(level_by_id[card_id] for card_id in ids)
             show_level_counts(totals, messages)
 
-        run_quiz(db, ids)
+        run_quiz(messages, db, ids)

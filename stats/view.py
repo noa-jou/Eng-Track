@@ -24,7 +24,7 @@ def show_quiz_stats(stats, messages):
         ))
 
 
-def open_statistics(messages):
+def open_statistics_menu(messages):
     with closing(open_database(DB_PATH)) as db:
         stats = get_statistics(db)
 

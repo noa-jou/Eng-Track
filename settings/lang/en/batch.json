@@ -7,7 +7,7 @@
   "batch_preview_item": "  {number:>2}. {text} (file line {line})",
 
   "batch_remaining": "Remaining monthly word allowance = {count}",
-  "batch_limit": "Your remaining allowance is too low for this batch.\nCheck your Google Cloud quota and billing before raising your limit.",
+  "batch_limit": "Your remaining allowance is too low for this batch.\nCheck your Google Cloud quota and billing before raising your limit in settings.",
 
   "batch_level": "\nChoose one difficulty for the whole batch.\nChoosing a level starts translation.\n1 = Easy | 2 = Medium | 3 = Hard | 0 = cancel\nLevel: ",
   "batch_cancelled": "Batch cancelled. No words sent.",

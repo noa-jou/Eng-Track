@@ -1,24 +1,13 @@
-import json
 from contextlib import closing
-from pathlib import Path
-
 from data.find_quizzes import find_quizzes, get_quiz_items
 from data.open import DB_PATH, open_database
 from quiz.session import run_quiz
-from setting.settings import load_language
-
 
 PAGE_SIZE = 9
 
 
-def open_retry_quiz(messages):
+def open_retry_menu(messages):
     """Open the retry screen from the home menu."""
-    if "retry_scope_title" not in messages:
-        folder = {"en": "en", "zh-TW": "zh"}[load_language()]
-        root = Path(__file__).resolve().parents[1]
-        path = root / "setting" / "lang" / folder / "retry.json"
-        with path.open(encoding="utf-8") as file:
-            messages = {**messages, **json.load(file)}
 
     with closing(open_database(DB_PATH)) as db:
         while True:
@@ -161,6 +150,7 @@ def choose_retry_scope(db, quiz, items, messages):
             return False
 
         retry_id = run_quiz(
+            messages,
             db,
             available[choice],
             source_quiz_id=quiz.quiz_id,

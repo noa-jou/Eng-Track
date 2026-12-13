@@ -2,7 +2,7 @@
   "single_intro": "You can edit the translation before saving it as your pre-quiz clue.",
 
   "single_direction": "Translation direction = {source} → {target}",
-  "single_limit": "Remaining monthly word allowance = {remain}",
+  "single_limit": "Remaining monthly word allowance = {remain}\nCheck your Google Cloud quota and billing before raising your limit in settings.",
 
   "single_word": "Word to translate: ",
   "single_confirm": "Send '{word}' to Google for translation? (Characters = {count})\nY or Enter = send | N = cancel\n\nChoice: ",

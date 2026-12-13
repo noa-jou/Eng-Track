@@ -50,3 +50,4 @@ URLS = {
     "price_url": PRICE_URL,
     "lang_url": LANG_URL,
 }
+

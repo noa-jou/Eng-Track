@@ -1,4 +1,3 @@
-import re
 from pathlib import Path
 
 
@@ -36,10 +35,10 @@ LANGUAGE_FOLDERS = {
 }
 
 
-def read_setting(name, path=SETTINGS_FILE):
+def read_setting(name):
     """Read a single setting from the environment file."""
 
-    path = Path(path)
+    path = Path(SETTINGS_FILE)
 
     if not path.exists():
         return None
@@ -52,16 +51,3 @@ def read_setting(name, path=SETTINGS_FILE):
 
     return None
 
-
-def parse_word_limit(value):
-    """Return a valid monthly word limit or None."""
-
-    if not isinstance(value, str):
-        return None
-
-    if not re.fullmatch(r"[0-9]{1,18}", value):
-        return None
-
-    limit = int(value)
-
-    return limit if limit > 0 else None

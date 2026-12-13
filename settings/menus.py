@@ -1,36 +1,35 @@
-from getpass import getpass
 
 from .helpers.check import (
-    validate_api_key,
     validate_language_code,
+    check_limit_input
 )
 
 from .helpers.dict import URLS
 
 from .helpers.env import (
-    API_KEY_SETTING,
     LIMIT,
-    SETTINGS_FILE,
     SOURCE,
     TARGET,
-    parse_word_limit,
 )
 
 from .helpers.load import (
     load_api_key,
-    load_language,
-    load_messages,
     load_translation_settings,
+    load_api_guide,
+    load_limit
 )
 
 from .helpers.save import (
     remaining_words,
     save_language,
     save_setting,
+    enter_api_key, 
+    remove_api_key
 )
 
 
-def configure_language(messages, path=SETTINGS_FILE):
+
+def choose_ui_language(messages):
     """Change the interface language."""
 
     print("\n---")
@@ -48,23 +47,23 @@ def configure_language(messages, path=SETTINGS_FILE):
             return
 
         if choice == "1":
-            save_language("en", path)
+            save_language("en")
             return
 
         if choice == "2":
-            save_language("zh-TW", path)
+            save_language("zh-TW")
             return
 
         print(messages["menu_invalid"])
 
 
-def configure_translation(messages, path=SETTINGS_FILE):
+def google_translate_direction(messages):
     """Configure translation languages and the monthly word limit."""
 
     while True:
-        source, target, limit = load_translation_settings(path)
+        source, target, limit = load_translation_settings()
 
-        remaining = remaining_words(path)
+        remaining = remaining_words()
 
         print("\n---")
         print(messages["translation_option"])
@@ -99,10 +98,7 @@ def configure_translation(messages, path=SETTINGS_FILE):
         is_limit = choice == "3"
 
         if is_limit:
-            print(messages["billing_note"])
-            print(URLS["billing_url"])
-            print(URLS["price_url"])
-            print(URLS["quotas_url"])
+            load_limit(messages["billing_note"])
         else:
             print(URLS["lang_url"])
 
@@ -119,13 +115,13 @@ def configure_translation(messages, path=SETTINGS_FILE):
                 break
 
             if is_limit:
-                new_limit = parse_word_limit(value)
+                new_limit = check_limit_input(value)
 
                 if new_limit is None:
                     print(messages["invalid_limit"])
                     continue
 
-                save_setting(LIMIT, new_limit, path)
+                save_setting(LIMIT, new_limit)
 
             else:
                 if not validate_language_code(value):
@@ -136,84 +132,16 @@ def configure_translation(messages, path=SETTINGS_FILE):
                     SOURCE if choice == "1" else TARGET
                 )
 
-                save_setting(setting_name, value, path)
+                save_setting(setting_name, value)
 
             print(messages["setting_saved"])
             break
 
 
-def show_api_guide(messages):
-    """Display the Google Cloud Translation setup guide."""
-
-    print("\n---")
-    print(messages["api_guide_option"])
-    print()
-
-    print(
-        "\n".join(
-            messages["api_guide_lines"]
-        ).format(**URLS)
-    )
-
-    print()
-
-
-def enter_api_key(messages, path=SETTINGS_FILE):
-    """Validate a new API key before saving it."""
-
-    while True:
-        print()
-
-        key = getpass(messages["enter_key"]).strip()
-
-        if key in ("", "0"):
-            return
-
-        print()
-        print(messages["key_checking"])
-
-        result = validate_api_key(key)
-
-        print(messages[result])
-
-        if result == "key_valid":
-            save_setting(API_KEY_SETTING, key, path)
-
-            print(messages["key_saved"])
-            return
-
-        if result in ("key_invalid_format", "key_invalid"):
-            continue
-
-        return
-
-
-def remove_api_key(messages, path=SETTINGS_FILE):
-    """Remove the saved API key after confirmation."""
-
-    print()
-
-    while True:
-        answer = input(
-            messages["remove_key_confirm"]
-        ).strip().casefold()
-
-        if answer in ("", "0", "n", "no"):
-            return
-
-        if answer in ("y", "yes"):
-            save_setting(API_KEY_SETTING, None, path)
-
-            print(messages["key_removed"])
-            return
-
-        print(messages["menu_invalid"])
-
-
-def configure_api_key(messages, path=SETTINGS_FILE):
+def google_api_key(messages):
     """Manage the Google Cloud Translation API key."""
 
-    has_key = bool(load_api_key(path))
+    has_key = bool(load_api_key())
 
     print("\n---")
     print(messages["api_key_option"])
@@ -264,21 +192,18 @@ def configure_api_key(messages, path=SETTINGS_FILE):
             return
 
         if choice == "1":
-            enter_api_key(messages, path)
+            enter_api_key(messages)
             return
 
         if choice == "2" and has_key:
-            remove_api_key(messages, path)
+            remove_api_key(messages)
             return
 
         print(messages["menu_invalid"])
 
 
-def open_settings(path=SETTINGS_FILE):
+def open_setting_menu(messages):
     """Open the main settings menu."""
-
-    language = load_language(path)
-    messages = load_messages(language)
 
     while True:
         print("\n---")
@@ -300,23 +225,16 @@ def open_settings(path=SETTINGS_FILE):
 
         try:
             if choice == "1":
-                configure_language(messages, path)
-
-                selected = load_language(path)
-
-                if selected != language:
-                    messages = load_messages(selected)
-                    language = selected
+                choose_ui_language(messages)
 
             elif choice == "2":
-                configure_api_key(messages, path)
+                google_api_key(messages)
 
             elif choice == "3":
-                configure_translation(messages, path)
+                google_translate_direction(messages)
 
             elif choice == "4":
-                show_api_guide(messages)
-
+                load_api_guide(messages)
                 input(messages["press_enter_to_return"])
 
             else:
@@ -327,4 +245,4 @@ def open_settings(path=SETTINGS_FILE):
 
 
 if __name__ == "__main__":
-    open_settings()
+    open_setting_menu()
