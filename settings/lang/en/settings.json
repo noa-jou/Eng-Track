@@ -22,6 +22,8 @@
 
   "key_saved": "API key saved.",
   "key_removed": "API key removed.",
+  "key_unsaved": "The new API key was not saved.",
+  "key_save_error": "Unable to write to the settings file.",
 
   "key_checking": "Verifying API key...",
   "key_valid": "API key verified.",

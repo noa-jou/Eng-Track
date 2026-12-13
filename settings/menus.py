@@ -4,7 +4,7 @@ from .helpers.check import (
     check_limit_input
 )
 
-from .helpers.dict import URLS
+from .helpers.link import URLS
 
 from .helpers.env import (
     LIMIT,
@@ -14,9 +14,10 @@ from .helpers.env import (
 
 from .helpers.load import (
     load_api_key,
+    load_messages,
     load_translation_settings,
     load_api_guide,
-    load_limit
+    load_limit,
 )
 
 from .helpers.save import (
@@ -26,7 +27,6 @@ from .helpers.save import (
     enter_api_key, 
     remove_api_key
 )
-
 
 
 def choose_ui_language(messages):
@@ -40,22 +40,32 @@ def choose_ui_language(messages):
     print(f"0. {messages['back']}")
     print()
 
+    languages = {
+        "1": "en",
+        "2": "zh-TW",
+    }
+
     while True:
         choice = input(messages["choose_option"]).strip()
 
         if choice in ("", "0"):
             return
 
-        if choice == "1":
-            save_language("en")
-            return
+        if choice not in languages:
+            print(messages["menu_invalid"])
+            continue
 
-        if choice == "2":
-            save_language("zh-TW")
-            return
+        language = languages[choice]
 
-        print(messages["menu_invalid"])
+        updated = load_messages(language)
 
+        save_language(language)
+
+        messages.clear()
+        messages.update(updated)
+
+        return
+    
 
 def google_translate_direction(messages):
     """Configure translation languages and the monthly word limit."""
@@ -240,9 +250,6 @@ def open_setting_menu(messages):
             else:
                 print(messages["menu_invalid"])
 
-        except OSError:
+        except (OSError, UnicodeError):
             print(messages["settings_file_error"])
 
-
-if __name__ == "__main__":
-    open_setting_menu()

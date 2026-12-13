@@ -4,9 +4,8 @@ import re
 from http.client import HTTPException
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
-from pathlib import Path
 
-from .dict import VALIDATE_KEY_URL
+from .link import VALIDATE_KEY_URL
 
 
 def check_limit_input(value):

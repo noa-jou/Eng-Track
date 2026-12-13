@@ -4,11 +4,12 @@ from settings.menus import open_setting_menu
 from card.edit.menu import open_edit_menu
 from quiz.retry import open_retry_menu
 from stats.view import open_statistics_menu
-
+from settings.helpers.save import ensure_settings_file
 from settings.helpers.load import load_ui_language, load_messages
 
 
 def main():
+    ensure_settings_file()
     while True:
         # Reload the language when returning from Settings.
         messages = load_messages(load_ui_language())

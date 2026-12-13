@@ -20,6 +20,7 @@ from .env import (
 )
 
 from .check import (
+    check_limit_input,
     validate_api_key,
 )
 
@@ -76,8 +77,6 @@ def save_setting(name, value):
 def ensure_settings_file():
     """Create missing settings without replacing existing values."""
 
-    path = Path(SETTINGS_FILE)
-
     defaults = {
         APP_UI_LANG: DEFAULT_LANGUAGE,
         SOURCE: DEFAULT_SOURCE,
@@ -86,8 +85,8 @@ def ensure_settings_file():
     }
 
     for name, value in defaults.items():
-        if read_setting(name, path) in (None, ""):
-            save_setting(name, value, path)
+        if read_setting(name) in (None, ""):
+            save_setting(name, value)
 
 
 def save_language(language):
@@ -178,7 +177,9 @@ def remaining_words():
     """Return the remaining local translation allowance."""
 
     try:
-        limit = read_setting(LIMIT)
+        limit = check_limit_input(
+            read_setting(LIMIT)
+        )
 
         if limit is None:
             return 0
@@ -188,7 +189,7 @@ def remaining_words():
     except ValueError:
         return 0
 
-    return max(0, int(limit) - used)
+    return max(0, limit - used)
 
 
 def count_success():

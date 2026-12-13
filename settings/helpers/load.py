@@ -12,12 +12,10 @@ from .env import (
     read_setting,
 )
 
-from .check import (
-    validate_api_key
-)
+from .check import check_limit_input
     
 
-from .dict import URLS 
+from .link import URLS
 
 MESSAGE_FILES = (
     "menus",
@@ -91,12 +89,7 @@ def load_ui_language():
 def load_api_key():
     """Load the saved Google Cloud Translation API key."""
 
-    key = read_setting(API_KEY_SETTING)
-
-    if "key_valid" == validate_api_key(key):
-        return key
-    else:
-        return False
+    return read_setting(API_KEY_SETTING) or None
 
 
 def load_translation_settings():
@@ -104,7 +97,10 @@ def load_translation_settings():
 
     source = read_setting(SOURCE)
     target = read_setting(TARGET)
-    limit =  read_setting(LIMIT)
+
+    limit = check_limit_input(
+        read_setting(LIMIT)
+    )
 
     return source, target, limit
 

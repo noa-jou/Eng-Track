@@ -22,6 +22,8 @@
 
   "key_saved": "API 金鑰已儲存。",
   "key_removed": "API 金鑰已移除。",
+  "key_unsaved": "新的 API 金鑰未儲存。",
+  "key_save_error": "無法寫入設定檔。",
 
   "key_checking": "正在驗證 API 金鑰……",
   "key_valid": "API 金鑰驗證成功。",
