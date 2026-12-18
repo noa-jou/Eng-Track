@@ -5,8 +5,6 @@ from urllib.error import HTTPError, URLError
 from data.open import normalize_spelling
 
 from settings.helpers.load import (
-    load_ui_language,
-    load_messages,
     load_limit
 )
 
@@ -20,12 +18,12 @@ from ..helpers.api import (
     Translator,
 )
 
-from ..helpers.check import (
+from ..helpers.single.check import (
     card_duplicate,
     check_env_setting,
 )
 
-from ..helpers.save import (
+from ..helpers.single.save import (
     CardCancelled,
     ask,
     finish_card,
