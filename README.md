@@ -23,7 +23,7 @@ With help from ChatGPT, I’m keeping a development journal as I rebuild Eng-Tra
 
 [Development journal and database milestones](docs/DevelopmentJournal.md)
 
-[Current File Structure of this project](docs/FilesStructure.md)
+[Current File Structure of this project](docs/FileStructure.md)
 
 ## Features
 

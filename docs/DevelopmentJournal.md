@@ -91,3 +91,14 @@
 3. **API key management.** I separated local key retrieval from online verification. New keys are verified before saving, with separate messages for verification and storage failures. A failed verification returns the user to the settings menu.
 4. **Translation allowance.** Single-word and batch translation now share the same function for displaying local allowance warnings and links to Google Cloud quotas, pricing and billing.
 5. **Documentation.** I updated the project file structure and continued working on the English and Traditional Chinese user guides and Google Cloud API setup instructions.
+
+## 18 December 2026
+
+1. **Batch refactoring.** I reviewed `batch.py` with ChatGPT and decided to keep only `enter_batch()` in the entry-point module. I prefer short files with clear responsibilities, even when a helper is used by only one workflow.
+
+2. **Helper organisation.** I reorganised the flashcard creation helpers into `single/` and `batch/`. Batch creation can reuse individual flashcard operations, while batch-specific functions remain in their own directory. The translation API remains shared by both workflows.
+
+3. **Batch reports.** I separated TXT processing, report data structures, terminal output, and batch execution into `txt.py`, `report.py`, `show.py`, and `run.py`. I also introduced `BatchReport` alongside `WordListReport` to keep the results of inspection and execution organised.
+
+4. **Progress and error handling.** I added progress feedback during batch translation and improved the handling of unexpected translation errors. I updated both English and Traditional Chinese messages to explain why a batch stopped.
+

@@ -23,7 +23,7 @@ Eng-Track 是我在 GitHub 上的第一個專案，也是第一個讓我覺得�
 
 [開發日誌與資料庫建置里程碑（英文）](docs/DevelopmentJournal.md)
 
-[目前專案的檔案結構（英文）](docs/FilesStructure.md)
+[目前專案的檔案結構（英文）](docs/FileStructure.md)
 
 ## 功能
 

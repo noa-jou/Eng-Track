@@ -20,6 +20,7 @@
 
   "batch_database_error": "Unable to open or read the flashcard database.\nBatch cancelled. \nNo words sent.",
   "batch_check_error": "Unable to check for existing flashcards.\nBatch stopped. \nPreviously saved cards have been kept.",
+  "batch_translation_error": "An unexpected error occurred during translation.\nBatch stopped. \nPreviously saved cards have been kept.",
   "batch_save_error": "Unable to save the translated flashcard.\nBatch stopped. \nPreviously saved cards have been kept.\nPlease check the database and available disk space.",
   "batch_usage_error": "The translation succeeded, but Eng-Track could not update your local usage.\nBatch stopped. \nPlease check the settings file before retrying.",
 

@@ -183,7 +183,12 @@ def run_batch(entries, level, translator):
 
         except (OSError, ValueError):
             result.failed.append(entry)
-            result.unsent = entries[index + 1:]
+
+            result.stop(
+                "batch_translation_error",
+                entries,
+                index + 1,
+            )
             break
 
         if not translation:
@@ -228,102 +233,3 @@ def run_batch(entries, level, translator):
             result.created += 1
 
     return result
-
-    """Translate and save one entry in the batch."""
-
-    # A card may have been created after the preview.
-    try:
-        if check_card_exists(entry.text):
-            result.skipped.append(entry)
-            return
-
-    except (Error, OSError, ValueError):
-        result.reason = "batch_check_error"
-        return
-
-    # Check the allowance before each request.
-    try:
-        if remaining_words() < 1:
-            result.reason = "batch_limit"
-            return
-
-    except (OSError, ValueError):
-        result.reason = "settings_file_error"
-        return
-
-    # Request a translation from Google.
-    try:
-        translation = translator.translate_word(
-            entry.text
-        )
-
-    except MissingAPIKeyError:
-        result.reason = "key_settings_missing"
-        return
-
-    except HTTPError as error:
-        result.failed.append(entry)
-
-        # Stop for authentication, quota and server errors.
-        if (
-            error.code in (401, 403, 429)
-            or error.code >= 500
-        ):
-            result.http_code = error.code
-            result.reason = "single_http_error"
-
-        return
-
-    except (
-        URLError,
-        TimeoutError,
-        ConnectionError,
-        HTTPException,
-    ):
-        result.failed.append(entry)
-        result.reason = "single_connection_error"
-        return
-
-    except JSONDecodeError:
-        result.failed.append(entry)
-        return
-
-    except (OSError, ValueError):
-        result.failed.append(entry)
-
-        # Stop after an unexpected translation error.
-        result.reason = "single_http_error" if False else None
-        raise
-
-    # Skip empty translation results.
-    if not translation:
-        result.failed.append(entry)
-        return
-
-    # Count each successful translation once.
-    try:
-        count_success()
-
-    except (OSError, ValueError):
-        result.unsaved.append(entry)
-        result.reason = "batch_usage_error"
-        return
-
-    # Save the translated flashcard.
-    try:
-        card_id = save_new_card(
-            entry.text,
-            translation,
-            level,
-        )
-
-    except (Error, OSError, ValueError):
-        result.unsaved.append(entry)
-        result.reason = "batch_save_error"
-        return
-
-    # A duplicate may have appeared during translation.
-    if card_id is None:
-        result.skipped.append(entry)
-    else:
-        result.created += 1
