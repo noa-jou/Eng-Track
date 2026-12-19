@@ -13,66 +13,28 @@ class Entry:
 class WordListReport:
     """Store the results of a TXT word list inspection."""
 
-    # Blocking errors.
-    repeated: list[list[Entry]] = field(default_factory=list)
-    too_long: list[Entry] = field(default_factory=list)
-    controls: list[Entry] = field(default_factory=list)
+    total: int = 0
 
-    # Warnings.
-    punctuation: list[Entry] = field(default_factory=list)
-    no_letters: list[Entry] = field(default_factory=list)
-    spaces: list[Entry] = field(default_factory=list)
-
-    # Other inspection results.
-    existing: list[Entry] = field(default_factory=list)
-    candidates: list[Entry] = field(default_factory=list)
     blank_lines: list[int] = field(default_factory=list)
+    existing: list[Entry] = field(default_factory=list)
+
+    clean: list[Entry] = field(default_factory=list)
+    warnings: list[Entry] = field(default_factory=list)
+    invalid: list[Entry] = field(default_factory=list)
+
+    repeated: list[Entry] = field(default_factory=list)
+
+    reasons: dict[int, list[str]] = field(default_factory=dict)
+    first_lines: dict[str, int] = field(default_factory=dict)
 
     @property
-    def has_errors(self):
-        """Check whether the TXT file contains blocking errors."""
+    def candidates(self):
+        """Return all eligible entries in their original order."""
 
-        return bool(
-            self.repeated
-            or self.too_long
-            or self.controls
+        return sorted(
+            self.clean + self.warnings,
+            key=lambda entry: entry.line,
         )
-
-    @property
-    def has_warnings(self):
-        """Check whether any entries require confirmation."""
-
-        return bool(
-            self.punctuation
-            or self.no_letters
-            or self.spaces
-        )
-
-    @property
-    def flagged_lines(self):
-        """Return the line numbers of all flagged entries."""
-
-        return {
-            entry.line
-            for group in (
-                self.punctuation,
-                self.no_letters,
-                self.spaces,
-            )
-            for entry in group
-        }
-        
-    @property
-    def clean_entries(self):
-        """Return new entries without warnings."""
-
-        flagged = self.flagged_lines
-
-        return [
-            entry
-            for entry in self.candidates
-            if entry.line not in flagged
-        ]
 
 
 @dataclass

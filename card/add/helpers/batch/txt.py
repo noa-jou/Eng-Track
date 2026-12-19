@@ -1,9 +1,9 @@
 import unicodedata
 
-from collections import defaultdict
 from contextlib import closing
 from pathlib import Path
 from sqlite3 import DatabaseError, Error
+
 from data.helpers.files import select_file
 
 from data.helpers.open_db import (
@@ -46,118 +46,124 @@ def read_txt(messages):
             )
         )
         return None
-   
+
 
 def inspect_word_list(path):
-    """Inspect a TXT file before requesting translations."""
+    """Read and inspect every line of a TXT file."""
 
     report = WordListReport()
-
-    occurrences = defaultdict(list)
 
     # Read and normalize each entry.
     with Path(path).open(encoding="utf-8-sig") as file:
         for number, line in enumerate(file, start=1):
 
+            report.total = number
+
             text = normalize_spelling(line.strip())
 
+            # Record blank lines.
             if not text:
                 report.blank_lines.append(number)
-                continue
 
-            entry = Entry(number, text)
+            # Keep only the first occurrence of each spelling.
+            elif text in report.first_lines:
+                report.repeated.append(
+                    Entry(number, text)
+                )
 
-            occurrences[text].append(entry)
+            else:
+                report.first_lines[text] = number
 
-            # Check the normalized entry length.
-            if len(text) > 20:
-                report.too_long.append(entry)
+    # Check existing flashcards and classify new entries.
+    if report.first_lines:
 
-            # Detect tabs and other control characters.
-            if any(
-                unicodedata.category(char) == "Cc"
-                for char in text
-            ):
-                report.controls.append(entry)
+        try:
+            with closing(open_database()) as db:
 
-    # Find repeated spellings within the TXT file.
-    report.repeated = [
-        group
-        for group in occurrences.values()
-        if len(group) > 1
-    ]
+                for text, number in report.first_lines.items():
 
-    # Stop before accessing the database if errors exist.
-    if report.has_errors or not occurrences:
-        return report
+                    entry = Entry(number, text)
 
-    # Separate existing cards from new candidates.
-    check_existing(occurrences, report)
+                    if card_exists(db, text):
+                        report.existing.append(entry)
 
-    # Check the remaining candidates for warnings.
-    check_warnings(report)
+                    else:
+                        classify(entry, report)
+
+        except (OSError, ValueError) as error:
+            raise DatabaseError(
+                "Cannot check existing cards."
+            ) from error
 
     return report
 
 
-def check_existing(occurrences, report):
-    """Separate existing flashcards from new candidates."""
+def classify(entry, report):
+    """Classify a new entry and record its reasons."""
 
-    try:
-        with closing(open_database()) as db:
-            for group in occurrences.values():
+    text = entry.text
 
-                entry = group[0]
+    reasons = []
 
-                if card_exists(db, entry.text):
-                    report.existing.append(entry)
-                else:
-                    report.candidates.append(entry)
+    # Check the maximum entry length.
+    if len(text) > 50:
+        reasons.append("txt_too_long")
 
-    except (OSError, ValueError) as error:
-        raise DatabaseError(
-            "Cannot check existing cards."
-        ) from error
+    # Detect tabs and other control characters.
+    if any(
+        unicodedata.category(char) == "Cc"
+        for char in text
+    ):
+        reasons.append("txt_controls")
 
+    # Check whether the entry contains any letters.
+    if not any(char.isalpha() for char in text):
+        reasons.append("txt_no_letters")
 
-def check_warnings(report):
-    """Classify entries that may require user confirmation."""
+    # Invalid entries are always skipped.
+    if reasons:
+        report.invalid.append(entry)
 
-    for entry in report.candidates:
-
-        text = entry.text
-
-        # Check whether the entry contains any letters.
-        if not any(char.isalpha() for char in text):
-            report.no_letters.append(entry)
+    else:
 
         # Check for punctuation and symbols.
-        elif any(
+        if any(
             unicodedata.category(char)[0] in ("P", "S")
             for char in text
         ):
-            report.punctuation.append(entry)
+            reasons.append("txt_punctuation")
 
         # Check for internal spaces.
         if any(char.isspace() for char in text):
-            report.spaces.append(entry)
+            reasons.append("txt_spaces")
+
+        if reasons:
+            report.warnings.append(entry)
+
+        else:
+            report.clean.append(entry)
+
+    # Store the reasons using the original line number.
+    if reasons:
+        report.reasons[entry.line] = reasons
 
 
 def review_word_list(report, messages):
-    """Confirm whether to include entries with warnings."""
+    """Choose which eligible entries to translate."""
 
-    if report.has_errors or not report.candidates:
+    clean = report.clean
+    candidates = report.candidates
+
+    if not candidates:
+        print(messages["txt_no_new"])
         return []
 
-    if not report.has_warnings:
-        return report.candidates
-
-    clean = report.clean_entries
-
-    # Display the number of entries for each choice.
-    prompt = messages["txt_keep_warnings"].format(
-        total=len(report.candidates),
+    # Calculate the number of entries and characters.
+    prompt = messages["txt_choose"].format(
         clean=len(clean),
+        clean_chars=sum(len(entry.text) for entry in clean),
+        total=len(candidates),
+        total_chars=sum(len(entry.text) for entry in candidates),
     )
 
     while True:
@@ -166,14 +172,30 @@ def review_word_list(report, messages):
             answer = ask(prompt).lower()
 
         except CardCancelled:
+            answer = ""
+
+        # Use a shorter prompt for subsequent attempts.
+        prompt = messages["choose_option"]
+
+        # Cancel the entire batch.
+        if not answer:
+            print(messages["batch_cancelled"])
             return []
 
+        # Translate only entries without warnings.
         if answer in ("y", "yes"):
-            return report.candidates
-
-        if answer in ("", "n", "no"):
 
             if not clean:
                 print(messages["txt_no_clean"])
+                print()
+                continue
 
             return clean
+
+        # Include entries with warnings.
+        if answer in ("n", "no"):
+            return candidates
+
+        print()
+        print(messages["menu_invalid"])
+        print()

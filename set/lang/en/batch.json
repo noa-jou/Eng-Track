@@ -8,7 +8,7 @@
   "batch_remaining": "Remaining monthly word allowance = {count}",
   "batch_limit": "Your remaining allowance is too low for this batch.\nCheck your Google Cloud quota and billing before raising your limit in settings.",
 
-  "batch_level": "\nChoose one difficulty for the whole batch and starts Google translation.\n1 = Easy | 2 = Medium | 3 = Hard | 0 = cancel\n\nLevel: ",
+  "batch_level": "\nChoose a difficulty level for the whole batch to start Google translation.\n1 = Easy | 2 = Medium | 3 = Hard | 0 or Enter = Cancel\n\nChoice: ",
   "batch_cancelled": "Batch cancelled. No words sent.",
 
   "batch_summary": "Cards created = {count}\nDifficulty = Level {level}",
@@ -23,21 +23,27 @@
   "batch_save_error": "Unable to save the translated flashcard.\nBatch stopped. \nPreviously saved cards have been kept.\nPlease check the database and available disk space.",
   "batch_usage_error": "The translation succeeded, but Eng-Track could not update your local usage.\nBatch stopped. \nPlease check the settings file before retrying.",
 
-  "txt_blank_lines": "Blank lines skipped = {count}\nFile lines = {lines}",
+  "txt_total": "Total lines in the file = {count}",
 
-  "txt_repeated": "Error — repeated entries",
-  "txt_too_long": "Error — over 20 characters after trimming",
-  "txt_controls": "Error — contains a tab or control character",
+  "txt_blank_lines": "\nBlank lines ({count})",
+  "txt_existing": "Existing flashcards",
+  "txt_clean": "New entries",
+  "txt_warnings": "New entries requiring attention",
+  "txt_invalid": "Entries ineligible for translation",
+  "txt_repeated": "Repeated entries in the file",
 
-  "txt_punctuation": "Warning — contains punctuation or symbols",
-  "txt_spaces": "Warning — contains internal spaces",
-  "txt_no_letters": "Warning — contains no letters",
+  "txt_first": "Duplicate of line {line}",
 
-  "txt_existing": "Skipped because the flashcards already exist",
-  "txt_fix_errors": "Fix the TXT file and try again.\nNo words sent.",
-  "txt_no_new": "No new entries to translate.",
+  "txt_too_long": "Over 50 characters",
+  "txt_controls": "Contains a tab or control character",
+  "txt_no_letters": "Contains no letters",
+  "txt_punctuation": "Contains punctuation or symbols",
+  "txt_spaces": "Contains internal spaces",
 
-  "txt_summary": "New entries without warnings = {clean}\nNew entries with warnings = {flagged}\nExisting flashcards = {existing}",
-  "txt_no_clean": "\nNo entries remain after skipping the flagged entries.",
-    "txt_keep_warnings": "\nInclude the flagged entries?\n\nY = Translate {total} entries\nN or Enter = Translate {clean} entries\n0 = Cancel batch\n\nChoice: "
+  "txt_skip": "Blank lines, existing flashcards, repeated and ineligible entries will be skipped automatically.",
+
+  "txt_no_new": "\nNo new entries to translate.",
+  "txt_no_clean": "\nNo entries without warnings. Choose N or cancel the batch.",
+
+  "txt_choose": "\nTranslate only entries without warnings?\n\nY          = Only entries without warnings ({clean} entries, {clean_chars} characters)\nN          = Include entries with warnings ({total} entries, {total_chars} characters)\n0 or Enter = Cancel batch\n\nGoogle Cloud Translation charges are based on the number of characters submitted.\n\nChoice: "
 }

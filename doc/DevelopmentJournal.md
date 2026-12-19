@@ -102,3 +102,28 @@
 
 4. **Progress and error handling.** I added progress feedback during batch translation and improved the handling of unexpected translation errors. I updated both English and Traditional Chinese messages to explain why a batch stopped.
 
+## 19 December 2026
+
+1. **Project organisation.** I renamed `settings/` to `set/` and `docs/` to `doc/`. I also moved the Python database modules into `data/helpers/`, renamed `open.py` to `open_db.py` and `transfer.py` to `transfer_db.py`, and updated their imports and file paths. I wanted database files, imported files, exported files and implementation details to have clearly defined locations.
+
+2. **TXT file selection.** I realised that asking users to enter a file path might be inconvenient for people unfamiliar with terminal commands. I introduced `data/import/` and added numbered file selection, directory refresh and manual path entry. A local `.gitignore` keeps the directory available after cloning while excluding personal word lists from version control.
+
+3. **Testing batch inspection.** I manually tested word lists containing blank lines, repeated spellings, existing flashcards, punctuation, symbols, numbers and spaces. During testing, I noticed that skipping all flagged entries could return the user to the menu without explaining what had happened.
+
+4. **Inspection reports.** I redesigned the inspection report so users can see how every line of the original TXT file is handled. The report groups blank lines, existing flashcards, clean entries, entries requiring attention, ineligible entries and duplicates. An entry with multiple warnings appears once with all applicable reasons.
+
+5. **Entry validation.** I decided to keep the first occurrence of a repeated spelling and skip subsequent occurrences. Invalid entries are skipped individually so that users can continue with the remaining words. I also increased the maximum entry length from 20 to 50 characters to accommodate longer words in different languages.
+
+6. **Translation confirmation.** I added entry counts and character counts to the batch selection prompt because Google Cloud Translation charges depend on the submitted text. Users can choose to translate only clean entries or include entries with warnings. Pressing Enter or entering 0 cancels the batch. The local monthly allowance continues to use word counts.
+
+7. **Terminal interaction.** I simplified repeated prompts during single-word and batch creation. Existing flashcards can be skipped without displaying the translation settings again. Invalid selections can be followed by a shorter prompt, and the batch difficulty selection allows cancellation before translation begins.
+
+8. **Data management.** I reviewed the existing JSON import and export functions and realised that they had not yet been connected to the terminal interface. I decided to place both operations under Data Management in Settings, since users are likely to need them when transferring their flashcards between computers.
+
+9. **Shared file utilities.** I moved file discovery and selection into `data/helpers/files.py` so that TXT batch creation and JSON import can share the same interface. Each workflow remains responsible for interpreting its own file format.
+
+10. **JSON transfer.** I added an export confirmation step showing the number of flashcards and the earliest and latest creation times. I retained the existing JSON format, which transfers flashcards and related words without preserving quiz history, original creation dates or personal settings.
+
+11. **Testing and review.** ChatGPT tested the existing JSON import logic using an exported collection of three flashcards and a separate SQLite database. Importing the same collection twice created no duplicate cards. We also checked batch classification and character counting using a 30-line test file. The two translation options contained 11 entries with 96 characters and 20 entries with 188 characters respectively.
+
+12. **Documentation.** I revised the file structure and module dependency documentation to reflect the reorganised directories, shared file selection and data management workflows.

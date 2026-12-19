@@ -3,68 +3,73 @@
 This document describes the architectural layers and internal module
 dependencies of the terminal edition of Eng-Track.
 
-For an overview of the project directories and individual file
-responsibilities, see [File Structure](FileStructure.md).
+For directory structure and individual file responsibilities, see
+[File Structure](FileStructure.md).
 
-## Module dependencies
+## Design principles
 
-Eng-Track is organised into several layers according to module
-responsibilities and dependencies.
+- Entry-point modules describe the sequence of user actions.
+- Helper modules group related implementation details.
+- Shared operations are reused across different workflows.
+- Feature-specific helpers remain within their own directories.
+- Database and file operations are grouped under `data/helpers/`.
+- Configuration and interface messages are managed under `set/`.
+- Lower-level modules remain independent of higher-level workflows.
 
-Higher-level modules coordinate user workflows, while lower-level
-modules provide reusable operations, configuration, and data access.
+A helper module may serve a single workflow when separating it improves
+readability and maintainability.
 
-### Architecture overview
+## Architecture overview
 
 ```text
-                 Application Entry Point
-                       eng-start.py
-                            |
-                            v
-                 Menus and User Workflows
-              +-------------+-------------+
-              |             |             |
-            card/         quiz/         stats/
-              |             |             |
-              v             v             |
-       Feature Helpers   Quiz Session     |
-       card/add/helpers/ quiz/session.py  |
-              |             |             |
-              +-------------+-------------+
-                            |
-                            v
-                  Shared Infrastructure
-              +-------------+-------------+
-              |                           |
-       settings/helpers/                data/
-              |                           |
-              v                           v
-        .env and JSON                  SQLite
+                    eng-start.py
+                         |
+                         v
+              Application menus and workflows
+                         |
+        +----------+-----+------+----------+
+        |          |            |          |
+        v          v            v          v
+      card/      quiz/        stats/      set/
+        |          |            |          |
+        v          v            |          v
+   Card helpers  Quiz session    |     Data transfer
+        |          |            |          |
+        +----------+------+-----+----------+
+                          |
+                          v
+                 Shared infrastructure
+                 /                   \
+                v                     v
+         data/helpers/           set/helpers/
+                |                     |
+                v                     v
+       SQLite, TXT, JSON        .env, JSON, API
 ```
 
-This diagram summarises the main architectural layers. Individual
-modules may access lower layers directly.
+The diagram summarises the main architectural layers. Individual modules
+may access lower layers directly.
 
-### Dependency layers
+## Architectural layers
 
 | Layer | Modules | Responsibility |
 | --- | --- | --- |
 | Application | `eng-start.py` | Application startup and main navigation. |
-| Menus | `card/add/menu.py`, `card/edit/menu.py`, `settings/menus.py` | User interaction and feature selection. |
-| Workflows | `manual_entry.py`, `api_entry/`, `quiz/new.py`, `quiz/retry.py`, `stats/view.py` | Coordination of individual features. |
+| Menus | `card/add/menu.py`, `card/edit/menu.py`, `set/menus.py` | User interaction and feature selection. |
+| Workflows | `manual_entry.py`, `api_entry/`, `quiz/new.py`, `quiz/retry.py`, `set/transfer.py`, `stats/view.py` | Coordination of user operations. |
 | Feature helpers | `card/add/helpers/`, `quiz/session.py` | Feature-specific operations and shared workflow logic. |
-| Infrastructure | `data/`, `settings/helpers/` | Database access, configuration, validation, and persistence. |
-| Storage | SQLite, `.env`, JSON files | Persistent application data and interface messages. |
+| Infrastructure | `data/helpers/`, `set/helpers/` | Database access, file selection, configuration and validation. |
+| Storage | SQLite, `.env`, TXT and JSON files | Application data, preferences and file exchange. |
 
-### Import relationships
+## Import relationships
 
 An arrow (`->`) indicates that the module on the left imports from
 the module or package on the right.
 
-The following diagrams show the main internal dependencies.
+Paths are relative to the project root unless otherwise indicated.
 Python standard library imports are omitted.
 
-#### Application
+### Application
 
 ```text
 eng-start.py
@@ -74,99 +79,159 @@ eng-start.py
     +-> quiz/new.py
     +-> quiz/retry.py
     +-> stats/view.py
-    +-> settings/menus.py
-    +-> settings/helpers/load.py
-    +-> settings/helpers/save.py
+    +-> set/menus.py
+    +-> set/helpers/load.py
+    +-> set/helpers/save.py
 ```
 
-#### Flashcard creation
+### Flashcard creation
 
 ```text
 card/add/menu.py
     |
     +-> manual_entry.py
-    |       +-> helpers/single/
-    |
     +-> api_entry/single.py
-    |       +-> helpers/api.py
-    |       +-> helpers/single/
-    |       +-> settings/helpers/
-    |       +-> data/
-    |
     +-> api_entry/batch.py
-            +-> helpers/batch/
 ```
+
+Within `card/add/`:
 
 ```text
-helpers/batch/  -> helpers/single/
-                -> helpers/api.py
-                -> settings/helpers/
-                -> data/
+manual_entry.py
+    |
+    +-> helpers/single/check.py
+    +-> helpers/single/save.py
 
-helpers/single/ -> settings/helpers/
-                -> data/
+api_entry/single.py
+    |
+    +-> helpers/api.py
+    +-> helpers/single/check.py
+    +-> helpers/single/save.py
+    +-> data/helpers/open_db.py
+    +-> set/helpers/load.py
+    +-> set/helpers/save.py
 
-helpers/api.py  -> settings/helpers/
+api_entry/batch.py
+    |
+    +-> helpers/batch/txt.py
+    +-> helpers/batch/show.py
+    +-> helpers/batch/run.py
 ```
 
-Batch creation reuses individual flashcard operations.
-Single-card helpers remain independent of batch-specific helpers.
+### Flashcard helpers
 
-#### Flashcard editing
+Within `card/add/helpers/`:
+
+```text
+api.py
+    |
+    +-> set/helpers/link.py
+    +-> set/helpers/load.py
+
+single/check.py
+    |
+    +-> data/helpers/open_db.py
+    +-> set/helpers/load.py
+    +-> set/helpers/save.py
+
+single/save.py
+    |
+    +-> single/check.py
+    +-> data/helpers/create_card.py
+    +-> data/helpers/open_db.py
+```
+
+### Batch helpers
+
+Within `card/add/helpers/`:
+
+```text
+batch/txt.py
+    |
+    +-> batch/report.py
+    +-> single/check.py
+    +-> single/save.py
+    +-> data/helpers/files.py
+    +-> data/helpers/open_db.py
+
+batch/show.py
+    |
+    +-> set/helpers/load.py
+    +-> set/helpers/save.py
+
+batch/run.py
+    |
+    +-> batch/report.py
+    +-> batch/show.py
+    +-> single/check.py
+    +-> single/save.py
+    +-> api.py
+    +-> set/helpers/load.py
+    +-> set/helpers/save.py
+```
+
+`batch/report.py` contains independent data structures and has no
+internal project imports.
+
+Batch creation reuses individual flashcard operations. Single-card
+helpers remain independent of batch-specific helpers.
+
+### Flashcard editing
 
 ```text
 card/edit/menu.py
     |
-    +-> data/open.py
-    +-> data/find_cards.py
+    +-> data/helpers/find_cards.py
+    +-> data/helpers/open_db.py
 ```
 
-#### Quiz
+### Quiz
 
 ```text
 quiz/new.py
     |
-    +-> data/open.py
-    +-> data/quiz_selection.py
+    +-> data/helpers/open_db.py
+    +-> data/helpers/quiz_selection.py
     +-> quiz/session.py
 
 quiz/retry.py
     |
-    +-> data/open.py
-    +-> data/find_quizzes.py
+    +-> data/helpers/open_db.py
+    +-> data/helpers/find_quizzes.py
     +-> quiz/session.py
 
 quiz/session.py
     |
-    +-> data/quiz_history.py
+    +-> data/helpers/quiz_history.py
 ```
 
 New quizzes and retries share the same quiz session logic.
 
-#### Statistics
+### Statistics
 
 ```text
 stats/view.py
     |
-    +-> data/open.py
-    +-> data/statistics.py
+    +-> data/helpers/open_db.py
+    +-> data/helpers/statistics.py
             |
-            +-> data/quiz_history.py
+            +-> data/helpers/quiz_history.py
 ```
 
-#### Settings
+### Settings
 
 ```text
-settings/menus.py
+set/menus.py
     |
-    +-> helpers/env.py
-    +-> helpers/link.py
-    +-> helpers/check.py
-    +-> helpers/load.py
-    +-> helpers/save.py
+    +-> set/helpers/env.py
+    +-> set/helpers/link.py
+    +-> set/helpers/check.py
+    +-> set/helpers/load.py
+    +-> set/helpers/save.py
+    +-> set/transfer.py
 ```
 
-Internal dependencies within `settings/helpers/`:
+Internal dependencies within `set/helpers/`:
 
 ```text
 load.py  -> env.py
@@ -179,23 +244,164 @@ save.py  -> env.py
 check.py -> link.py
 ```
 
-#### Database
+`env.py` and `link.py` have no internal project imports.
 
-Internal dependencies within `data/`:
+### Data management
 
 ```text
-create_card.py  -> open.py
-find_cards.py   -> open.py
+set/transfer.py
+    |
+    +-> data/helpers/files.py
+    +-> data/helpers/open_db.py
+    +-> data/helpers/transfer_db.py
+```
+
+The settings menu provides access to JSON import and export.
+
+The transfer interface handles user interaction and confirmation.
+Database helpers handle validation, persistence and merging.
+
+### Shared file selection
+
+TXT batch creation and JSON import share the same file selection
+utility.
+
+```text
+card/add/helpers/batch/txt.py     set/transfer.py
+              |                         |
+              | .txt              .json |
+              +------------+------------+
+                           |
+                           v
+                  data/helpers/files.py
+                           |
+                           v
+                     data/import/
+```
+
+Both workflows support numbered file selection, directory refresh
+and manual path entry.
+
+File discovery and selection remain independent of translation and
+JSON processing.
+
+### Database helpers
+
+Internal dependencies within `data/helpers/`:
+
+```text
+create_card.py  -> open_db.py
+
+files.py        -> open_db.py
+
+find_cards.py   -> open_db.py
+
+transfer_db.py  -> open_db.py
+
 statistics.py   -> quiz_history.py
 ```
 
-Database modules remain independent of application menus and
-feature-specific helpers.
+The following modules have no internal project imports:
 
-### Dependency direction
+- `open_db.py`
+- `find_quizzes.py`
+- `quiz_history.py`
+- `quiz_selection.py`
 
-Dependencies generally flow from higher-level modules towards
-lower-level modules.
+Database helpers remain independent of application menus, flashcard
+workflows and translation services.
+
+## Data flow
+
+The following diagrams describe the movement of data during common
+operations.
+
+### Manual flashcard creation
+
+```text
+User input
+    |
+    v
+manual_entry.py
+    |
+    v
+single/save.py
+    |
+    v
+create_card.py
+    |
+    v
+eng-track.sqlite
+```
+
+### Translation-assisted creation
+
+```text
+Single-word input          TXT word list
+        |                        |
+        v                        v
+    single.py              batch/txt.py
+        |                        |
+        |                  batch/run.py
+        |                        |
+        +-----------+------------+
+                    |
+                    v
+                  api.py
+                    |
+                    v
+          Google Cloud Translation
+                    |
+                    v
+              single/save.py
+                    |
+                    v
+              create_card.py
+                    |
+                    v
+             eng-track.sqlite
+```
+
+### JSON export
+
+```text
+eng-track.sqlite
+    |
+    v
+transfer_db.py
+    |
+    v
+data/export/
+    |
+    v
+JSON flashcard collection
+```
+
+### JSON import
+
+```text
+JSON flashcard collection
+    |
+    v
+files.py
+    |
+    v
+set/transfer.py
+    |
+    v
+transfer_db.py
+    |
+    v
+eng-track.sqlite
+```
+
+JSON import and export operate independently of Google Cloud
+Translation and the monthly translation allowance.
+
+## Dependency direction
+
+Dependencies generally flow from higher-level workflows towards
+lower-level services and storage.
 
 ```text
 Application
@@ -213,6 +419,11 @@ Configuration and data access
 Storage
 ```
 
-Lower-level modules should remain independent of the user workflows
-that use them. This allows shared operations to be reused and tested
-individually while reducing the risk of circular imports.
+When adding a new feature:
+
+1. Keep the user workflow in its entry-point module.
+2. Place reusable operations in an appropriate helper module.
+3. Keep database operations within `data/helpers/`.
+4. Reuse existing configuration and file utilities where appropriate.
+5. Avoid importing higher-level menus from lower-level helpers.
+6. Check for circular imports after reorganising modules.

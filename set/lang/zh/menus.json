@@ -12,5 +12,5 @@
   "add_batch": "讀 TXT 檔單字清單，並用 Google 翻譯批次建卡",
   "back": "返回",
   "choose_option": "請選擇：",
-  "menu_invalid": "請使用本頁列出的選項。"
+  "menu_invalid": "請使用列出的選項。"
 }

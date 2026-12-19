@@ -22,16 +22,20 @@ def ask(prompt):
     return value
 
 
-def ask_level(prompt, retry_prompt):
+def ask_level(prompt, retry_prompt, allow_empty=False):
     """Ask for a valid spelling difficulty level."""
 
     while True:
+
         value = ask(prompt)
+
+        if allow_empty and not value:
+            raise CardCancelled
 
         if value in ("1", "2", "3"):
             return int(value)
 
-        prompt = retry_prompt
+        prompt = "\n" + retry_prompt
 
 
 def finish_card(spelling, clue, messages, dash=3):

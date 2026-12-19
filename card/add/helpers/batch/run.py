@@ -77,7 +77,8 @@ def confirm_batch(entries, messages):
     try:
         return ask_level(
             messages["batch_level"],
-            messages["batch_level"],
+            messages["menu_invalid"] + "\n" + messages["choose_option"],
+            allow_empty=True,
         )
 
     except CardCancelled:

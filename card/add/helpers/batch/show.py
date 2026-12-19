@@ -42,96 +42,69 @@ def show_entries(title, entries):
 
 
 def show_inspection(report, messages):
-    """Display the TXT file inspection results."""
+    """Display the complete TXT inspection report."""
 
     print("\n-----")
 
-    # Show skipped blank lines.
+    # Display the total number of lines.
+    print(
+        messages["txt_total"].format(
+            count=report.total
+        )
+    )
+
+    # Display blank lines.
+    print(
+        messages["txt_blank_lines"].format(
+            count=len(report.blank_lines)
+        )
+    )
+
     if report.blank_lines:
-
-        lines = ", ".join(
-            str(number)
-            for number in report.blank_lines
-        )
-
         print(
-            messages["txt_blank_lines"].format(
-                count=len(report.blank_lines),
-                lines=lines,
+            "  " + ", ".join(
+                str(number)
+                for number in report.blank_lines
             )
         )
 
-    # Show repeated entries.
-    if report.repeated:
-
-        print(f"\n{messages['txt_repeated']}")
-
-        for group in report.repeated:
-
-            for entry in group:
-                print(f"  {entry.line:>4}  {entry.text!r}")
-
-            print()
-
-    # Show blocking errors.
+    # Display each entry under its category.
     for key, entries in (
-        ("txt_too_long", report.too_long),
-        ("txt_controls", report.controls),
-    ):
-        show_entries(messages[key], entries)
-
-    if report.has_errors:
-        print(messages["txt_fix_errors"])
-        return
-
-    # Show warnings and existing flashcards.
-    for key, entries in (
-        ("txt_punctuation", report.punctuation),
-        ("txt_no_letters", report.no_letters),
-        ("txt_spaces", report.spaces),
+        ("txt_invalid", report.invalid),
+        ("txt_repeated", report.repeated),
         ("txt_existing", report.existing),
+        ("txt_clean", report.clean),
+        ("txt_warnings", report.warnings),
     ):
-        show_entries(messages[key], entries)
 
-    # Display the inspection summary.
-    print("\n-----")
+        print(f"\n{messages[key]} ({len(entries)})")
 
-    print(
-        messages["txt_summary"].format(
-            clean=len(report.clean_entries),
-            flagged=len(report.flagged_lines),
-            existing=len(report.existing),
-        )
-    )
+        for entry in entries:
 
-    if not report.candidates:
-        print()
-        print(messages["txt_no_new"])
-
-
-def show_preview(entries, translator, messages):
-    """Display the selected entries before translation."""
-
-    print("\n------")
-
-    print(
-        messages["batch_preview"].format(
-            count=len(entries),
-            source=translator.source,
-            target=translator.target,
-        )
-    )
-
-    print()
-
-    for number, entry in enumerate(entries, start=1):
-        print(
-            messages["batch_preview_item"].format(
-                number=number,
-                text=entry.text,
-                line=entry.line,
+            reasons = report.reasons.get(
+                entry.line,
+                [],
             )
-        )
+
+            detail = " / ".join(
+                messages[reason]
+                for reason in reasons
+            )
+
+            # Show the original occurrence of a repeated entry.
+            if key == "txt_repeated":
+                detail = messages["txt_first"].format(
+                    line=report.first_lines[entry.text]
+                )
+
+            print(
+                f"  {entry.line:>4}  "
+                f"{entry.text!r}  {detail}".rstrip()
+            )
+
+    # Explain which entries will be skipped.
+    print("\n------")
+    print(messages["txt_skip"])
 
 
 def show_progress(number, total, entry):

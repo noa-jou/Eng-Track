@@ -5,7 +5,6 @@ from ..helpers.batch.txt import (
 
 from ..helpers.batch.show import (
     show_inspection,
-    show_preview,
     show_summary,
 )
 
@@ -31,20 +30,14 @@ def enter_batch(messages):
     if report is None:
         return
 
-    # Display the inspection results.
+    # Display the complete inspection report.
     show_inspection(report, messages)
 
-    if report.has_errors:
-        return
-
-    # Review the entries with warnings.
+    # Choose which entries to translate.
     entries = review_word_list(report, messages)
 
     if not entries:
         return
-
-    # Preview the selected entries.
-    show_preview(entries, translator, messages)
 
     # Check the allowance and select a difficulty level.
     level = confirm_batch(entries, messages)

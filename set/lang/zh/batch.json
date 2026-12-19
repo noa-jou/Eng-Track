@@ -8,7 +8,7 @@
   "batch_remaining": "本月剩餘翻譯額度 = {count} 個單字",
   "batch_limit": "剩餘額度不足以翻譯這一批。\n在 「設定」 中調高上限前，請先檢查 Google Cloud 的配額及帳單。",
 
-  "batch_level": "\n整批字卡使用同一個難度,選好就會開始 Google 翻譯。\n1 = 簡單 | 2 = 中等 | 3 = 困難 | 0 = 取消\n\n難度：",
+  "batch_level": "\n選擇整批字卡的難度，並開始 Google 翻譯。\n1 = 簡單 | 2 = 中等 | 3 = 困難 | 0 或 Enter = 取消\n\n請選擇：",
   "batch_cancelled": "已取消。這批單字尚未送出。",
 
   "batch_summary": "已建立字卡 = {count} 張\n難度 = 等級 {level}",
@@ -23,20 +23,27 @@
   "batch_save_error": "無法儲存已翻譯的字卡。\n已停止批次建卡，先前儲存的字卡已保留。\n請檢查資料庫及磁碟剩餘空間。",
   "batch_usage_error": "翻譯成功，但 Eng-Track 無法更新本機用量。\n已停止批次建卡，請檢查設定檔後再試。",
 
-  "txt_blank_lines": "略過的空白行數 = {count}\n原檔行號 = {lines}",
+  "txt_total": "原檔總行數 = {count}",
 
-  "txt_repeated": "錯誤 — 項目重複",
-  "txt_too_long": "錯誤 — 移除首尾空白後仍超過 20 個字元",
-  "txt_controls": "錯誤 — 含 Tab 或其他控制字元",
+  "txt_blank_lines": "\n空白行（{count}）",
+  "txt_existing": "已有字卡",
+  "txt_clean": "正常的新單字",
+  "txt_warnings": "需要注意的新單字",
+  "txt_invalid": "無法翻譯的新項目",
+  "txt_repeated": "檔案內重複的項目",
 
-  "txt_punctuation": "提醒 — 含標點或符號",
-  "txt_spaces": "提醒 — 單字內含空格",
-  "txt_no_letters": "提醒 — 不含任何字母",
+  "txt_first": "與第 {line} 行重複",
 
-  "txt_existing": "以下單字已有字卡，已略過",
-  "txt_fix_errors": "請修正 TXT 檔後再試。\n這批單字尚未送出。",
-  "txt_no_new": "沒有需要翻譯的新項目。",
-  "txt_summary": "無提醒的新項目 = {clean}\n有提醒的新項目 = {flagged}\n已有字卡的項目 = {existing}",
-  "txt_no_clean": "\n略過提醒項目後，沒有需要翻譯的單字。",
-  "txt_keep_warnings": "\n要一併翻譯有提醒的項目嗎？\n\nY = 翻譯 {total} 筆\nN 或 Enter = 翻譯 {clean} 筆\n0 = 取消整批\n\n請選擇："
+  "txt_too_long": "超過 50 個字元",
+  "txt_controls": "含 Tab 或其他控制字元",
+  "txt_no_letters": "不含任何字母",
+  "txt_punctuation": "含標點或符號",
+  "txt_spaces": "內含空格",
+
+  "txt_skip": "空白行、已有字卡、重複及無法翻譯的項目將自動略過。",
+
+  "txt_no_new": "\n沒有需要翻譯的新項目。",
+  "txt_no_clean": "\n沒有正常的新單字。請選擇 N 或取消整批。",
+
+  "txt_choose": "\n是否只翻譯正常的新單字？\n\nY          = 只翻譯正常的新單字（{clean} 筆，{clean_chars} 字元）\nN          = 包含需要注意的新單字（{total} 筆，{total_chars} 字元）\n0 或 Enter = 取消整批\n\nGoogle 翻譯服務依照送出的字元數計費。\n\n請選擇："
 }
