@@ -1,7 +1,7 @@
 from contextlib import closing
 
-from data.open import DB_PATH, open_database
-from data.statistics import get_statistics
+from data.helpers.open_db import DB_PATH, open_database
+from data.helpers.statistics import get_statistics
 
 
 def show_quiz_stats(stats, messages):

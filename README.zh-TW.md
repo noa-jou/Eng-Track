@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/eng-track-logo.png"
+  <img src="doc/assets/eng-track-logo.png"
        width="100"
        height="100"
        alt="logo">
@@ -17,13 +17,13 @@ Eng-Track 是我在 GitHub 上的第一個專案，也是第一個讓我覺得�
 
 ## 我為什麼重新開發 Eng-Track
 
-[比較舊版桌面系統與新版終端系統（英文）](docs/Desktop-vs-Terminal.md)
+[比較舊版桌面系統與新版終端系統（英文）](doc/Desktop-vs-Terminal.md)
 
 這次重建的過程中，我也在 ChatGPT 的協助下寫開發日誌，記下我做了哪些決定、試過哪些做法，以及怎麼確認每個部分都能正常運作。
 
-[開發日誌與資料庫建置里程碑（英文）](docs/DevelopmentJournal.md)
+[開發日誌與資料庫建置里程碑（英文）](doc/DevelopmentJournal.md)
 
-[目前專案的檔案結構（英文）](docs/FileStructure.md)
+[目前專案的檔案結構（英文）](doc/FileStructure.md)
 
 ## 功能
 
@@ -51,4 +51,4 @@ Eng-Track 的著作權屬於 Shin Jou, (Noa)。
 
 ## 如何使用
 
-請參閱 [此處](docs/UserGuide.zh-TW.md) 的 使用指南。
+請參閱 [此處](doc/UserGuide.zh-TW.md) 的 使用指南。

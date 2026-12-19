@@ -1,9 +1,9 @@
 from contextlib import closing
 from sqlite3 import Error
-from settings.helpers.save import remaining_words
+from set.helpers.save import remaining_words
 
-from data.open import normalize_spelling, open_database
-from settings.helpers.load import (
+from data.helpers.open_db import normalize_spelling, open_database
+from set.helpers.load import (
     load_api_key,
     load_translation_settings,
     load_limit

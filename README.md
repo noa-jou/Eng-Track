@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/eng-track-logo.png"
+  <img src="doc/assets/eng-track-logo.png"
        width="100"
        height="100"
        alt="logo">
@@ -17,13 +17,13 @@ When I came back to Eng-Track years later, I could see how much I could improve.
 
 ## Why I’m rebuilding Eng-Track
 
-[Compare the original desktop edition with the new terminal edition](docs/Desktop-vs-Terminal.md)
+[Compare the original desktop edition with the new terminal edition](doc/Desktop-vs-Terminal.md)
 
 With help from ChatGPT, I’m keeping a development journal as I rebuild Eng-Track. It records what I decided, what I tried, and how I checked that each part worked.
 
-[Development journal and database milestones](docs/DevelopmentJournal.md)
+[Development journal and database milestones](doc/DevelopmentJournal.md)
 
-[Current File Structure of this project](docs/FileStructure.md)
+[Current File Structure of this project](doc/FileStructure.md)
 
 ## Features
 
@@ -58,4 +58,4 @@ But, if you plan to use the original or a modified version for commercial purpos
 
 ## How to use 
 
-Please follow the User Guide [here](docs/UserGuide.md).
+Please follow the User Guide [here](doc/UserGuide.md).

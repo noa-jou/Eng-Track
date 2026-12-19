@@ -1,6 +1,5 @@
 {
   "batch_file_intro": "Each line in the TXT file is one entry.\nEach entry can create at most one flashcard.",
-  "batch_path_prompt": "0 = back\nTXT file path: ",
   "batch_file_error": "Could not read the TXT file.\n{error}",
 
   "batch_preview": "Entries to translate = {count}\nTranslation direction = {source} → {target}",
@@ -9,7 +8,7 @@
   "batch_remaining": "Remaining monthly word allowance = {count}",
   "batch_limit": "Your remaining allowance is too low for this batch.\nCheck your Google Cloud quota and billing before raising your limit in settings.",
 
-  "batch_level": "\nChoose one difficulty for the whole batch.\nChoosing a level starts translation.\n1 = Easy | 2 = Medium | 3 = Hard | 0 = cancel\nLevel: ",
+  "batch_level": "\nChoose one difficulty for the whole batch and starts Google translation.\n1 = Easy | 2 = Medium | 3 = Hard | 0 = cancel\n\nLevel: ",
   "batch_cancelled": "Batch cancelled. No words sent.",
 
   "batch_summary": "Cards created = {count}\nDifficulty = Level {level}",
@@ -38,5 +37,7 @@
   "txt_fix_errors": "Fix the TXT file and try again.\nNo words sent.",
   "txt_no_new": "No new entries to translate.",
 
-  "txt_keep_warnings": "Include the flagged entries?\nY = include | N or Enter = skip flagged entries | 0 = cancel batch\n\nChoice: "
+  "txt_summary": "New entries without warnings = {clean}\nNew entries with warnings = {flagged}\nExisting flashcards = {existing}",
+  "txt_no_clean": "\nNo entries remain after skipping the flagged entries.",
+    "txt_keep_warnings": "\nInclude the flagged entries?\n\nY = Translate {total} entries\nN or Enter = Translate {clean} entries\n0 = Cancel batch\n\nChoice: "
 }

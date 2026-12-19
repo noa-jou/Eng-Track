@@ -4,7 +4,7 @@
   "single_direction": "翻譯方向 = {source} → {target}",
   "single_limit": "本月剩餘翻譯額度 = {remain} 個單字 \n在 「設定」 中調高上限前，請先檢查 Google Cloud 的配額及帳單。",
 
-  "single_word": "要翻譯的單字：",
+  "single_word": "要 Google 翻譯的單字：",
   "single_confirm": "將「{word}」傳送至 Google 翻譯嗎？（字元數 = {count}）\nY 或 Enter = 送出 | N = 取消本次翻譯\n\n請選擇：",
   "single_yes_no": "請輸入 Y 或 N，直接按 Enter 表示同意。",
 
@@ -13,7 +13,7 @@
 
   "single_suggestion": "Google 譯文 = {suggestion}",
 
-  "single_clue": "請選擇你的考前提示。\n\n直接按 Enter 採用原本的譯文。\n以 + 開頭可追加其他字義。\n直接輸入新提示可取代原本的譯文。\n\n例如：light 譯為「光」，\n輸入「+輕的」即可得到「光+輕的」。\n\n考前提示：",
+  "single_clue": "請選擇你的考前提示。\n\n直接按 Enter 採用原本的譯文。\n以 + 開頭可追加其他字義。\n直接輸入新提示可取代原本的譯文。\n\n考前提示：",
 
   "single_empty_translation": "Google 傳回空白譯文。\n本次未扣除翻譯額度。\n你可以改用手動建卡。"
 }

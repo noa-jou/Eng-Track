@@ -7,7 +7,7 @@ def open_add_menu(messages):
     """Open the flashcard creation menu."""
 
     while True:
-        print("\n---")
+        print("\n--")
         print(messages["home_add"])
         print()
 

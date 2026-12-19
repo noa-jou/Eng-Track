@@ -5,7 +5,10 @@ from pathlib import Path
 
 
 SCHEMA_PATH = Path(__file__).with_name("schema.sql")
-DB_PATH = Path(__file__).with_name("eng-track.sqlite")
+DATA_DIR = Path(__file__).resolve().parent.parent
+
+DB_PATH = DATA_DIR / "eng-track.sqlite"
+SCHEMA_PATH = DATA_DIR / "schema.sql"
 
 APPLICATION_ID = 0x4554524B  # ETRK (Eng TRacK)
 SCHEMA_VERSION = 1

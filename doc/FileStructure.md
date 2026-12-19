@@ -3,6 +3,9 @@
 This document describes the directory structure, module responsibilities,
 and main workflows of the terminal edition of Eng-Track.
 
+For module dependencies and architectural diagrams, see
+[Module Dependencies](ModuleDependencies.md).
+
 ## Project overview
 
 ```text
@@ -77,12 +80,14 @@ Eng-Track/
     ├── Desktop-vs-Terminal.md
     ├── DevelopmentJournal.md
     ├── FileStructure.md
+    ├── ModuleDependencies.md
     ├── GoogleAPISetUpGuide.md
     ├── GoogleAPISetUpGuide.zh-TW.md
     ├── Installation.md
     ├── Installation.zh-TW.md
     ├── UserGuide.md
     └── UserGuide.zh-TW.md
+    
 ```
 
 The directory tree includes local configuration, database files, and
@@ -301,3 +306,4 @@ and development records.
 | `UserGuide.md` | English application features and usage instructions. |
 | `UserGuide.zh-TW.md` | Traditional Chinese application features and usage instructions. |
 | `assets/eng-track-logo.png` | Project logo. |
+| `ModuleDependencies.md` | Architectural layers, internal imports, and module dependency diagrams. |

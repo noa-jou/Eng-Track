@@ -3,9 +3,9 @@ from json import JSONDecodeError
 from sqlite3 import Error
 from urllib.error import HTTPError, URLError
 
-from settings.helpers.load import load_limit
+from set.helpers.load import load_limit
 
-from settings.helpers.save import (
+from set.helpers.save import (
     count_success,
     remaining_words,
 )

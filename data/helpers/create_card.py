@@ -1,4 +1,4 @@
-from .open import normalize_spelling
+from .open_db import normalize_spelling
 
 
 def create_card(

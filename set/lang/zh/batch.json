@@ -1,6 +1,5 @@
 {
   "batch_file_intro": "TXT 檔中每一行算一筆資料。\n每筆最多建立一張字卡。",
-  "batch_path_prompt": "0 = 返回\nTXT 檔案路徑：",
   "batch_file_error": "無法讀取 TXT 檔。\n{error}",
 
   "batch_preview": "待翻譯筆數 = {count}\n翻譯方向 = {source} → {target}",
@@ -9,7 +8,7 @@
   "batch_remaining": "本月剩餘翻譯額度 = {count} 個單字",
   "batch_limit": "剩餘額度不足以翻譯這一批。\n在 「設定」 中調高上限前，請先檢查 Google Cloud 的配額及帳單。",
 
-  "batch_level": "\n整批字卡使用同一個難度。\n選好難度就會開始翻譯。\n1 = 簡單 | 2 = 中等 | 3 = 困難 | 0 = 取消\n難度：",
+  "batch_level": "\n整批字卡使用同一個難度,選好就會開始 Google 翻譯。\n1 = 簡單 | 2 = 中等 | 3 = 困難 | 0 = 取消\n\n難度：",
   "batch_cancelled": "已取消。這批單字尚未送出。",
 
   "batch_summary": "已建立字卡 = {count} 張\n難度 = 等級 {level}",
@@ -37,6 +36,7 @@
   "txt_existing": "以下單字已有字卡，已略過",
   "txt_fix_errors": "請修正 TXT 檔後再試。\n這批單字尚未送出。",
   "txt_no_new": "沒有需要翻譯的新項目。",
-
-  "txt_keep_warnings": "要一併翻譯有提醒的項目嗎？\nY = 一併翻譯 | N 或 Enter = 略過提醒項目 | 0 = 取消整批\n\n請選擇："
+  "txt_summary": "無提醒的新項目 = {clean}\n有提醒的新項目 = {flagged}\n已有字卡的項目 = {existing}",
+  "txt_no_clean": "\n略過提醒項目後，沒有需要翻譯的單字。",
+  "txt_keep_warnings": "\n要一併翻譯有提醒的項目嗎？\n\nY = 翻譯 {total} 筆\nN 或 Enter = 翻譯 {clean} 筆\n0 = 取消整批\n\n請選擇："
 }

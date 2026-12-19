@@ -4,7 +4,7 @@
   "single_direction": "Translation direction = {source} → {target}",
   "single_limit": "Remaining monthly word allowance = {remain}\nCheck your Google Cloud quota and billing before raising your limit in settings.",
 
-  "single_word": "Word to translate: ",
+  "single_word": "Word to Google translate: ",
   "single_confirm": "Send '{word}' to Google for translation? (Characters = {count})\nY or Enter = send | N = cancel\n\nChoice: ",
   "single_yes_no": "Type Y or N, or press Enter for Yes.",
 
@@ -13,7 +13,7 @@
 
   "single_suggestion": "Google translation = {suggestion}",
 
-  "single_clue": "Choose your pre-quiz clue.\n\nPress Enter to keep the translation.\nStart with + to add another meaning.\nType a new clue to replace the translation.\n\nExample: If light is translated as 光,\nenter +輕的 to get 光+輕的.\n\nPre-quiz clue: ",
+  "single_clue": "Choose your pre-quiz clue.\n\nPress Enter to keep the translation.\nStart with + to add another meaning.\nType a new clue to replace the translation. \n\nPre-quiz clue: ",
 
   "single_empty_translation": "Google returned an empty translation.\nYour remaining allowance is unchanged.\nYou can create this flashcard manually."
 }

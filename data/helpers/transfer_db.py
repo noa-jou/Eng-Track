@@ -2,9 +2,21 @@ import json
 from datetime import datetime
 from pathlib import Path
 
+from .open_db import DATA_DIR
+EXPORT_DIR = DATA_DIR / "export"
 
-EXPORT_DIR = Path(__file__).resolve().parent / "export"
+def export_summary(db):
+    """Return the card count and creation time range."""
 
+    return db.execute(
+        """
+        SELECT
+            COUNT(*),
+            datetime(MIN(created_at), 'localtime'),
+            datetime(MAX(created_at), 'localtime')
+        FROM cards
+        """
+    ).fetchone()
 
 def default_export_path():
     EXPORT_DIR.mkdir(exist_ok=True)

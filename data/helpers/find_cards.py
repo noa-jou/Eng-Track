@@ -1,6 +1,6 @@
 from sqlite3 import IntegrityError
 
-from .open import normalize_spelling
+from .open_db import normalize_spelling
 
 
 EDIT_COLUMNS = {

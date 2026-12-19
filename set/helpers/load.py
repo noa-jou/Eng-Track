@@ -20,6 +20,7 @@ from .link import URLS
 MESSAGE_FILES = (
     "menus",
     "settings",
+    "transfer",
     "manual",
     "single",
     "batch",

@@ -28,6 +28,8 @@ from .helpers.save import (
     remove_api_key
 )
 
+from .transfer import open_transfer_menu
+
 
 def choose_ui_language(messages):
     """Change the interface language."""
@@ -216,7 +218,8 @@ def open_setting_menu(messages):
     """Open the main settings menu."""
 
     while True:
-        print("\n---")
+
+        print("\n--")
         print(messages["settings_title"])
         print()
 
@@ -224,11 +227,14 @@ def open_setting_menu(messages):
         print(f"2. {messages['api_key_option']}")
         print(f"3. {messages['translation_option']}")
         print(f"4. {messages['api_guide_option']}")
+        print(f"5. {messages['transfer_title']}")
         print(f"0. {messages['back']}")
 
         print()
 
-        choice = input(messages["settings_prompt"]).strip()
+        choice = input(
+            messages["settings_prompt"]
+        ).strip()
 
         if choice in ("", "0"):
             return
@@ -247,9 +253,11 @@ def open_setting_menu(messages):
                 load_api_guide(messages)
                 input(messages["press_enter_to_return"])
 
+            elif choice == "5":
+                open_transfer_menu(messages)
+
             else:
                 print(messages["menu_invalid"])
 
         except (OSError, UnicodeError):
             print(messages["settings_file_error"])
-

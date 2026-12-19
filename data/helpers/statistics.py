@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from data.quiz_history import overall_performance
+from data.helpers.quiz_history import overall_performance
 
 
 @dataclass(frozen=True)

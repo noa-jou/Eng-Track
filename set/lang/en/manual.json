@@ -3,7 +3,7 @@
   "manual_cancel_help": "(Type 0 at any prompt to discard this card.)",
 
   "manual_word": "Word to practise: ",
-  "manual_duplicate": "A card for '{word}' already exists.\n\nTry another word.",
+  "manual_duplicate": "\nA card for '{word}' already exists. Try another word.",
 
   "manual_clue": "Pre-quiz clue: ",
   "manual_clue_required": "Enter a clue, such as a meaning or translation: ",

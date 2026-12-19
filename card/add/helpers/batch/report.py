@@ -61,6 +61,18 @@ class WordListReport:
             )
             for entry in group
         }
+        
+    @property
+    def clean_entries(self):
+        """Return new entries without warnings."""
+
+        flagged = self.flagged_lines
+
+        return [
+            entry
+            for entry in self.candidates
+            if entry.line not in flagged
+        ]
 
 
 @dataclass

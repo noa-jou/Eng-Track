@@ -4,8 +4,9 @@ from collections import defaultdict
 from contextlib import closing
 from pathlib import Path
 from sqlite3 import DatabaseError, Error
+from data.helpers.files import select_file
 
-from data.open import (
+from data.helpers.open_db import (
     normalize_spelling,
     open_database,
 )
@@ -24,22 +25,15 @@ from .report import (
 
 
 def read_txt(messages):
-    """Ask for a TXT file and return its inspection report."""
-
-    print()
+    """Select a TXT file and return its inspection report."""
 
     try:
-        path_text = ask(messages["batch_path_prompt"])
+        path = select_file(".txt", messages)
 
-        if not path_text:
+        if path is None:
             return None
 
-        path = Path(path_text).expanduser()
-
         return inspect_word_list(path)
-
-    except CardCancelled:
-        return None
 
     except Error:
         print(messages["batch_database_error"])
@@ -52,7 +46,7 @@ def read_txt(messages):
             )
         )
         return None
-
+   
 
 def inspect_word_list(path):
     """Inspect a TXT file before requesting translations."""
@@ -152,21 +146,24 @@ def check_warnings(report):
 def review_word_list(report, messages):
     """Confirm whether to include entries with warnings."""
 
-    if report.has_errors:
-        return []
-
-    if not report.candidates:
+    if report.has_errors or not report.candidates:
         return []
 
     if not report.has_warnings:
         return report.candidates
 
-    # Ask whether flagged entries should be included.
+    clean = report.clean_entries
+
+    # Display the number of entries for each choice.
+    prompt = messages["txt_keep_warnings"].format(
+        total=len(report.candidates),
+        clean=len(clean),
+    )
+
     while True:
+
         try:
-            answer = ask(
-                messages["txt_keep_warnings"]
-            ).lower()
+            answer = ask(prompt).lower()
 
         except CardCancelled:
             return []
@@ -176,10 +173,7 @@ def review_word_list(report, messages):
 
         if answer in ("", "n", "no"):
 
-            flagged = report.flagged_lines
+            if not clean:
+                print(messages["txt_no_clean"])
 
-            return [
-                entry
-                for entry in report.candidates
-                if entry.line not in flagged
-            ]
+            return clean

@@ -2,13 +2,11 @@ from http.client import HTTPException
 from json import JSONDecodeError
 from urllib.error import HTTPError, URLError
 
-from data.open import normalize_spelling
+from data.helpers.open_db import normalize_spelling
 
-from settings.helpers.load import (
-    load_limit
-)
+from set.helpers.load import load_limit
 
-from settings.helpers.save import (
+from set.helpers.save import (
     count_success,
     remaining_words,
 )
@@ -39,35 +37,31 @@ def enter_single(messages):
 
     try:
         translator = Translator()
+        remain = remaining_words()
 
-        while True:
-            remain = remaining_words()
+        # Display translation settings.
+        print("\n---")
+        print(messages["add_translate"])
+        print()
 
-            # Display translation settings.
-            print("\n---")
-            print(messages["add_translate"])
-            print()
-
-            print(
-                messages["single_direction"].format(
-                    source=translator.source,
-                    target=translator.target,
-                )
+        print(
+            messages["single_direction"].format(
+                source=translator.source,
+                target=translator.target,
             )
+        )
 
-            allowance = messages["single_limit"].format(
+        print(
+            messages["single_limit"].format(
                 remain=remain
             )
+        )
 
-            if remain < 1:
-                load_limit(allowance)
-                return
+        print()
+        print(messages["single_intro"])
+        print(messages["manual_cancel_help"])
 
-            print(allowance)
-
-            print()
-            print(messages["single_intro"])
-            print(messages["manual_cancel_help"])
+        while True:
 
             # Read and normalize the spelling.
             print("\n----")
@@ -76,16 +70,17 @@ def enter_single(messages):
                 ask(messages["single_word"])
             )
 
-            if not word:
+            if not word: # Enter = ('') = return to upper page
                 return
 
             # Check for an existing flashcard.
             duplicate = card_duplicate(word, messages)
 
-            if duplicate is None:
+            if duplicate is None: # DB broken
                 return
 
-            if duplicate:
+            if duplicate: # Ask again
+                print
                 continue
 
             # Confirm the translation request.
@@ -156,12 +151,11 @@ def enter_single(messages):
                 )
             )
 
-            # Count the successful translation once.
+            # Count each successful translation once.
             count_success()
 
             # Let the user customize the pre-quiz clue.
-            print()
-            print("-----")
+            print("\n-----")
 
             edited = ask(messages["single_clue"])
 
@@ -177,6 +171,15 @@ def enter_single(messages):
                 messages,
                 5,
             )
+
+            # Check the allowance before creating another card.
+            if remaining_words() < 1:
+                load_limit(
+                    messages["single_limit"].format(
+                        remain=0
+                    )
+                )
+                return
 
     except CardCancelled:
         return

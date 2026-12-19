@@ -1,13 +1,13 @@
 from contextlib import closing
 
-from data.find_cards import (
+from data.helpers.find_cards import (
     change_relation,
     delete_card,
     find_cards,
     get_card_details,
     update_field,
 )
-from data.open import DB_PATH, open_database
+from data.helpers.open_db import DB_PATH, open_database
 
 
 PAGE_SIZE = 9

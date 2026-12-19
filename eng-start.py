@@ -1,11 +1,11 @@
 from quiz.new import open_quiz_menu
 from card.add.menu import open_add_menu
-from settings.menus import open_setting_menu
+from set.menus import open_setting_menu
 from card.edit.menu import open_edit_menu
 from quiz.retry import open_retry_menu
 from stats.view import open_statistics_menu
-from settings.helpers.save import ensure_settings_file
-from settings.helpers.load import load_ui_language, load_messages
+from set.helpers.save import ensure_settings_file
+from set.helpers.load import load_ui_language, load_messages
 
 
 def main():

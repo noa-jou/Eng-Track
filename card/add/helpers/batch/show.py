@@ -1,5 +1,5 @@
-from settings.helpers.load import load_limit
-from settings.helpers.save import remaining_words
+from set.helpers.load import load_limit
+from set.helpers.save import remaining_words
 
 
 def show_settings(translator, remain, messages):
@@ -27,7 +27,7 @@ def show_remaining(remain, messages):
             count=remain
         )
     )
-
+    
 
 def show_entries(title, entries):
     """Display entries with their original line numbers."""
@@ -43,6 +43,8 @@ def show_entries(title, entries):
 
 def show_inspection(report, messages):
     """Display the TXT file inspection results."""
+
+    print("\n-----")
 
     # Show skipped blank lines.
     if report.blank_lines:
@@ -72,50 +74,45 @@ def show_inspection(report, messages):
             print()
 
     # Show blocking errors.
-    show_entries(
-        messages["txt_too_long"],
-        report.too_long,
-    )
-
-    show_entries(
-        messages["txt_controls"],
-        report.controls,
-    )
+    for key, entries in (
+        ("txt_too_long", report.too_long),
+        ("txt_controls", report.controls),
+    ):
+        show_entries(messages[key], entries)
 
     if report.has_errors:
         print(messages["txt_fix_errors"])
         return
 
-    # Show warning entries.
-    show_entries(
-        messages["txt_punctuation"],
-        report.punctuation,
-    )
+    # Show warnings and existing flashcards.
+    for key, entries in (
+        ("txt_punctuation", report.punctuation),
+        ("txt_no_letters", report.no_letters),
+        ("txt_spaces", report.spaces),
+        ("txt_existing", report.existing),
+    ):
+        show_entries(messages[key], entries)
 
-    show_entries(
-        messages["txt_no_letters"],
-        report.no_letters,
-    )
+    # Display the inspection summary.
+    print("\n-----")
 
-    show_entries(
-        messages["txt_spaces"],
-        report.spaces,
-    )
-
-    # Show existing flashcards.
-    show_entries(
-        messages["txt_existing"],
-        report.existing,
+    print(
+        messages["txt_summary"].format(
+            clean=len(report.clean_entries),
+            flagged=len(report.flagged_lines),
+            existing=len(report.existing),
+        )
     )
 
     if not report.candidates:
+        print()
         print(messages["txt_no_new"])
 
 
 def show_preview(entries, translator, messages):
     """Display the selected entries before translation."""
 
-    print("\n----")
+    print("\n------")
 
     print(
         messages["batch_preview"].format(

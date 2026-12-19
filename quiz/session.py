@@ -1,4 +1,4 @@
-from data.quiz_history import (
+from data.helpers.quiz_history import (
     load_quiz_cards,
     quiz_related_words,
     quiz_results,

@@ -1,8 +1,8 @@
 import random
 from collections import Counter
 from contextlib import closing
-from data.open import DB_PATH, open_database
-from data.quiz_selection import quiz_candidates, search_quiz_cards
+from data.helpers.open_db import DB_PATH, open_database
+from data.helpers.quiz_selection import quiz_candidates, search_quiz_cards
 from quiz.session import run_quiz
 
 

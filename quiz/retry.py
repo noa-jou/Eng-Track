@@ -1,6 +1,6 @@
 from contextlib import closing
-from data.find_quizzes import find_quizzes, get_quiz_items
-from data.open import DB_PATH, open_database
+from data.helpers.find_quizzes import find_quizzes, get_quiz_items
+from data.helpers.open_db import DB_PATH, open_database
 from quiz.session import run_quiz
 
 PAGE_SIZE = 9

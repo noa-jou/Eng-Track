@@ -1,8 +1,8 @@
 from contextlib import closing
 from sqlite3 import Error, IntegrityError
 
-from data.create_card import create_card
-from data.open import normalize_spelling, open_database
+from data.helpers.create_card import create_card
+from data.helpers.open_db import normalize_spelling, open_database
 
 from .check import card_exists
 

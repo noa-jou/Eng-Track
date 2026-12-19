@@ -3,7 +3,7 @@
   "manual_cancel_help": "（在任何欄位單獨輸入 0，即可放棄這張字卡。）",
 
   "manual_word": "想練習拼寫的單字：",
-  "manual_duplicate": "「{word}」已經有字卡了。\n\n請輸入其他單字。",
+  "manual_duplicate": "\n「{word}」已經有字卡了。請輸入其他單字。",
 
   "manual_clue": "考前提示：",
   "manual_clue_required": "請輸入提示，例如字義或翻譯：",
