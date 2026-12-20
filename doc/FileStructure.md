@@ -76,16 +76,19 @@ Eng-Track/
 │
 └── doc/
     ├── assets/
+    │   └── eng-track-logo.png
     ├── Desktop-vs-Terminal.md
     ├── DevelopmentJournal.md
     ├── FileStructure.md
-    ├── ModuleDependencies.md
-    ├── GoogleAPISetUpGuide.md
-    ├── GoogleAPISetUpGuide.zh-TW.md
-    ├── Installation.md
-    ├── Installation.zh-TW.md
-    ├── UserGuide.md
-    └── UserGuide.zh-TW.md
+    ├── ModuleDependencies.md    
+    ├── en/
+    │   ├── GoogleAPISetUpGuide.md
+    │   ├── Installation.md
+    │   └── UserGuide.md
+    └── zh/
+        ├── GoogleAPISetUpGuide.md
+        ├── Installation.md
+        └── UserGuide.md
 ```
 
 The directory tree includes local configuration, database files and
@@ -262,19 +265,22 @@ Both language folders contain the same ten JSON files.
 
 ## `doc/`
 
-Project documentation, installation instructions, user guides and
-development records.
+Project documentation and development records.
 
 | Path | Purpose |
 | --- | --- |
+| `assets/` | Project logo and documentation assets. |
 | `Desktop-vs-Terminal.md` | Comparison of the desktop and terminal editions. |
 | `DevelopmentJournal.md` | Development history, design decisions and test results. |
 | `FileStructure.md` | Project directories and individual file responsibilities. |
-| `ModuleDependencies.md` | Architectural layers and internal module dependencies. |
-| `GoogleAPISetUpGuide.md` | English Google Cloud Translation setup and billing guide. |
-| `GoogleAPISetUpGuide.zh-TW.md` | Traditional Chinese Google Cloud Translation setup and billing guide. |
-| `Installation.md` | English installation instructions. |
-| `Installation.zh-TW.md` | Traditional Chinese installation instructions. |
-| `UserGuide.md` | English application features and usage instructions. |
-| `UserGuide.zh-TW.md` | Traditional Chinese application features and usage instructions. |
-| `assets/eng-track-logo.png` | Project logo. |
+| `ModuleDependencies.md` | Internal module dependencies. |
+| `en/` | English user documentation. |
+| `zh/` | Traditional Chinese user documentation. |
+
+Both language directories contain the following guides.
+
+| Guide | Purpose |
+| --- | --- |
+| `GoogleAPISetUpGuide` | Google Cloud Translation setup and billing. |
+| `Installation` | Installation instructions. |
+| `UserGuide` | Application features and usage instructions. |

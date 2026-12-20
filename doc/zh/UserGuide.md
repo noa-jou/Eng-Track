@@ -6,7 +6,7 @@ Eng-Track 是一款在終端機（Terminal）中操作的單字學習工具，�
 
 主要學習功能均可離線使用。自動翻譯為選用功能，由 Google Cloud Translation 提供服務。
 
-[English User Guide](UserGuide.md)
+[English User Guide](../en/UserGuide.md)
 
 ## 目錄
 
@@ -21,7 +21,7 @@ Eng-Track 是一款在終端機（Terminal）中操作的單字學習工具，�
 
 ## 1. 開始使用
 
-安裝方式請參閱[安裝說明](Installation.zh-TW.md)。
+安裝方式請參閱[安裝說明](Installation.md)。
 
 在 Eng-Track 專案資料夾中開啟終端機，執行以下指令。
 
@@ -106,7 +106,7 @@ Eng-Track 按照成功翻譯的項目數量記錄本機用量。Google Cloud Tra
 
 本機額度無法代表 Google Cloud 的剩餘免費額度或實際帳單。
 
-詳細設定方式及費用說明，請參閱 [Google Cloud Translation 設定指南](GoogleAPISetUpGuide.zh-TW.md)。
+詳細設定方式及費用說明，請參閱 [Google Cloud Translation 設定指南](GoogleAPISetUpGuide.md)。
 
 ### 資料管理
 

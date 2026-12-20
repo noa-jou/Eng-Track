@@ -8,7 +8,7 @@ You decide which words to learn, how to remember them and when to practise them 
 The main learning features work offline. Automatic translation is an optional
 service provided by Google Cloud Translation.
 
-[繁體中文使用手冊](UserGuide.zh-TW.md)
+[繁體中文使用手冊](../zh/UserGuide.md)
 
 ## Contents
 

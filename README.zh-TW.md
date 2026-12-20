@@ -51,4 +51,4 @@ Eng-Track 的著作權屬於 Shin Jou, (Noa)。
 
 ## 如何使用
 
-請參閱 [此處](doc/UserGuide.zh-TW.md) 的 使用指南。
+請參閱 [此處](doc/zh/UserGuide.md) 的 使用指南。

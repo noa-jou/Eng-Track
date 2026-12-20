@@ -58,4 +58,4 @@ But, if you plan to use the original or a modified version for commercial purpos
 
 ## How to use 
 
-Please follow the User Guide [here](doc/UserGuide.md).
+Please follow the User Guide [here](doc/en/UserGuide.md).

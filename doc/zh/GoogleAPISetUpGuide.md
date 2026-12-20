@@ -190,7 +190,7 @@ Eng-Track 不會另外核實翻譯內容，也不保證其準確性、完整性�
 
 如果成功取得翻譯結果，便表示 Eng-Track 已經可以使用你的翻譯服務。
 
-其他字卡操作方式請參閱 [Eng-Track 使用手冊](UserGuide.zh-TW.md)。
+其他字卡操作方式請參閱 [Eng-Track 使用手冊](UserGuide.md)。
 
 ---
 
@@ -536,4 +536,4 @@ Eng-Track 的字卡匯出功能不會包含 API 金鑰。
 
 ---
 
-[返回 Eng-Track 使用手冊](UserGuide.zh-TW.md)
+[返回 Eng-Track 使用手冊](UserGuide.md)
