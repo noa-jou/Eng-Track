@@ -3,6 +3,8 @@
 This document describes the internal dependencies of Eng-Track,
 from the lowest-level helpers to the main entry point.
 
+[Return to the Project Directory Structure](FileStructure.md)
+
 ## How to Read
 
 ```text
@@ -233,3 +235,5 @@ data/helpers/files.py
 
 Review the importing modules when changing shared functions,
 parameters or return values.
+
+[Return to the Project Directory Structure](FileStructure.md)

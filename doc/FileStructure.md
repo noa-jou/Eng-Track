@@ -6,6 +6,7 @@ responsibilities of the terminal edition of Eng-Track.
 For architectural diagrams and internal dependencies, see
 [Module Dependencies](ModuleDependencies.md).
 
+
 ## Project overview
 
 ```text
@@ -284,3 +285,7 @@ Both language directories contain the following guides.
 | `GoogleAPISetUpGuide` | Google Cloud Translation setup and billing. |
 | `Installation` | Installation instructions. |
 | `UserGuide` | Application features and usage instructions. |
+
+---
+
+[Return to README](../README.md) | [返回繁體中文首頁](../README.zh-TW.md)

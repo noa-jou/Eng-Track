@@ -1,5 +1,9 @@
 # Eng-Track Development Journal
 
+[Return to README](../README.md) | [返回繁體中文首頁](../README.zh-TW.md)
+
+---
+
 ## 18 November 2026
 
 1. I wrote the outline for the new terminal edition. ChatGPT reviewed it for bugs and asked how I wanted the app to handle unclear cases. I explained what I wanted, and we revised the plan together.

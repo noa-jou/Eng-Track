@@ -21,3 +21,7 @@ Typing more by hand is a deliberate choice. By the time I’ve written a clue an
 ## Most importantly
 
 In the original project, I used web scraping. For the rebuild, I want to use translation services through their official APIs and respect the work of the people who maintain them. Anyone who enables automatic translation will use their own API key and be responsible for any charges. Eng-Track will show how many characters it expects to send. The key will stay out of JSON exports, so I can share my flashcards and the links between them without sharing my API key.
+
+---
+
+[Return to README](../README.md) | [返回繁體中文首頁](../README.zh-TW.md)
