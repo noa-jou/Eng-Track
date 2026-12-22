@@ -103,31 +103,31 @@ def save_language(language):
 def enter_api_key(messages):
     """Validate a new API key before saving it."""
 
-    key = getpass(messages["enter_key"]).strip()
+    key = getpass(messages["settings_enter_key"]).strip()
 
     if key in ("", "0"):
         return
 
     print()
-    print(messages["key_checking"])
+    print(messages["settings_key_checking"])
 
     result = validate_api_key(key)
 
     print(messages[result])
 
-    if result != "key_valid":
-        print(messages["key_unsaved"])
+    if result != "settings_key_valid":
+        print(messages["settings_key_unsaved"])
         return
 
     try:
         save_setting(API_KEY_SETTING, key)
 
     except (OSError, UnicodeError):
-        print(messages["key_save_error"])
-        print(messages["key_unsaved"])
+        print(messages["settings_key_save_error"])
+        print(messages["settings_key_unsaved"])
         return
 
-    print(messages["key_saved"])
+    print(messages["settings_key_saved"])
 
 
 def remove_api_key(messages):
@@ -137,7 +137,7 @@ def remove_api_key(messages):
 
     while True:
         answer = input(
-            messages["remove_key_confirm"]
+            messages["settings_remove_key_confirm"]
         ).strip().casefold()
 
         if answer in ("", "0", "n", "no"):
@@ -146,10 +146,10 @@ def remove_api_key(messages):
         if answer in ("y", "yes"):
             save_setting(API_KEY_SETTING, None)
 
-            print(messages["key_removed"])
+            print(messages["settings_key_removed"])
             return
 
-        print(messages["menu_invalid"])
+        print(messages["common_invalid_option"])
 
 
 def current_usage():

@@ -195,7 +195,7 @@ def run_priority(db, cards, messages):
         totals[n] for n in (1, 2, 3)
     )
 
-    prompt = messages["choose_option"]
+    prompt = messages["common_choose_option"]
 
     print(messages["quiz_rules"])
 

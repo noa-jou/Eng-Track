@@ -18,6 +18,7 @@ from .check import check_limit_input
 from .link import URLS
 
 MESSAGE_FILES = (
+    "common",
     "menus",
     "settings",
     "transfer",
@@ -110,12 +111,12 @@ def load_api_guide(messages):
     """Display the Google Cloud Translation setup guide."""
 
     print("\n---")
-    print(messages["api_guide_option"])
+    print(messages["settings_api_guide_option"])
     print()
 
     print(
         "\n".join(
-            messages["api_guide_lines"]
+            messages["settings_api_guide_lines"]
         ).format(**URLS)
     )
 

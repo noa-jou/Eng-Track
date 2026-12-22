@@ -29,7 +29,7 @@ def show_files(files, suffix, messages):
     print("\n----")
 
     print(
-        messages["file_directory"].format(
+        messages["common_file_directory"].format(
             file_type=file_type,
             directory=IMPORT_DIR,
         )
@@ -39,7 +39,7 @@ def show_files(files, suffix, messages):
 
     if not files:
         print(
-            messages["file_empty"].format(
+            messages["common_file_empty"].format(
                 file_type=file_type
             )
         )
@@ -49,7 +49,7 @@ def show_files(files, suffix, messages):
             print(f"{number:>2}. {path.name}")
 
     print()
-    print(messages["file_options"])
+    print(messages["common_file_options"])
 
 
 def enter_path(suffix, messages):
@@ -60,7 +60,7 @@ def enter_path(suffix, messages):
     while True:
 
         path_text = input(
-            messages["file_path_prompt"].format(
+            messages["common_file_path_prompt"].format(
                 file_type=file_type
             )
         ).strip()
@@ -72,14 +72,14 @@ def enter_path(suffix, messages):
 
         if path.suffix.lower() != suffix.lower():
             print(
-                messages["file_wrong_type"].format(
+                messages["common_file_wrong_type"].format(
                     file_type=file_type
                 )
             )
             continue
 
         if not path.is_file():
-            print(messages["file_not_found"])
+            print(messages["common_file_not_found"])
             continue
 
         return path
@@ -95,7 +95,7 @@ def select_file(suffix, messages):
         show_files(files, suffix, messages)
 
         choice = input(
-            messages["file_choice"]
+            messages["common_file_choice"]
         ).strip().lower()
 
         if choice in ("", "0"):
@@ -117,4 +117,4 @@ def select_file(suffix, messages):
             if 1 <= number <= len(files):
                 return files[number - 1]
 
-        print(messages["menu_invalid"])
+        print(messages["common_invalid_option"])

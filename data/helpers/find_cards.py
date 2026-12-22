@@ -201,7 +201,7 @@ def change_relation(db, card_id, action, word):
     action = action.upper()
 
     if action not in ("A", "D"):
-        return "menu_invalid"
+        return "common_invalid_option"
 
     word = normalize_spelling(word)
 
@@ -235,7 +235,7 @@ def change_relation(db, card_id, action, word):
         # Add a related word.
         if action == "A":
             if owner[0] == word:
-                return "manual_self_link"
+                return "common_self_link"
 
             if match is not None:
                 return "edit_already_related"

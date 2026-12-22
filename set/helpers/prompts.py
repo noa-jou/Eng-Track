@@ -24,8 +24,8 @@ def ask_choice(prompt, choices, messages):
     value = ask_until(
         prompt,
         lambda text: text.upper() in options,
-        messages["menu_invalid"],
-        retry_prompt=messages["choose_option"],
+        messages["common_invalid_option"],
+        retry_prompt=messages["common_choose_option"],
     )
 
     return value.upper()

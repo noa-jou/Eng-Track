@@ -37,7 +37,7 @@ def validate_api_key(api_key: str) -> str:
 
     # Reject empty keys and invalid characters.
     if not re.fullmatch(r"[A-Za-z0-9_-]+", api_key):
-        return "key_invalid_format"
+        return "settings_key_invalid_format"
 
     request = Request(
         VALIDATE_KEY_URL,
@@ -66,27 +66,27 @@ def validate_api_key(api_key: str) -> str:
                 for item in languages
             )
         ):
-            return "key_valid"
+            return "settings_key_valid"
 
-        return "key_unknown_error"
+        return "settings_key_unknown_error"
 
     except HTTPError as error:
         if error.code in (400, 401):
-            return "key_invalid"
+            return "settings_key_invalid"
 
         if error.code == 403:
-            return "key_access_denied"
+            return "settings_key_access_denied"
 
         if error.code == 429:
-            return "key_quota_exceeded"
+            return "settings_key_quota_exceeded"
 
         if error.code >= 500:
-            return "key_server_error"
+            return "settings_key_server_error"
 
-        return "key_unknown_error"
+        return "settings_key_unknown_error"
 
     except (OSError, HTTPException):
-        return "key_network_error"
+        return "settings_key_network_error"
 
     except (ValueError, AttributeError):
-        return "key_unknown_error"
+        return "settings_key_unknown_error"

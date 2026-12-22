@@ -26,7 +26,7 @@ def open_quiz_menu(messages):
             return
 
         while True:
-            print(f"\n--\n{messages['home_quiz']}\n")
+            print(f"\n--\n{messages['menus_home_quiz']}\n")
 
             print(
                 messages["quiz_word_count_info"].format(
@@ -37,7 +37,7 @@ def open_quiz_menu(messages):
             print(messages["quiz_modes"])
 
             choice = ask_choice(
-                messages["choose_option"],
+                messages["common_choose_option"],
                 (*modes, "", "0"),
                 messages,
             )

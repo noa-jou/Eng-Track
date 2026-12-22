@@ -1,27 +1,17 @@
 {
-  "transfer_title": "Data Management",
   "transfer_export": "Export flashcards to a JSON file",
+  "transfer_export_confirm": "\nExport all flashcards?\n\nY = Export | N or Enter = Cancel\n\nChoice: ",
+  "transfer_export_done": "Export complete.\nFlashcards exported = {count}\n\nFile location:\n{path}",
+  "transfer_export_empty": "There are currently no flashcards to export.",
+  "transfer_export_error": "Unable to export flashcards. Check the database, directory permissions and available disk space.",
+  "transfer_export_intro": "Export all flashcards, clues, notes, difficulty levels and related words.\nQuiz history and personal settings are excluded.",
+  "transfer_export_summary": "Total flashcards = {count}\nEarliest creation time = {earliest}\nLatest creation time = {latest}",
   "transfer_import": "Import flashcards from a JSON file",
-
-  "file_directory": "{file_type} file directory:\n{directory}",
-  "file_empty": "No {file_type} files found.\nPlace your files in the directory above.",
-  "file_options": "R = Refresh | M = Enter a file path manually | 0 or Enter = Back",
-  "file_choice": "\nEnter a file number or option: ",
-  "file_path_prompt": "\n{file_type} file path (0 or Enter = back): ",
-  "file_wrong_type": "Please select a {file_type} file.",
-  "file_not_found": "File not found. Please check the file path.",
-
-  "export_empty": "There are currently no flashcards to export.",
-  "export_summary": "Total flashcards = {count}\nEarliest creation time = {earliest}\nLatest creation time = {latest}",
-  "export_confirm": "\nExport all flashcards?\n\nY = Export | N or Enter = Cancel\n\nChoice: ",  
-  "export_intro": "Export all flashcards, clues, notes, difficulty levels and related words.\nQuiz history and personal settings are excluded.",
-  "export_done": "Export complete.\nFlashcards exported = {count}\n\nFile location:\n{path}",
-  "export_error": "Unable to export flashcards. Check the database, directory permissions and available disk space.",
-
-  "import_intro": "Select a JSON file exported by Eng-Track.\nExisting flashcards will retain their non-empty clues and notes. Missing relationships will be added.\nThe higher difficulty level will be kept.",
-  "import_confirm": "Import the following file?\n\n{filename}\n\nY = Import | N or Enter = Cancel\n\nChoice: ",
-  "import_done": "Import complete.\nNew flashcards added = {count}",
-  "import_file_error": "Unable to read the import file. Check the file path and permissions.",
-  "import_format_error": "Invalid file format or content. Please select a JSON file exported by Eng-Track.",
-  "import_database_error": "Unable to import flashcards. Check the database and available disk space."
+  "transfer_import_confirm": "Import the following file?\n\n{filename}\n\nY = Import | N or Enter = Cancel\n\nChoice: ",
+  "transfer_import_database_error": "Unable to import flashcards. Check the database and available disk space.",
+  "transfer_import_done": "Import complete.\nNew flashcards added = {count}",
+  "transfer_import_file_error": "Unable to read the import file. Check the file path and permissions.",
+  "transfer_import_format_error": "Invalid file format or content. Please select a JSON file exported by Eng-Track.",
+  "transfer_import_intro": "Select a JSON file exported by Eng-Track.\nExisting flashcards will retain their non-empty clues and notes. Missing relationships will be added.\nThe higher difficulty level will be kept.",
+  "transfer_title": "Data Management"
 }

@@ -1,16 +1,13 @@
 {
-  "home_title": "Eng-Track",
-  "home_settings": "Settings",
-  "home_add": "Create flashcards",
-  "home_edit": "Edit flashcards",
-  "home_quiz": "Spelling quiz",
-  "home_retry": "Retry a quiz",
-  "home_statistics": "Statistics",
-  "home_exit": "Exit",
-  "add_manual": "Create one card by hand typing",
-  "add_translate": "Create one card with Google Translate",
-  "add_batch": "Batch-create cards from a TXT file with Google Translate",
-  "back": "Back",
-  "choose_option": "Choice: ",
-  "menu_invalid": "Please use one of the options shown."
+  "menus_add_batch": "Batch-create cards from a TXT file with Google Translate",
+  "menus_add_manual": "Create one card by hand typing",
+  "menus_add_translate": "Create one card with Google Translate",
+  "menus_home_add": "Create flashcards",
+  "menus_home_edit": "Edit flashcards",
+  "menus_home_exit": "Exit",
+  "menus_home_quiz": "Spelling quiz",
+  "menus_home_retry": "Retry a quiz",
+  "menus_home_settings": "Settings",
+  "menus_home_statistics": "Statistics",
+  "menus_home_title": "Eng-Track"
 }

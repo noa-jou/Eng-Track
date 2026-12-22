@@ -107,18 +107,18 @@ def classify(entry, report):
 
     # Check the maximum entry length.
     if len(text) > 50:
-        reasons.append("txt_too_long")
+        reasons.append("batch_too_long")
 
     # Detect tabs and other control characters.
     if any(
         unicodedata.category(char) == "Cc"
         for char in text
     ):
-        reasons.append("txt_controls")
+        reasons.append("batch_controls")
 
     # Check whether the entry contains any letters.
     if not any(char.isalpha() for char in text):
-        reasons.append("txt_no_letters")
+        reasons.append("batch_no_letters")
 
     # Invalid entries are always skipped.
     if reasons:
@@ -131,11 +131,11 @@ def classify(entry, report):
             unicodedata.category(char)[0] in ("P", "S")
             for char in text
         ):
-            reasons.append("txt_punctuation")
+            reasons.append("batch_punctuation")
 
         # Check for internal spaces.
         if any(char.isspace() for char in text):
-            reasons.append("txt_spaces")
+            reasons.append("batch_spaces")
 
         if reasons:
             report.warnings.append(entry)
@@ -155,11 +155,11 @@ def review_word_list(report, messages):
     candidates = report.candidates
 
     if not candidates:
-        print(messages["txt_no_new"])
+        print(messages["batch_no_new"])
         return []
 
     # Calculate the number of entries and characters.
-    prompt = messages["txt_choose"].format(
+    prompt = messages["batch_choose"].format(
         clean=len(clean),
         clean_chars=sum(len(entry.text) for entry in clean),
         total=len(candidates),
@@ -175,7 +175,7 @@ def review_word_list(report, messages):
             answer = ""
 
         # Use a shorter prompt for subsequent attempts.
-        prompt = messages["choose_option"]
+        prompt = messages["common_choose_option"]
 
         # Cancel the entire batch.
         if not answer:
@@ -186,7 +186,7 @@ def review_word_list(report, messages):
         if answer in ("y", "yes"):
 
             if not clean:
-                print(messages["txt_no_clean"])
+                print(messages["batch_no_clean"])
                 print()
                 continue
 
@@ -197,5 +197,5 @@ def review_word_list(report, messages):
             return candidates
 
         print()
-        print(messages["menu_invalid"])
+        print(messages["common_invalid_option"])
         print()

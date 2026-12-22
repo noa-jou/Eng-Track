@@ -23,12 +23,12 @@ def open_transfer_menu(messages):
 
         print(f"1. {messages['transfer_export']}")
         print(f"2. {messages['transfer_import']}")
-        print(f"0. {messages['back']}")
+        print(f"0. {messages['common_back']}")
 
         print()
 
         choice = input(
-            messages["choose_option"]
+            messages["common_choose_option"]
         ).strip()
 
         if choice in ("", "0"):
@@ -41,7 +41,7 @@ def open_transfer_menu(messages):
             import_json(messages)
 
         else:
-            print(messages["menu_invalid"])
+            print(messages["common_invalid_option"])
 
 
 def export_json(messages):
@@ -50,7 +50,7 @@ def export_json(messages):
     print("\n----")
     print(messages["transfer_export"])
     print()
-    print(messages["export_intro"])
+    print(messages["transfer_export_intro"])
     print()
 
     try:
@@ -60,12 +60,12 @@ def export_json(messages):
 
         # Stop if there are no flashcards.
         if not count:
-            print(messages["export_empty"])
+            print(messages["transfer_export_empty"])
             return
 
         # Display the number of cards and creation dates.
         print(
-            messages["export_summary"].format(
+            messages["transfer_export_summary"].format(
                 count=count,
                 earliest=earliest,
                 latest=latest,
@@ -76,7 +76,7 @@ def export_json(messages):
         while True:
 
             answer = input(
-                messages["export_confirm"]
+                messages["transfer_export_confirm"]
             ).strip().lower()
 
             if answer in ("", "0", "n", "no"):
@@ -85,7 +85,7 @@ def export_json(messages):
             if answer in ("y", "yes"):
                 break
 
-            print(messages["menu_invalid"])
+            print(messages["common_invalid_option"])
 
         # Export all flashcards.
         path = default_export_path()
@@ -94,14 +94,14 @@ def export_json(messages):
             count = export_cards(db, path)
 
     except (OSError, ValueError, RuntimeError, Error):
-        print(messages["export_error"])
+        print(messages["transfer_export_error"])
         return
 
     # Display the export result.
     print("\n-----")
 
     print(
-        messages["export_done"].format(
+        messages["transfer_export_done"].format(
             count=count,
             path=path,
         )
@@ -114,7 +114,7 @@ def import_json(messages):
     print("\n----")
     print(messages["transfer_import"])
     print()
-    print(messages["import_intro"])
+    print(messages["transfer_import_intro"])
 
     try:
         # Select a JSON file.
@@ -126,7 +126,7 @@ def import_json(messages):
         # Confirm the import.
         print("\n-----")
 
-        prompt = messages["import_confirm"].format(
+        prompt = messages["transfer_import_confirm"].format(
             filename=path.name
         )
 
@@ -140,29 +140,29 @@ def import_json(messages):
             if answer in ("y", "yes"):
                 break
 
-            print(messages["menu_invalid"])
+            print(messages["common_invalid_option"])
 
         # Import flashcards into the database.
         with closing(open_database()) as db:
             added = import_cards(db, path)
 
     except OSError:
-        print(messages["import_file_error"])
+        print(messages["transfer_import_file_error"])
         return
 
     except ValueError:
-        print(messages["import_format_error"])
+        print(messages["transfer_import_format_error"])
         return
 
     except (Error, RuntimeError):
-        print(messages["import_database_error"])
+        print(messages["transfer_import_database_error"])
         return
 
     # Display the import result.
     print("\n------")
 
     print(
-        messages["import_done"].format(
+        messages["transfer_import_done"].format(
             count=added
         )
     )

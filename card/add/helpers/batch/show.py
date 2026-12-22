@@ -10,7 +10,7 @@ def show_settings(translator, remain, messages):
     print()
 
     print(
-        messages["single_direction"].format(
+        messages["common_direction"].format(
             source=translator.source,
             target=translator.target,
         )
@@ -48,14 +48,14 @@ def show_inspection(report, messages):
 
     # Display the total number of lines.
     print(
-        messages["txt_total"].format(
+        messages["batch_total"].format(
             count=report.total
         )
     )
 
     # Display blank lines.
     print(
-        messages["txt_blank_lines"].format(
+        messages["batch_blank_lines"].format(
             count=len(report.blank_lines)
         )
     )
@@ -70,11 +70,11 @@ def show_inspection(report, messages):
 
     # Display each entry under its category.
     for key, entries in (
-        ("txt_invalid", report.invalid),
-        ("txt_repeated", report.repeated),
-        ("txt_existing", report.existing),
-        ("txt_clean", report.clean),
-        ("txt_warnings", report.warnings),
+        ("batch_invalid", report.invalid),
+        ("batch_repeated", report.repeated),
+        ("batch_existing", report.existing),
+        ("batch_clean", report.clean),
+        ("batch_warnings", report.warnings),
     ):
 
         print(f"\n{messages[key]} ({len(entries)})")
@@ -92,8 +92,8 @@ def show_inspection(report, messages):
             )
 
             # Show the original occurrence of a repeated entry.
-            if key == "txt_repeated":
-                detail = messages["txt_first"].format(
+            if key == "batch_repeated":
+                detail = messages["batch_first"].format(
                     line=report.first_lines[entry.text]
                 )
 
@@ -104,7 +104,7 @@ def show_inspection(report, messages):
 
     # Explain which entries will be skipped.
     print("\n------")
-    print(messages["txt_skip"])
+    print(messages["batch_skip"])
 
 
 def show_progress(number, total, entry):
@@ -122,9 +122,9 @@ def show_reason(result, messages):
     if result.reason == "batch_limit":
         load_limit(messages["batch_limit"])
 
-    elif result.reason == "single_http_error":
+    elif result.reason == "common_http_error":
         print(
-            messages["single_http_error"].format(
+            messages["common_http_error"].format(
                 code=result.http_code
             )
         )

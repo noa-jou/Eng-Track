@@ -47,15 +47,15 @@ def finish_card(spelling, clue, messages, dash=3):
     print()
     print("-" * (dash + 1))
 
-    note = ask(messages["manual_note"]) or None
+    note = ask(messages["common_note"]) or None
 
     # Select the spelling difficulty.
     print()
     print("-" * (dash + 2))
 
     level = ask_level(
-        messages["manual_level"],
-        messages["manual_level_retry"],
+        messages["common_level"],
+        messages["common_level_retry"],
     )
 
     # Collect related words.
@@ -63,7 +63,7 @@ def finish_card(spelling, clue, messages, dash=3):
     print("-" * (dash + 3))
 
     print(
-        messages["manual_related_help"].format(
+        messages["common_related_help"].format(
             word=spelling
         )
     )
@@ -73,13 +73,13 @@ def finish_card(spelling, clue, messages, dash=3):
     related_words = []
 
     while True:
-        word = ask(messages["manual_related_word"])
+        word = ask(messages["common_related_word"])
 
         if not word:
             break
 
         if normalize_spelling(word) == spelling:
-            print(messages["manual_self_link"])
+            print(messages["common_self_link"])
             continue
 
         related_words.append(word)
@@ -99,7 +99,7 @@ def finish_card(spelling, clue, messages, dash=3):
 
     except (Error, OSError, ValueError):
         print(
-            messages["manual_unsaved"].format(
+            messages["common_unsaved"].format(
                 word=spelling
             )
         )
@@ -107,9 +107,9 @@ def finish_card(spelling, clue, messages, dash=3):
         raise CardCancelled from None
 
     message_key = (
-        "manual_duplicate"
+        "common_duplicate"
         if card_id is None
-        else "manual_saved"
+        else "common_saved"
     )
 
     print(

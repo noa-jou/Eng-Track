@@ -1,28 +1,17 @@
 {
-  
-  "transfer_title": "資料管理",
   "transfer_export": "匯出字卡至 JSON 檔案",
+  "transfer_export_confirm": "\n確定要匯出所有字卡嗎？\n\nY = 匯出 | N 或 Enter = 取消\n\n請選擇：",
+  "transfer_export_done": "匯出完成。\n匯出字卡 = {count} 張\n\n檔案位置：\n{path}",
+  "transfer_export_empty": "目前沒有可匯出的字卡。",
+  "transfer_export_error": "無法匯出字卡，請檢查資料庫、資料夾權限及磁碟剩餘空間。",
+  "transfer_export_intro": "匯出所有字卡、提示、筆記、難度及關聯字。\n不包含測驗紀錄及個人設定。",
+  "transfer_export_summary": "字卡總數 = {count} 張\n最早建立時間 = {earliest}\n最近建立時間 = {latest}",
   "transfer_import": "從 JSON 檔案匯入字卡",
-
-  "file_directory": "{file_type} 檔案資料夾：\n{directory}",
-  "file_empty": "找不到 {file_type} 檔案。\n請將檔案放入上述資料夾。",
-  "file_options": "R = 重新搜尋 | M = 手動輸入檔案路徑 | 0 或 Enter = 返回",
-  "file_choice": "\n請輸入檔案編號或選項：",
-  "file_path_prompt": "\n{file_type} 檔案路徑（輸入 0 或 Enter = 返回）：",
-  "file_wrong_type": "請選擇 {file_type} 格式的檔案。",
-  "file_not_found": "找不到檔案，請確認檔案路徑。",
-  
-  "export_empty": "目前沒有可匯出的字卡。",
-  "export_summary": "字卡總數 = {count} 張\n最早建立時間 = {earliest}\n最近建立時間 = {latest}",
-  "export_confirm": "\n確定要匯出所有字卡嗎？\n\nY = 匯出 | N 或 Enter = 取消\n\n請選擇：",
-  "export_intro": "匯出所有字卡、提示、筆記、難度及關聯字。\n不包含測驗紀錄及個人設定。",
-  "export_done": "匯出完成。\n匯出字卡 = {count} 張\n\n檔案位置：\n{path}",
-  "export_error": "無法匯出字卡，請檢查資料庫、資料夾權限及磁碟剩餘空間。",
-
-  "import_intro": "請選擇由 Eng-Track 匯出的 JSON 檔案。\n已有字卡將保留原有的非空白提示及筆記，並補上缺少的關聯字。\n難度將保留較高的等級。",
-  "import_confirm": "確定要匯入以下檔案嗎？\n\n{filename}\n\nY = 匯入 | N 或 Enter = 取消\n\n請選擇：",
-  "import_done": "匯入完成。\n新增字卡 = {count} 張",
-  "import_file_error": "無法讀取匯入檔案，請確認檔案路徑及權限。",
-  "import_format_error": "檔案格式或內容無效。請確認這是由 Eng-Track 匯出的 JSON 檔案。",
-  "import_database_error": "無法將字卡匯入資料庫，請檢查資料庫及磁碟剩餘空間。"
+  "transfer_import_confirm": "確定要匯入以下檔案嗎？\n\n{filename}\n\nY = 匯入 | N 或 Enter = 取消\n\n請選擇：",
+  "transfer_import_database_error": "無法將字卡匯入資料庫，請檢查資料庫及磁碟剩餘空間。",
+  "transfer_import_done": "匯入完成。\n新增字卡 = {count} 張",
+  "transfer_import_file_error": "無法讀取匯入檔案，請確認檔案路徑及權限。",
+  "transfer_import_format_error": "檔案格式或內容無效。請確認這是由 Eng-Track 匯出的 JSON 檔案。",
+  "transfer_import_intro": "請選擇由 Eng-Track 匯出的 JSON 檔案。\n已有字卡將保留原有的非空白提示及筆記，並補上缺少的關聯字。\n難度將保留較高的等級。",
+  "transfer_title": "資料管理"
 }

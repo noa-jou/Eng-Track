@@ -14,17 +14,17 @@ def main():
         # Reload the language when returning from Settings.
         messages = load_messages(load_ui_language())
 
-        print(f"\n-\n{messages['home_title']}\n")
-        print(f"1. {messages['home_settings']}")
-        print(f"2. {messages['home_add']}")
-        print(f"3. {messages['home_edit']}")
-        print(f"4. {messages['home_quiz']}")
-        print(f"5. {messages['home_retry']}")
-        print(f"6. {messages['home_statistics']}")
-        print(f"0. {messages['home_exit']}")
+        print(f"\n-\n{messages['menus_home_title']}\n")
+        print(f"1. {messages['menus_home_settings']}")
+        print(f"2. {messages['menus_home_add']}")
+        print(f"3. {messages['menus_home_edit']}")
+        print(f"4. {messages['menus_home_quiz']}")
+        print(f"5. {messages['menus_home_retry']}")
+        print(f"6. {messages['menus_home_statistics']}")
+        print(f"0. {messages['menus_home_exit']}")
 
         print()
-        choice = input(messages["choose_option"]).strip()
+        choice = input(messages["common_choose_option"]).strip()
 
         if choice in ("0",""):
             return
@@ -41,7 +41,7 @@ def main():
         elif choice == "6":
             open_statistics_menu(messages)
         else:
-            print(messages["menu_invalid"])
+            print(messages["common_invalid_option"])
 
 
 if __name__ == "__main__":

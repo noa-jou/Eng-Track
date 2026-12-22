@@ -1,12 +1,12 @@
 {
-  "stats_overall": "* 整體紀錄",
-  "stats_today": "* 今天的進度",
-  "stats_cards": "字卡總數 = {count} 張",
-  "stats_cards_added": "新增字卡 = {count} 張",
-  "stats_quiz_counts": "小考 = {total} 份\n已完成 = {completed} 份 | 未完成 = {unfinished} 份",
-  "stats_answered": "已作答 = {count} 題",
-  "stats_correct": "答對 = {correct}/{answered} 題（{percent}%）",
-  "stats_no_answers": "正確率 = 尚未作答",
-  "stats_back_prompt": "Enter 或 0 = 返回首頁\n請選擇：",
-  "stats_back_invalid": "請按 Enter 或輸入 0。"
+  "statistics_answered": "已作答 = {count} 題",
+  "statistics_back_invalid": "請按 Enter 或輸入 0。",
+  "statistics_back_prompt": "Enter 或 0 = 返回首頁\n請選擇：",
+  "statistics_cards": "字卡總數 = {count} 張",
+  "statistics_cards_added": "新增字卡 = {count} 張",
+  "statistics_correct": "答對 = {correct}/{answered} 題（{percent}%）",
+  "statistics_no_answers": "正確率 = 尚未作答",
+  "statistics_overall": "* 整體紀錄",
+  "statistics_quiz_counts": "小考 = {total} 份\n已完成 = {completed} 份 | 未完成 = {unfinished} 份",
+  "statistics_today": "* 今天的進度"
 }

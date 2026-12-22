@@ -9,7 +9,7 @@ def enter_card(messages):
         while True:
             print("\n---")
             print(messages["manual_title"])
-            print(messages["manual_cancel_help"])
+            print(messages["common_cancel_help"])
             print()
 
             spelling = ask(messages["manual_word"])

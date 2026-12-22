@@ -1,49 +1,37 @@
 {
-  "batch_file_intro": "Each line in the TXT file is one entry.\nEach entry can create at most one flashcard.",
+  "batch_blank_lines": "\nBlank lines ({count})",
+  "batch_cancelled": "Batch cancelled. No words sent.",
+  "batch_check_error": "Unable to check for existing flashcards.\nBatch stopped. \nPreviously saved cards have been kept.",
+  "batch_choose": "\nTranslate only entries without warnings?\n\nY          = Only entries without warnings ({clean} entries, {clean_chars} characters)\nN          = Include entries with warnings ({total} entries, {total_chars} characters)\n0 or Enter = Cancel batch\n\nGoogle Cloud Translation charges are based on the number of characters submitted.\n\nChoice: ",
+  "batch_clean": "New entries",
+  "batch_controls": "Contains a tab or control character",
+  "batch_database_error": "Unable to open or read the flashcard database.\nBatch cancelled. \nNo words sent.",
+  "batch_existing": "Existing flashcards",
+  "batch_failed": "Translation failed for these entries.\nRetry them individually or create their flashcards manually.",
   "batch_file_error": "Could not read the TXT file.\n{error}",
-
+  "batch_file_intro": "Each line in the TXT file is one entry.\nEach entry can create at most one flashcard.",
+  "batch_first": "Duplicate of line {line}",
+  "batch_invalid": "Entries ineligible for translation",
+  "batch_level": "\nChoose a difficulty level for the whole batch to start Google translation.\n1 = Easy | 2 = Medium | 3 = Hard | 0 or Enter = Cancel\n\nChoice: ",
+  "batch_limit": "Your remaining allowance is too low for this batch.\nCheck your Google Cloud quota and billing before raising your limit in settings.",
+  "batch_no_clean": "\nNo entries without warnings. Choose N or cancel the batch.",
+  "batch_no_letters": "Contains no letters",
+  "batch_no_new": "\nNo new entries to translate.",
   "batch_preview": "Entries to translate = {count}\nTranslation direction = {source} → {target}",
   "batch_preview_item": "  {number:>2}. {text} (file line {line})",
-
+  "batch_punctuation": "Contains punctuation or symbols",
   "batch_remaining": "Remaining monthly word allowance = {count}",
-  "batch_limit": "Your remaining allowance is too low for this batch.\nCheck your Google Cloud quota and billing before raising your limit in settings.",
-
-  "batch_level": "\nChoose a difficulty level for the whole batch to start Google translation.\n1 = Easy | 2 = Medium | 3 = Hard | 0 or Enter = Cancel\n\nChoice: ",
-  "batch_cancelled": "Batch cancelled. No words sent.",
-
-  "batch_summary": "Cards created = {count}\nDifficulty = Level {level}",
-  "batch_failed": "Translation failed for these entries.\nRetry them individually or create their flashcards manually.",
+  "batch_repeated": "Repeated entries in the file",
+  "batch_save_error": "Unable to save the translated flashcard.\nBatch stopped. \nPreviously saved cards have been kept.\nPlease check the database and available disk space.",
+  "batch_skip": "Blank lines, existing flashcards, repeated and ineligible entries will be skipped automatically.",
   "batch_skipped": "Skipped because the flashcards already exist",
+  "batch_spaces": "Contains internal spaces",
+  "batch_summary": "Cards created = {count}\nDifficulty = Level {level}",
+  "batch_too_long": "Over 50 characters",
+  "batch_total": "Total lines in the file = {count}",
+  "batch_translation_error": "An unexpected error occurred during translation.\nBatch stopped. \nPreviously saved cards have been kept.",
   "batch_unsaved": "Translated entries that could not be saved",
   "batch_unsent": "Entries not sent to Google",
-
-  "batch_database_error": "Unable to open or read the flashcard database.\nBatch cancelled. \nNo words sent.",
-  "batch_check_error": "Unable to check for existing flashcards.\nBatch stopped. \nPreviously saved cards have been kept.",
-  "batch_translation_error": "An unexpected error occurred during translation.\nBatch stopped. \nPreviously saved cards have been kept.",
-  "batch_save_error": "Unable to save the translated flashcard.\nBatch stopped. \nPreviously saved cards have been kept.\nPlease check the database and available disk space.",
   "batch_usage_error": "The translation succeeded, but Eng-Track could not update your local usage.\nBatch stopped. \nPlease check the settings file before retrying.",
-
-  "txt_total": "Total lines in the file = {count}",
-
-  "txt_blank_lines": "\nBlank lines ({count})",
-  "txt_existing": "Existing flashcards",
-  "txt_clean": "New entries",
-  "txt_warnings": "New entries requiring attention",
-  "txt_invalid": "Entries ineligible for translation",
-  "txt_repeated": "Repeated entries in the file",
-
-  "txt_first": "Duplicate of line {line}",
-
-  "txt_too_long": "Over 50 characters",
-  "txt_controls": "Contains a tab or control character",
-  "txt_no_letters": "Contains no letters",
-  "txt_punctuation": "Contains punctuation or symbols",
-  "txt_spaces": "Contains internal spaces",
-
-  "txt_skip": "Blank lines, existing flashcards, repeated and ineligible entries will be skipped automatically.",
-
-  "txt_no_new": "\nNo new entries to translate.",
-  "txt_no_clean": "\nNo entries without warnings. Choose N or cancel the batch.",
-
-  "txt_choose": "\nTranslate only entries without warnings?\n\nY          = Only entries without warnings ({clean} entries, {clean_chars} characters)\nN          = Include entries with warnings ({total} entries, {total_chars} characters)\n0 or Enter = Cancel batch\n\nGoogle Cloud Translation charges are based on the number of characters submitted.\n\nChoice: "
+  "batch_warnings": "New entries requiring attention"
 }

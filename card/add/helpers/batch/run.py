@@ -77,7 +77,7 @@ def confirm_batch(entries, messages):
     try:
         return ask_level(
             messages["batch_level"],
-            messages["menu_invalid"] + "\n" + messages["choose_option"],
+            messages["common_invalid_option"] + "\n" + messages["common_choose_option"],
             allow_empty=True,
         )
 
@@ -139,7 +139,7 @@ def run_batch(entries, level, translator):
 
         except MissingAPIKeyError:
             result.stop(
-                "key_settings_missing",
+                "settings_key_missing",
                 entries,
                 index,
             )
@@ -155,7 +155,7 @@ def run_batch(entries, level, translator):
                 result.http_code = error.code
 
                 result.stop(
-                    "single_http_error",
+                    "common_http_error",
                     entries,
                     index + 1,
                 )
@@ -172,7 +172,7 @@ def run_batch(entries, level, translator):
             result.failed.append(entry)
 
             result.stop(
-                "single_connection_error",
+                "common_connection_error",
                 entries,
                 index + 1,
             )

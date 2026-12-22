@@ -10,18 +10,18 @@ def open_add_menu(messages):
 
     while True:
         print("\n--")
-        print(messages["home_add"])
+        print(messages["menus_home_add"])
         print()
 
-        print(f"1. {messages['add_manual']}")
-        print(f"2. {messages['add_translate']}")
-        print(f"3. {messages['add_batch']}")
-        print(f"0. {messages['back']}")
+        print(f"1. {messages['menus_add_manual']}")
+        print(f"2. {messages['menus_add_translate']}")
+        print(f"3. {messages['menus_add_batch']}")
+        print(f"0. {messages['common_back']}")
 
         print()
 
         choice = ask_choice(
-            messages["choose_option"],
+            messages["common_choose_option"],
             ("1", "2", "3", "0", ""),
             messages,
         )

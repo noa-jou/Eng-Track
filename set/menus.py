@@ -35,11 +35,11 @@ def choose_ui_language(messages):
     """Change the interface language."""
 
     print("\n---")
-    print(messages["language_option"])
+    print(messages["settings_language_option"])
     print()
     print("1. English")
     print("2. 繁體中文")
-    print(f"0. {messages['back']}")
+    print(f"0. {messages['common_back']}")
     print()
 
     languages = {
@@ -48,13 +48,13 @@ def choose_ui_language(messages):
     }
 
     while True:
-        choice = input(messages["choose_option"]).strip()
+        choice = input(messages["common_choose_option"]).strip()
 
         if choice in ("", "0"):
             return
 
         if choice not in languages:
-            print(messages["menu_invalid"])
+            print(messages["common_invalid_option"])
             continue
 
         language = languages[choice]
@@ -78,31 +78,31 @@ def google_translate_direction(messages):
         remaining = remaining_words()
 
         print("\n---")
-        print(messages["translation_option"])
+        print(messages["settings_translation_option"])
         print()
 
-        print(f"1. {messages['source']} ({source})")
-        print(f"2. {messages['target']} ({target})")
-        print(f"3. {messages['limit']} ({limit or messages['unset']})")
-        print(f"0. {messages['back']}")
+        print(f"1. {messages['settings_source']} ({source})")
+        print(f"2. {messages['settings_target']} ({target})")
+        print(f"3. {messages['settings_limit']} ({limit or messages['settings_unset']})")
+        print(f"0. {messages['common_back']}")
 
         print()
 
         print(
-            messages["remaining_words"].format(
+            messages["settings_remaining_words"].format(
                 count=remaining
             )
         )
 
         print()
 
-        choice = input(messages["choose_option"]).strip()
+        choice = input(messages["common_choose_option"]).strip()
 
         if choice in ("", "0"):
             return
 
         if choice not in ("1", "2", "3"):
-            print(messages["menu_invalid"])
+            print(messages["common_invalid_option"])
             continue
 
         print("\n---")
@@ -110,14 +110,14 @@ def google_translate_direction(messages):
         is_limit = choice == "3"
 
         if is_limit:
-            load_limit(messages["billing_note"])
+            load_limit(messages["settings_billing_note"])
         else:
             print(URLS["lang_url"])
 
         print()
 
         prompt = messages[
-            "limit_prompt" if is_limit else "code_prompt"
+            "settings_limit_prompt" if is_limit else "settings_code_prompt"
         ]
 
         while True:
@@ -130,14 +130,14 @@ def google_translate_direction(messages):
                 new_limit = check_limit_input(value)
 
                 if new_limit is None:
-                    print(messages["invalid_limit"])
+                    print(messages["settings_invalid_limit"])
                     continue
 
                 save_setting(LIMIT, new_limit)
 
             else:
                 if not validate_language_code(value):
-                    print(messages["invalid_code"])
+                    print(messages["settings_invalid_code"])
                     continue
 
                 setting_name = (
@@ -146,7 +146,7 @@ def google_translate_direction(messages):
 
                 save_setting(setting_name, value)
 
-            print(messages["setting_saved"])
+            print(messages["settings_saved"])
             break
 
 
@@ -156,15 +156,15 @@ def google_api_key(messages):
     has_key = bool(load_api_key())
 
     print("\n---")
-    print(messages["api_key_option"])
+    print(messages["settings_api_key_option"])
     print()
 
-    print(messages["api_key_explanation"])
+    print(messages["settings_api_key_explanation"])
 
     status = (
-        "api_key_saved_status"
+        "settings_api_key_saved_status"
         if has_key
-        else "api_key_missing_status"
+        else "settings_api_key_missing_status"
     )
 
     print()
@@ -176,7 +176,7 @@ def google_api_key(messages):
 
         print(
             "\n".join(
-                messages["key_guide_lines"]
+                messages["settings_key_guide_lines"]
             ).format(**URLS)
         )
 
@@ -184,21 +184,21 @@ def google_api_key(messages):
         print()
 
     action = (
-        messages["replace_key"]
+        messages["settings_replace_key"]
         if has_key
-        else messages["add_key"]
+        else messages["settings_add_key"]
     )
 
     print(f"1. {action}")
 
     if has_key:
-        print(f"2. {messages['remove_key']}")
+        print(f"2. {messages['settings_remove_key']}")
 
-    print(f"0. {messages['back']}")
+    print(f"0. {messages['common_back']}")
     print()
 
     while True:
-        choice = input(messages["choose_option"]).strip()
+        choice = input(messages["common_choose_option"]).strip()
 
         if choice in ("", "0"):
             return
@@ -211,7 +211,7 @@ def google_api_key(messages):
             remove_api_key(messages)
             return
 
-        print(messages["menu_invalid"])
+        print(messages["common_invalid_option"])
 
 
 def open_setting_menu(messages):
@@ -223,12 +223,12 @@ def open_setting_menu(messages):
         print(messages["settings_title"])
         print()
 
-        print(f"1. {messages['language_option']}")
-        print(f"2. {messages['api_key_option']}")
-        print(f"3. {messages['translation_option']}")
-        print(f"4. {messages['api_guide_option']}")
+        print(f"1. {messages['settings_language_option']}")
+        print(f"2. {messages['settings_api_key_option']}")
+        print(f"3. {messages['settings_translation_option']}")
+        print(f"4. {messages['settings_api_guide_option']}")
         print(f"5. {messages['transfer_title']}")
-        print(f"0. {messages['back']}")
+        print(f"0. {messages['common_back']}")
 
         print()
 
@@ -251,13 +251,13 @@ def open_setting_menu(messages):
 
             elif choice == "4":
                 load_api_guide(messages)
-                input(messages["press_enter_to_return"])
+                input(messages["common_press_enter_to_return"])
 
             elif choice == "5":
                 open_transfer_menu(messages)
 
             else:
-                print(messages["menu_invalid"])
+                print(messages["common_invalid_option"])
 
         except (OSError, UnicodeError):
             print(messages["settings_file_error"])

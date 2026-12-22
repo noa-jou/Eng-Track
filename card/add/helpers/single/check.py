@@ -39,7 +39,7 @@ def card_duplicate(spelling, messages):
     except (Error, OSError, ValueError):
         print()
         print(
-            messages["card_check_error"].format(
+            messages["common_card_check_error"].format(
                 word=spelling
             )
         )
@@ -47,7 +47,7 @@ def card_duplicate(spelling, messages):
 
     if exists:
         print(
-            messages["manual_duplicate"].format(
+            messages["common_duplicate"].format(
                 word=spelling
             )
         )
@@ -62,22 +62,22 @@ def check_env_setting(messages) -> bool:
         source, target, limit = load_translation_settings()
 
         if not load_api_key():
-            notice = messages["key_settings_missing"]
+            notice = messages["settings_key_missing"]
 
         elif not source:
-            notice = messages["source_settings_missing"]
+            notice = messages["settings_source_missing"]
 
         elif not target:
-            notice = messages["target_settings_missing"]
+            notice = messages["settings_target_missing"]
 
         elif not limit:
-            notice = messages["limit_settings_missing"]
+            notice = messages["settings_limit_missing"]
 
         elif remaining_words() < 1:
             print("\n---")
 
             load_limit(
-                messages["limit_reached"].format(
+                messages["settings_limit_reached"].format(
                     limit=limit
                 )
             )

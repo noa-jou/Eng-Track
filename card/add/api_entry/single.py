@@ -41,11 +41,11 @@ def enter_single(messages):
 
         # Display translation settings.
         print("\n---")
-        print(messages["add_translate"])
+        print(messages["menus_add_translate"])
         print()
 
         print(
-            messages["single_direction"].format(
+            messages["common_direction"].format(
                 source=translator.source,
                 target=translator.target,
             )
@@ -59,7 +59,7 @@ def enter_single(messages):
 
         print()
         print(messages["single_intro"])
-        print(messages["manual_cancel_help"])
+        print(messages["common_cancel_help"])
 
         while True:
 
@@ -116,12 +116,12 @@ def enter_single(messages):
                 suggestion = translator.translate_word(word)
 
             except MissingAPIKeyError:
-                print(messages["key_settings_missing"])
+                print(messages["settings_key_missing"])
                 return
 
             except HTTPError as error:
                 print(
-                    messages["single_http_error"].format(
+                    messages["common_http_error"].format(
                         code=error.code
                     )
                 )
@@ -135,7 +135,7 @@ def enter_single(messages):
                 JSONDecodeError,
                 UnicodeDecodeError,
             ):
-                print(messages["single_connection_error"])
+                print(messages["common_connection_error"])
                 return
 
             if not suggestion:

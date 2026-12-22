@@ -1,23 +1,6 @@
 {
-  "manual_title": "手動建立字卡",
-  "manual_cancel_help": "（在任何欄位單獨輸入 0，即可放棄這張字卡。）",
-
-  "manual_word": "想練習拼寫的單字：",
-  "manual_duplicate": "\n「{word}」已經有字卡了。請輸入其他單字。",
-
   "manual_clue": "考前提示：",
   "manual_clue_required": "請輸入提示，例如字義或翻譯：",
-
-  "manual_note": "作答後想看到什麼？\n（Enter = 略過）\n\n筆記或例句：",
-
-  "manual_level": "這個單字對你來說有多難拼？\n1 = 簡單 | 2 = 中等 | 3 = 困難\n難度：",
-  "manual_level_retry": "請輸入 1、2 或 3：",
-
-  "manual_related_help": "「{word}」的關聯字\n\n可以輸入其他詞形（例如過去式），\n或你容易與它混淆的單字。\n\n每行輸入一個關聯字。\n按 Enter 繼續輸入下一個關聯字。\n留空並按 Enter 完成輸入及儲存字卡。",
-  "manual_related_word": "關聯字：",
-  "manual_self_link": "字卡不能連到自己。",
-
-  "manual_saved": "已儲存「{word}」的字卡。",
-  "manual_unsaved": "無法儲存「{word}」的字卡。\n請檢查資料庫及磁碟剩餘空間。",
-  "card_check_error": "無法確認「{word}」是否已有字卡。\n請檢查資料庫後再試。"
+  "manual_title": "手動建立字卡",
+  "manual_word": "想練習拼寫的單字："
 }

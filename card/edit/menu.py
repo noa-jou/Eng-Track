@@ -27,7 +27,7 @@ def open_edit_menu(messages):
     
     with closing(open_database(DB_PATH)) as db:
         while True:
-            print(f"\n--\n{messages['home_edit']}")
+            print(f"\n--\n{messages['menus_home_edit']}")
             print()
             query = input(messages["edit_search_prompt"]).strip()
             if query == "0":
@@ -65,7 +65,7 @@ def show_results(db, query, messages):
         print(messages["edit_back_search"])
 
         print()
-        choice = input(messages["choose_option"]).strip().upper()
+        choice = input(messages["common_choose_option"]).strip().upper()
         if choice == "0":
             return
         if choice == "U" and page > 0:
@@ -75,7 +75,7 @@ def show_results(db, query, messages):
         elif len(choice) == 1 and choice in "123456789" and int(choice) <= len(items):
             show_card(db, items[int(choice) - 1][0], messages)
         else:
-            print(messages["menu_invalid"])
+            print(messages["common_invalid_option"])
 
 
 def show_card(db, card_id, messages):
@@ -87,7 +87,7 @@ def show_card(db, card_id, messages):
             print(messages["edit_card_missing"])
             return
 
-        print(f"\n----\n{messages['home_edit']} · {card['spelling']}")
+        print(f"\n----\n{messages['menus_home_edit']} · {card['spelling']}")
         print(f"{messages['edit_created']}: {card['created']}\n")
         for number, (field, label) in FIELDS.items():
             value = card[field] if card[field] is not None else messages["edit_empty"]
@@ -115,7 +115,7 @@ def show_card(db, card_id, messages):
                 print(messages[delete_card(db, card_id)])
                 return
         else:
-            print(messages["menu_invalid"])
+            print(messages["common_invalid_option"])
 
 
 def edit_field(db, card_id, card, field, label, messages):
@@ -127,7 +127,7 @@ def edit_field(db, card_id, card, field, label, messages):
     if field == "note" and card["note"] is not None:
         print(messages["edit_note_options"])
         while True:
-            choice = input(messages["choose_option"]).strip()
+            choice = input(messages["common_choose_option"]).strip()
             if choice == "0":
                 return
             if choice == "2":
@@ -135,7 +135,7 @@ def edit_field(db, card_id, card, field, label, messages):
                 return
             if choice == "1":
                 break
-            print(messages["menu_invalid"])
+            print(messages["common_invalid_option"])
 
     prompt = messages["edit_new_level" if field == "level" else "edit_new_value"]
     while True:
@@ -144,7 +144,7 @@ def edit_field(db, card_id, card, field, label, messages):
             return
         if field == "level":
             if value not in ("1", "2", "3"):
-                print(messages["manual_level_retry"])
+                print(messages["common_level_retry"])
                 continue
             value = int(value)
 
@@ -167,7 +167,7 @@ def edit_related(db, card_id, messages):
         if action == "0":
             return
         if action not in ("A", "D"):
-            print(messages["menu_invalid"])
+            print(messages["common_invalid_option"])
             continue
 
         word = input(messages["edit_relation_word"]).strip()
