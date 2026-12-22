@@ -1,5 +1,15 @@
 {
-  "quiz_pick_finish": "Enter = 完成選題（已選 {count} 張）",
+  "quiz_pick_search": "可用單字、提示、關聯字或建卡日期搜尋。\nEnter = 瀏覽全部 | 0 = 返回\n\n搜尋：",
+  "quiz_pick_no_match": "沒有其他符合條件的字卡。\n請換個線索再試一次。",
+  "quiz_pick_page": "第 {page} 頁，共 {pages} 頁",
+  "quiz_pick_next": "N = 下一頁",
+  "quiz_pick_previous": "U = 上一頁",
+  "quiz_pick_finish": "Y = 完成選題（已選 {count} 張）",
+  "quiz_pick_number": "輸入字卡編號即可選取 \n0 = 返回搜尋\n\n請選擇：",
+  "quiz_pick_added": "已加入「{word}」，目前已選 {n} 張。",
+  "quiz_pick_again": "Y = 完成選題\nEnter = 繼續搜尋\n0 = 列出已選單字\n\n請選擇：",
+  "quiz_pick_selected": "目前已選的單字（共 {count} 張）",
+  "quiz_pick_last": "Y = 完成選題\n0 = 列出已選單字\n\n請選擇：",
   "quiz_modes": "\n1. 逐字選題小考\n2. 自動安排複習\n3. 依條件選題小考\n0 或 Enter = 返回\n",
 
   "quiz_word_count_info": "字庫共有 {total} 個單字。\n每次小考最多 50 個單字。\n每個單字只考一次。",
@@ -13,18 +23,10 @@
   "quiz_level_3": "Level 3（困難）",
 
   "quiz_manual_title": "\n---\n逐字選題小考\n只考你選的單字，最多 50 題。",
-  "quiz_pick_search": "可用單字、提示、關聯字或建卡日期搜尋。\nEnter = 瀏覽全部 | 0 = 返回\n搜尋：",
-  "quiz_pick_again": "還要選其他單字嗎？\nY = 繼續選字 | Enter = 選好了 | 0 = 返回搜尋結果\n請選擇：",
-  "quiz_pick_no_match": "沒有其他符合條件的字卡。\n請換個線索再試一次。",
-  "quiz_pick_page": "第 {page} 頁，共 {pages} 頁",
-  "quiz_pick_next": "N = 下一頁",
-  "quiz_pick_previous": "U = 上一頁",
-  "quiz_pick_number": "0 = 返回搜尋\n字卡編號或指令：",
-  "quiz_pick_added": "已選「{word}」（{n}/{total}）。",
 
   "quiz_review": "\n---\n自動安排複習\n已到複習時間 = {due} 張\n尚未作答 = {unseen} 張\n\n想練習多少個單字？（1–{high}）\nEnter = {default} 題 | 0 = 返回",
   "quiz_ready": "\n本次小考共 {count} 題。",
-  "quiz_view": "Enter = 開始小考 | V = 預覽單字 | 0 = 返回\n請選擇：",
+  "quiz_view": "Enter = 開始小考 | V = 預覽單字 | 0 = 返回\n\n請選擇：",
 
   "quiz_rules": "\n---\n依條件選題小考\n\n請設定以下四項條件：\n\n1. 小考題數（必填）\n2. 字卡難度配額（必填）\n3. 字卡建立時間（選填）\n4. 字卡作答次數（選填）\n\n兩項選填皆略過時，將在各難度內隨機抽題。\n綜合排名相同時，將隨機抽取。",
   "quiz_size": "\n----\n想練習多少個單字？（1–{high}）\nEnter 或 0 = 退出",
@@ -39,7 +41,7 @@
   "quiz_usage": "\n-------\n字卡作答次數\nM = 作答次數較多的優先\nL = 作答次數較少的優先\nEnter = 不指定 | 0 = 返回",
 
   "quiz_preview_title": "\n--------\n考前預覽",
-  "quiz_start_prompt": "Enter = 開始小考 | 0 = 返回\n請選擇：",
+  "quiz_start_prompt": "Enter = 開始小考 | 0 = 返回\n\n請選擇：",
   "quiz_start_invalid": "請按 Enter 開始，或輸入 0 返回。",
   "quiz_leave_info": "小考期間，單獨輸入 0 即可離開。\n已提交的答案會保留。",
   "quiz_question_number": "第 {number} 題，共 {total} 題",

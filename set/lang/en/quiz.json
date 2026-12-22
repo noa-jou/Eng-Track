@@ -1,5 +1,15 @@
 {
-  "quiz_pick_finish": "Enter = finish with the selected words ({count})",
+  "quiz_pick_search": "Search by word, clue, related word, or creation date.\nEnter = browse all | 0 = back\n\nSearch: ",
+  "quiz_pick_no_match": "No more matching cards.\nTry another search.",
+  "quiz_pick_page": "Page {page} of {pages}",
+  "quiz_pick_next": "N = next page",
+  "quiz_pick_previous": "U = previous page",
+  "quiz_pick_finish": "Y = finish ({count} selected)",
+  "quiz_pick_number": "Enter a card number to select it \n0 = back to search\n\nChoice: ",
+  "quiz_pick_added": "Added {word} ({n} selected).",
+  "quiz_pick_again": "Y = finish\nEnter = search again\n0 = list selected words\n\nChoice: ",
+  "quiz_pick_selected": "Selected words ({count})",
+  "quiz_pick_last": "Y = finish\n0 = list selected words\n\nChoice: ",
   "quiz_modes": "\n1. Pick individual words\n2. Automatic review\n3. Choose by criteria\n0 or Enter = back\n",
 
   "quiz_word_count_info": "Words in your collection = {total}\nUp to 50 words per quiz.\nEach word appears once.",
@@ -13,18 +23,10 @@
   "quiz_level_3": "Level 3 (Hard)",
 
   "quiz_manual_title": "\n---\nPick individual words\nPractise only the words you select, up to 50.",
-  "quiz_pick_search": "Search by word, clue, related word, or date.\nEnter = browse all | 0 = back\nSearch: ",
-  "quiz_pick_again": "Choose another word?\nY = yes | Enter = finish | 0 = back to results\nChoice: ",
-  "quiz_pick_no_match": "No more matching cards.\nTry another search.",
-  "quiz_pick_page": "Page {page} of {pages}",
-  "quiz_pick_next": "N = next page",
-  "quiz_pick_previous": "U = previous page",
-  "quiz_pick_number": "0 = back to search\nCard number or command: ",
-  "quiz_pick_added": "Selected {word} ({n}/{total}).",
 
   "quiz_review": "\n---\nAutomatic review\nDue = {due}\nNever answered = {unseen}\n\nHow many words? (1–{high})\nEnter = {default} | 0 = back",
   "quiz_ready": "\nYour quiz is ready ({count} words).",
-  "quiz_view": "Enter = start | V = preview words | 0 = back\nChoice: ",
+  "quiz_view": "Enter = start | V = preview words | 0 = back\n\nChoice: ",
 
   "quiz_rules": "\n---\nChoose by criteria\n\n1. Quiz size (required)\n2. Questions per level (required)\n3. Creation date (optional)\n4. Answer count (optional)\n\nSkip both preferences to draw randomly within each level.\nTies are broken at random.",
   "quiz_size": "\n----\nHow many words? (1–{high})\nEnter or 0 = exit",
@@ -39,7 +41,7 @@
   "quiz_usage": "\n-------\nAnswer count\nM = more attempts first\nL = fewer attempts first\nEnter = no preference | 0 = back",
 
   "quiz_preview_title": "\n--------\nQuiz preview",
-  "quiz_start_prompt": "Enter = start quiz | 0 = back\nChoice: ",
+  "quiz_start_prompt": "Enter = start quiz | 0 = back\n\nChoice: ",
   "quiz_start_invalid": "Press Enter to start, or type 0 to go back.",
   "quiz_leave_info": "Type 0 at any prompt to leave.\nYour submitted answers are saved.",
   "quiz_question_number": "Question {number} of {total}",
