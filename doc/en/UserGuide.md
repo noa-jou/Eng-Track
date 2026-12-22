@@ -283,6 +283,10 @@ Previous quiz records retain the original spelling and answer result.
 
 Open **Spelling quiz** and select a quiz mode.
 
+For more information about the design of each quiz mode,
+word selection and spaced repetition,
+see [Quiz Design](QuizDesign.md).
+
 Each quiz contains up to 50 different words.
 
 | Mode | Purpose |
@@ -315,42 +319,6 @@ Press Enter to accept the default of 20 words, or fewer
 if your collection is smaller.
 
 Enter `0` to return.
-
-#### Review intervals
-
-| Consecutive successful practice days | Next review |
-| ---: | --- |
-| 0 | 1 day |
-| 1 | 1 day |
-| 2 | 3 days |
-| 3 | 7 days |
-| 4 | 14 days |
-| 5 | 30 days |
-| 6 | 60 days |
-| 7 or more | 90 days |
-
-Only days on which you answer a particular word count
-towards its successful practice streak.
-
-An incorrect answer resets the streak.
-Repeating a word several times on the same day counts
-as one practice day.
-
-If you answer incorrectly and then correctly on the same day,
-that day still counts as unsuccessful.
-
-Unanswered questions do not affect the review schedule.
-
-#### Word selection
-
-Automatic review generally reserves about 20% of the quiz
-for words you have never answered.
-
-The remaining places prioritise cards due for review.
-Overdue cards and previously missed words receive higher priority.
-
-When there are insufficient cards in either group, Eng-Track
-uses other available cards, including upcoming reviews if necessary.
 
 #### Starting a review
 
@@ -429,6 +397,7 @@ Enter `0` to leave the quiz early.
 
 Each submitted answer is recorded immediately.
 Remaining questions are marked as unanswered.
+
 
 ## 6. Retrying a quiz
 
