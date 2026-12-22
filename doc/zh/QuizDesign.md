@@ -1,3 +1,10 @@
+<p align="center">
+  <img src="../assets/eng-track-logo.png"
+       width="100"
+       height="100"
+       alt="logo">
+</p>
+
 # 拼字小考的設計理念
 
 ## 為什麼有三種小考？

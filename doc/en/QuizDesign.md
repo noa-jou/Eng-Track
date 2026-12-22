@@ -1,3 +1,10 @@
+<p align="center">
+  <img src="../assets/eng-track-logo.png"
+       width="100"
+       height="100"
+       alt="logo">
+</p>
+
 # Quiz Design
 
 ## Why three quiz modes?

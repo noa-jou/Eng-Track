@@ -1,3 +1,10 @@
+<p align="center">
+  <img src="../assets/eng-track-logo.png"
+       width="100"
+       height="100"
+       alt="logo">
+</p>
+
 # Google Cloud Translation 設定指南
 
 最後更新日期：2026 年 12 月 13 日

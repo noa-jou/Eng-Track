@@ -17,8 +17,6 @@
   "batch_no_clean": "\nNo entries without warnings. Choose N or cancel the batch.",
   "batch_no_letters": "Contains no letters",
   "batch_no_new": "\nNo new entries to translate.",
-  "batch_preview": "Entries to translate = {count}\nTranslation direction = {source} → {target}",
-  "batch_preview_item": "  {number:>2}. {text} (file line {line})",
   "batch_punctuation": "Contains punctuation or symbols",
   "batch_remaining": "Remaining monthly word allowance = {count}",
   "batch_repeated": "Repeated entries in the file",

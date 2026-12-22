@@ -1,3 +1,10 @@
+<p align="center">
+  <img src="../assets/eng-track-logo.png"
+       width="100"
+       height="100"
+       alt="logo">
+</p>
+
 # 在新電腦上安裝 Eng-Track
 
 先準備 Git 和 Python。Git 可以幫你下載 Eng-Track，之後也能用一行指令更新。Python 負責執行程式。

@@ -48,14 +48,45 @@ Each answer is recorded immediately. Unanswered questions are marked as such and
 - **Take your vocabulary collection with you —**  
 Export your flashcards and related words together as a JSON file and import them on another computer. When importing overlapping collections, matching flashcards are merged. Importing the same collection again will not create duplicates.
 
-## Modifications and commercial use
+## Documentation
 
-Copyright © Shin Jou (Noa). 
+- [User Guide](doc/en/UserGuide.md) — Learn how to use Eng-Track.
+- [Developer Guide](doc/dev/DeveloperGuide.md) — Explore and modify Eng-Track.
 
-You’re welcome to modify Eng-Track for personal use, including translating the interface or adding another interface language. 
+## Copyright and Licensing
 
-But, if you plan to use the original or a modified version for commercial purposes, notify me first.
+Copyright © Shin Jou (Noa). All rights reserved.
 
-## How to use 
+You are welcome to use and modify Eng-Track for personal,
+non-commercial purposes, including translating the interface
+or adding support for another language.
 
-Please follow the User Guide [here](doc/en/UserGuide.md).
+Any commercial use of Eng-Track, in whole or in part,
+including modified versions, requires prior written permission
+from the copyright holder and a separate paid commercial licence.
+
+Commercial use includes, but is not limited to, selling,
+licensing, distributing for profit, or incorporating Eng-Track
+into a commercial product or service.
+
+Unauthorised commercial use is strictly prohibited.
+The copyright holder reserves the right to pursue legal action
+and seek compensation for any infringement.
+
+For commercial licensing enquiries, please contact the author.
+
+## Support My Work
+
+There are many excellent language-learning apps out there,
+but I still enjoy using the one I built myself.
+
+I hope you enjoy using it too.
+
+If you would like to support my work as an independent
+developer, you are welcome to buy me a coffee.
+
+**☕ [Buy Me a Coffee](https://buymeacoffee.com/noajou)**
+
+Thank you for your support.
+
+— Noa

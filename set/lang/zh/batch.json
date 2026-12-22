@@ -17,8 +17,6 @@
   "batch_no_clean": "\n沒有正常的新單字。請選擇 N 或取消整批。",
   "batch_no_letters": "不含任何字母",
   "batch_no_new": "\n沒有需要翻譯的新項目。",
-  "batch_preview": "待翻譯筆數 = {count}\n翻譯方向 = {source} → {target}",
-  "batch_preview_item": "  {number:>2}. {text}（原檔第 {line} 行）",
   "batch_punctuation": "含標點或符號",
   "batch_remaining": "本月剩餘翻譯額度 = {count} 個單字",
   "batch_repeated": "檔案內重複的項目",

@@ -1,3 +1,10 @@
+<p align="center">
+  <img src="./assets/eng-track-logo.png"
+       width="100"
+       height="100"
+       alt="logo">
+</p>
+
 # Eng-Track: Desktop and Terminal Editions Compared
 
 The original Eng-Track let me turn a whole article into a vocabulary list. I still like that idea. What kept me from using it regularly was the work between finishing an article and starting a spelling quiz. The terminal edition changes where I spend that effort.

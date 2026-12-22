@@ -1,3 +1,10 @@
+<p align="center">
+  <img src="../assets/eng-track-logo.png"
+       width="100"
+       height="100"
+       alt="logo">
+</p>
+
 # Eng-Track User Guide
 
 Eng-Track is a terminal-based vocabulary learning application.

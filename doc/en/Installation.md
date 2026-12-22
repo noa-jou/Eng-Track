@@ -1,3 +1,10 @@
+<p align="center">
+  <img src="../assets/eng-track-logo.png"
+       width="100"
+       height="100"
+       alt="logo">
+</p>
+
 # Install Eng-Track on a new computer
 
 You’ll need Git to download and update Eng-Track, and Python to run it.

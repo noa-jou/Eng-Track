@@ -1,3 +1,10 @@
+<p align="center">
+  <img src="../assets/eng-track-logo.png"
+       width="100"
+       height="100"
+       alt="logo">
+</p>
+
 # Eng-Track 使用手冊
 
 Eng-Track 是一款在終端機中操作的單字學習工具，

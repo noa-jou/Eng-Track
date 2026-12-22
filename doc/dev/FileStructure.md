@@ -1,3 +1,10 @@
+<p align="center">
+  <img src="../assets/eng-track-logo.png"
+       width="100"
+       height="100"
+       alt="logo">
+</p>
+
 # Eng-Track — File Structure
 
 This document describes the directories and individual file
@@ -269,4 +276,4 @@ Both language directories contain the following guides.
 
 ---
 
-[Return to README](../README.md) | [返回繁體中文首頁](../README.zh-TW.md)
+[Return to README](../../README.md) | [返回繁體中文首頁](../../README.zh-TW.md)
