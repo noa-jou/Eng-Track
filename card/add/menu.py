@@ -1,3 +1,5 @@
+from set.helpers.prompts import ask_choice
+
 from .api_entry.batch import enter_batch
 from .api_entry.single import enter_single
 from .manual_entry import enter_card
@@ -18,7 +20,11 @@ def open_add_menu(messages):
 
         print()
 
-        choice = input(messages["choose_option"]).strip()
+        choice = ask_choice(
+            messages["choose_option"],
+            ("1", "2", "3", "0", ""),
+            messages,
+        )
 
         if choice in ("", "0"):
             return
@@ -31,6 +37,3 @@ def open_add_menu(messages):
 
         elif choice == "3":
             enter_batch(messages)
-
-        else:
-            print(messages["menu_invalid"])

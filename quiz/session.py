@@ -68,42 +68,102 @@ def show_results(results, messages):
             print(messages[key].format(words=", ".join(words)))
 
 
-def run_quiz(messages, db, card_ids, source_quiz_id=None):
-    """Run a new attempt. Return None if the user leaves at the preview."""
+def run_quiz(
+    messages,
+    db,
+    card_ids,
+    source_quiz_id=None,
+    *,
+    preview=True,
+):
+    """Run a quiz and return its ID, or None if cancelled."""
+
     card_ids = list(card_ids)
-    if not 1 <= len(card_ids) <= 50 or len(set(card_ids)) != len(card_ids):
-        raise ValueError("Select between 1 and 50 different cards.")
+
+    if (
+        not 1 <= len(card_ids) <= 50
+        or len(set(card_ids)) != len(card_ids)
+    ):
+        raise ValueError(
+            "Select between 1 and 50 different cards."
+        )
 
     cards = load_quiz_cards(db, card_ids)
 
-    print()
-    print(messages["quiz_preview_title"])
-    for _, spelling, _, _, _ in cards:
-        print(f"  {spelling}")
+    # Automatic review hides the answers by default.
+    if not preview:
+        print(
+            messages["quiz_ready"].format(
+                count=len(cards)
+            )
+        )
 
-    print()
-    while True:
-        choice = input(messages["quiz_start_prompt"]).strip()
-        if choice == "0":
-            return None
-        if choice == "":
-            break
-        print(messages["quiz_start_invalid"])
+        while True:
+            choice = input(
+                messages["quiz_view"]
+            ).strip().upper()
 
-    quiz_id = start_quiz(db, card_ids, source_quiz_id=source_quiz_id)
+            if choice == "0":
+                return None
+
+            if choice in ("", "V"):
+                preview = choice == "V"
+                break
+
+            print(messages["quiz_input_invalid"])
+
+    # Preview the selected words.
+    if preview:
+        print(messages["quiz_preview_title"])
+
+        for n, card in enumerate(cards, 1):
+            print(f"{n:>2}. {card[1]}")
+
+        while True:
+            choice = input(
+                messages["quiz_start_prompt"]
+            ).strip()
+
+            if choice == "0":
+                return None
+
+            if choice == "":
+                break
+
+            print(messages["quiz_start_invalid"])
+
+    # Create the quiz only after confirmation.
+    quiz_id = start_quiz(
+        db,
+        card_ids,
+        source_quiz_id=source_quiz_id,
+    )
+
     print("\033[2J\033[3J\033[H", end="", flush=True)
     print(messages["quiz_leave_info"])
 
     try:
         for number, card in enumerate(cards, start=1):
             print()
-            print(messages["quiz_question_number"].format(
-                number=number, total=len(cards),
-            ))
-            if not ask_question(db, quiz_id, card, messages):
+
+            print(
+                messages["quiz_question_number"].format(
+                    number=number,
+                    total=len(cards),
+                )
+            )
+
+            if not ask_question(
+                db, quiz_id, card, messages
+            ):
                 break
+
     except (KeyboardInterrupt, EOFError):
         print()
 
-    show_results(quiz_results(db, quiz_id), messages)
+    show_results(
+        quiz_results(db, quiz_id),
+        messages,
+    )
+
     return quiz_id

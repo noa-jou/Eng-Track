@@ -1,0 +1,264 @@
+import random
+from collections import Counter
+from .session import run_quiz
+from set.helpers.prompts import ask_choice
+from .helpers.prompts import ask_number
+
+
+def adjust_quotas(wanted, available):
+    """Fill shortages using cards from nearby levels."""
+
+    # Reserve the available cards for each requested level.
+    actual = [
+        min(w, a)
+        for w, a in zip(wanted, available)
+    ]
+
+    easy, medium, hard = range(3)
+
+    # Preferred replacement levels for each difficulty.
+    sources = (
+        (medium, hard),
+        (hard, easy),
+        (medium, easy),
+    )
+
+    for i, donors in enumerate(sources):
+        missing = wanted[i] - actual[i]
+
+        if missing <= 0:
+            continue
+
+        for j in donors:
+            take = min(
+                missing,
+                available[j] - actual[j],
+            )
+
+            actual[j] += take
+            missing -= take
+
+    return tuple(actual)
+
+
+def ranks(cards, column, preference):
+    """Rank distinct values according to a preference."""
+
+    if not preference:
+        return {}
+
+    values = {card[column] for card in cards}
+
+    order = sorted(
+        values,
+        reverse=preference in ("N", "M"),
+    )
+
+    return {
+        value: i
+        for i, value in enumerate(order)
+    }
+
+
+def select_cards(cards, quotas, date_pref, usage_pref):
+    """Rank candidates and fill each difficulty quota."""
+
+    dates = ranks(cards, 3, date_pref)
+    uses = ranks(cards, 4, usage_pref)
+
+    date_scale = max(1, len(dates) - 1)
+    use_scale = max(1, len(uses) - 1)
+
+    def score(card):
+        # Give both preferences equal weight.
+        # Integer scores preserve exact ties.
+        return (
+            dates.get(card[3], 0) * use_scale
+            + uses.get(card[4], 0) * date_scale
+        )
+
+    # Randomise candidates before ranking.
+    pool = list(cards)
+    random.shuffle(pool)
+
+    if dates or uses:
+        pool.sort(key=score)
+
+    # Fill the adjusted quotas.
+    remaining = list(quotas)
+    ids = []
+
+    for card_id, _, level, _, _ in pool:
+        if remaining[level - 1]:
+            ids.append(card_id)
+            remaining[level - 1] -= 1
+
+    # Randomise the question order.
+    random.shuffle(ids)
+
+    return ids
+
+
+def ask_quotas(messages, count, available):
+    """Ask for Easy and Medium. Assign the rest to Hard."""
+
+    labels = [
+        messages[f"quiz_level_{n}"]
+        for n in (1, 2, 3)
+    ]
+
+    print(messages["quiz_stock"])
+
+    for label, n in zip(labels, available):
+        print(
+            messages["quiz_cards"].format(
+                label=label,
+                n=n,
+            )
+        )
+
+    print(messages["quiz_plan"].format(count=count))
+
+    while True:
+        # Level 1
+        print(
+            messages["quiz_quota"].format(
+                label=labels[0],
+                high=count,
+            )
+        )
+
+        easy = ask_number(messages, 0, count)
+
+        if easy is None:
+            return None
+
+        left = count - easy
+        medium = 0
+
+        # Level 2
+        if left:
+            print(
+                messages["quiz_quota"].format(
+                    label=labels[1],
+                    high=left,
+                )
+            )
+
+            medium = ask_number(messages, 0, left)
+
+            if medium is None:
+                continue
+
+        break
+
+    # Level 3 receives the remaining questions.
+    wanted = (easy, medium, left - medium)
+
+    actual = adjust_quotas(wanted, available)
+
+    print(
+        messages["quiz_summary"].format(
+            count=count
+        )
+    )
+
+    for label, n in zip(labels, actual):
+        print(
+            messages["quiz_questions"].format(
+                label=label,
+                n=n,
+            )
+        )
+
+    # Explain any automatic adjustments.
+    if actual != wanted:
+        print(messages["quiz_adjusted"])
+
+        for label, before, after in zip(
+            labels, wanted, actual
+        ):
+            if before != after:
+                print(f"{label}   {before} → {after}")
+
+    return actual
+
+
+def run_priority(db, cards, messages):
+    """Create a quiz using user-defined selection criteria."""
+
+    maximum = min(50, len(cards))
+
+    totals = Counter(card[2] for card in cards)
+
+    available = tuple(
+        totals[n] for n in (1, 2, 3)
+    )
+
+    prompt = messages["choose_option"]
+
+    print(messages["quiz_rules"])
+
+    step = "count"
+
+    while True:
+
+        # Step 1: Quiz size.
+        if step == "count":
+            print(
+                messages["quiz_size"].format(
+                    high=maximum
+                )
+            )
+
+            count = ask_number(
+                messages, 1, maximum
+            )
+
+            if count is None:
+                return None
+
+            step = "quota"
+
+        # Step 2: Difficulty quotas.
+        elif step == "quota":
+            quotas = ask_quotas(
+                messages, count, available
+            )
+
+            step = "count" if quotas is None else "date"
+
+        # Step 3: Creation date.
+        elif step == "date":
+            print(messages["quiz_date"])
+
+            date = ask_choice(
+                prompt,
+                ("F", "N", "", "0"),
+                messages,
+            )
+
+            step = "quota" if date == "0" else "usage"
+
+        # Step 4: Answer count.
+        elif step == "usage":
+            print(messages["quiz_usage"])
+
+            usage = ask_choice(
+                prompt,
+                ("M", "L", "", "0"),
+                messages,
+            )
+
+            if usage == "0":
+                step = "date"
+                continue
+
+            ids = select_cards(
+                cards, quotas, date, usage
+            )
+
+            quiz_id = run_quiz(messages, db, ids)
+
+            if quiz_id is not None:
+                return quiz_id

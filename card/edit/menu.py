@@ -10,7 +10,10 @@ from data.helpers.find_cards import (
 from data.helpers.open_db import DB_PATH, open_database
 
 
+# Limit each page to nine cards for single-digit selection.
 PAGE_SIZE = 9
+
+# Map menu choices to editable fields and their message keys.
 FIELDS = {
     "1": ("spelling", "edit_spelling"),
     "2": ("clue", "edit_clue"),
@@ -20,6 +23,8 @@ FIELDS = {
 
 
 def open_edit_menu(messages):
+    """Search for flashcards or browse all cards with an empty query."""
+    
     with closing(open_database(DB_PATH)) as db:
         while True:
             print(f"\n--\n{messages['home_edit']}")
@@ -31,6 +36,8 @@ def open_edit_menu(messages):
 
 
 def show_results(db, query, messages):
+    """Display paginated search results and let the user select a card."""
+    
     page = 0
     while True:
         results = find_cards(db, query)
@@ -72,6 +79,8 @@ def show_results(db, query, messages):
 
 
 def show_card(db, card_id, messages):
+    """Display card details and let the user edit or delete the card."""
+    
     while True:
         card = get_card_details(db, card_id)
         if card is None:
@@ -110,6 +119,8 @@ def show_card(db, card_id, messages):
 
 
 def edit_field(db, card_id, card, field, label, messages):
+    """Edit the spelling, clue, note or difficulty of a flashcard."""
+    
     current = card[field] if card[field] is not None else messages["edit_empty"]
     print(f"\n-----\n{messages[label]}: {current}")
 
@@ -144,6 +155,8 @@ def edit_field(db, card_id, card, field, label, messages):
 
 
 def edit_related(db, card_id, messages):
+    """Add or remove related words from a flashcard."""
+    
     while True:
         card = get_card_details(db, card_id)
         if card is None:

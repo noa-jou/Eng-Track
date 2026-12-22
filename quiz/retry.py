@@ -2,6 +2,7 @@ from contextlib import closing
 from data.helpers.find_quizzes import find_quizzes, get_quiz_items
 from data.helpers.open_db import DB_PATH, open_database
 from quiz.session import run_quiz
+from set.helpers.prompts import ask_choice
 
 PAGE_SIZE = 9
 
@@ -32,15 +33,6 @@ def open_retry_menu(messages):
 
             if browse_results(db, quizzes, messages):
                 return
-
-
-def ask_choice(messages, prompt_key, valid_choices):
-    """Keep the user at the same prompt after an invalid choice."""
-    while True:
-        choice = input(messages[prompt_key]).strip().upper()
-        if choice in valid_choices:
-            return choice
-        print("\n" + messages["retry_invalid_choice"])
 
 
 def browse_results(db, quizzes, messages):
@@ -77,7 +69,11 @@ def browse_results(db, quizzes, messages):
         commands.append(messages["retry_back_to_search"])
         print(" | ".join(commands))
 
-        choice = ask_choice(messages, "retry_pick_prompt", choices)
+        choice = ask_choice(
+            messages["retry_pick_prompt"],
+            choices,
+            messages,
+        )
         if choice == "0":
             return False
         if choice == "N":
@@ -108,7 +104,11 @@ def review_quiz(db, quiz, messages):
             print(messages["retry_deleted_note"])
 
         print()
-        choice = ask_choice(messages, "retry_confirm_prompt", {"", "0"})
+        choice = ask_choice(
+            messages["retry_confirm_prompt"],
+            {"", "0"},
+            messages,
+        )
         if choice == "0":
             return False
 
@@ -145,7 +145,11 @@ def choose_retry_scope(db, quiz, items, messages):
             print(messages["retry_no_cards"])
         print(messages["retry_back_to_review"])
 
-        choice = ask_choice(messages, "retry_pick_prompt", {"0", *available})
+        choice = ask_choice(
+            messages["retry_pick_prompt"],
+            {"0", *available},
+            messages,
+        )
         if choice == "0":
             return False
 

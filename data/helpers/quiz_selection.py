@@ -39,3 +39,28 @@ def search_quiz_cards(db, text):
         """,
         (text, text, text, text, text, date),
     ).fetchall()
+
+
+def review_days(db):
+    """Return one result per card per local calendar day."""
+
+    return db.execute(
+        """
+        SELECT
+            i.card_id,
+            date(q.started_at, 'localtime') AS day,
+            MIN(i.result)
+
+        FROM quiz_items AS i
+
+        JOIN quizzes AS q
+            ON q.id = i.quiz_id
+
+        WHERE i.result IS NOT NULL
+          AND i.card_id IS NOT NULL
+
+        GROUP BY i.card_id, day
+
+        ORDER BY i.card_id, day
+        """
+    )

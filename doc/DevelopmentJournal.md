@@ -131,3 +131,11 @@
 11. **Testing and review.** ChatGPT tested the existing JSON import logic using an exported collection of three flashcards and a separate SQLite database. Importing the same collection twice created no duplicate cards. We also checked batch classification and character counting using a 30-line test file. The two translation options contained 11 entries with 96 characters and 20 entries with 188 characters respectively.
 
 12. **Documentation.** I revised the file structure and module dependency documentation to reflect the reorganised directories, shared file selection and data management workflows.
+
+## 20 December 2026
+
+1. **Documentation organisation.** I reorganised the user documentation into `doc/en/` and `doc/zh/`. Both directories now use identical filenames, making it easier to maintain different language versions and add new languages in the future.
+
+2. **Module dependencies.** I changed the dependency documentation to a bottom-up structure. Each module now lists the files that directly import it, together with the number of importers. This makes it easier to identify which parts of the application may be affected when modifying a shared module.
+
+3. **Documentation navigation.** I updated the relative links between Markdown files and added return links to both READMEs. ChatGPT checked the internal links and identified one remaining reference to an old filename, which I corrected.

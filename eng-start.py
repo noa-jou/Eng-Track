@@ -1,4 +1,4 @@
-from quiz.new import open_quiz_menu
+from quiz.menu import open_quiz_menu
 from card.add.menu import open_add_menu
 from set.menus import open_setting_menu
 from card.edit.menu import open_edit_menu
