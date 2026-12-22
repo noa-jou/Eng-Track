@@ -1,11 +1,17 @@
 # Module Dependencies
 
 This document describes the internal dependencies of Eng-Track,
-from the lowest-level helpers to the main entry point.
+from independent modules to the main entry point.
 
 [Return to the Project Directory Structure](FileStructure.md)
 
-## How to Read
+## Overview
+
+- Python files: 38
+- Direct internal imports: 90
+- Dependency levels: 9
+
+## How to read
 
 ```text
 A.py [2]
@@ -16,12 +22,13 @@ A.py [2]
 - `A.py` is directly imported by `B.py` and `C.py`.
 - `[2]` indicates the number of files directly importing `A.py`.
 - Follow each importing file upward to trace further dependencies.
+- Multiple imports from the same module count as one relationship.
 - Standard library and external package imports are excluded.
 
-Each level contains files whose internal dependencies belong
+Each level contains modules whose internal dependencies belong
 to lower levels.
 
-## Level 0 — Independent Modules
+## Level 0 — Independent modules
 
 These files do not import other Eng-Track modules.
 
@@ -36,7 +43,7 @@ data/helpers/open_db.py [13]
 ├──> card/add/helpers/batch/txt.py
 ├──> card/add/api_entry/single.py
 ├──> card/edit/menu.py
-├──> quiz/new.py
+├──> quiz/menu.py
 ├──> quiz/retry.py
 ├──> set/transfer.py
 └──> stats/view.py
@@ -45,8 +52,10 @@ data/helpers/quiz_history.py [2]
 ├──> data/helpers/statistics.py
 └──> quiz/session.py
 
-data/helpers/quiz_selection.py [1]
-└──> quiz/new.py
+data/helpers/quiz_selection.py [3]
+├──> quiz/manual.py
+├──> quiz/menu.py
+└──> quiz/review.py
 
 data/helpers/find_quizzes.py [1]
 └──> quiz/retry.py
@@ -62,12 +71,20 @@ set/helpers/env.py [3]
 ├──> set/helpers/save.py
 └──> set/menus.py
 
+set/helpers/prompts.py [6]
+├──> card/add/menu.py
+├──> quiz/helpers/prompts.py
+├──> quiz/manual.py
+├──> quiz/menu.py
+├──> quiz/priority.py
+└──> quiz/retry.py
+
 card/add/helpers/batch/report.py [2]
 ├──> card/add/helpers/batch/txt.py
 └──> card/add/helpers/batch/run.py
 ```
 
-## Level 1 — Database and Validation Helpers
+## Level 1 — Database operations and shared helpers
 
 ```text
 data/helpers/create_card.py [1]
@@ -91,12 +108,18 @@ set/helpers/check.py [3]
 ├──> set/helpers/save.py
 └──> set/menus.py
 
-quiz/session.py [2]
-├──> quiz/new.py
+quiz/helpers/prompts.py [2]
+├──> quiz/priority.py
+└──> quiz/review.py
+
+quiz/session.py [4]
+├──> quiz/manual.py
+├──> quiz/priority.py
+├──> quiz/review.py
 └──> quiz/retry.py
 ```
 
-## Level 2 — Settings and Feature Modules
+## Level 2 — Settings and feature modules
 
 ```text
 set/helpers/load.py [7]
@@ -122,8 +145,14 @@ set/transfer.py [1]
 card/edit/menu.py [1]
 └──> eng-start.py
 
-quiz/new.py [1]
-└──> eng-start.py
+quiz/manual.py [1]
+└──> quiz/menu.py
+
+quiz/priority.py [1]
+└──> quiz/menu.py
+
+quiz/review.py [1]
+└──> quiz/menu.py
 
 quiz/retry.py [1]
 └──> eng-start.py
@@ -132,7 +161,7 @@ stats/view.py [1]
 └──> eng-start.py
 ```
 
-## Level 3 — Translation and Card Validation
+## Level 3 — Feature menus and translation helpers
 
 ```text
 card/add/helpers/api.py [2]
@@ -147,14 +176,17 @@ card/add/helpers/single/check.py [5]
 └──> card/add/manual_entry.py
 
 card/add/helpers/batch/show.py [2]
-├──> card/add/helpers/batch/run.py
-└──> card/add/api_entry/batch.py
+├──> card/add/api_entry/batch.py
+└──> card/add/helpers/batch/run.py
+
+quiz/menu.py [1]
+└──> eng-start.py
 
 set/menus.py [1]
 └──> eng-start.py
 ```
 
-## Level 4 — Card Creation Helper
+## Level 4 — Card creation helper
 
 ```text
 card/add/helpers/single/save.py [4]
@@ -164,7 +196,7 @@ card/add/helpers/single/save.py [4]
 └──> card/add/manual_entry.py
 ```
 
-## Level 5 — Card Creation Workflows
+## Level 5 — Card creation workflows
 
 ```text
 card/add/helpers/batch/txt.py [1]
@@ -180,21 +212,21 @@ card/add/manual_entry.py [1]
 └──> card/add/menu.py
 ```
 
-## Level 6 — Batch Entry
+## Level 6 — Batch entry
 
 ```text
 card/add/api_entry/batch.py [1]
 └──> card/add/menu.py
 ```
 
-## Level 7 — Card Creation Menu
+## Level 7 — Card creation menu
 
 ```text
 card/add/menu.py [1]
 └──> eng-start.py
 ```
 
-## Level 8 — Main Entry Point
+## Level 8 — Main entry point
 
 ```text
 eng-start.py [0]
@@ -202,38 +234,67 @@ eng-start.py [0]
 
 The application starts here.
 
-## Dependency Example
+## Dependency examples
 
-Changing `data/helpers/files.py` may affect both batch card
-creation and JSON data management.
+### Quiz sessions
+
+Changes to the shared quiz session may affect all three quiz
+modes and the retry workflow.
 
 ```text
-data/helpers/files.py
-│
-├──> card/add/helpers/batch/txt.py
-│    └──> card/add/api_entry/batch.py
-│         └──> card/add/menu.py
-│              └──> eng-start.py
-│
-└──> set/transfer.py
-     └──> set/menus.py
+data/helpers/quiz_history.py
+└──> quiz/session.py
+     ├──> quiz/manual.py
+     │    └──> quiz/menu.py
+     │         └──> eng-start.py
+     ├──> quiz/priority.py
+     │    └──> quiz/menu.py
+     │         └──> eng-start.py
+     ├──> quiz/review.py
+     │    └──> quiz/menu.py
+     │         └──> eng-start.py
+     └──> quiz/retry.py
           └──> eng-start.py
 ```
 
-## Most Shared Modules
+### Shared input validation
+
+The following paths illustrate how shared input validation
+reaches different features.
+
+```text
+set/helpers/prompts.py
+├──> card/add/menu.py
+│    └──> eng-start.py
+│
+└──> quiz/helpers/prompts.py
+     ├──> quiz/priority.py
+     │    └──> quiz/menu.py
+     │         └──> eng-start.py
+     └──> quiz/review.py
+          └──> quiz/menu.py
+               └──> eng-start.py
+```
+
+## Most shared modules
 
 | Module | Direct importers |
-|---|---:|
+| --- | ---: |
 | `data/helpers/open_db.py` | 13 |
 | `set/helpers/load.py` | 7 |
+| `set/helpers/prompts.py` | 6 |
 | `set/helpers/save.py` | 6 |
 | `card/add/helpers/single/check.py` | 5 |
 | `card/add/helpers/single/save.py` | 4 |
 | `set/helpers/link.py` | 4 |
+| `quiz/session.py` | 4 |
+| `data/helpers/quiz_selection.py` | 3 |
 | `set/helpers/env.py` | 3 |
 | `set/helpers/check.py` | 3 |
 
 Review the importing modules when changing shared functions,
 parameters or return values.
+
+---
 
 [Return to the Project Directory Structure](FileStructure.md)

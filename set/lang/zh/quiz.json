@@ -1,4 +1,5 @@
 {
+  "quiz_pick_finish": "Enter = 完成選題（已選 {count} 張）",
   "quiz_modes": "\n1. 逐字選題小考\n2. 自動安排複習\n3. 依條件選題小考\n0 或 Enter = 返回\n",
 
   "quiz_word_count_info": "字庫共有 {total} 個單字。\n每次小考最多 50 個單字。\n每個單字只考一次。",

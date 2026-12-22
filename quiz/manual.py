@@ -61,22 +61,47 @@ def pick_cards(db, count, messages, chosen):
             for number, (_, word, level) in enumerate(visible, start=1):
                 print(f"{number}. {word} — {messages[f'quiz_level_{level}']}")
 
+            choices = {"0"}
+
+            choices.update(
+                str(n)
+                for n in range(1, len(visible) + 1)
+            )
+
             if page + 1 < pages:
                 print(messages["quiz_pick_next"])
+                choices.add("N")
+
             if page > 0:
                 print(messages["quiz_pick_previous"])
+                choices.add("U")
 
-            choice = input(messages["quiz_pick_number"]).strip().upper()
+            if chosen:
+                print(
+                    messages["quiz_pick_finish"].format(
+                        count=len(chosen)
+                    )
+                )
+                choices.add("")
+
+            choice = ask_choice(
+                messages["quiz_pick_number"],
+                choices,
+                messages,
+            )
+
+            if choice == "":
+                return True
+
             if choice == "0":
                 break
-            if choice == "N" and page + 1 < pages:
+
+            if choice == "N":
                 page += 1
                 continue
-            if choice == "U" and page > 0:
+
+            if choice == "U":
                 page -= 1
-                continue
-            if choice not in [str(n) for n in range(1, len(visible) + 1)]:
-                print(messages["quiz_input_invalid"])
                 continue
 
             card_id, word, _ = visible[int(choice) - 1]

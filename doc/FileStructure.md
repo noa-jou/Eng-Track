@@ -1,11 +1,10 @@
 # Eng-Track — File Structure
 
-This document describes the directory structure and individual file
+This document describes the directories and individual file
 responsibilities of the terminal edition of Eng-Track.
 
-For architectural diagrams and internal dependencies, see
+For internal imports and dependencies, see
 [Module Dependencies](ModuleDependencies.md).
-
 
 ## Project overview
 
@@ -55,8 +54,13 @@ Eng-Track/
 │   └── schema.sql
 │
 ├── quiz/
-│   ├── new.py
+│   ├── helpers/
+│   │   └── prompts.py
+│   ├── manual.py
+│   ├── menu.py
+│   ├── priority.py
 │   ├── retry.py
+│   ├── review.py
 │   └── session.py
 │
 ├── set/
@@ -65,6 +69,7 @@ Eng-Track/
 │   │   ├── env.py
 │   │   ├── link.py
 │   │   ├── load.py
+│   │   ├── prompts.py
 │   │   └── save.py
 │   ├── lang/
 │   │   ├── en/
@@ -81,7 +86,7 @@ Eng-Track/
     ├── Desktop-vs-Terminal.md
     ├── DevelopmentJournal.md
     ├── FileStructure.md
-    ├── ModuleDependencies.md    
+    ├── ModuleDependencies.md
     ├── en/
     │   ├── GoogleAPISetUpGuide.md
     │   ├── Installation.md
@@ -92,8 +97,8 @@ Eng-Track/
         └── UserGuide.md
 ```
 
-The directory tree includes local configuration, database files and
-output directories that may be absent from a fresh clone.
+Local settings, database files and generated output directories
+may be absent from a fresh clone.
 
 Python cache directories are omitted.
 
@@ -105,11 +110,11 @@ Python cache directories are omitted.
 | `README.md` | English project overview. |
 | `README.zh-TW.md` | Traditional Chinese project overview. |
 | `.gitignore` | Git exclusion rules. |
-| `.env` | Local preferences, API key, translation settings and monthly usage counters. |
+| `.env` | Local preferences, API key and translation usage counters. |
 
 ## `card/`
 
-Flashcard creation, translation, editing and relationship management.
+Flashcard creation, translation and editing.
 
 ### `card/add/`
 
@@ -117,174 +122,150 @@ Flashcard creation, translation, editing and relationship management.
 | --- | --- |
 | `menu.py` | Flashcard creation menu. |
 | `manual_entry.py` | Manual flashcard creation. |
-
-### `card/add/api_entry/`
-
-| File | Purpose |
-| --- | --- |
-| `single.py` | Interactive single-word translation and flashcard creation. |
-| `batch.py` | Batch creation workflow from a TXT word list. |
+| `api_entry/single.py` | Single-word translation and card creation. |
+| `api_entry/batch.py` | Batch creation from a TXT word list. |
 
 ### `card/add/helpers/`
 
 | File | Purpose |
 | --- | --- |
-| `api.py` | Google Cloud Translation requests and the `Translator` class. |
-
-### `card/add/helpers/single/`
-
-Individual flashcard operations shared by manual, single and batch entry.
-
-| File | Purpose |
-| --- | --- |
-| `check.py` | Duplicate flashcard detection and translation setting validation. |
-| `save.py` | User input, cancellation, difficulty selection and flashcard saving. |
-
-### `card/add/helpers/batch/`
-
-Operations specific to batch flashcard creation.
-
-| File | Purpose |
-| --- | --- |
-| `report.py` | Data structures for individual entries, inspection reports and batch results. |
-| `run.py` | Batch preparation, allowance checks, translation, saving and error handling. |
-| `show.py` | Inspection reports, translation settings, progress and final summaries. |
-| `txt.py` | TXT reading, entry classification, duplicate detection, character counts and selection. |
+| `api.py` | Google Cloud Translation requests. |
+| `single/check.py` | Duplicate detection and translation setting checks. |
+| `single/save.py` | Card input, cancellation, difficulty selection and saving. |
+| `batch/report.py` | Entry, inspection and batch result data structures. |
+| `batch/run.py` | Batch preparation, translation and saving. |
+| `batch/show.py` | Inspection reports, progress and summaries. |
+| `batch/txt.py` | TXT reading, classification and translation selection. |
 
 ### `card/edit/`
 
 | File | Purpose |
 | --- | --- |
-| `menu.py` | Flashcard search, pagination, editing, relationship management and deletion. |
+| `menu.py` | Search, browse, edit and delete flashcards. |
 
 ## `data/`
 
-Local storage, database schema, file selection and data transfer.
+Local storage, database operations and file management.
 
 | Path | Purpose |
 | --- | --- |
 | `eng-track.sqlite` | Local SQLite database. |
-| `schema.sql` | Database tables, indexes, constraints, views and triggers. |
-| `import/` | TXT word lists and JSON flashcard collections available for import. |
-| `import/.gitignore` | Keep the import directory in Git while excluding personal files. |
-| `export/` | Generated JSON flashcard collections. |
+| `schema.sql` | Tables, indexes, constraints, views and triggers. |
+| `import/` | TXT word lists and JSON flashcard collections. |
+| `import/.gitignore` | Keep the directory in Git while excluding personal files. |
+| `export/` | Generated JSON exports. |
 | `helpers/` | Database operations and shared file utilities. |
 
 ### `data/helpers/`
 
 | File | Purpose |
 | --- | --- |
-| `create_card.py` | Transactional insertion of flashcards and related words. |
-| `files.py` | File discovery, extension filtering, numbered selection and manual path entry. |
-| `find_cards.py` | Flashcard searches, retrieval, updates, relationship changes and deletion. |
-| `find_quizzes.py` | Quiz history searches and result counts. |
-| `open_db.py` | Database connections, initialisation, schema version checks, paths and Unicode NFC normalisation. |
-| `quiz_history.py` | Quiz attempts, answer records, results and retry relationships. |
-| `quiz_selection.py` | Quiz question selection and filtering. |
-| `statistics.py` | Overall and daily statistics calculations. |
-| `transfer_db.py` | Export summaries, JSON export, validation, import and flashcard merging. |
+| `create_card.py` | Insert flashcards and related words. |
+| `files.py` | File discovery, selection and manual path entry. |
+| `find_cards.py` | Flashcard searches, updates, relationships and deletion. |
+| `find_quizzes.py` | Quiz history searches and result retrieval. |
+| `open_db.py` | Database connections, initialisation and spelling normalisation. |
+| `quiz_history.py` | Quiz attempts, answers, results and difficulty updates. |
+| `quiz_selection.py` | Candidate cards, manual searches and daily review records. |
+| `statistics.py` | Overall and daily statistics. |
+| `transfer_db.py` | JSON export, validation, import and merging. |
 
 ### Database tables
 
 | Table | Purpose |
 | --- | --- |
-| `cards` | Flashcard spellings, clues, notes, difficulty levels and creation dates. |
-| `related_words` | Linked flashcards and unlinked related spellings. |
-| `quizzes` | Quiz attempts, starting times and source quiz references. |
+| `cards` | Spellings, clues, notes, difficulty levels and creation dates. |
+| `related_words` | Linked cards and unlinked related spellings. |
+| `quizzes` | Quiz attempts, starting times and retry references. |
 | `quiz_items` | Original spellings and individual answer results. |
 
-### Import and export formats
-
-| Format | Purpose |
-| --- | --- |
-| `.txt` | Create flashcards from a word list using Google Cloud Translation. |
-| `.json` | Transfer flashcards, clues, notes, difficulty levels and related words. |
-| `.sqlite` | Store the local flashcard database and quiz history. |
-
-JSON exports exclude quiz history, individual answer records, original
-creation dates, personal settings and API keys.
+Automatic review uses existing quiz records to calculate review
+intervals. It requires no additional database tables.
 
 ## `quiz/`
 
-Quiz configuration, spelling practice and retry workflows.
+Spelling quizzes, automatic review and retries.
 
 | File | Purpose |
 | --- | --- |
-| `new.py` | Quiz configuration, word selection and selection preferences. |
-| `retry.py` | Quiz history browsing and retry configuration. |
-| `session.py` | Quiz preview, spelling questions, answer feedback and results. |
+| `menu.py` | Quiz mode selection. |
+| `manual.py` | Individual card selection and pagination. |
+| `review.py` | Spaced review based on previous answers. |
+| `priority.py` | Difficulty quotas and selection preferences. |
+| `retry.py` | Quiz history browsing and retry selection. |
+| `session.py` | Quiz preview, questions, feedback and results. |
+| `helpers/prompts.py` | Quiz size and difficulty quota input. |
+
+The three quiz modes and the retry workflow share `session.py`.
 
 ## `set/`
 
-Application preferences, translation configuration, interface languages
+Application settings, shared input utilities, interface languages
 and data management.
 
 | File | Purpose |
 | --- | --- |
-| `menus.py` | Settings menus, language selection, API key management and translation configuration. |
-| `transfer.py` | Data management menu, export confirmation, JSON import and transfer results. |
+| `menus.py` | Settings menus and configuration workflows. |
+| `transfer.py` | JSON import and export menus. |
 
 ### `set/helpers/`
 
 | File | Purpose |
 | --- | --- |
-| `check.py` | API key verification, language code validation and monthly word limit validation. |
-| `env.py` | Project paths, environment variable names, default values and basic setting retrieval. |
-| `link.py` | Google Cloud API endpoints, console URLs and documentation links. |
-| `load.py` | Configuration loading, interface message loading and translation guidance. |
-| `save.py` | Default setting initialisation, configuration persistence, API key storage and monthly usage management. |
+| `check.py` | API key, language code and monthly limit validation. |
+| `env.py` | Project paths, setting names and defaults. |
+| `link.py` | Google Cloud endpoints and documentation links. |
+| `load.py` | Settings, interface messages and translation guidance. |
+| `prompts.py` | Shared input validation and menu choices. |
+| `save.py` | Settings persistence and translation usage management. |
 
 ### `set/lang/`
-
-Interface messages are organised by language and feature.
 
 | Folder | Language |
 | --- | --- |
 | `en/` | English |
 | `zh/` | Traditional Chinese (`zh-TW`) |
 
-Both language folders contain the same ten JSON files.
+Both language directories contain the same ten JSON files.
 
 | File | Messages |
 | --- | --- |
-| `batch.json` | TXT inspection, entry classification, batch confirmation and translation results. |
+| `batch.json` | TXT inspection and batch translation. |
 | `edit.json` | Flashcard search and editing. |
-| `manual.json` | Manual entry and shared flashcard creation prompts. |
+| `manual.json` | Manual card creation. |
 | `menus.json` | Main menus and shared navigation. |
-| `quiz.json` | Quiz configuration and spelling practice. |
+| `quiz.json` | Quiz modes, selection and spelling practice. |
 | `retry.json` | Quiz history and retry options. |
-| `settings.json` | Configuration, API key verification and Google Cloud setup. |
-| `single.json` | Single-word translation and shared translation errors. |
+| `settings.json` | Application and translation settings. |
+| `single.json` | Single-word translation. |
 | `statistics.json` | Statistics headings and labels. |
-| `transfer.json` | Shared file selection, data management, JSON import and export. |
+| `transfer.json` | File selection, JSON import and export. |
 
 ## `stats/`
 
 | File | Purpose |
 | --- | --- |
-| `view.py` | Terminal display of overall and daily statistics. |
+| `view.py` | Display overall and daily learning statistics. |
 
 ## `doc/`
-
-Project documentation and development records.
 
 | Path | Purpose |
 | --- | --- |
 | `assets/` | Project logo and documentation assets. |
 | `Desktop-vs-Terminal.md` | Comparison of the desktop and terminal editions. |
-| `DevelopmentJournal.md` | Development history, design decisions and test results. |
-| `FileStructure.md` | Project directories and individual file responsibilities. |
-| `ModuleDependencies.md` | Internal module dependencies. |
+| `DevelopmentJournal.md` | Development history and design decisions. |
+| `FileStructure.md` | Directories and file responsibilities. |
+| `ModuleDependencies.md` | Internal imports and dependencies. |
 | `en/` | English user documentation. |
 | `zh/` | Traditional Chinese user documentation. |
 
 Both language directories contain the following guides.
 
-| Guide | Purpose |
+| File | Purpose |
 | --- | --- |
-| `GoogleAPISetUpGuide` | Google Cloud Translation setup and billing. |
-| `Installation` | Installation instructions. |
-| `UserGuide` | Application features and usage instructions. |
+| `GoogleAPISetUpGuide.md` | Google Cloud Translation setup and billing. |
+| `Installation.md` | Installation and startup instructions. |
+| `UserGuide.md` | Application features and usage instructions. |
 
 ---
 

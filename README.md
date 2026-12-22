@@ -40,7 +40,7 @@ Write your own pre-quiz clues or use your Google Cloud Translation API key to re
 Search by spelling, clue, related word, or creation date, then select the field you want to edit. For example, you can add `studying` as a related word to `study`. When you later create a flashcard for `studying`, the two cards are automatically linked.
 
 - **Practise spelling whenever you have a few minutes —**  
-Handpick words for each quiz and let Eng-Track select the rest. You can also favour easier or harder words, older or newer flashcards, and frequently or less frequently practised words. Review your notes and related words after each answer.
+Choose every word yourself, let Eng-Track arrange a review based on your learning history, or create a quiz using difficulty quotas and selection preferences. Automatic review uses spaced repetition to help you revisit words over time. Review your notes and related words after each answer.
 
 - **Take a break without losing your progress —**  
 Each answer is recorded immediately. Unanswered questions are marked as such and excluded from your accuracy calculation. The retry menu lets you repeat an entire quiz, revisit your mistakes, or practise only the words you have yet to answer.

@@ -1,4 +1,5 @@
 {
+  "quiz_pick_finish": "Enter = finish with the selected words ({count})",
   "quiz_modes": "\n1. Pick individual words\n2. Automatic review\n3. Choose by criteria\n0 or Enter = back\n",
 
   "quiz_word_count_info": "Words in your collection = {total}\nUp to 50 words per quiz.\nEach word appears once.",

@@ -139,3 +139,16 @@
 2. **Module dependencies.** I changed the dependency documentation to a bottom-up structure. Each module now lists the files that directly import it, together with the number of importers. This makes it easier to identify which parts of the application may be affected when modifying a shared module.
 
 3. **Documentation navigation.** I updated the relative links between Markdown files and added return links to both READMEs. ChatGPT checked the internal links and identified one remaining reference to an old filename, which I corrected.
+
+
+## 22 December 2026
+
+1. **Quiz redesign.** I reorganised the spelling quiz into three independent modes: manual word selection, automatic review and selection by criteria. All three modes share the same quiz session and answer recording workflow.
+
+2. **Automatic review.** After discussing research on memory retention and spaced repetition with ChatGPT, I introduced a review schedule based on previous answers and successful practice days, using the existing database without changing its schema.
+
+3. **Selection criteria.** I simplified difficulty allocation and introduced automatic quota adjustments when cards are insufficient. Creation dates and answered attempts remain optional ranking preferences.
+
+4. **Shared input validation.** I introduced reusable prompt functions in `set/helpers/prompts.py` and separated quiz-specific input rules into `quiz/helpers/prompts.py`. I will continue applying these shared functions across the application.
+
+5. **Testing and documentation.** ChatGPT tested quiz selection, quota adjustments and bilingual workflows using isolated SQLite databases. I also prepared updates to the project structure, module dependencies and user guides.
