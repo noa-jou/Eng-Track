@@ -8,6 +8,7 @@ def ask_until(prompt, is_valid, error, *, retry_prompt=None):
             return value
 
         print(error)
+        print()
 
         if retry_prompt is not None:
             prompt = retry_prompt
@@ -29,3 +30,15 @@ def ask_choice(prompt, choices, messages):
     )
 
     return value.upper()
+
+
+def ask_confirm(prompt, messages):
+    """Proceed only when the user explicitly confirms."""
+
+    answer = ask_choice(
+        prompt,
+        ("Y", "YES", "N", "NO", "0", ""),
+        messages,
+    )
+
+    return answer in ("Y", "YES")

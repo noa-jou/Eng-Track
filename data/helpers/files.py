@@ -1,7 +1,6 @@
 from pathlib import Path
-
+from set.helpers.prompts import ask_until
 from .open_db import DATA_DIR
-
 IMPORT_DIR = DATA_DIR / "import"
 
 
@@ -53,23 +52,28 @@ def show_files(files, suffix, messages):
 
 
 def enter_path(suffix, messages):
-    """Enter a file path manually."""
+    """Ask for a file path and explain any path errors."""
 
     file_type = suffix.lstrip(".").upper()
 
+    prompt = messages["common_file_path_prompt"].format(
+        file_type=file_type
+    )
+
     while True:
+        text = input(prompt).strip()
 
-        path_text = input(
-            messages["common_file_path_prompt"].format(
-                file_type=file_type
-            )
-        ).strip()
-
-        if path_text in ("", "0"):
+        if text in ("", "0"):
             return None
 
-        path = Path(path_text).expanduser()
+        try:
+            path = Path(text).expanduser()
 
+        except RuntimeError:
+            print(messages["common_file_not_found"])
+            continue
+
+        # Check the file extension.
         if path.suffix.lower() != suffix.lower():
             print(
                 messages["common_file_wrong_type"].format(
@@ -78,43 +82,51 @@ def enter_path(suffix, messages):
             )
             continue
 
-        if not path.is_file():
-            print(messages["common_file_not_found"])
-            continue
+        # Check whether the file exists.
+        if path.is_file():
+            return path
 
-        return path
+        print(messages["common_file_not_found"])
+
+
+def valid_file_choice(text, count):
+    """Accept a command or a number from the displayed list."""
+
+    if text.upper() in ("R", "M", "0", ""):
+        return True
+
+    return (
+        text.isdecimal()
+        and len(text) <= len(str(count))
+        and 1 <= int(text) <= count
+    )
 
 
 def select_file(suffix, messages):
-    """Select an available file or enter a path manually."""
+    """Keep the file list until the user requests a refresh."""
 
     while True:
-
         files = find_files(suffix)
 
         show_files(files, suffix, messages)
 
-        choice = input(
-            messages["common_file_choice"]
-        ).strip().lower()
+        choice = ask_until(
+            messages["common_file_choice"],
+            lambda text: valid_file_choice(text, len(files)),
+            messages["common_invalid_option"],
+            retry_prompt=messages["common_choose_option"],
+        ).upper()
 
         if choice in ("", "0"):
             return None
 
         # Refresh the file list.
-        if choice == "r":
+        if choice == "R":
             continue
 
         # Enter a file path manually.
-        if choice == "m":
+        if choice == "M":
             return enter_path(suffix, messages)
 
         # Select a file by number.
-        if choice.isdecimal() and len(choice) <= len(str(len(files))):
-
-            number = int(choice)
-
-            if 1 <= number <= len(files):
-                return files[number - 1]
-
-        print(messages["common_invalid_option"])
+        return files[int(choice) - 1]

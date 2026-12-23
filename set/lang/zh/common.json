@@ -1,5 +1,5 @@
 {
-  "common_back": "返回",
+  "common_back": "0 或 Enter = 返回",
   "common_cancel_help": "（在任何欄位單獨輸入 0，即可放棄這張字卡。）",
   "common_card_check_error": "無法確認「{word}」是否已有字卡。\n請檢查資料庫後再試。",
   "common_choose_option": "請選擇：",
@@ -16,7 +16,6 @@
   "common_http_error": "Google 翻譯失敗（HTTP {code}）。",
   "common_invalid_option": "請使用列出的選項。",
   "common_level": "這個單字對你來說有多難拼？\n1 = 簡單 | 2 = 中等 | 3 = 困難\n難度：",
-  "common_level_retry": "請輸入 1、2 或 3：",
   "common_note": "作答後想看到什麼？\n（Enter = 略過）\n\n筆記或例句：",
   "common_press_enter_to_return": "按 Enter 返回設定：",
   "common_related_help": "「{word}」的關聯字\n\n可以輸入其他詞形（例如過去式），\n或你容易與它混淆的單字。\n\n每行輸入一個關聯字。\n按 Enter 繼續輸入下一個關聯字。\n留空並按 Enter 完成輸入及儲存字卡。",

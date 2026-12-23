@@ -6,6 +6,7 @@ from quiz.retry import open_retry_menu
 from stats.view import open_statistics_menu
 from set.helpers.save import ensure_settings_file
 from set.helpers.load import load_ui_language, load_messages
+from set.helpers.prompts import ask_choice
 
 
 def main():
@@ -21,11 +22,14 @@ def main():
         print(f"4. {messages['menus_home_quiz']}")
         print(f"5. {messages['menus_home_retry']}")
         print(f"6. {messages['menus_home_statistics']}")
-        print(f"0. {messages['menus_home_exit']}")
+        print(messages["menus_home_exit"])
 
         print()
-        choice = input(messages["common_choose_option"]).strip()
-
+        choice = ask_choice(
+            messages["common_choose_option"],
+            ("", "0", "1", "2", "3", "4", "5", "6"),
+            messages,
+        )
         if choice in ("0",""):
             return
         if choice == "1":
@@ -40,8 +44,6 @@ def main():
             open_retry_menu(messages)
         elif choice == "6":
             open_statistics_menu(messages)
-        else:
-            print(messages["common_invalid_option"])
 
 
 if __name__ == "__main__":

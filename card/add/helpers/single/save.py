@@ -3,7 +3,7 @@ from sqlite3 import Error, IntegrityError
 
 from data.helpers.create_card import create_card
 from data.helpers.open_db import normalize_spelling, open_database
-
+from set.helpers.prompts import ask_choice
 from .check import card_exists
 
 
@@ -22,20 +22,20 @@ def ask(prompt):
     return value
 
 
-def ask_level(prompt, retry_prompt, allow_empty=False):
-    """Ask for a valid spelling difficulty level."""
+def ask_level(prompt, messages, allow_empty=False):
+    """Choose a difficulty level. Only batches allow Enter to cancel."""
 
-    while True:
+    choices = ["1", "2", "3", "0"]
 
-        value = ask(prompt)
+    if allow_empty:
+        choices.append("")
 
-        if allow_empty and not value:
-            raise CardCancelled
+    value = ask_choice(prompt, choices, messages)
 
-        if value in ("1", "2", "3"):
-            return int(value)
+    if value in ("0", ""):
+        raise CardCancelled
 
-        prompt = "\n" + retry_prompt
+    return int(value)
 
 
 def finish_card(spelling, clue, messages, dash=3):
@@ -55,7 +55,7 @@ def finish_card(spelling, clue, messages, dash=3):
 
     level = ask_level(
         messages["common_level"],
-        messages["common_level_retry"],
+        messages,
     )
 
     # Collect related words.

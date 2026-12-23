@@ -16,7 +16,7 @@ def open_add_menu(messages):
         print(f"1. {messages['menus_add_manual']}")
         print(f"2. {messages['menus_add_translate']}")
         print(f"3. {messages['menus_add_batch']}")
-        print(f"0. {messages['common_back']}")
+        print(messages["common_back"])
 
         print()
 

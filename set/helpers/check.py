@@ -9,12 +9,12 @@ from .link import VALIDATE_KEY_URL
 
 
 def check_limit_input(value):
-    """Return a valid monthly word limit or None."""
+    """Return a monthly word limit between 1 and 9999."""
 
     if not isinstance(value, str):
         return None
 
-    if not re.fullmatch(r"[0-9]{1,18}", value):
+    if not re.fullmatch(r"[0-9]{1,4}", value):
         return None
 
     limit = int(value)

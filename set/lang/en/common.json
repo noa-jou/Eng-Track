@@ -1,5 +1,5 @@
 {
-  "common_back": "Back",
+  "common_back": "0 or Enter = Back",
   "common_cancel_help": "(Type 0 at any prompt to discard this card.)",
   "common_card_check_error": "Unable to check whether '{word}' already exists.\nPlease check the database and try again.",
   "common_choose_option": "Choice: ",
@@ -16,7 +16,6 @@
   "common_http_error": "Google translation failed (HTTP {code}).",
   "common_invalid_option": "Please use one of the options shown.",
   "common_level": "How hard is this word to spell?\n1 = Easy | 2 = Medium | 3 = Hard\nLevel: ",
-  "common_level_retry": "Choose 1, 2, or 3: ",
   "common_note": "What would you like to see after you answer?\n(Enter = skip)\n\nNote or example: ",
   "common_press_enter_to_return": "Press Enter to return to Settings: ",
   "common_related_help": "Related words for '{word}'\n\nAdd another form of the word (e.g. its past tense)\nor a word you often confuse it with.\n\nEnter one related word per line.\nPress Enter to add another word.\nLeave the line blank and press Enter to save the card.",

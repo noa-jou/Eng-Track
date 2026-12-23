@@ -19,11 +19,12 @@ Eng-Track 是我在 GitHub 上的第一個專案，也是第一個讓我覺得�
 
 [比較舊版桌面系統與新版終端系統（英文）](doc/Desktop-vs-Terminal.md)
 
+[目前專案的檔案結構（英文）](doc/dev/FileStructure.md)
+
 這次重建的過程中，我也在 ChatGPT 的協助下寫開發日誌，記下我做了哪些決定、試過哪些做法，以及怎麼確認每個部分都能正常運作。
 
 [開發日誌與資料庫建置里程碑（英文）](doc/DevelopmentJournal.md)
 
-[目前專案的檔案結構（英文）](doc/FileStructure.md)
 
 ## 功能
 

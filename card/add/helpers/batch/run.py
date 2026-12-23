@@ -77,7 +77,7 @@ def confirm_batch(entries, messages):
     try:
         return ask_level(
             messages["batch_level"],
-            messages["common_invalid_option"] + "\n" + messages["common_choose_option"],
+            messages,
             allow_empty=True,
         )
 

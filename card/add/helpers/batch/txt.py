@@ -13,10 +13,7 @@ from data.helpers.open_db import (
 
 from ..single.check import card_exists
 
-from ..single.save import (
-    CardCancelled,
-    ask,
-)
+from set.helpers.prompts import ask_choice
 
 from .report import (
     Entry,
@@ -167,35 +164,27 @@ def review_word_list(report, messages):
     )
 
     while True:
-
-        try:
-            answer = ask(prompt).lower()
-
-        except CardCancelled:
-            answer = ""
-
-        # Use a shorter prompt for subsequent attempts.
-        prompt = messages["common_choose_option"]
+        answer = ask_choice(
+            prompt,
+            ("Y", "YES", "N", "NO", "0", ""),
+            messages,
+        )
 
         # Cancel the entire batch.
-        if not answer:
+        if answer in ("", "0"):
             print(messages["batch_cancelled"])
             return []
 
-        # Translate only entries without warnings.
-        if answer in ("y", "yes"):
-
-            if not clean:
-                print(messages["batch_no_clean"])
-                print()
-                continue
-
-            return clean
-
         # Include entries with warnings.
-        if answer in ("n", "no"):
+        if answer in ("N", "NO"):
             return candidates
 
+        # Translate only entries without warnings.
+        if clean:
+            return clean
+
+        # No clean entries are available.
+        print(messages["batch_no_clean"])
         print()
-        print(messages["common_invalid_option"])
-        print()
+
+        prompt = messages["common_choose_option"]

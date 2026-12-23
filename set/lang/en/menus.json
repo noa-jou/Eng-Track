@@ -4,7 +4,7 @@
   "menus_add_translate": "Create one card with Google Translate",
   "menus_home_add": "Create flashcards",
   "menus_home_edit": "Edit flashcards",
-  "menus_home_exit": "Exit",
+  "menus_home_exit": "0 or Enter = Exit",
   "menus_home_quiz": "Spelling quiz",
   "menus_home_retry": "Retry a quiz",
   "menus_home_settings": "Settings",

@@ -1,26 +1,21 @@
 from http.client import HTTPException
 from json import JSONDecodeError
 from urllib.error import HTTPError, URLError
-
+from set.helpers.prompts import ask_choice
 from data.helpers.open_db import normalize_spelling
-
 from set.helpers.load import load_limit
-
 from set.helpers.save import (
     count_success,
     remaining_words,
 )
-
 from ..helpers.api import (
     MissingAPIKeyError,
     Translator,
 )
-
 from ..helpers.single.check import (
     card_duplicate,
     check_env_setting,
 )
-
 from ..helpers.single.save import (
     CardCancelled,
     ask,
@@ -79,8 +74,7 @@ def enter_single(messages):
             if duplicate is None: # DB broken
                 return
 
-            if duplicate: # Ask again
-                print
+            if duplicate:
                 continue
 
             # Confirm the translation request.
@@ -91,15 +85,16 @@ def enter_single(messages):
                 count=len(word),
             )
 
-            answer = ask(prompt).lower()
+            answer = ask_choice(
+                prompt,
+                ("Y", "YES", "N", "NO", "0", ""),
+                messages,
+            )
 
-            while answer not in ("", "y", "yes", "n", "no"):
-                print(messages["single_yes_no"])
-                print()
+            if answer == "0":
+                return
 
-                answer = ask(prompt).lower()
-
-            if answer in ("n", "no"):
+            if answer in ("N", "NO"):
                 continue
 
             # Check the allowance immediately before sending.

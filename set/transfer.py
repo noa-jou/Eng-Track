@@ -11,6 +11,11 @@ from data.helpers.transfer_db import (
     import_cards,
 )
 
+from .helpers.prompts import (
+    ask_choice,
+    ask_confirm,
+)
+
 
 def open_transfer_menu(messages):
     """Open the flashcard data management menu."""
@@ -23,13 +28,16 @@ def open_transfer_menu(messages):
 
         print(f"1. {messages['transfer_export']}")
         print(f"2. {messages['transfer_import']}")
-        print(f"0. {messages['common_back']}")
 
         print()
+        print(messages["common_back"])
+        print()
 
-        choice = input(
-            messages["common_choose_option"]
-        ).strip()
+        choice = ask_choice(
+            messages["common_choose_option"],
+            ("1", "2", "0", ""),
+            messages,
+        )
 
         if choice in ("", "0"):
             return
@@ -39,10 +47,7 @@ def open_transfer_menu(messages):
 
         elif choice == "2":
             import_json(messages)
-
-        else:
-            print(messages["common_invalid_option"])
-
+            
 
 def export_json(messages):
     """Preview and export all flashcards to a JSON file."""
@@ -73,19 +78,11 @@ def export_json(messages):
         )
 
         # Confirm the export.
-        while True:
-
-            answer = input(
-                messages["transfer_export_confirm"]
-            ).strip().lower()
-
-            if answer in ("", "0", "n", "no"):
-                return
-
-            if answer in ("y", "yes"):
-                break
-
-            print(messages["common_invalid_option"])
+        if not ask_confirm(
+            messages["transfer_export_confirm"],
+            messages,
+        ):
+            return
 
         # Export all flashcards.
         path = default_export_path()

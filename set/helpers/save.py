@@ -24,6 +24,9 @@ from .check import (
     validate_api_key,
 )
 
+from .prompts import ask_confirm
+
+
 def save_setting(name, value):
     """Update one setting, or remove it if value is None."""
 
@@ -103,6 +106,8 @@ def save_language(language):
 def enter_api_key(messages):
     """Validate a new API key before saving it."""
 
+    print("\n----")
+
     key = getpass(messages["settings_enter_key"]).strip()
 
     if key in ("", "0"):
@@ -133,29 +138,22 @@ def enter_api_key(messages):
 def remove_api_key(messages):
     """Remove the saved API key after confirmation."""
 
+    print("\n----")
+    print(messages["settings_remove_key_confirm"])
     print()
 
-    while True:
-        answer = input(
-            messages["settings_remove_key_confirm"]
-        ).strip().casefold()
+    if ask_confirm(messages["common_choose_option"], messages):
 
-        if answer in ("", "0", "n", "no"):
-            return
+        save_setting(API_KEY_SETTING, None)
 
-        if answer in ("y", "yes"):
-            save_setting(API_KEY_SETTING, None)
-
-            print(messages["settings_key_removed"])
-            return
-
-        print(messages["common_invalid_option"])
+        print(messages["settings_key_removed"])
 
 
 def current_usage():
     """Return the current month's setting name and usage."""
 
     month = datetime.now().strftime("%Y%m")
+
     var_name = f"{USED_PREFIX}{month}"
 
     value = read_setting(var_name)
@@ -163,11 +161,7 @@ def current_usage():
     if value is None:
         return var_name, 0
 
-    if (
-        not value.isascii()
-        or not value.isdecimal()
-        or len(value) > 18
-    ):
+    if not value.isascii() or not value.isdecimal():
         raise ValueError("Invalid monthly translation usage.")
 
     return var_name, int(value)

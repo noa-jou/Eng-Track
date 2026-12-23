@@ -19,11 +19,11 @@ When I came back to Eng-Track years later, I could see how much I could improve.
 
 [Compare the original desktop edition with the new terminal edition](doc/Desktop-vs-Terminal.md)
 
+[Current File Structure of this project](doc/dev/FileStructure.md)
+
 With help from ChatGPT, I’m keeping a development journal as I rebuild Eng-Track. It records what I decided, what I tried, and how I checked that each part worked.
 
 [Development journal and database milestones](doc/DevelopmentJournal.md)
-
-[Current File Structure of this project](doc/FileStructure.md)
 
 ## Features
 
