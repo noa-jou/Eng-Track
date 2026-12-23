@@ -1,10 +1,20 @@
+import ast
 import json
 
 from pathlib import Path
 from string import Formatter
 
 
-LANG = Path(__file__).resolve().parents[1] / "set" / "lang"
+ROOT = Path(__file__).resolve().parents[1]
+LANG = ROOT / "set" / "lang"
+
+# Application directories containing Python source files.
+APP_DIRS = ("card", "data/helpers", "quiz", "set", "stats")
+
+# Allowed suffixes for keys built with f-strings.
+DYNAMIC = {
+    "quiz_level_": (1, 2, 3),
+}
 
 
 def unique(pairs):
@@ -13,7 +23,6 @@ def unique(pairs):
     data = {}
 
     for key, value in pairs:
-
         if key in data:
             raise ValueError(f"Duplicate key: {key}")
 
@@ -23,7 +32,7 @@ def unique(pairs):
 
 
 def fields(value):
-    """Extract message types and formatting placeholders."""
+    """Get the message type and formatting placeholders."""
 
     lines = value if isinstance(value, list) else [value]
 
@@ -37,7 +46,7 @@ def fields(value):
 
 
 def read(path):
-    """Check one language file and return its message details."""
+    """Validate one language file."""
 
     data = json.loads(
         path.read_text(encoding="utf-8"),
@@ -69,8 +78,75 @@ def read(path):
     return result
 
 
+def references(tree, prefixes):
+    """Find message keys in Python code without running it."""
+
+    for node in ast.walk(tree):
+
+        match node:
+
+            # Direct access, including misspelled prefixes.
+            case ast.Subscript(
+                ast.Name("messages"),
+                ast.Constant(str(key)),
+            ):
+                yield key, node.lineno
+
+            # Dynamic keys such as f"quiz_level_{level}".
+            case ast.JoinedStr([
+                ast.Constant(str(prefix)),
+                ast.FormattedValue(),
+            ]):
+                for suffix in DYNAMIC.get(prefix, ()):
+                    yield f"{prefix}{suffix}", node.lineno
+
+            # Keys passed through variables, tables or return values.
+            case ast.Constant(str(key)):
+                if (
+                    key.startswith(prefixes)
+                    and key.isidentifier()
+                    and not key.endswith("_")
+                ):
+                    yield key, node.lineno
+
+
+def scan(prefixes):
+    """Record one location of each key in the application."""
+
+    paths = [ROOT / "eng-start.py"]
+
+    # Collect application source files.
+    for folder in APP_DIRS:
+        paths.extend(
+            sorted((ROOT / folder).rglob("*.py"))
+        )
+
+    found = {}
+
+    for path in paths:
+        name = path.relative_to(ROOT)
+
+        # Parse Python source without executing it.
+        try:
+            text = path.read_text(encoding="utf-8-sig")
+
+            tree = ast.parse(
+                text,
+                filename=str(name),
+            )
+
+        except (OSError, SyntaxError, ValueError) as error:
+            raise SystemExit(f"{name}: {error}") from error
+
+        # Keep one source location for each key.
+        for key, line in references(tree, prefixes):
+            found.setdefault(key, f"{name}:{line}")
+
+    return found
+
+
 def main():
-    """Compare English and Chinese language files."""
+    """Compare language files and check application references."""
 
     files = sorted({
         path.name
@@ -81,8 +157,9 @@ def main():
         raise SystemExit("No language files found")
 
     errors = []
-    total = 0
+    keys = {}
 
+    # Compare English and Chinese language files.
     for name in files:
 
         try:
@@ -93,12 +170,11 @@ def main():
             zh = read(path)
 
         except (OSError, ValueError) as error:
-            errors.append(f"{path}: {error}")
+            errors.append(
+                f"{path.relative_to(ROOT)}: {error}"
+            )
             continue
 
-        total += len(en)
-
-        # Compare keys and placeholders.
         for key in sorted(en.keys() | zh.keys()):
 
             if key not in en:
@@ -112,13 +188,39 @@ def main():
                     f"{name}: type or placeholder mismatch in {key}"
                 )
 
+            keys[key] = name
+
+    # Fix language file errors before scanning Python.
+    if errors:
+        raise SystemExit("\n".join(errors))
+
+    # Build prefixes from language filenames.
+    prefixes = tuple(
+        Path(name).stem + "_"
+        for name in files
+    )
+
+    used = scan(prefixes)
+
+    # Find keys missing from both languages.
+    for key in sorted(used.keys() - keys.keys()):
+        errors.append(
+            f"{used[key]}: missing key {key}"
+        )
+
+    # Report potentially unused keys.
+    for key in sorted(keys.keys() - used.keys()):
+        print(
+            f"WARNING: {keys[key]}: possibly unused key {key}"
+        )
+
     # Report the inspection results.
     if errors:
         raise SystemExit("\n".join(errors))
 
     print(
         f"OK: {len(files)} files, "
-        f"{total} keys per language."
+        f"{len(keys)} keys per language."
     )
 
 

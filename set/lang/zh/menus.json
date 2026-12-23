@@ -1,6 +1,6 @@
 {
   "menus_add_batch": "讀 TXT 檔單字清單，並用 Google 翻譯批次建卡",
-  "menus_add_manual": "以打字輸入建立單張字卡",
+  "menus_add_manual": "全手打建立單張字卡",
   "menus_add_translate": "用 Google 翻譯建立單張字卡",
   "menus_home_add": "建立字卡",
   "menus_home_edit": "修改字卡",

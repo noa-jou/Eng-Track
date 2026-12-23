@@ -2,7 +2,7 @@
   <img src="../assets/eng-track-logo.png"
        width="100"
        height="100"
-       alt="logo">
+       alt="Eng-Track">
 </p>
 
 # Developer Guide
@@ -10,162 +10,177 @@
 This guide describes the development tools and maintenance
 conventions used in Eng-Track.
 
-[Back to README](../../README.md)
+[File Structure](FileStructure.md) |
+[Module Dependencies](ModuleDependencies.md) |
+[Development Journal](../DevelopmentJournal.md)
 
 ---
 
-## 1. Before making changes
+## 1. Getting started
 
-The following documents provide an overview of the project.
+Use Python 3.11 or later.
 
-- [File Structure](FileStructure.md)
-- [Module Dependencies](ModuleDependencies.md)
-- [Development Journal](../DevelopmentJournal.md)
-- [Quiz Design](../en/QuizDesign.md)
+Run commands from the project root directory.
 
----
+```bash
+python3 eng-start.py
+```
 
-## 2. Development tools
+Eng-Track uses the Python standard library.
 
 Development and maintenance tools are stored in `dev_tools/`.
-
-These tools are independent of the normal application workflow
-and are not required to run Eng-Track.
-
-| Tool | Purpose |
-| --- | --- |
-| `check_lang.py` | Check language files for consistency. |
-
-Run development tools from the project root directory.
+They are independent of the normal application workflow.
 
 ---
 
-## 3. Maintaining language files
+## 2. Code organisation
 
-Interface messages are stored in:
+Keep Python files short and focused on a clear purpose.
+
+- Keep menus responsible for user interaction.
+- Keep feature-specific helpers close to their feature.
+- Store reusable database operations in `data/helpers/`.
+- Reuse existing helpers wherever appropriate.
+- Write function docstrings in English.
+- Add comments when the reasoning behind a decision
+  may be difficult to remember.
+
+---
+
+## 3. Shared input validation
+
+Common input functions are stored in `set/helpers/prompts.py`.
+
+| Function | Purpose |
+| --- | --- |
+| `ask_until()` | Repeat a prompt until the input is valid. |
+| `ask_choice()` | Accept one of the available options. |
+| `ask_confirm()` | Require explicit confirmation. |
+
+Letter choices are case-insensitive.
+
+Include `""` and `"0"` in the available choices only when
+the operation allows them.
+
+`ask_confirm()` accepts `Y` or `YES` as confirmation.
+
+Keep quiz-specific number validation in
+`quiz/helpers/prompts.py`.
+
+### Interface conventions
+
+- Display available options before requesting input.
+- Avoid repeating the entire menu after invalid input.
+- Explain the purpose of Enter and `0` when necessary.
+- Keep error messages short and actionable.
+- Explain whether any data has already been saved
+  when an operation is interrupted.
+
+---
+
+## 4. Maintaining language files
+
+Interface messages are stored in two directories.
 
 - `set/lang/en/` — English
 - `set/lang/zh/` — Traditional Chinese
 
+Both directories use identical filenames and message keys.
+
 ### Naming conventions
 
-Each message key must begin with its JSON filename,
-followed by an underscore.
+Each key begins with its JSON filename followed by
+an underscore.
 
 | File | Example |
 | --- | --- |
-| `batch.json` | `batch_blank_lines` |
 | `common.json` | `common_choose_option` |
-| `edit.json` | `edit_created` |
+| `batch.json` | `batch_blank_lines` |
 | `quiz.json` | `quiz_pick_search` |
-| `settings.json` | `settings_title` |
+| `settings.json` | `settings_saved` |
 
-### Maintenance rules
+Keep keys in alphabetical order.
 
-- Keep keys in alphabetical order.
-- Use the same keys in both languages.
-- Keep formatting placeholders consistent.
-- Avoid duplicate keys.
-- Store shared messages in `common.json`.
-- Keep interface messages in language files.
-- Register new language files in `set/helpers/load.py`.
+Place messages shared by several features in `common.json`.
 
-### Checking language files
+Keep message types and formatting placeholders consistent
+across languages.
 
-After modifying language files, run:
+When adding a new JSON file, register it in `MESSAGE_FILES`
+in `set/helpers/load.py`.
 
-    python3 dev_tools/check_lang.py
+---
 
-The tool checks:
+## 5. Language consistency checker
 
-- JSON syntax.
-- Duplicate keys.
-- Alphabetical order.
-- Filename prefixes.
-- Missing language files.
-- Missing message keys.
+Run the following command after changing interface messages
+or their Python references.
+
+```bash
+python3 dev_tools/check_lang.py
+```
+
+The checker examines:
+
+- JSON syntax and duplicate keys.
+- Alphabetical ordering and filename prefixes.
+- Matching language files and message keys.
 - Message types and formatting placeholders.
+- Message references in application source files.
+- Potentially unused message keys.
 
-The tool reports problems without modifying any files.
+Missing keys cause the check to fail.
 
-It does not currently detect unused messages or verify
-every Python reference.
+Review unused-key warnings before removing any messages.
+Some references are generated dynamically.
 
----
+Update `DYNAMIC` in `dev_tools/check_lang.py` when introducing
+new groups of dynamically generated message keys.
 
-## 4. Code organisation
-
-Keep Python files short and focused on a clear purpose.
-
-### Entry points and menus
-
-Entry points and menus coordinate application workflows
-and user interaction.
-
-### Helpers
-
-Keep feature-specific helpers close to the feature
-that uses them.
-
-Place shared functionality in an appropriate common location.
-
-Avoid creating multiple implementations of the same operation.
-
-### Database operations
-
-Keep reusable database operations in `data/helpers/`.
-
-Other modules should use these helpers when suitable.
-
-### Input validation
-
-Use shared input validation functions from
-`set/helpers/prompts.py` where applicable.
-
-Keep feature-specific validation within its own module.
-
-### Comments
-
-Use English docstrings to explain the purpose of functions.
-
-Add comments where the reasoning behind a decision
-may be difficult to remember.
+The checker reads source files without running the application
+or modifying project files.
 
 ---
 
-## 5. Testing changes
+## 6. Testing changes
 
 Before committing changes:
 
-- Run the language consistency check.
-- Test affected features in both interface languages.
-- Check valid and invalid input.
-- Check cancellation and return options.
-- Verify that existing data remains intact.
-- Review the changes with Git.
+1. Run the language consistency checker.
+2. Test affected features in both interface languages.
+3. Check valid input, invalid input and cancellation.
+4. Verify that existing data remains intact.
+5. Review the changes with Git.
 
-Future automated tests will be stored in `dev_tools/tests/`.
+Use a separate SQLite database when testing operations
+that modify or delete data.
+
+Simulate translation requests when testing API-related
+workflows without using the live service.
+
+Future automated tests can be stored in `dev_tools/tests/`.
 
 ---
 
-## 6. Maintaining documentation
-
-Update the relevant documents when changing the application.
+## 7. Maintaining documentation
 
 | Change | Document |
 | --- | --- |
-| Installation requirements | Installation guides |
-| User interaction | User guides |
-| Google API configuration | Google API setup guides |
-| Quiz selection or review rules | Quiz Design |
-| Files or directories | File Structure |
-| Module imports | Module Dependencies |
-| Development tools or conventions | Developer Guide |
-| Development progress and decisions | Development Journal |
+| Installation requirements | Installation |
+| User interaction | User Guide |
+| Google API configuration | Google API Setup Guide |
+| Quiz selection and review rules | Quiz Design |
+| Files and directories | File Structure |
+| Internal imports | Module Dependencies |
+| Development tools and conventions | Developer Guide |
+| Development progress | Development Journal |
 
 Keep the English and Traditional Chinese user documentation
 consistent.
 
+[Quiz Design](../en/QuizDesign.md)
+
 ---
 
-[Back to README](../../README.md)
+[Return to README](../../README.md) |
+[返回繁體中文首頁](../../README.zh-TW.md)

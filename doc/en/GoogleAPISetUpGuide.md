@@ -147,9 +147,13 @@ You can configure your translation languages and monthly limit before deciding w
 
 ### Setting translation languages and limits
 
-From the home menu, open:
+Open **Settings → 3. Translation languages** to configure
+the source and target languages.
 
-**Settings → Translation languages and limits**
+Open **Settings → 4. Monthly word limit** to set a local
+monthly allowance between 1 and 9,999 words.
+
+Changing the limit preserves the current month's usage.
 
 Follow the on-screen instructions to configure the source language, target language, and monthly word limit.
 

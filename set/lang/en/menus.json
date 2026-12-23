@@ -1,6 +1,6 @@
 {
   "menus_add_batch": "Batch-create cards from a TXT file with Google Translate",
-  "menus_add_manual": "Create one card by hand typing",
+  "menus_add_manual": "Create a flashcard complete manually",
   "menus_add_translate": "Create one card with Google Translate",
   "menus_home_add": "Create flashcards",
   "menus_home_edit": "Edit flashcards",

@@ -17,7 +17,7 @@
   "retry_page": "第 {page} 頁，共 {pages} 頁",
   "retry_pick_prompt": "請選擇：",
   "retry_previous_page": "U = 上一頁",
-  "retry_result_item": "{number}. {code} | 已答 {answered}/{total} 題 | 答對 {correct}/{answered} 題",
+  "retry_result_item": "{number}. {code} | 已答 {answered}/{total} 題 | 答對 {correct} 題",
   "retry_results_title": "搜尋結果",
   "retry_review_title": "查看原卷 · {code}",
   "retry_scope_item": "{number}. {label}（{count} 題）",

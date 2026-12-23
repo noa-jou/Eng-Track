@@ -170,18 +170,12 @@ def current_usage():
 def remaining_words():
     """Return the remaining local translation allowance."""
 
-    try:
-        limit = check_limit_input(
-            read_setting(LIMIT)
-        )
+    limit = check_limit_input(read_setting(LIMIT))
 
-        if limit is None:
-            return 0
-
-        _, used = current_usage()
-
-    except ValueError:
+    if limit is None:
         return 0
+
+    _, used = current_usage()
 
     return max(0, limit - used)
 

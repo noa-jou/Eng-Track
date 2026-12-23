@@ -47,7 +47,7 @@
   "settings_code_help": "請參考上方連結中的語言代碼。\n0 或 Enter = 保留目前語言",
   "settings_code_prompt": "語言代碼：",
   "settings_enter_key": "請貼上 API 金鑰，輸入內容會隱藏。\n0 或 Enter = 取消並返回設定\n\nAPI 金鑰：",
-  "settings_file_error": "無法讀取或儲存設定檔，請檢查檔案權限。",
+  "settings_file_error": "無法讀取或儲存設定。\n請檢查 .env 的內容和權限。",
   "settings_invalid_code": "請輸入語言代碼，例如 en 或 zh-TW。",
   "settings_invalid_limit": "請輸入 1 到 9999 的整數，最多 4 位數。",
   "settings_key_access_denied": "存取遭拒，請檢查金鑰限制及 Google Cloud 設定。",

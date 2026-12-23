@@ -158,3 +158,15 @@
 4. **Shared input validation.** I introduced reusable prompt functions in `set/helpers/prompts.py` and separated quiz-specific input rules into `quiz/helpers/prompts.py`. I will continue applying these shared functions across the application.
 
 5. **Testing and documentation.** ChatGPT tested quiz selection, quota adjustments and bilingual workflows using isolated SQLite databases. I also prepared updates to the project structure, module dependencies and user guides.
+
+## 23 December 2026
+
+1. **Language reorganisation.** I reorganised the English and Traditional Chinese language files, introduced `common.json`, standardised message prefixes and removed unused entries. Each language now contains 258 keys across 11 files.
+
+2. **Shared input validation.** I extended the shared prompt functions across Eng-Track, simplified repeated prompts and improved the consistency of cancellation and return options.
+
+3. **Settings.** I separated translation languages from the monthly word limit, improved the settings menu and restricted the local monthly limit to 1–9,999 words.
+
+4. **Development tools and testing.** I improved the language consistency checker. ChatGPT also tested bilingual workflows using temporary databases and identified several improvements to interface wording and error handling.
+
+5. **Documentation.** I revised the Developer Guide, project file structure and bottom-up module dependency map to reflect the latest changes.

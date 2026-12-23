@@ -42,8 +42,9 @@ def set_monthly_limit(messages):
 
     try:
         _, used = current_usage()
+        remain = remaining_words()
 
-    except ValueError:
+    except (OSError, ValueError):
         print(messages["settings_file_error"])
         return
 
@@ -55,7 +56,7 @@ def set_monthly_limit(messages):
     print(
         messages["settings_remaining_words"].format(
             used=used,
-            count=remaining_words(),
+            count=remain,
         )
     )
 

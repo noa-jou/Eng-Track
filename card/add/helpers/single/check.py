@@ -87,7 +87,7 @@ def check_env_setting(messages) -> bool:
         else:
             return True
 
-    except (OSError, UnicodeError):
+    except (OSError, ValueError):
         notice = messages["settings_file_error"]
 
     print("\n---")

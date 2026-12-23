@@ -111,9 +111,9 @@ or remaining free quota.
 See the [Google Cloud Translation Setup Guide](GoogleAPISetUpGuide.md)
 for configuration and billing information.
 
-### Data Management
+### Database Management
 
-Open Settings → Data Management to transfer flashcards.
+Open Settings → Database Management to transfer flashcards.
 
 Both operations work offline.
 
@@ -310,9 +310,11 @@ Select a card by its displayed number.
 
 After adding a word:
 
-- `Y` continues the search.
-- Enter finishes the selection.
-- `0` returns to the search results.
+- `Y` finishes the selection.
+- Enter continues the search.
+- `0` lists the selected words and returns to a new search.
+
+Once the selection limit is reached, only `Y` and `0` are available.
 
 Your quiz contains only the words you selected.
 

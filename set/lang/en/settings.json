@@ -47,7 +47,7 @@
   "settings_code_help": "Use a language code from the link above.\n0 or Enter = Keep the current language",
   "settings_code_prompt": "Language code: ",
   "settings_enter_key": "Paste your API key. Input is hidden.\n0 or Enter = Cancel and return to Settings\n\nAPI key: ",
-  "settings_file_error": "Unable to read or save the settings file. Check your file permissions.",
+  "settings_file_error": "Could not read or save settings.\nCheck the contents and permissions of .env.",
   "settings_invalid_code": "Enter a language code such as en or zh-TW.",
   "settings_invalid_limit": "Enter a whole number from 1 to 9999, up to 4 digits.",
   "settings_key_access_denied": "Access denied. Check your API restrictions and Google Cloud settings.",
