@@ -6,6 +6,7 @@ from data.helpers.quiz_history import (
     start_quiz,
     update_card_level,
 )
+from set.helpers.prompts import ask_choice
 
 
 def ask_question(db, quiz_id, card, messages):
@@ -40,17 +41,20 @@ def ask_question(db, quiz_id, card, messages):
     ))
     print(messages["quiz_level_choices"])
 
-    while True:
-        choice = input(messages["quiz_change_level_prompt"]).strip()
-        if choice == "":
-            return True
-        if choice == "0":
-            return False
-        if choice in ("1", "2", "3"):
-            update_card_level(db, card_id, int(choice))
-            return True
-        print(messages["quiz_change_level_invalid"])
+    choice = ask_choice(
+        messages["quiz_change_level_prompt"],
+        ("1", "2", "3", "0", ""),
+        messages,
+    )
 
+    if choice == "0":
+        return False
+
+    if choice:
+        update_card_level(db, card_id, int(choice))
+
+    return True
+   
 
 def show_results(results, messages):
     complete = all(result is not None for _, result in results)
@@ -98,19 +102,16 @@ def run_quiz(
             )
         )
 
-        while True:
-            choice = input(
-                messages["quiz_view"]
-            ).strip().upper()
+        choice = ask_choice(
+            messages["quiz_view"],
+            ("V", "0", ""),
+            messages,
+        )
 
-            if choice == "0":
-                return None
+        if choice == "0":
+            return None
 
-            if choice in ("", "V"):
-                preview = choice == "V"
-                break
-
-            print(messages["quiz_input_invalid"])
+        preview = choice == "V"
 
     # Preview the selected words.
     if preview:
@@ -119,19 +120,15 @@ def run_quiz(
         for n, card in enumerate(cards, 1):
             print(f"{n:>2}. {card[1]}")
 
-        while True:
-            choice = input(
-                messages["quiz_start_prompt"]
-            ).strip()
+        choice = ask_choice(
+            messages["quiz_start_prompt"],
+            ("0", ""),
+            messages,
+        )
 
-            if choice == "0":
-                return None
-
-            if choice == "":
-                break
-
-            print(messages["quiz_start_invalid"])
-
+        if choice == "0":
+            return None
+       
     # Create the quiz only after confirmation.
     quiz_id = start_quiz(
         db,

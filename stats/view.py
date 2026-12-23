@@ -2,7 +2,7 @@ from contextlib import closing
 
 from data.helpers.open_db import DB_PATH, open_database
 from data.helpers.statistics import get_statistics
-
+from set.helpers.prompts import ask_choice
 
 def show_quiz_stats(stats, messages):
     print(messages["statistics_quiz_counts"].format(
@@ -42,5 +42,9 @@ def open_statistics_menu(messages):
     show_quiz_stats(stats.today, messages)
 
     print()
-    while input(messages["statistics_back_prompt"]).strip() not in ("", "0"):
-        print("\n" + messages["statistics_back_invalid"])
+
+    ask_choice(
+        messages["statistics_back_prompt"],
+        ("0", ""),
+        messages,
+    )

@@ -127,18 +127,9 @@ def import_json(messages):
             filename=path.name
         )
 
-        while True:
-
-            answer = input(prompt).strip().lower()
-
-            if answer in ("", "0", "n", "no"):
-                return
-
-            if answer in ("y", "yes"):
-                break
-
-            print(messages["common_invalid_option"])
-
+        if not ask_confirm(prompt, messages):
+            return
+        
         # Import flashcards into the database.
         with closing(open_database()) as db:
             added = import_cards(db, path)

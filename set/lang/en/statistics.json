@@ -1,6 +1,5 @@
 {
   "statistics_answered": "Questions answered = {count}",
-  "statistics_back_invalid": "Press Enter or type 0.",
   "statistics_back_prompt": "Enter or 0 = return home\nChoice: ",
   "statistics_cards": "Total flashcards = {count}",
   "statistics_cards_added": "Flashcards added = {count}",
