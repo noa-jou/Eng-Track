@@ -22,7 +22,7 @@
   "retry_review_title": "Review quiz · {code}",
   "retry_scope_item": "{number}. {label} ({count})",
   "retry_scope_title": "Choose words to retry · {code}",
-  "retry_search_prompt": "Search by year, month, date, or full quiz ID.\nUse YYYY, YYYYMM, YYYYMMDD, or YYYYMMDD-01.\nEnter = browse all | 0 = back to home\nSearch: ",
+  "retry_search_prompt": "Search by year, month, date, or full quiz ID.\nUse YYYY, YYYYMM, YYYYMMDD, or YYYYMMDD-01.\nEnter = Browse all | 0 = Back to home\n\nSearch: ",
   "retry_search_title": "Retry · Find a quiz",
   "retry_unanswered": "Unanswered = {words}",
   "retry_unanswered_only": "Retry unanswered words"

@@ -14,6 +14,8 @@ def open_retry_menu(messages):
         while True:
             print("\n--")
             print(messages["retry_search_title"])
+            print()
+
             search = input(messages["retry_search_prompt"]).strip()
             if search == "0":
                 return
@@ -67,7 +69,10 @@ def browse_results(db, quizzes, messages):
             choices.add("N")
             commands.append(messages["retry_next_page"])
         commands.append(messages["retry_back_to_search"])
-        print(" | ".join(commands))
+
+        print()
+        print("\n".join(commands))
+        print()
 
         choice = ask_choice(
             messages["retry_pick_prompt"],

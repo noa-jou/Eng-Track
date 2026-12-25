@@ -22,7 +22,7 @@
   "retry_review_title": "查看原卷 · {code}",
   "retry_scope_item": "{number}. {label}（{count} 題）",
   "retry_scope_title": "選擇重考範圍 · {code}",
-  "retry_search_prompt": "可用年份、年月、日期或完整小考編號搜尋。\n格式為 YYYY、YYYYMM、YYYYMMDD 或 YYYYMMDD-01。\nEnter = 瀏覽全部 | 0 = 返回首頁\n搜尋：",
+  "retry_search_prompt": "可用年份、年月、日期或完整小考編號搜尋。\n格式為 YYYY、YYYYMM、YYYYMMDD 或 YYYYMMDD-01。\nEnter = 瀏覽全部 | 0 = 返回首頁\n\n搜尋：",
   "retry_search_title": "重考 · 搜尋小考",
   "retry_unanswered": "未作答 = {words}",
   "retry_unanswered_only": "只考未作答的"
