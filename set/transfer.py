@@ -5,6 +5,8 @@ from data.helpers.files import select_file
 from data.helpers.open_db import open_database
 
 from data.helpers.transfer_db import (
+    ReservedSpelling,
+    SpellingConflict,
     default_export_path,
     export_summary,
     export_cards,
@@ -134,8 +136,20 @@ def import_json(messages):
         with closing(open_database()) as db:
             added = import_cards(db, path)
 
+    except SpellingConflict as error:
+        print(messages["transfer_import_conflict"].format(word=error))
+        return
+
     except OSError:
         print(messages["transfer_import_file_error"])
+        return
+
+    except ReservedSpelling as error:
+        print(
+            messages["transfer_import_reserved"].format(
+                number=error.args[0]
+            )
+        )
         return
 
     except ValueError:

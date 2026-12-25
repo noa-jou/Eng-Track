@@ -39,6 +39,7 @@ def pick_cards(db, limit, messages):
         print("\n---")
 
         print(messages["common_card_search"])
+        print()
         query = input(messages["quiz_pick_search"]).strip()
 
         if query == "0":
@@ -55,6 +56,7 @@ def pick_cards(db, limit, messages):
             print(messages["quiz_pick_no_match"])
             continue
 
+        # Browse matching cards.
         _, card = pick_item(
             rows, messages, render_card,
             title=messages["quiz_pick_number"],
@@ -64,10 +66,26 @@ def pick_cards(db, limit, messages):
             ) if chosen else None,
         )
 
+        # Return to search without losing selected cards.
+        if card is None:
+            continue
+
+        # Finish with the cards already selected.
+        if card == "Y":
+            return list(chosen)
+
+        # Add the selected card.
         card_id, word, _ = card
         chosen[card_id] = word
+
         print("----\n")
-        print(messages["quiz_pick_added"].format(word=word, n=len(chosen)))
+        print(
+            messages["quiz_pick_added"].format(
+                word=word,
+                n=len(chosen),
+            )
+        )
+
         if finish_selection(chosen, limit, messages):
             return list(chosen)
 

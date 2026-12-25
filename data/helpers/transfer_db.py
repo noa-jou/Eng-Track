@@ -75,6 +75,49 @@ def export_cards(db, path=None):
     return len(cards)
 
 
+class SpellingConflict(RuntimeError):
+    """Two existing cards share the same normalized spelling."""
+
+
+def _prepare_existing(db, words):
+    """Normalize only spellings used by this import, keeping card IDs."""
+    ids = {}
+    updates = []
+
+    for card_id, raw in db.execute("SELECT id, spelling FROM cards"):
+        word = normalize_spelling(raw)
+        if word not in words:
+            continue
+        if word in ids:
+            raise SpellingConflict(word)
+
+        ids[word] = card_id
+        if raw != word:
+            updates.append((word, card_id))
+
+    db.executemany("UPDATE cards SET spelling = ? WHERE id = ?", updates)
+
+    # Replay old text references after all cards exist, using the link trigger.
+    remove = []
+    pending = []
+    for rowid, owner, raw in db.execute(
+        "SELECT rowid, card_id, related_spelling FROM related_words "
+        "WHERE related_spelling IS NOT NULL"
+    ):
+        word = normalize_spelling(raw)
+        if word in words and raw != word:
+            remove.append((rowid,))
+            if ids.get(word) != owner:
+                pending.append((owner, [word]))
+
+    db.executemany("DELETE FROM related_words WHERE rowid = ?", remove)
+    return ids, pending
+
+
+class ReservedSpelling(ValueError):
+    """The card spelling is also the command to leave a quiz."""
+
+
 def import_cards(db, path):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     if (
@@ -92,10 +135,11 @@ def import_cards(db, path):
     added = 0
     with db:
         db.execute("BEGIN IMMEDIATE")
-        pending_links = []
+        entries = []
+        words = set()
 
-        # Create the cards first, so both ends of a link can be recognised.
-        for card in data["cards"]:
+        # Validate the file before changing any stored spellings.
+        for number, card in enumerate(data["cards"], start=1):
             if not isinstance(card, dict):
                 raise ValueError("Invalid card entry.")
 
@@ -115,13 +159,21 @@ def import_cards(db, path):
             ):
                 raise ValueError(f"Invalid card entry: {spelling!r}")
 
-            spelling = normalize_spelling(spelling)
-            row = db.execute(
-                "SELECT id FROM cards WHERE spelling = ?",
-                (spelling,),
-            ).fetchone()
+            # Reserve 0 for leaving a quiz.
+            if spelling.strip() == "0":
+                raise ReservedSpelling(number)
 
-            if row is None:
+            spelling = normalize_spelling(spelling)
+            related = [normalize_spelling(word) for word in related]
+            words.add(spelling)
+            words.update(related)
+            entries.append((spelling, clue, note, level, related))
+
+        ids, pending_links = _prepare_existing(db, words)
+
+        for spelling, clue, note, level, related in entries:
+            card_id = ids.get(spelling)
+            if card_id is None:
                 card_id = db.execute(
                     """
                     INSERT INTO cards (spelling, pre_quiz_hint, post_answer_hint, level)
@@ -129,9 +181,9 @@ def import_cards(db, path):
                     """,
                     (spelling, clue, note, level),
                 ).lastrowid
+                ids[spelling] = card_id
                 added += 1
             else:
-                card_id = row[0]
                 db.execute(
                     """
                     UPDATE cards
@@ -155,7 +207,6 @@ def import_cards(db, path):
 
         for card_id, related in pending_links:
             for word in related:
-                word = normalize_spelling(word)
                 linked = db.execute(
                     """
                     SELECT 1 FROM card_related_words

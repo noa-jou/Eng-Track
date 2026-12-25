@@ -31,6 +31,7 @@ def open_edit_menu(messages):
             print(f"\n--\n{messages['menus_home_edit']}\n")
 
             print(messages["common_card_search"])
+            print()
             query = input(messages["edit_search_prompt"]).strip()
 
             if query == "0":
