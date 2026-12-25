@@ -35,7 +35,12 @@ def open_quiz_menu(messages):
                 )
             )
 
-            print(messages["quiz_modes"])
+            print()
+            print(f"1. {messages['menus_quiz_manual']}")
+            print(f"2. {messages['menus_quiz_review']}")
+            print(f"3. {messages['menus_quiz_priority']}")
+            print(messages["common_back"])
+            print()
 
             choice = ask_choice(
                 messages["common_choose_option"],

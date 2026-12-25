@@ -1,4 +1,4 @@
-from set.helpers.pagination import pick_item
+from set.helpers.pagination import pick_item, render_card
 from contextlib import closing
 
 from data.helpers.find_cards import (
@@ -49,8 +49,7 @@ def show_results(db, query, messages):
             return
 
         page, card = pick_item(
-            rows, messages,
-            lambda n, row: f"{n}. {row[1]} — {row[2]}",
+            rows, messages, render_card,
             title=messages["edit_results"].format(count=len(rows)),
             page=page,
         )

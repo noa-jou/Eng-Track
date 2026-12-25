@@ -4,6 +4,14 @@ from .limits import PAGE_SIZE
 from .prompts import ask_choice
 
 
+def render_card(number, row):
+    """Show the spelling and pre-quiz clue in card search results."""
+
+    _, word, clue = row
+
+    return f"{number}. {word} — {clue}"
+
+
 def pick_item(rows, messages, render, *, title, page=1, finish=None, line="---"):
     """Return (page, row), (page, None) to go back, or (page, 'Y') to finish."""
 

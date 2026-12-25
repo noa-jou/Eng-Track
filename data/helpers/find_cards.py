@@ -17,12 +17,7 @@ def _search_key(text):
 
 
 def find_cards(db, query):
-    """Return card IDs, spellings and clues for editing."""
-    return [(i, word, clue) for i, word, clue, _ in search_cards(db, query)]
-
-
-def search_cards(db, query):
-    """Search flashcards with case-insensitive matching."""
+    """Return card IDs, spellings and clues for editing or quiz selection."""
 
     query = normalize_spelling(query.strip())
 
@@ -30,7 +25,7 @@ def search_cards(db, query):
     if not query:
         return db.execute(
             """
-            SELECT id, spelling, pre_quiz_hint, level
+            SELECT id, spelling, pre_quiz_hint
             FROM cards
             ORDER BY created_at DESC, id DESC
             """
@@ -58,7 +53,7 @@ def search_cards(db, query):
         """
         SELECT c.id,
                c.spelling,
-               c.pre_quiz_hint, c.level
+               c.pre_quiz_hint
 
         FROM cards AS c
 

@@ -7,6 +7,7 @@
   "common_choose_option": "請選擇：",
   "common_connection_error": "未收到 Google 的回應。\n請檢查網路連線。",
   "common_correct": "答對 = {words}",
+  "common_database_error": "無法使用字卡資料庫。\n請檢查 data/eng-track.sqlite 的格式與權限，以及 data/schema.sql 是否可讀。",
   "common_direction": "翻譯方向 = {source} → {target}",
   "common_duplicate": "\n「{word}」已經有字卡了。請輸入其他單字。",
   "common_file_choice": "\n請輸入檔案編號或選項：",

@@ -8,7 +8,7 @@ def enter_card(messages):
     try:
         while True:
             print("\n---")
-            print(messages["manual_title"])
+            print(messages["menus_add_manual"])
             print(messages["common_cancel_help"])
             print()
 

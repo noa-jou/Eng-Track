@@ -1,5 +1,3 @@
-from .find_cards import search_cards
-
 
 def quiz_candidates(db):
     """Return each card once, with its creation date and answered attempts."""
@@ -16,11 +14,6 @@ def quiz_candidates(db):
         ORDER BY c.id
         """
     ).fetchall()
-
-
-def search_quiz_cards(db, text):
-    """Return card IDs, spellings and levels for manual selection."""
-    return [(i, word, level) for i, word, _, level in search_cards(db, text)]
 
 
 def review_days(db):

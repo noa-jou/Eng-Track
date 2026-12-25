@@ -22,7 +22,7 @@ from independent modules to the main entry point.
 | Application Python files | 40 |
 | Development tools | 5 |
 | Total Python files | 45 |
-| Direct internal imports | 141 |
+| Direct internal imports | 140 |
 | Dependency levels | 9 |
 
 ---
@@ -130,6 +130,11 @@ card/add/helpers/batch/report.py [3]
   -> card/add/helpers/batch/txt.py
   -> dev_tools/preview.py
 
+data/helpers/quiz_selection.py [3]
+  -> dev_tools/preview.py
+  -> quiz/menu.py
+  -> quiz/review.py
+
 data/helpers/find_quizzes.py [1]
   -> quiz/retry.py
 
@@ -172,7 +177,7 @@ data/helpers/files.py [2]
 
 data/helpers/find_cards.py [2]
   -> card/edit/menu.py
-  -> data/helpers/quiz_selection.py
+  -> quiz/manual.py
 
 quiz/helpers/prompts.py [2]
   -> quiz/priority.py
@@ -211,12 +216,6 @@ quiz/session.py [5]
   -> quiz/manual.py
   -> quiz/priority.py
   -> quiz/retry.py
-  -> quiz/review.py
-
-data/helpers/quiz_selection.py [4]
-  -> dev_tools/preview.py
-  -> quiz/manual.py
-  -> quiz/menu.py
   -> quiz/review.py
 
 card/edit/menu.py [2]

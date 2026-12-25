@@ -32,7 +32,7 @@ def _is_current(db):
 
     if app_id == APPLICATION_ID:
         if version != SCHEMA_VERSION:
-            raise ValueError(
+            raise sqlite3.DatabaseError(
                 f"Unsupported Eng-Track schema version {version}."
             )
 
@@ -43,7 +43,7 @@ def _is_current(db):
     ).fetchone()
 
     if app_id or version or has_objects:
-        raise ValueError(
+        raise sqlite3.DatabaseError(
             "Not an Eng-Track database."
         )
 
@@ -70,9 +70,16 @@ def open_database(path=DB_PATH):
             if _is_current(db):
                 return db
 
-            sql = SCHEMA_PATH.read_text(
-                encoding="utf-8"
-            )
+            # Read the database schema.
+            try:
+                sql = SCHEMA_PATH.read_text(
+                    encoding="utf-8"
+                )
+
+            except (OSError, UnicodeDecodeError) as error:
+                raise sqlite3.DatabaseError(
+                    "Cannot read data/schema.sql."
+                ) from error
 
             statement = ""
 
@@ -84,7 +91,7 @@ def open_database(path=DB_PATH):
                     statement = ""
 
             if statement.strip():
-                raise ValueError(
+                raise sqlite3.DatabaseError(
                     "Incomplete SQL at the end of schema.sql."
                 )
 

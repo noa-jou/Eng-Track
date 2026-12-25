@@ -198,6 +198,7 @@ def run_priority(db, cards, messages):
 
     prompt = messages["common_choose_option"]
 
+    print(f"\n---\n{messages['menus_quiz_priority']}\n")
     print(messages["quiz_rules"])
 
     step = "count"

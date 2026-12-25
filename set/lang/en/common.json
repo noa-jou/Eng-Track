@@ -7,6 +7,7 @@
   "common_choose_option": "Choice: ",
   "common_connection_error": "No response from Google.\nCheck your internet connection.",
   "common_correct": "Correct = {words}",
+  "common_database_error": "Cannot use the flashcard database.\nCheck the format and permissions of data/eng-track.sqlite.\nMake sure data/schema.sql is readable.",
   "common_direction": "Translation direction = {source} → {target}",
   "common_duplicate": "\nA card for '{word}' already exists. Try another word.",
   "common_file_choice": "\nEnter a file number or option: ",

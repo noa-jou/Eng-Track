@@ -1,17 +1,18 @@
 from set.helpers.limits import MAX_QUIZ_SIZE
-from set.helpers.pagination import pick_item
-import random
-
-from data.helpers.quiz_selection import search_quiz_cards
+from set.helpers.pagination import pick_item, render_card
 from set.helpers.prompts import ask_choice
 
+from data.helpers.find_cards import find_cards
+
+import random
 from .session import run_quiz
 
 
 def run_manual(db, cards, messages):
     """Start a quiz with only the selected cards."""
 
-    print(messages["quiz_manual_title"].format(limit=MAX_QUIZ_SIZE))
+    print(f"\n---\n{messages['menus_quiz_manual']}")
+    print(messages["quiz_manual_help"].format(limit=MAX_QUIZ_SIZE))
 
     limit = min(MAX_QUIZ_SIZE, len(cards))
 
@@ -45,7 +46,7 @@ def pick_cards(db, limit, messages):
 
         # Exclude cards already selected.
         rows = [
-            row for row in search_quiz_cards(db, query)
+            row for row in find_cards(db, query)
             if row[0] not in chosen
         ]
 
@@ -54,21 +55,14 @@ def pick_cards(db, limit, messages):
             print(messages["quiz_pick_no_match"])
             continue
 
-        def render(number, row):
-            _, word, level = row
-            label = messages[f"quiz_level_{level}"]
-            return f"{number}. {word} — {label}"
-
         _, card = pick_item(
-            rows, messages, render,
+            rows, messages, render_card,
             title=messages["quiz_pick_number"],
             line="----",
-            finish=messages["quiz_pick_finish"].format(count=len(chosen)) if chosen else None,
+            finish=messages["quiz_pick_finish"].format(
+                count=len(chosen)
+            ) if chosen else None,
         )
-        if card is None:
-            continue
-        if card == "Y":
-            return list(chosen)
 
         card_id, word, _ = card
         chosen[card_id] = word

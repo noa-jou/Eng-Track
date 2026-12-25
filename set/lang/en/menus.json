@@ -1,6 +1,6 @@
 {
   "menus_add_batch": "Batch-create cards from a TXT file with Google Translate",
-  "menus_add_manual": "Create a flashcard complete manually",
+  "menus_add_manual": "Create a complete flashcard manually",
   "menus_add_translate": "Create one card with Google Translate",
   "menus_home_add": "Create flashcards",
   "menus_home_edit": "Edit flashcards",
@@ -9,5 +9,8 @@
   "menus_home_retry": "Retry a quiz",
   "menus_home_settings": "Settings",
   "menus_home_statistics": "Statistics",
-  "menus_home_title": "Eng-Track"
+  "menus_home_title": "Eng-Track",
+  "menus_quiz_manual": "Pick individual words",
+  "menus_quiz_priority": "Choose by criteria",
+  "menus_quiz_review": "Automatic review"
 }
