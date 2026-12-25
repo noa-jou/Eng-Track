@@ -62,6 +62,7 @@ def review_quiz(db, quiz, messages):
 
         print("\n----")
         print(messages["retry_review_title"].format(code=quiz.quiz_code))
+        print()
 
         for result, key in (
             (1, "common_correct"),
@@ -99,6 +100,7 @@ def choose_retry_scope(db, quiz, items, messages):
     while True:
         print("\n-----")
         print(messages["retry_scope_title"].format(code=quiz.quiz_code))
+        print()
 
         available = {}
         for number, key, results in scopes:
@@ -116,6 +118,7 @@ def choose_retry_scope(db, quiz, items, messages):
             print(messages["retry_no_cards"])
         print(messages["retry_back_to_review"])
 
+        print()
         choice = ask_choice(
             messages["common_choose_option"],
             {"0", *available},

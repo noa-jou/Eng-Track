@@ -19,8 +19,8 @@ def pick_item(rows, messages, render, *, title, page=1, finish=None, line="---")
 
         print(f"\n{line}")
         print(title)
-        print()
         print(messages["common_page"].format(page=page, pages=pages))
+        print()
 
         choices = {"0"}
 

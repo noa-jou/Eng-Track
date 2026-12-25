@@ -15,6 +15,7 @@ def ask_question(db, quiz_id, card, messages):
     """Return False if the user chooses to leave the quiz."""
     card_id, spelling, clue, note, level = card
 
+
     if clue:
         print(clue)
 
@@ -25,6 +26,7 @@ def ask_question(db, quiz_id, card, messages):
     correct = normalize_spelling(answer).casefold() == normalize_spelling(spelling).casefold()
     record_answer(db, quiz_id, spelling, correct=correct)
 
+    print()
     if correct:
         print(messages["quiz_answer_correct"])
     else:
@@ -118,10 +120,12 @@ def run_quiz(
     # Preview the selected words.
     if preview:
         print(messages["quiz_preview_title"])
+        print()
 
         for n, card in enumerate(cards, 1):
             print(f"{n:>2}. {card[1]}")
 
+        print()
         choice = ask_choice(
             messages["quiz_start_prompt"],
             ("0", ""),

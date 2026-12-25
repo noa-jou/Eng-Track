@@ -1,7 +1,7 @@
 {
   "retry_all": "Retry all words",
   "retry_back_to_review": "0. Back to quiz review",
-  "retry_confirm_prompt": "Is this the quiz you were looking for?\nEnter = yes | 0 = back to results\nChoice: ",
+  "retry_confirm_prompt": "Is this the quiz you were looking for?\nEnter = yes | 0 = back to results\n\nChoice: ",
   "retry_deleted_note": "Deleted cards still appear in the original results.\nThey are skipped on a retry.",
   "retry_invalid_search": "Invalid format or date.\nTry 2026, 202612, 20261205, or 20261205-02.",
   "retry_missed_only": "Retry incorrect words",

@@ -36,7 +36,7 @@
   "quiz_review": "\n---\nAutomatic review\nDue = {due}\nNever answered = {unseen}\n\nHow many words? (1–{high})\nEnter = {default} | 0 = back",
   "quiz_rules": "\n---\nChoose by criteria\n\n1. Quiz size (required)\n2. Questions per level (required)\n3. Creation date (optional)\n4. Answer count (optional)\n\nSkip both preferences to draw randomly within each level.\nTies are broken at random.",
   "quiz_size": "\n----\nHow many words? (1–{high})\nEnter or 0 = exit",
-  "quiz_spelling_prompt": "Your spelling: ",
+  "quiz_spelling_prompt": "\nYour spelling: ",
   "quiz_start_prompt": "Enter = start quiz | 0 = back\n\nChoice: ",
   "quiz_stock": "\n-----\nQuestions per level\n\nAvailable cards",
   "quiz_stopped": "Quiz stopped.",

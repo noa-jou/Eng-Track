@@ -36,7 +36,7 @@
   "quiz_review": "\n---\n自動安排複習\n已到複習時間 = {due} 張\n尚未作答 = {unseen} 張\n\n想練習多少個單字？（1–{high}）\nEnter = {default} 題 | 0 = 返回",
   "quiz_rules": "\n---\n依條件選題小考\n\n請設定以下四項條件：\n\n1. 小考題數（必填）\n2. 字卡難度配額（必填）\n3. 字卡建立時間（選填）\n4. 字卡作答次數（選填）\n\n兩項選填皆略過時，將在各難度內隨機抽題。\n綜合排名相同時，將隨機抽取。",
   "quiz_size": "\n----\n想練習多少個單字？（1–{high}）\nEnter 或 0 = 退出",
-  "quiz_spelling_prompt": "請拼出單字：",
+  "quiz_spelling_prompt": "\n請拼出單字：",
   "quiz_start_prompt": "Enter = 開始小考 | 0 = 返回\n\n請選擇：",
   "quiz_stock": "\n-----\n字卡難度配額\n\n目前可用的字卡：",
   "quiz_stopped": "小考已中止。",
