@@ -145,6 +145,83 @@ def scan(prefixes):
     return found
 
 
+def audit(files):
+    """Compare the registry and warn about duplicated or awkward text."""
+    import unicodedata
+
+    source = ROOT / "set/helpers/load.py"
+    tree = ast.parse(source.read_text(encoding="utf-8-sig"))
+
+    entries = [
+        ast.literal_eval(n.value)
+        for n in tree.body
+        if isinstance(n, ast.Assign)
+        and any(
+            getattr(t, "id", "") == "MESSAGE_FILES"
+            for t in n.targets
+        )
+    ]
+
+    if len(entries) != 1:
+        raise SystemExit("Check MESSAGE_FILES in set/helpers/load.py")
+
+    names = entries[0]
+    listed = {f"{name}.json" for name in names}
+
+    if len(listed) != len(names):
+        raise SystemExit("Duplicate name in MESSAGE_FILES")
+
+    if listed != set(files):
+        raise SystemExit(
+            f"Unregistered: {sorted(set(files) - listed)}\n"
+            f"Not found: {sorted(listed - set(files))}"
+        )
+
+    pairs = {}
+
+    for name in files:
+        en, zh = (
+            json.loads(
+                (LANG / lang / name).read_text(encoding="utf-8")
+            )
+            for lang in ("en", "zh")
+        )
+
+        for key in en:
+            pair = (en[key], zh[key])
+
+            if isinstance(pair[0], str):
+                if pair in pairs:
+                    print(f"WARNING: {key} = {pairs[pair]}")
+
+                pairs[pair] = key
+
+            for lang, value in zip(("en", "zh"), pair):
+                text = value if isinstance(value, str) else "\n".join(value)
+                label = f"WARNING: {lang}/{name} {key}"
+
+                if not text.strip():
+                    print(label, "empty message")
+
+                for line in text.splitlines():
+                    if line.endswith((" ", "\t")) and not line.endswith(": "):
+                        print(label, "trailing spaces")
+
+                    sample = "".join(
+                        a + ("12" if b else "")
+                        for a, b, _, _ in Formatter().parse(line)
+                    )
+
+                    width = sum(
+                        2 if unicodedata.east_asian_width(c) in "WF" else 1
+                        for c in sample
+                        if not unicodedata.combining(c)
+                    )
+
+                    if width > 80:
+                        print(label, f"about {width} columns")
+
+
 def main():
     """Compare language files and check application references."""
 
@@ -193,6 +270,8 @@ def main():
     # Fix language file errors before scanning Python.
     if errors:
         raise SystemExit("\n".join(errors))
+
+    audit(files)
 
     # Build prefixes from language filenames.
     prefixes = tuple(

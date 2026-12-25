@@ -11,7 +11,7 @@ def ask_number(messages, low, high, default=None):
             return True
 
         if not (
-            len(text) <= 2
+            len(text) <= max(2, len(str(high)))
             and text.isascii()
             and text.isdigit()
         ):

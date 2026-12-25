@@ -1,3 +1,5 @@
+from data.helpers.open_db import normalize_spelling
+from set.helpers.limits import MAX_QUIZ_SIZE
 from data.helpers.quiz_history import (
     load_quiz_cards,
     quiz_related_words,
@@ -20,7 +22,7 @@ def ask_question(db, quiz_id, card, messages):
     if answer == "0":
         return False
 
-    correct = answer.casefold() == spelling.casefold()
+    correct = normalize_spelling(answer).casefold() == normalize_spelling(spelling).casefold()
     record_answer(db, quiz_id, spelling, correct=correct)
 
     if correct:
@@ -63,9 +65,9 @@ def show_results(results, messages):
     print(messages["quiz_complete" if complete else "quiz_stopped"])
 
     for value, key in (
-        (1, "quiz_results_correct"),
-        (0, "quiz_results_incorrect"),
-        (None, "quiz_results_unanswered"),
+        (1, "common_correct"),
+        (0, "common_incorrect"),
+        (None, "common_unanswered"),
     ):
         words = [word for word, result in results if result == value]
         if words:
@@ -85,11 +87,11 @@ def run_quiz(
     card_ids = list(card_ids)
 
     if (
-        not 1 <= len(card_ids) <= 50
+        not 1 <= len(card_ids) <= MAX_QUIZ_SIZE
         or len(set(card_ids)) != len(card_ids)
     ):
         raise ValueError(
-            "Select between 1 and 50 different cards."
+            f"Select between 1 and {MAX_QUIZ_SIZE} different cards."
         )
 
     cards = load_quiz_cards(db, card_ids)

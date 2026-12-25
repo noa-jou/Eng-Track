@@ -1,3 +1,5 @@
+from set.helpers.limits import MAX_QUIZ_SIZE
+from set.helpers.pagination import pick_item
 import random
 
 from data.helpers.quiz_selection import search_quiz_cards
@@ -6,15 +8,12 @@ from set.helpers.prompts import ask_choice
 from .session import run_quiz
 
 
-PAGE_SIZE = 9
-
-
 def run_manual(db, cards, messages):
     """Start a quiz with only the selected cards."""
 
-    print(messages["quiz_manual_title"])
+    print(messages["quiz_manual_title"].format(limit=MAX_QUIZ_SIZE))
 
-    limit = min(50, len(cards))
+    limit = min(MAX_QUIZ_SIZE, len(cards))
 
     while True:
         chosen = pick_cards(db, limit, messages)
@@ -38,6 +37,7 @@ def pick_cards(db, limit, messages):
     while True:
         print("\n---")
 
+        print(messages["common_card_search"])
         query = input(messages["quiz_pick_search"]).strip()
 
         if query == "0":
@@ -54,104 +54,28 @@ def pick_cards(db, limit, messages):
             print(messages["quiz_pick_no_match"])
             continue
 
-        pages = (len(rows) + PAGE_SIZE - 1) // PAGE_SIZE
-        page = 1
+        def render(number, row):
+            _, word, level = row
+            label = messages[f"quiz_level_{level}"]
+            return f"{number}. {word} — {label}"
 
-        while True:
-            start = (page - 1) * PAGE_SIZE
-            visible = rows[start:start + PAGE_SIZE]
-
-            choice = ask_card(
-                visible,
-                page,
-                pages,
-                len(chosen),
-                messages,
-            )
-
-            if choice == "0":
-                break
-
-            if choice == "Y":
-                return list(chosen)
-
-            if choice == "N":
-                page += 1
-                continue
-
-            if choice == "U":
-                page -= 1
-                continue
-
-            # Add the selected card.
-            card_id, word, _ = visible[int(choice) - 1]
-
-            chosen[card_id] = word
-
-            print("----\n")
-
-            print(
-                messages["quiz_pick_added"].format(
-                    word=word,
-                    n=len(chosen),
-                )
-            )
-
-            if finish_selection(chosen, limit, messages):
-                return list(chosen)
-
-            break
-
-
-def ask_card(visible, page, pages, count, messages):
-    """Show one page and accept only the available options."""
-
-    print("----\n")
-
-    print(
-        messages["quiz_pick_page"].format(
-            page=page,
-            pages=pages,
+        _, card = pick_item(
+            rows, messages, render,
+            title=messages["quiz_pick_number"],
+            line="----",
+            finish=messages["quiz_pick_finish"].format(count=len(chosen)) if chosen else None,
         )
-    )
+        if card is None:
+            continue
+        if card == "Y":
+            return list(chosen)
 
-    print()
-
-    choices = {"0"}
-
-    # Display up to nine cards.
-    for number, (_, word, level) in enumerate(visible, 1):
-
-        print(f"{number}. {word} — {messages[f'quiz_level_{level}']}")
-
-        choices.add(str(number))
-
-    print()
-
-    # Display available navigation options.
-    if page < pages:
-        print(messages["quiz_pick_next"])
-        choices.add("N")
-
-    if page > 1:
-        print(messages["quiz_pick_previous"])
-        choices.add("U")
-
-    # Allow finishing without selecting another card.
-    if count:
-        print(
-            messages["quiz_pick_finish"].format(
-                count=count
-            )
-        )
-
-        choices.add("Y")
-
-    return ask_choice(
-        messages["quiz_pick_number"],
-        choices,
-        messages,
-    )
+        card_id, word, _ = card
+        chosen[card_id] = word
+        print("----\n")
+        print(messages["quiz_pick_added"].format(word=word, n=len(chosen)))
+        if finish_selection(chosen, limit, messages):
+            return list(chosen)
 
 
 def finish_selection(chosen, limit, messages):

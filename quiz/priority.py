@@ -1,3 +1,4 @@
+from set.helpers.limits import MAX_QUIZ_SIZE
 import random
 from collections import Counter
 from .session import run_quiz
@@ -187,7 +188,7 @@ def ask_quotas(messages, count, available):
 def run_priority(db, cards, messages):
     """Create a quiz using user-defined selection criteria."""
 
-    maximum = min(50, len(cards))
+    maximum = min(MAX_QUIZ_SIZE, len(cards))
 
     totals = Counter(card[2] for card in cards)
 

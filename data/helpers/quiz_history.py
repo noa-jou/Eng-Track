@@ -1,8 +1,10 @@
+from set.helpers.limits import MAX_QUIZ_SIZE
+
 def start_quiz(db, card_ids, source_quiz_id=None):
     """Save a new quiz and its selected words. Return the new quiz ID."""
     card_ids = list(card_ids)
-    if not 1 <= len(card_ids) <= 50:
-        raise ValueError("A quiz must contain between 1 and 50 cards.")
+    if not 1 <= len(card_ids) <= MAX_QUIZ_SIZE:
+        raise ValueError(f"A quiz must contain between 1 and {MAX_QUIZ_SIZE} cards.")
 
     with db:
         quiz_id = db.execute(
@@ -52,34 +54,6 @@ def overall_performance(db):
     ).fetchone()
     
     
-def unanswered_cards(db, quiz_id):
-    """Return the current cards for words left unanswered in this quiz."""
-    return db.execute(
-        """
-        SELECT cards.id, cards.spelling
-        FROM quiz_items
-        JOIN cards ON cards.id = quiz_items.card_id
-        WHERE quiz_items.quiz_id = ?
-          AND quiz_items.result IS NULL
-        ORDER BY cards.spelling COLLATE NOCASE
-        """,
-        (quiz_id,),
-    ).fetchall()
-    
-def missed_cards(db, quiz_id):
-    """Return surviving cards answered incorrectly in this quiz."""
-    return db.execute(
-        """
-        SELECT cards.id, cards.spelling
-        FROM quiz_items
-        JOIN cards ON cards.id = quiz_items.card_id
-        WHERE quiz_items.quiz_id = ?
-          AND quiz_items.result = 0
-        ORDER BY cards.spelling
-        """,
-        (quiz_id,),
-    ).fetchall()
-
 def load_quiz_cards(db, card_ids):
     """Load the selected cards in quiz order."""
     cards = []

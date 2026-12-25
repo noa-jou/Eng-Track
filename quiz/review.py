@@ -1,3 +1,4 @@
+from set.helpers.limits import MAX_QUIZ_SIZE, DEFAULT_REVIEW_SIZE
 import random
 from datetime import date
 from data.helpers.quiz_selection import review_days
@@ -86,8 +87,8 @@ def review_groups(cards, rows, today):
 def run_review(db, cards, messages):
     """Automatically select cards for spaced review."""
 
-    maximum = min(50, len(cards))
-    default = min(20, maximum)
+    maximum = min(MAX_QUIZ_SIZE, len(cards))
+    default = min(DEFAULT_REVIEW_SIZE, maximum)
 
     due, unseen, upcoming = review_groups(
         cards,

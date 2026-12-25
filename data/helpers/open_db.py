@@ -4,7 +4,6 @@ import unicodedata
 from pathlib import Path
 
 
-SCHEMA_PATH = Path(__file__).with_name("schema.sql")
 DATA_DIR = Path(__file__).resolve().parent.parent
 
 DB_PATH = DATA_DIR / "eng-track.sqlite"

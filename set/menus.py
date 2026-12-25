@@ -1,3 +1,4 @@
+from set.helpers.limits import MAX_MONTHLY_WORD_LIMIT
 
 from .helpers.check import (
     validate_language_code,
@@ -66,7 +67,7 @@ def set_monthly_limit(messages):
     load_limit(messages["settings_billing_note"])
 
     print()
-    print(messages["settings_limit_help"])
+    print(messages["settings_limit_help"].format(limit=MAX_MONTHLY_WORD_LIMIT))
     print()
 
     # Read and validate the new limit.
@@ -76,7 +77,7 @@ def set_monthly_limit(messages):
             text in ("", "0")
             or check_limit_input(text) is not None
         ),
-        messages["settings_invalid_limit"],
+        messages["settings_invalid_limit"].format(limit=MAX_MONTHLY_WORD_LIMIT, digits=len(str(MAX_MONTHLY_WORD_LIMIT))),
     )
 
     if value in ("", "0"):
@@ -272,7 +273,7 @@ def open_setting_menu(messages):
 
         # Display the settings menu.
         print("\n--")
-        print(messages["settings_title"])
+        print(messages["menus_home_settings"])
         print()
 
         print(f"1. {messages['settings_language_option']}")

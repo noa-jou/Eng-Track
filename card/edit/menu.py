@@ -1,3 +1,4 @@
+from set.helpers.pagination import pick_item
 from contextlib import closing
 
 from data.helpers.find_cards import (
@@ -12,9 +13,6 @@ from data.helpers.open_db import DB_PATH, open_database
 
 from set.helpers.prompts import ask_choice, ask_confirm
 
-
-# Limit each page to nine cards.
-PAGE_SIZE = 9
 
 # Map menu choices to editable fields and message keys.
 FIELDS = {
@@ -32,6 +30,7 @@ def open_edit_menu(messages):
         while True:
             print(f"\n--\n{messages['menus_home_edit']}\n")
 
+            print(messages["common_card_search"])
             query = input(messages["edit_search_prompt"]).strip()
 
             if query == "0":
@@ -41,72 +40,23 @@ def open_edit_menu(messages):
 
 
 def show_results(db, query, messages):
-    """Accept only the card numbers and commands on the current page."""
-
-    page = 0
-
+    """Reload the results after editing or deleting a card."""
+    page = 1
     while True:
-        results = find_cards(db, query)
-
-        if not results:
+        rows = find_cards(db, query)
+        if not rows:
             print(messages["edit_no_results"])
             return
 
-        # Deleting a card can remove the last page.
-        pages = (len(results) + PAGE_SIZE - 1) // PAGE_SIZE
-        page = min(page, pages - 1)
-
-        start = page * PAGE_SIZE
-        items = results[start:start + PAGE_SIZE]
-
-        print("\n---")
-        print(
-            messages["edit_results"].format(
-                count=len(results),
-                page=page + 1,
-                pages=pages,
-            )
+        page, card = pick_item(
+            rows, messages,
+            lambda n, row: f"{n}. {row[1]} — {row[2]}",
+            title=messages["edit_results"].format(count=len(rows)),
+            page=page,
         )
-
-        choices = {"0"}
-
-        # Display the available cards.
-        for number, (_, spelling, clue) in enumerate(items, 1):
-            print(f"{number}. {spelling} — {clue}")
-            choices.add(str(number))
-
-        print()
-
-        # Display available navigation options.
-        if page > 0:
-            print(messages["edit_previous"])
-            choices.add("U")
-
-        if page + 1 < pages:
-            print(messages["edit_next"])
-            choices.add("N")
-
-        print(messages["edit_back_search"])
-        print()
-
-        choice = ask_choice(
-            messages["common_choose_option"],
-            choices,
-            messages,
-        )
-
-        if choice == "0":
+        if card is None:
             return
-
-        if choice == "U":
-            page -= 1
-
-        elif choice == "N":
-            page += 1
-
-        else:
-            card_id = items[int(choice) - 1][0]
-            show_card(db, card_id, messages)
+        show_card(db, card[0], messages)
 
 
 def show_card(db, card_id, messages):

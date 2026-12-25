@@ -2,7 +2,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from .open_db import DATA_DIR
+from .open_db import DATA_DIR, normalize_spelling
 EXPORT_DIR = DATA_DIR / "export"
 
 def export_summary(db):
@@ -115,8 +115,9 @@ def import_cards(db, path):
             ):
                 raise ValueError(f"Invalid card entry: {spelling!r}")
 
+            spelling = normalize_spelling(spelling)
             row = db.execute(
-                "SELECT id FROM cards WHERE spelling = ? COLLATE NOCASE",
+                "SELECT id FROM cards WHERE spelling = ?",
                 (spelling,),
             ).fetchone()
 
@@ -154,10 +155,11 @@ def import_cards(db, path):
 
         for card_id, related in pending_links:
             for word in related:
+                word = normalize_spelling(word)
                 linked = db.execute(
                     """
                     SELECT 1 FROM card_related_words
-                    WHERE card_id = ? AND spelling = ? COLLATE NOCASE
+                    WHERE card_id = ? AND spelling = ?
                     """,
                     (card_id, word),
                 ).fetchone()

@@ -1,3 +1,4 @@
+from set.helpers.limits import MAX_BATCH_WORD_LENGTH
 from set.helpers.load import load_limit
 from set.helpers.save import remaining_words
 
@@ -87,7 +88,7 @@ def show_inspection(report, messages):
             )
 
             detail = " / ".join(
-                messages[reason]
+                messages[reason].format(limit=MAX_BATCH_WORD_LENGTH)
                 for reason in reasons
             )
 

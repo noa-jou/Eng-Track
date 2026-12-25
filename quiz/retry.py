@@ -1,10 +1,9 @@
+from set.helpers.pagination import pick_item
 from contextlib import closing
 from data.helpers.find_quizzes import find_quizzes, get_quiz_items
 from data.helpers.open_db import DB_PATH, open_database
 from quiz.session import run_quiz
 from set.helpers.prompts import ask_choice
-
-PAGE_SIZE = 9
 
 
 def open_retry_menu(messages):
@@ -15,7 +14,6 @@ def open_retry_menu(messages):
             print("\n--")
             print(messages["retry_search_title"])
             print()
-
             search = input(messages["retry_search_prompt"]).strip()
             if search == "0":
                 return
@@ -38,54 +36,22 @@ def open_retry_menu(messages):
 
 
 def browse_results(db, quizzes, messages):
-    """Return True after a retry, or False to search again."""
-    page = 0
-    page_count = (len(quizzes) + PAGE_SIZE - 1) // PAGE_SIZE
-
-    while True:
-        start = page * PAGE_SIZE
-        visible = quizzes[start:start + PAGE_SIZE]
-
-        print("\n---")
-        print(messages["retry_results_title"])
-        print(messages["retry_page"].format(page=page + 1, pages=page_count))
-
-        choices = {"0"}
-        for number, quiz in enumerate(visible, start=1):
-            choices.add(str(number))
-            print(messages["retry_result_item"].format(
-                number=number,
-                code=quiz.quiz_code,
-                answered=quiz.answered,
-                total=quiz.total,
-                correct=quiz.correct,
-            ))
-
-        commands = []
-        if page > 0:
-            choices.add("U")
-            commands.append(messages["retry_previous_page"])
-        if page + 1 < page_count:
-            choices.add("N")
-            commands.append(messages["retry_next_page"])
-        commands.append(messages["retry_back_to_search"])
-
-        print()
-        print("\n".join(commands))
-        print()
-
-        choice = ask_choice(
-            messages["retry_pick_prompt"],
-            choices,
-            messages,
+    """Keep the current page when returning from quiz review."""
+    def render(number, quiz):
+        return messages["retry_result_item"].format(
+            number=number, code=quiz.quiz_code, answered=quiz.answered,
+            total=quiz.total, correct=quiz.correct,
         )
-        if choice == "0":
+
+    page = 1
+    while True:
+        page, quiz = pick_item(
+            quizzes, messages, render,
+            title=messages["retry_results_title"], page=page,
+        )
+        if quiz is None:
             return False
-        if choice == "N":
-            page += 1
-        elif choice == "U":
-            page -= 1
-        elif review_quiz(db, visible[int(choice) - 1], messages):
+        if review_quiz(db, quiz, messages):
             return True
 
 
@@ -98,9 +64,9 @@ def review_quiz(db, quiz, messages):
         print(messages["retry_review_title"].format(code=quiz.quiz_code))
 
         for result, key in (
-            (1, "retry_correct"),
-            (0, "retry_incorrect"),
-            (None, "retry_unanswered"),
+            (1, "common_correct"),
+            (0, "common_incorrect"),
+            (None, "common_unanswered"),
         ):
             words = [word for word, saved_result, _ in items if saved_result == result]
             print(messages[key].format(words=", ".join(words) or messages["retry_none"]))
@@ -151,7 +117,7 @@ def choose_retry_scope(db, quiz, items, messages):
         print(messages["retry_back_to_review"])
 
         choice = ask_choice(
-            messages["retry_pick_prompt"],
+            messages["common_choose_option"],
             {"0", *available},
             messages,
         )

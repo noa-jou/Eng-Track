@@ -1,3 +1,4 @@
+from set.helpers.limits import MAX_MONTHLY_WORD_LIMIT
 import json
 import re
 
@@ -9,17 +10,13 @@ from .link import VALIDATE_KEY_URL
 
 
 def check_limit_input(value):
-    """Return a monthly word limit between 1 and 9999."""
-
-    if not isinstance(value, str):
+    """Validate the monthly word limit."""
+    if not isinstance(value, str) or len(value) > len(str(MAX_MONTHLY_WORD_LIMIT)):
         return None
-
-    if not re.fullmatch(r"[0-9]{1,4}", value):
+    if not value.isascii() or not value.isdecimal():
         return None
-
-    limit = int(value)
-
-    return limit if limit > 0 else None
+    n = int(value)
+    return n if 1 <= n <= MAX_MONTHLY_WORD_LIMIT else None
 
 
 def validate_language_code(value: str) -> bool:

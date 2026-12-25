@@ -1,3 +1,4 @@
+from set.helpers.limits import MAX_QUIZ_SIZE
 from contextlib import closing
 
 from data.helpers.open_db import open_database
@@ -30,7 +31,7 @@ def open_quiz_menu(messages):
 
             print(
                 messages["quiz_word_count_info"].format(
-                    total=len(cards)
+                    total=len(cards), limit=MAX_QUIZ_SIZE
                 )
             )
 

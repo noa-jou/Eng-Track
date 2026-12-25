@@ -1,7 +1,6 @@
 {
   "edit_already_related": "已經有這個關聯字了。",
   "edit_back_results": "0. 返回搜尋結果",
-  "edit_back_search": "0. 返回搜尋",
   "edit_card_missing": "這張字卡已不存在。",
   "edit_choose_field": "欄位編號或指令：",
   "edit_clue": "考前提示",
@@ -14,17 +13,15 @@
   "edit_level": "拼字難度",
   "edit_new_level": "1 = 簡單 | 2 = 中等 | 3 = 困難\nEnter = 保留原難度 | 0 = 返回\n難度：",
   "edit_new_value": "Enter = 保留原值 | 0 = 返回\n新內容：",
-  "edit_next": "N. 下一頁",
   "edit_no_results": "找不到符合的字卡。\n請換個線索再試一次。",
   "edit_not_related": "清單裡沒有這個關聯字。",
   "edit_note": "作答後筆記",
   "edit_note_options": "1. 修改筆記\n2. 清除筆記\n0. 返回字卡",
-  "edit_previous": "U. 上一頁",
   "edit_related": "關聯字",
   "edit_relation_action": "A = 新增關聯字 | D = 移除關聯字 | 0 = 返回\n請選擇：",
   "edit_relation_word": "0 或 Enter = 返回\n\n關聯字：",
-  "edit_results": "找到 {count} 張字卡\n第 {page} 頁，共 {pages} 頁",
+  "edit_results": "找到 {count} 張字卡",
   "edit_saved": "已儲存修改。",
-  "edit_search_prompt": "可用單字、提示、筆記、關聯字或建卡日期搜尋。\n日期可用 YYYY、YYYYMM 或 YYYYMMDD。\nEnter = 瀏覽全部 | 0 = 返回\n\n搜尋：",
+  "edit_search_prompt": "Enter = 瀏覽全部 | 0 = 返回\n\n搜尋：",
   "edit_spelling": "拼字"
 }

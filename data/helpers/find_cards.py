@@ -13,10 +13,15 @@ EDIT_COLUMNS = {
 def _search_key(text):
     """Normalize text for case-insensitive searches."""
 
-    return normalize_spelling(text or "").casefold()
+    return " ".join(normalize_spelling(text or "").casefold().split())
 
 
 def find_cards(db, query):
+    """Return card IDs, spellings and clues for editing."""
+    return [(i, word, clue) for i, word, clue, _ in search_cards(db, query)]
+
+
+def search_cards(db, query):
     """Search flashcards with case-insensitive matching."""
 
     query = normalize_spelling(query.strip())
@@ -25,7 +30,7 @@ def find_cards(db, query):
     if not query:
         return db.execute(
             """
-            SELECT id, spelling, pre_quiz_hint
+            SELECT id, spelling, pre_quiz_hint, level
             FROM cards
             ORDER BY created_at DESC, id DESC
             """
@@ -49,14 +54,11 @@ def find_cards(db, query):
     ):
         date_prefix = query
 
-        if len(query) == 8 and query.endswith("00"):
-            date_prefix = query[:6]
-
     return db.execute(
         """
         SELECT c.id,
                c.spelling,
-               c.pre_quiz_hint
+               c.pre_quiz_hint, c.level
 
         FROM cards AS c
 

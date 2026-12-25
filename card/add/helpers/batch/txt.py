@@ -1,3 +1,4 @@
+from set.helpers.limits import MAX_BATCH_WORD_LENGTH
 import unicodedata
 
 from contextlib import closing
@@ -103,7 +104,7 @@ def classify(entry, report):
     reasons = []
 
     # Check the maximum entry length.
-    if len(text) > 50:
+    if len(text) > MAX_BATCH_WORD_LENGTH:
         reasons.append("batch_too_long")
 
     # Detect tabs and other control characters.

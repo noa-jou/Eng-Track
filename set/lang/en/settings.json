@@ -49,7 +49,7 @@
   "settings_enter_key": "Paste your API key. Input is hidden.\n0 or Enter = Cancel and return to Settings\n\nAPI key: ",
   "settings_file_error": "Could not read or save settings.\nCheck the contents and permissions of .env.",
   "settings_invalid_code": "Enter a language code such as en or zh-TW.",
-  "settings_invalid_limit": "Enter a whole number from 1 to 9999, up to 4 digits.",
+  "settings_invalid_limit": "Enter a whole number from 1 to {limit}, up to {digits} digits.",
   "settings_key_access_denied": "Access denied. Check your API restrictions and Google Cloud settings.",
   "settings_key_checking": "Verifying API key...",
   "settings_key_guide_lines": [
@@ -89,11 +89,11 @@
   "settings_key_valid": "API key verified.",
   "settings_language_option": "Interface language / 介面語言 (English)",
   "settings_limit": "Monthly word limit",
-  "settings_limit_help": "Allowed range: 1–9999 words\n0 or Enter = Keep the current limit",
+  "settings_limit_help": "Allowed range: 1–{limit} words\n0 or Enter = Keep the current limit",
   "settings_limit_missing": "The monthly word limit is not set or is invalid.\nPlease check it in Settings.",
   "settings_limit_prompt": "Monthly limit: ",
   "settings_limit_reached": "Monthly limit reached ({limit} words).\nCheck your Google Cloud quota and billing before raising the limit in Settings.",
-  "settings_limit_reset": "Set a new limit",  
+  "settings_limit_reset": "Set a new limit",
   "settings_remaining_words": "Used this month: {used} words\nRemaining this month: {count} words",
   "settings_remove_key": "Remove key",
   "settings_remove_key_confirm": "Remove the saved API key from this device?\nY = Remove | N, 0 or Enter = Cancel",
@@ -103,7 +103,6 @@
   "settings_source_missing": "Source language is not set.\nPlease configure it in Settings.",
   "settings_target": "Translate into",
   "settings_target_missing": "Target language is not set.\nPlease configure it in Settings.",
-  "settings_title": "Settings",
   "settings_translation_option": "Translation languages",
   "settings_unset": "Not set"
 }

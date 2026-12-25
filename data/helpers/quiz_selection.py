@@ -1,3 +1,6 @@
+from .find_cards import search_cards
+
+
 def quiz_candidates(db):
     """Return each card once, with its creation date and answered attempts."""
     return db.execute(
@@ -16,29 +19,8 @@ def quiz_candidates(db):
 
 
 def search_quiz_cards(db, text):
-    """A blank search browses all cards. Text is matched literally."""
-    text = text.strip()
-    date = text.replace("-", "").replace("/", "")
-    if not (date.isascii() and date.isdigit() and len(date) in (4, 6, 8)):
-        date = None
-
-    return db.execute(
-        """
-        SELECT c.id, c.spelling, c.level
-        FROM cards AS c
-        WHERE ? = ''
-           OR instr(lower(c.spelling), lower(?)) > 0
-           OR instr(lower(COALESCE(c.pre_quiz_hint, '')), lower(?)) > 0
-           OR instr(lower(COALESCE(c.post_answer_hint, '')), lower(?)) > 0
-           OR EXISTS (
-               SELECT 1 FROM card_related_words AS r
-               WHERE r.card_id = c.id AND instr(lower(r.spelling), lower(?)) > 0
-           )
-           OR replace(substr(c.created_at, 1, 10), '-', '') LIKE ? || '%'
-        ORDER BY c.created_at DESC, c.id DESC
-        """,
-        (text, text, text, text, text, date),
-    ).fetchall()
+    """Return card IDs, spellings and levels for manual selection."""
+    return [(i, word, level) for i, word, _, level in search_cards(db, text)]
 
 
 def review_days(db):
