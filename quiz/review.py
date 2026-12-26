@@ -107,3 +107,16 @@ def run_review(db, cards, messages):
                 default=default,
             )
         )
+
+        count = ask_number(messages, 1, maximum, default)
+        if count is None:
+            return None
+
+        # Reserve about 20% for new cards, then fill any shortage.
+        n = min(len(unseen), round(count / 5))
+        ids = (unseen[:n] + due + unseen[n:] + upcoming)[:count]
+        random.shuffle(ids)
+
+        quiz_id = run_quiz(messages, db, ids, preview=False)
+        if quiz_id is not None:
+            return quiz_id

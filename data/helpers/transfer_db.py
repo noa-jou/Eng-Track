@@ -118,6 +118,56 @@ class ReservedSpelling(ValueError):
     """The card spelling is also the command to leave a quiz."""
 
 
+class InvalidCard(ValueError):
+    """Report the card number, JSON field and reason for rejection."""
+
+
+def _read_card(card, number):
+    """Validate one imported card and normalize its spellings."""
+
+    def read_word(value, field):
+        if not isinstance(value, str) or not value or value != value.strip():
+            raise InvalidCard(number, field, "transfer_card_word")
+        return normalize_spelling(value)
+
+    if not isinstance(card, dict):
+        raise InvalidCard(number, "cards", "transfer_card_object")
+
+    spelling = card.get("spelling")
+    clue = card.get("pre_quiz_hint")
+    note = card.get("post_answer_hint")
+    level = card.get("level")
+    related = card.get("related_words")
+
+    # Reserve 0 for leaving a quiz.
+    if isinstance(spelling, str) and spelling.strip() == "0":
+        raise ReservedSpelling(number)
+
+    spelling = read_word(spelling, "spelling")
+
+    if not isinstance(clue, str) or not clue.strip():
+        raise InvalidCard(number, "pre_quiz_hint", "transfer_card_clue")
+
+    if note is not None and (not isinstance(note, str) or not note.strip()):
+        raise InvalidCard(number, "post_answer_hint", "transfer_card_note")
+
+    if type(level) is not int or level not in (1, 2, 3):
+        raise InvalidCard(number, "level", "transfer_card_level")
+
+    if not isinstance(related, list):
+        raise InvalidCard(number, "related_words", "transfer_card_related")
+
+    words = []
+    for index, value in enumerate(related):
+        field = f"related_words[{index}]"
+        word = read_word(value, field)
+        if word == spelling:
+            raise InvalidCard(number, field, "common_self_link")
+        words.append(word)
+
+    return spelling, clue, note, level, words
+
+
 def import_cards(db, path):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     if (
@@ -132,43 +182,18 @@ def import_cards(db, path):
     if db.in_transaction:
         raise RuntimeError("Finish the current transaction before importing.")
 
+    entries = []
+    words = set()
+
+    for number, card in enumerate(data["cards"], start=1):
+        spelling, clue, note, level, related = _read_card(card, number)
+        entries.append((spelling, clue, note, level, related))
+        words.add(spelling)
+        words.update(related)
+
     added = 0
     with db:
         db.execute("BEGIN IMMEDIATE")
-        entries = []
-        words = set()
-
-        # Validate the file before changing any stored spellings.
-        for number, card in enumerate(data["cards"], start=1):
-            if not isinstance(card, dict):
-                raise ValueError("Invalid card entry.")
-
-            spelling = card.get("spelling")
-            clue = card.get("pre_quiz_hint")
-            note = card.get("post_answer_hint")
-            level = card.get("level")
-            related = card.get("related_words")
-
-            if (
-                not isinstance(spelling, str) or not spelling.strip()
-                or not isinstance(clue, str)
-                or (note is not None and not isinstance(note, str))
-                or type(level) is not int or level not in (1, 2, 3)
-                or not isinstance(related, list)
-                or not all(isinstance(word, str) and word.strip() for word in related)
-            ):
-                raise ValueError(f"Invalid card entry: {spelling!r}")
-
-            # Reserve 0 for leaving a quiz.
-            if spelling.strip() == "0":
-                raise ReservedSpelling(number)
-
-            spelling = normalize_spelling(spelling)
-            related = [normalize_spelling(word) for word in related]
-            words.add(spelling)
-            words.update(related)
-            entries.append((spelling, clue, note, level, related))
-
         ids, pending_links = _prepare_existing(db, words)
 
         for spelling, clue, note, level, related in entries:

@@ -1,4 +1,11 @@
 {
+  "transfer_card_clue": "Enter a non-blank clue.",
+  "transfer_card_error": "Invalid entry in card {number} ({field})\n{reason}\nImport cancelled. No changes were made.",
+  "transfer_card_level": "Use the integer 1, 2 or 3 for the difficulty level.",
+  "transfer_card_note": "Enter a non-blank note or use null for no note.",
+  "transfer_card_object": "Each card must be a JSON object.",
+  "transfer_card_related": "Use an array for related words. Use [] if there are none.",
+  "transfer_card_word": "Enter non-blank text with no leading or trailing whitespace.",
   "transfer_export": "Export flashcards to a JSON file",
   "transfer_export_confirm": "\nExport all flashcards?\n\nY = Export | N, 0 or Enter = Cancel\n\nChoice: ",
   "transfer_export_done": "Export complete.\nFlashcards exported = {count}\n\nFile location:\n{path}",

@@ -1,4 +1,11 @@
 {
+  "transfer_card_clue": "考前提示必須是非空白文字。",
+  "transfer_card_error": "第 {number} 張字卡有誤（{field}）\n{reason}\n已取消匯入，資料未變更。",
+  "transfer_card_level": "難度必須是整數 1、2 或 3。",
+  "transfer_card_note": "筆記必須是非空白文字。沒有筆記時請填 null。",
+  "transfer_card_object": "每張字卡都必須是 JSON 物件。",
+  "transfer_card_related": "關聯字必須是陣列。沒有關聯字時請填 []。",
+  "transfer_card_word": "單字必須是非空白文字，開頭和結尾不能有空白。",
   "transfer_export": "匯出字卡至 JSON 檔案",
   "transfer_export_confirm": "\n確定要匯出所有字卡嗎？\n\nY = 匯出 | N、0 或 Enter = 取消\n\n請選擇：",
   "transfer_export_done": "匯出完成。\n匯出字卡 = {count} 張\n\n檔案位置：\n{path}",

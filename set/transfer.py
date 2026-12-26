@@ -5,6 +5,7 @@ from data.helpers.files import select_file
 from data.helpers.open_db import open_database
 
 from data.helpers.transfer_db import (
+    InvalidCard,
     ReservedSpelling,
     SpellingConflict,
     default_export_path,
@@ -150,6 +151,13 @@ def import_json(messages):
                 number=error.args[0]
             )
         )
+        return
+
+    except InvalidCard as error:
+        number, field, reason = error.args
+        print(messages["transfer_card_error"].format(
+            number=number, field=field, reason=messages[reason]
+        ))
         return
 
     except ValueError:
