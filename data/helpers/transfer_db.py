@@ -192,10 +192,7 @@ def import_cards(db, path):
         words.add(spelling)
         words.update(related)
 
-    formatted = data.get("hint_format") in (
-        "quoted-plus",
-        "double-quoted-plus",
-    )
+    hint_format = data.get("hint_format")
 
     added, changed, imported = set(), set(), set()
 
@@ -224,13 +221,13 @@ def import_cards(db, path):
                 merge_hint(
                     old[0],
                     clue,
-                    formatted=formatted,
+                    hint_format=hint_format,
                 ),
                 merge_hint(
                     old[1],
                     note,
                     "+ ",
-                    formatted=formatted,
+                    hint_format=hint_format,
                 ),
                 max(old[2], level),
             )

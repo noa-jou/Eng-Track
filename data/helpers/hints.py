@@ -38,15 +38,11 @@ def join_hints(*values):
     )
 
 
-def _read(text, sep):
+def _read(text, sep=None):
     """Recognise the new format and the previous single-quote format."""
 
     if not text:
         return []
-
-    # Keep unformatted JSON values intact.
-    if not sep:
-        return [text]
 
     # Read double-quoted hints.
     if text.startswith('"'):
@@ -64,7 +60,7 @@ def _read(text, sep):
                 if all(
                     v.strip() and v.encode("utf-8")
                     for v in values
-                ):
+                ) and join_hints(*values) == text:
                     return values
 
             except ValueError:
@@ -72,7 +68,10 @@ def _read(text, sep):
 
         return [text]
 
-    # Read older merged hints.
+    # Only a marked legacy export uses a bare plus as a separator.
+    if sep is None:
+        return [text]
+
     items = [text]
 
     if "+" in text:
@@ -94,16 +93,25 @@ def _read(text, sep):
     ]
 
 
-def merge_hint(old, new, sep="+", *, formatted=False):
+def merge_hint(old, new, sep="+", *, hint_format=None):
     """Append distinct hints while preserving their original order."""
 
-    # The separator is only needed to recognise older records.
-    items = _read(old, sep)
+    if not new or new == old:
+        return old
 
-    if new and new != old:
+    if not old and hint_format == "double-quoted-plus":
+        return new
 
-        items.extend(
-            _read(new, sep if formatted else None)
-        )
+    items = _read(old)
 
-    return join_hints(*items)
+    if hint_format == "quoted-plus":
+        incoming = _read(new, sep)
+    elif hint_format == "double-quoted-plus":
+        incoming = _read(new)
+    else:
+        incoming = [new]
+
+    if set(incoming).issubset(items):
+        return old
+
+    return join_hints(*items, *incoming)
