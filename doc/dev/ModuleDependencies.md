@@ -19,10 +19,10 @@ from independent modules to the main entry point.
 
 | Item | Count |
 | --- | ---: |
-| Application Python files | 42 |
+| Application Python files | 43 |
 | Development tools | 5 |
-| Total Python files | 47 |
-| Direct internal imports | 148 |
+| Total Python files | 48 |
+| Direct internal imports | 153 |
 | Dependency levels | 9 |
 
 ---
@@ -63,13 +63,14 @@ Standard library imports and file access are excluded.
 ## Level 0
 
 ```text
-set/helpers/app_prompts.py [18]
+set/helpers/app_prompts.py [19]
   -> card/add/api_entry/single.py
   -> card/add/helpers/batch/txt.py
   -> card/add/helpers/single/save.py
   -> card/add/menu.py
   -> card/edit/menu.py
   -> data/helpers/files.py
+  -> dev_tools/preview.py
   -> eng-start.py
   -> quiz/helpers/prompts.py
   -> quiz/manual.py
@@ -121,6 +122,12 @@ set/helpers/app_env.py [7]
   -> set/helpers/translation_settings.py
   -> set/helpers/ui_language.py
   -> set/menus.py
+
+data/helpers/hints.py [4]
+  -> card/add/helpers/batch/run.py
+  -> card/add/helpers/single/save.py
+  -> card/edit/menu.py
+  -> data/helpers/transfer_db.py
 
 set/helpers/google_urls.py [4]
   -> card/add/helpers/api.py

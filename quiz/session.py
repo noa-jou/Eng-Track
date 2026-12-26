@@ -9,7 +9,7 @@ from data.helpers.quiz_history import (
     start_quiz,
     update_card_level,
 )
-from set.helpers.app_prompts import ask_choice
+from set.helpers.app_prompts import read_text, ask_choice
 
 
 def ask_question(db, quiz_id, card, messages):
@@ -20,7 +20,7 @@ def ask_question(db, quiz_id, card, messages):
     if clue:
         print(clue)
 
-    answer = input(messages["quiz_spelling_prompt"]).strip()
+    answer = read_text(messages["quiz_spelling_prompt"], messages)
     if answer == "0":
         return False
 

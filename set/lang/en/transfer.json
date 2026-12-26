@@ -17,10 +17,10 @@
   "transfer_import_confirm": "Import the following file?\n\n{filename}\n\nY = Import | N, 0 or Enter = Cancel\n\nChoice: ",
   "transfer_import_conflict": "Multiple cards already exist for '{word}'.\nCheck them in Edit flashcards.\nImport cancelled. No changes were made.",
   "transfer_import_database_error": "Unable to import flashcards. Check the database and available disk space.",
-  "transfer_import_done": "Import complete.\nNew flashcards added = {count}",
+  "transfer_import_done": "Import complete.\nNew cards = {count}\nMerged cards = {merged}\nUnchanged cards skipped = {unchanged}",
   "transfer_import_file_error": "Unable to read the import file. Check the file path and permissions.",
   "transfer_import_format_error": "Invalid file format or content. Please select a JSON file exported by Eng-Track.",
-  "transfer_import_intro": "Select a JSON file exported by Eng-Track.\nExisting flashcards will retain their non-empty clues and notes.\nMissing relationships will be added.\nThe higher difficulty level will be kept.",
+  "transfer_import_intro": "Select a JSON file exported by Eng-Track.\nMatching cards keep the higher level and gain any new clues,\nnotes and related words.",
   "transfer_import_reserved": "Card {number} uses '0' as its spelling. This command exits a quiz.\nChange the spelling and try again. No cards were imported.",
   "transfer_title": "Database management (export/import flashcards)"
 }

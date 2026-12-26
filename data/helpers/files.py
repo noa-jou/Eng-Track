@@ -1,5 +1,5 @@
 from pathlib import Path
-from set.helpers.app_prompts import ask_until
+from set.helpers.app_prompts import read_text, ask_until
 from .open_db import DATA_DIR
 IMPORT_DIR = DATA_DIR / "import"
 
@@ -61,7 +61,7 @@ def enter_path(suffix, messages):
     )
 
     while True:
-        text = input(prompt).strip()
+        text = read_text(prompt, messages)
 
         if text in ("", "0"):
             return None
@@ -111,6 +111,7 @@ def select_file(suffix, messages):
         show_files(files, suffix, messages)
 
         choice = ask_until(
+            messages,
             messages["common_file_choice"],
             lambda text: valid_file_choice(text, len(files)),
             messages["common_invalid_option"],

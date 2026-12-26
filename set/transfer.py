@@ -131,7 +131,7 @@ def import_json(messages):
         
         # Import flashcards into the database.
         with closing(open_database()) as db:
-            added = import_cards(db, path)
+            added, merged, unchanged = import_cards(db, path)
 
     except SpellingConflict as error:
         print(messages["transfer_import_conflict"].format(word=error))
@@ -169,6 +169,6 @@ def import_json(messages):
 
     print(
         messages["transfer_import_done"].format(
-            count=added
+            count=added, merged=merged, unchanged=unchanged
         )
     )

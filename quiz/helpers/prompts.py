@@ -22,6 +22,7 @@ def ask_number(messages, low, high, default=None):
         return number == 0 or low <= number <= high
 
     answer = ask_until(
+        messages,
         messages["quiz_number"],
         valid,
         messages["quiz_range"].format(

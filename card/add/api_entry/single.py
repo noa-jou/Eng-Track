@@ -19,6 +19,7 @@ from ..helpers.single.check import (
 from ..helpers.single.save import (
     CardCancelled,
     ask,
+    ask_hint,
     finish_card,
 )
 
@@ -62,7 +63,7 @@ def enter_single(messages):
             print("\n----")
 
             word = normalize_spelling(
-                ask(messages["single_word"])
+                ask(messages["single_word"], messages)
             )
 
             if not word: # Enter = ('') = return to upper page
@@ -152,12 +153,11 @@ def enter_single(messages):
             # Let the user customize the pre-quiz clue.
             print("\n-----")
 
-            edited = ask(messages["single_clue"])
-
-            if edited.startswith("+"):
-                clue = suggestion + edited
-            else:
-                clue = edited or suggestion
+            clue = ask_hint(
+                messages["single_clue"],
+                messages,
+                suggestion,
+            )
 
             # Collect the remaining details and save the card.
             finish_card(

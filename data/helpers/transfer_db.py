@@ -2,6 +2,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
+from .hints import merge_hint
 from .open_db import DATA_DIR, normalize_spelling
 EXPORT_DIR = DATA_DIR / "export"
 
@@ -63,7 +64,7 @@ def export_cards(db, path=None):
             by_id[card_id]["related_words"].append(spelling)
 
     content = json.dumps(
-        {"format": "eng-track-cards", "version": 1, "cards": cards},
+        {"format": "eng-track-cards", "version": 1, "hint_format": "double-quoted-plus", "cards": cards},
         ensure_ascii=False,
         indent=2,
     )
@@ -191,62 +192,134 @@ def import_cards(db, path):
         words.add(spelling)
         words.update(related)
 
-    added = 0
+    formatted = data.get("hint_format") in (
+        "quoted-plus",
+        "double-quoted-plus",
+    )
+
+    added, changed, imported = set(), set(), set()
+
     with db:
         db.execute("BEGIN IMMEDIATE")
         ids, pending_links = _prepare_existing(db, words)
 
         for spelling, clue, note, level, related in entries:
             card_id = ids.get(spelling)
+            old = (None, None, 0)
+
+            # Load the existing hints and difficulty.
+            if card_id is not None:
+
+                old = tuple(db.execute(
+                    """
+                    SELECT pre_quiz_hint, post_answer_hint, level
+                    FROM cards
+                    WHERE id = ?
+                    """,
+                    (card_id,),
+                ).fetchone())
+
+            # Preserve distinct hints and the higher difficulty.
+            values = (
+                merge_hint(
+                    old[0],
+                    clue,
+                    formatted=formatted,
+                ),
+                merge_hint(
+                    old[1],
+                    note,
+                    "+ ",
+                    formatted=formatted,
+                ),
+                max(old[2], level),
+            )
+
+            # Create a new flashcard.
             if card_id is None:
+
                 card_id = db.execute(
                     """
-                    INSERT INTO cards (spelling, pre_quiz_hint, post_answer_hint, level)
+                    INSERT INTO cards (
+                        spelling,
+                        pre_quiz_hint,
+                        post_answer_hint,
+                        level
+                    )
                     VALUES (?, ?, ?, ?)
                     """,
-                    (spelling, clue, note, level),
+                    (spelling, *values),
                 ).lastrowid
+
                 ids[spelling] = card_id
-                added += 1
-            else:
+                added.add(card_id)
+
+            # Update only when the card has changed.
+            elif values != old:
+
                 db.execute(
                     """
                     UPDATE cards
-                    SET pre_quiz_hint = CASE
-                            WHEN trim(coalesce(pre_quiz_hint, '')) = ''
-                                 AND trim(coalesce(?, '')) <> ''
-                            THEN ? ELSE pre_quiz_hint
-                        END,
-                        post_answer_hint = CASE
-                            WHEN trim(coalesce(post_answer_hint, '')) = ''
-                                 AND trim(coalesce(?, '')) <> ''
-                            THEN ? ELSE post_answer_hint
-                        END,
-                        level = max(level, ?)
+                    SET pre_quiz_hint = ?,
+                        post_answer_hint = ?,
+                        level = ?
                     WHERE id = ?
                     """,
-                    (clue, clue, note, note, level, card_id),
+                    (*values, card_id),
                 )
 
+                changed.add(card_id)
+
+            imported.add(card_id)
             pending_links.append((card_id, related))
 
-        for card_id, related in pending_links:
+        # A single relationship is visible on both cards.
+        names = {
+            i: word
+            for word, i in ids.items()
+        }
+
+        seen = {
+            (i, word)
+            for i, word in db.execute(
+                "SELECT card_id, spelling FROM card_related_words"
+            )
+        }
+
+        links = []
+
+        # Add only missing relationships.
+        for owner, related in pending_links:
+
             for word in related:
-                linked = db.execute(
-                    """
-                    SELECT 1 FROM card_related_words
-                    WHERE card_id = ? AND spelling = ?
-                    """,
-                    (card_id, word),
-                ).fetchone()
 
-                if linked is None:
-                    db.execute(
-                        """
-                        INSERT INTO related_words (card_id, related_spelling)
-                        VALUES (?, ?)
-                        """,
-                        (card_id, word),
-                    )
+                if (owner, word) in seen:
+                    continue
 
-    return added
+                links.append((owner, word))
+                seen.add((owner, word))
+                changed.add(owner)
+
+                if word in ids:
+
+                    changed.add(ids[word])
+
+                    if owner in names:
+                        seen.add((ids[word], names[owner]))
+
+        db.executemany(
+            """
+            INSERT INTO related_words (
+                card_id,
+                related_spelling
+            )
+            VALUES (?, ?)
+            """,
+            links,
+        )
+
+    # Count each imported card once.
+    merged = (changed & imported) - added
+    unchanged = imported - added - merged
+
+    return len(added), len(merged), len(unchanged)

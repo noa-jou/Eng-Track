@@ -1,6 +1,6 @@
 from set.helpers.app_limits import MAX_QUIZ_SIZE
 from set.helpers.search_pagination import pick_item, render_card
-from set.helpers.app_prompts import ask_choice
+from set.helpers.app_prompts import read_text, ask_choice
 
 from data.helpers.find_cards import find_cards
 
@@ -69,7 +69,7 @@ def pick_cards(db, limit, messages, chosen):
 
         print(messages["common_card_search"])
         print()
-        query = input(messages["quiz_pick_search"]).strip()
+        query = read_text(messages["quiz_pick_search"], messages)
 
         if query == "0":
             return None

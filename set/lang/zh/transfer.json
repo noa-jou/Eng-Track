@@ -17,10 +17,10 @@
   "transfer_import_confirm": "確定要匯入以下檔案嗎？\n\n{filename}\n\nY = 匯入 | N、0 或 Enter = 取消\n\n請選擇：",
   "transfer_import_conflict": "資料庫中已有多張「{word}」字卡。\n請先到「修改字卡」檢查。\n已取消匯入，資料未變更。",
   "transfer_import_database_error": "無法將字卡匯入資料庫，請檢查資料庫及磁碟剩餘空間。",
-  "transfer_import_done": "匯入完成。\n新增字卡 = {count} 張",
+  "transfer_import_done": "匯入完成。\n新增字卡 = {count} 張\n合併字卡 = {merged} 張\n沒有變更，略過 = {unchanged} 張",
   "transfer_import_file_error": "無法讀取匯入檔案，請確認檔案路徑及權限。",
   "transfer_import_format_error": "檔案格式或內容無效。請確認這是由 Eng-Track 匯出的 JSON 檔案。",
-  "transfer_import_intro": "請選擇由 Eng-Track 匯出的 JSON 檔案。\n已有字卡將保留原有的非空白提示及筆記，並補上缺少的關聯字。\n難度將保留較高的等級。",
+  "transfer_import_intro": "請選擇由 Eng-Track 匯出的 JSON 檔案。\n已有字卡會合併不重複的提示、筆記和關聯字，並保留較高的難度。",
   "transfer_import_reserved": "第 {number} 張字卡的拼法是「0」，這是離開小考的指令。\n請修改拼法後再匯入。本次未匯入任何字卡。",
   "transfer_title": "資料庫管理（匯出／匯入字卡）"
 }

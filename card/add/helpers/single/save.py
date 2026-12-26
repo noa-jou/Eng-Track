@@ -1,9 +1,10 @@
+from data.helpers.hints import join_hints
 from contextlib import closing
 from sqlite3 import Error, IntegrityError
 
 from data.helpers.create_card import create_card
 from data.helpers.open_db import normalize_spelling, open_database
-from set.helpers.app_prompts import ask_choice
+from set.helpers.app_prompts import read_text, ask_choice
 from .check import card_exists
 
 
@@ -11,15 +12,48 @@ class CardCancelled(Exception):
     """Stop the current card creation flow."""
 
 
-def ask(prompt):
+def ask(prompt, messages):
     """Read user input and handle cancellation."""
 
-    value = input(prompt).strip()
+    value = read_text(prompt, messages)
 
     if value == "0":
         raise CardCancelled
 
     return value
+
+
+def ask_hint(prompt, messages, suggestion=None):
+    """Remove just one outer pair of user-entered double quotes."""
+
+    while True:
+
+        text = ask(prompt, messages)
+
+        # A leading + adds another meaning to a translation.
+        append = (
+            suggestion is not None
+            and text.startswith("+")
+        )
+
+        if append:
+            text = text[1:].strip()
+
+        # Remove only the outer quotation marks.
+        if len(text) >= 2 and text[0] == text[-1] == '"':
+
+            text = text[1:-1]
+
+            if not text.strip():
+                print(messages["common_hint_empty"])
+                continue
+
+            print(messages["common_hint_unquoted"])
+
+        if append:
+            return join_hints(suggestion, text)
+
+        return join_hints(text or suggestion)
 
 
 def ask_level(prompt, messages, allow_empty=False):
@@ -47,7 +81,7 @@ def finish_card(spelling, clue, messages, dash=3):
     print()
     print("-" * (dash + 1))
 
-    note = ask(messages["common_note"]) or None
+    note = ask_hint(messages["common_note"], messages)
 
     # Select the spelling difficulty.
     print()
@@ -73,7 +107,7 @@ def finish_card(spelling, clue, messages, dash=3):
     related_words = []
 
     while True:
-        word = ask(messages["common_related_word"])
+        word = ask(messages["common_related_word"], messages)
 
         if not word:
             break

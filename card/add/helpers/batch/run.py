@@ -1,3 +1,4 @@
+from data.helpers.hints import join_hints
 from http.client import HTTPException
 from json import JSONDecodeError
 from sqlite3 import Error
@@ -214,7 +215,7 @@ def run_batch(entries, level, translator):
         try:
             card_id = save_new_card(
                 entry.text,
-                translation,
+                join_hints(translation),
                 level,
             )
 

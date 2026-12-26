@@ -25,6 +25,7 @@ from data.helpers.quiz_selection import quiz_candidates
 from quiz import manual, priority, retry, review, session
 
 from set import menus, transfer
+from set.helpers.app_prompts import read_text
 from set.helpers import app_env, google_guides, ui_language
 
 from stats import view
@@ -366,9 +367,7 @@ def main():
 
             print(f"\n{m['common_back']}")
 
-            key = input(
-                "preview.py [list] > "
-            ).strip().lower()
+            key = read_text("preview.py [list] > ", m).lower()
 
             if key in ("", "0"):
                 return

@@ -132,11 +132,12 @@ Exports are saved in `data/export/` with timestamped filenames.
 3. Choose the file or enter its path.
 4. Enter `Y` to confirm.
 
-When collections overlap, Eng-Track preserves existing non-empty
-clues and notes, fills missing information, adds missing related words
-and keeps the higher difficulty level.
+Each spelling counts once. Matching cards keep the higher difficulty
+and gain new clues, notes and related words. When creating a card,
+one pair of outer double quotes is removed. Merged clues and notes
+use the same format, such as `"study" + "research"`.
 
-The import summary reports the number of newly created cards.
+The summary shows new, merged and unchanged cards.
 
 ## 3. Creating flashcards
 
@@ -193,7 +194,7 @@ Suppose the translation of `light` is `光`.
 | Your input | Saved clue |
 | --- | --- |
 | Enter | `光` |
-| `+輕的` | `光+輕的` |
+| `+輕的` | `"光" + "輕的"` |
 | `光線` | `光線` |
 
 A successful translation counts towards your monthly allowance

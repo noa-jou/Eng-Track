@@ -1,3 +1,4 @@
+from data.helpers.hints import join_hints
 from set.helpers.search_pagination import pick_item, render_card
 from contextlib import closing
 
@@ -11,7 +12,7 @@ from data.helpers.find_cards import (
 
 from data.helpers.open_db import open_database
 
-from set.helpers.app_prompts import ask_choice, ask_confirm
+from set.helpers.app_prompts import read_text, ask_choice, ask_confirm
 
 
 # Map menu choices to editable fields and message keys.
@@ -32,7 +33,7 @@ def open_edit_menu(messages):
 
             print(messages["common_card_search"])
             print()
-            query = input(messages["edit_search_prompt"]).strip()
+            query = read_text(messages["edit_search_prompt"], messages)
 
             if query == "0":
                 return
@@ -151,13 +152,15 @@ def edit_field(db, card_id, card, field, label, messages):
             )
 
         else:
-            value = input(messages["edit_new_value"]).strip()
+            value = read_text(messages["edit_new_value"], messages)
 
         if value in ("", "0"):
             return
 
         if field == "level":
             value = int(value)
+        elif field in ("clue", "note") and value != card[field]:
+            value = join_hints(value)
 
         # Save the change.
         status = update_field(db, card_id, field, value)
@@ -190,7 +193,7 @@ def edit_related(db, card_id, messages):
         if action == "0":
             return
 
-        word = input(messages["edit_relation_word"]).strip()
+        word = read_text(messages["edit_relation_word"], messages)
 
         if word in ("", "0"):
             continue

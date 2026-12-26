@@ -1,8 +1,34 @@
-def ask_until(prompt, is_valid, error, *, retry_prompt=None):
-    """Keep asking until the input passes validation."""
+def read_text(prompt, messages, *, retry_prompt=None, reader=None):
+    """Retry unreadable text without treating it as Enter."""
 
     while True:
-        value = input(prompt).strip()
+
+        try:
+            value = (reader or input)(prompt)
+
+            # Reject undecodable bytes kept as surrogates.
+            value.encode("utf-8")
+
+            return value.strip()
+
+        except (UnicodeDecodeError, UnicodeEncodeError):
+            print(messages["common_input_error"])
+            print()
+
+            if retry_prompt is not None:
+                prompt = retry_prompt
+
+
+def ask_until(messages, prompt, is_valid, error, *, retry_prompt=None):
+    """Repeat a prompt until the answer is valid."""
+
+    while True:
+
+        value = read_text(
+            prompt,
+            messages,
+            retry_prompt=retry_prompt,
+        )
 
         if is_valid(value):
             return value
@@ -23,6 +49,7 @@ def ask_choice(prompt, choices, messages):
     }
 
     value = ask_until(
+        messages,
         prompt,
         lambda text: text.upper() in options,
         messages["common_invalid_option"],

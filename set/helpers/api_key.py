@@ -7,7 +7,7 @@ from urllib.request import Request, urlopen
 
 from . import app_env
 from .google_urls import VALIDATE_KEY_URL
-from .app_prompts import ask_confirm
+from .app_prompts import ask_confirm, read_text
 
 
 def load_api_key():
@@ -83,7 +83,7 @@ def enter_api_key(messages):
 
     print("\n----")
 
-    key = getpass(messages["settings_enter_key"]).strip()
+    key = read_text(messages["settings_enter_key"], messages, reader=getpass)
 
     if key in ("", "0"):
         return

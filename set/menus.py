@@ -48,6 +48,7 @@ def set_monthly_limit(messages):
 
     # Read and validate the new limit.
     value = ask_until(
+        messages,
         messages["settings_limit_prompt"],
         lambda text: (
             text in ("", "0")
@@ -130,6 +131,7 @@ def google_translate_direction(messages):
         print()
 
         value = ask_until(
+            messages,
             messages["settings_code_prompt"],
             lambda text: (
                 text in ("", "0")
@@ -273,6 +275,7 @@ def open_setting_menu(messages):
                 show_api_guide(messages)
 
                 ask_until(
+                    messages,
                     messages["common_press_enter_to_return"],
                     lambda text: text == "",
                     messages["common_invalid_option"],

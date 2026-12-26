@@ -53,6 +53,7 @@ Common input functions are stored in `set/helpers/app_prompts.py`.
 
 | Function | Purpose |
 | --- | --- |
+| `read_text()` | Retry unreadable input without accepting Enter. |
 | `ask_until()` | Repeat a prompt until the input is valid. |
 | `ask_choice()` | Accept one of the available options. |
 | `ask_menu_choice()` | Return a menu option or `None` for `0` or Enter. |

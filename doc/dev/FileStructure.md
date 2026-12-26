@@ -56,6 +56,7 @@ Eng-Track/
 │       ├── files.py            Shared TXT and JSON selection
 │       ├── find_cards.py       Card search and editing
 │       ├── find_quizzes.py     Quiz history search
+│       ├── hints.py            Quote and merge clues and notes
 │       ├── quiz_history.py     Record quizzes and answers
 │       ├── quiz_selection.py   Quiz candidates and history
 │       ├── statistics.py       Progress queries

@@ -3,7 +3,7 @@ from contextlib import closing
 from data.helpers.find_quizzes import find_quizzes, get_quiz_items
 from data.helpers.open_db import open_database
 from quiz.session import run_quiz
-from set.helpers.app_prompts import ask_choice
+from set.helpers.app_prompts import read_text, ask_choice
 
 
 def open_retry_menu(messages):
@@ -14,7 +14,7 @@ def open_retry_menu(messages):
             print("\n--")
             print(messages["retry_search_title"])
             print()
-            search = input(messages["retry_search_prompt"]).strip()
+            search = read_text(messages["retry_search_prompt"], messages)
             if search == "0":
                 return
 
