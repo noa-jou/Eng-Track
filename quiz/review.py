@@ -1,4 +1,4 @@
-from set.helpers.limits import MAX_QUIZ_SIZE, DEFAULT_REVIEW_SIZE
+from set.helpers.app_limits import MAX_QUIZ_SIZE, DEFAULT_REVIEW_SIZE
 import random
 from datetime import date
 from data.helpers.quiz_selection import review_days

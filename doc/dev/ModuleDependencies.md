@@ -19,10 +19,10 @@ from independent modules to the main entry point.
 
 | Item | Count |
 | --- | ---: |
-| Application Python files | 40 |
+| Application Python files | 42 |
 | Development tools | 5 |
-| Total Python files | 45 |
-| Direct internal imports | 141 |
+| Total Python files | 47 |
+| Direct internal imports | 147 |
 | Dependency levels | 9 |
 
 ---
@@ -77,8 +77,8 @@ set/helpers/prompts.py [18]
   -> quiz/priority.py
   -> quiz/retry.py
   -> quiz/session.py
+  -> set/helpers/api_key.py
   -> set/helpers/pagination.py
-  -> set/helpers/save.py
   -> set/menus.py
   -> set/transfer.py
   -> stats/view.py
@@ -109,20 +109,23 @@ set/helpers/limits.py [11]
   -> quiz/priority.py
   -> quiz/review.py
   -> quiz/session.py
-  -> set/helpers/check.py
   -> set/helpers/pagination.py
+  -> set/helpers/translation_settings.py
   -> set/menus.py
 
-set/helpers/env.py [4]
+set/helpers/env.py [7]
   -> dev_tools/preview.py
-  -> set/helpers/load.py
-  -> set/helpers/save.py
+  -> eng-start.py
+  -> set/helpers/api_key.py
+  -> set/helpers/monthly_usage.py
+  -> set/helpers/translation_settings.py
+  -> set/helpers/ui_language.py
   -> set/menus.py
 
-set/helpers/link.py [4]
+set/helpers/google_urls.py [4]
   -> card/add/helpers/api.py
-  -> set/helpers/check.py
-  -> set/helpers/load.py
+  -> set/helpers/api_key.py
+  -> set/helpers/guides.py
   -> set/menus.py
 
 card/add/helpers/batch/report.py [3]
@@ -155,21 +158,40 @@ dev_tools/dependencies.py [0]
 ## Level 1
 
 ```text
+set/helpers/guides.py [6]
+  -> card/add/api_entry/single.py
+  -> card/add/helpers/batch/run.py
+  -> card/add/helpers/batch/show.py
+  -> card/add/helpers/single/check.py
+  -> dev_tools/preview.py
+  -> set/menus.py
+
 data/helpers/find_cards.py [4]
   -> card/edit/menu.py
   -> data/helpers/create_card.py
   -> quiz/manual.py
   -> quiz/session.py
 
-set/helpers/check.py [3]
-  -> set/helpers/load.py
-  -> set/helpers/save.py
+set/helpers/translation_settings.py [4]
+  -> card/add/helpers/api.py
+  -> card/add/helpers/single/check.py
+  -> set/helpers/monthly_usage.py
+  -> set/menus.py
+
+set/helpers/api_key.py [3]
+  -> card/add/helpers/api.py
+  -> card/add/helpers/single/check.py
   -> set/menus.py
 
 set/helpers/pagination.py [3]
   -> card/edit/menu.py
   -> quiz/manual.py
   -> quiz/retry.py
+
+set/helpers/ui_language.py [3]
+  -> dev_tools/preview.py
+  -> eng-start.py
+  -> set/menus.py
 
 data/helpers/files.py [2]
   -> card/add/helpers/batch/txt.py
@@ -196,31 +218,24 @@ data/helpers/transfer_db.py [1]
 ## Level 2
 
 ```text
-set/helpers/load.py [8]
-  -> card/add/api_entry/single.py
-  -> card/add/helpers/api.py
-  -> card/add/helpers/batch/run.py
-  -> card/add/helpers/batch/show.py
-  -> card/add/helpers/single/check.py
-  -> dev_tools/preview.py
-  -> eng-start.py
-  -> set/menus.py
-
-set/helpers/save.py [7]
-  -> card/add/api_entry/single.py
-  -> card/add/helpers/batch/run.py
-  -> card/add/helpers/batch/show.py
-  -> card/add/helpers/single/check.py
-  -> dev_tools/preview.py
-  -> eng-start.py
-  -> set/menus.py
-
 quiz/session.py [5]
   -> dev_tools/preview.py
   -> quiz/manual.py
   -> quiz/priority.py
   -> quiz/retry.py
   -> quiz/review.py
+
+set/helpers/monthly_usage.py [5]
+  -> card/add/api_entry/single.py
+  -> card/add/helpers/batch/run.py
+  -> card/add/helpers/batch/show.py
+  -> card/add/helpers/single/check.py
+  -> set/menus.py
+
+card/add/helpers/api.py [3]
+  -> card/add/api_entry/single.py
+  -> card/add/helpers/batch/run.py
+  -> dev_tools/preview.py
 
 card/edit/menu.py [2]
   -> dev_tools/preview.py
@@ -246,11 +261,6 @@ card/add/helpers/single/check.py [6]
   -> card/add/helpers/batch/txt.py
   -> card/add/helpers/single/save.py
   -> card/add/manual_entry.py
-  -> dev_tools/preview.py
-
-card/add/helpers/api.py [3]
-  -> card/add/api_entry/single.py
-  -> card/add/helpers/batch/run.py
   -> dev_tools/preview.py
 
 card/add/helpers/batch/show.py [2]

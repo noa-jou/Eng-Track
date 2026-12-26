@@ -1,9 +1,9 @@
-from set.helpers.pagination import pick_item
+from set.helpers.search_pagination import pick_item
 from contextlib import closing
 from data.helpers.find_quizzes import find_quizzes, get_quiz_items
 from data.helpers.open_db import open_database
 from quiz.session import run_quiz
-from set.helpers.prompts import ask_choice
+from set.helpers.app_prompts import ask_choice
 
 
 def open_retry_menu(messages):

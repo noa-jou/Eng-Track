@@ -2,7 +2,7 @@ from contextlib import closing
 
 from data.helpers.open_db import open_database
 from data.helpers.statistics import get_statistics
-from set.helpers.prompts import ask_choice
+from set.helpers.app_prompts import ask_choice
 
 def show_quiz_stats(stats, messages):
     print(messages["statistics_quiz_counts"].format(

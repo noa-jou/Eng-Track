@@ -1,10 +1,10 @@
 from http.client import HTTPException
 from json import JSONDecodeError
 from urllib.error import HTTPError, URLError
-from set.helpers.prompts import ask_choice
+from set.helpers.app_prompts import ask_choice
 from data.helpers.open_db import normalize_spelling
-from set.helpers.load import load_limit
-from set.helpers.save import (
+from set.helpers.google_guides import show_limit_notice
+from set.helpers.monthly_usage import (
     count_success,
     remaining_words,
 )
@@ -99,7 +99,7 @@ def enter_single(messages):
 
             # Check the allowance immediately before sending.
             if remaining_words() < 1:
-                load_limit(
+                show_limit_notice(
                     messages["single_limit"].format(
                         remain=0
                     )
@@ -169,7 +169,7 @@ def enter_single(messages):
 
             # Check the allowance before creating another card.
             if remaining_words() < 1:
-                load_limit(
+                show_limit_notice(
                     messages["single_limit"].format(
                         remain=0
                     )

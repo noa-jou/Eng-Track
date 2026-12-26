@@ -1,30 +1,19 @@
-from set.helpers.limits import MAX_MONTHLY_WORD_LIMIT
 import json
 import re
-
+from getpass import getpass
 from http.client import HTTPException
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from .link import VALIDATE_KEY_URL
+from . import app_env
+from .google_urls import VALIDATE_KEY_URL
+from .app_prompts import ask_confirm
 
 
-def check_limit_input(value):
-    """Validate the monthly word limit."""
-    if not isinstance(value, str) or len(value) > len(str(MAX_MONTHLY_WORD_LIMIT)):
-        return None
-    if not value.isascii() or not value.isdecimal():
-        return None
-    n = int(value)
-    return n if 1 <= n <= MAX_MONTHLY_WORD_LIMIT else None
+def load_api_key():
+    """Load the saved Google Cloud Translation API key."""
 
-
-def validate_language_code(value: str) -> bool:
-    """Check the format of a translation language code."""
-
-    pattern = r"[A-Za-z]{2,3}(?:-[A-Za-z0-9]{1,8})*"
-
-    return bool(re.fullmatch(pattern, value))
+    return app_env.read_setting(app_env.API_KEY_SETTING) or None
 
 
 def validate_api_key(api_key: str) -> str:
@@ -87,3 +76,49 @@ def validate_api_key(api_key: str) -> str:
 
     except (ValueError, AttributeError):
         return "settings_key_unknown_error"
+
+
+def enter_api_key(messages):
+    """Validate a new API key before saving it."""
+
+    print("\n----")
+
+    key = getpass(messages["settings_enter_key"]).strip()
+
+    if key in ("", "0"):
+        return
+
+    print()
+    print(messages["settings_key_checking"])
+
+    result = validate_api_key(key)
+
+    print(messages[result])
+
+    if result != "settings_key_valid":
+        print(messages["settings_key_unsaved"])
+        return
+
+    try:
+        app_env.save_setting(app_env.API_KEY_SETTING, key)
+
+    except (OSError, UnicodeError):
+        print(messages["settings_key_save_error"])
+        print(messages["settings_key_unsaved"])
+        return
+
+    print(messages["settings_key_saved"])
+
+
+def remove_api_key(messages):
+    """Remove the saved API key after confirmation."""
+
+    print("\n----")
+    print(messages["settings_remove_key_confirm"])
+    print()
+
+    if ask_confirm(messages["common_choose_option"], messages):
+
+        app_env.save_setting(app_env.API_KEY_SETTING, None)
+
+        print(messages["settings_key_removed"])

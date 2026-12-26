@@ -3,12 +3,10 @@ import json
 from html import unescape
 from urllib.request import Request, urlopen
 
-from set.helpers.link import TRANSLATE_URL
+from set.helpers.google_urls import TRANSLATE_URL
 
-from set.helpers.load import (
-    load_api_key,
-    load_translation_settings,
-)
+from set.helpers.api_key import load_api_key
+from set.helpers.translation_settings import load_translation_settings
 
 
 class MissingAPIKeyError(Exception):

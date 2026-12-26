@@ -14,7 +14,7 @@ from data.helpers.transfer_db import (
     import_cards,
 )
 
-from .helpers.prompts import (
+from .helpers.app_prompts import (
     ask_menu_choice,
     ask_confirm,
 )

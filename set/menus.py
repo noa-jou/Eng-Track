@@ -1,41 +1,17 @@
-from set.helpers.limits import MAX_MONTHLY_WORD_LIMIT
-
-from .helpers.check import (
-    validate_language_code,
-    check_limit_input
-)
-
-from .helpers.link import URLS
-
-from .helpers.env import (
-    LIMIT,
-    SOURCE,
-    TARGET,
-)
-
-from .helpers.load import (
-    load_api_key,
-    load_messages,
+from .helpers import app_env
+from .helpers.api_key import enter_api_key, load_api_key, remove_api_key
+from .helpers.google_urls import URLS
+from .helpers.google_guides import show_api_guide, show_limit_notice
+from .helpers.app_limits import MAX_MONTHLY_WORD_LIMIT
+from .helpers.monthly_usage import current_usage, remaining_words
+from .helpers.app_prompts import ask_menu_choice, ask_until
+from .helpers.translation_settings import (
+    check_limit_input,
     load_translation_settings,
-    load_api_guide,
-    load_limit,
+    validate_language_code,
 )
-
+from .helpers.ui_language import load_messages, save_language
 from .transfer import open_transfer_menu
-
-from .helpers.prompts import (
-    ask_menu_choice,
-    ask_until,
-)
-
-from .helpers.save import (
-    current_usage,
-    remaining_words,
-    save_language,
-    save_setting,
-    enter_api_key,
-    remove_api_key,
-)
 
 
 def set_monthly_limit(messages):
@@ -64,7 +40,7 @@ def set_monthly_limit(messages):
     print()
 
     # Display billing information.
-    load_limit(messages["settings_billing_note"])
+    show_limit_notice(messages["settings_billing_note"])
 
     print()
     print(messages["settings_limit_help"].format(limit=MAX_MONTHLY_WORD_LIMIT))
@@ -83,7 +59,7 @@ def set_monthly_limit(messages):
     if value in ("", "0"):
         return
 
-    save_setting(LIMIT, int(value))
+    app_env.save_setting(app_env.LIMIT, int(value))
 
     print(messages["settings_saved"])
 
@@ -165,9 +141,9 @@ def google_translate_direction(messages):
         if value in ("", "0"):
             continue
 
-        setting = SOURCE if choice == "1" else TARGET
+        setting = app_env.SOURCE if choice == "1" else app_env.TARGET
 
-        save_setting(setting, value)
+        app_env.save_setting(setting, value)
 
         print(messages["settings_saved"])
 
@@ -294,7 +270,7 @@ def open_setting_menu(messages):
                 set_monthly_limit(messages)
 
             elif choice == "5":
-                load_api_guide(messages)
+                show_api_guide(messages)
 
                 ask_until(
                     messages["common_press_enter_to_return"],

@@ -7,9 +7,9 @@ from card.edit.menu import open_edit_menu
 from quiz.retry import open_retry_menu
 from stats.view import open_statistics_menu
 
-from set.helpers.save import ensure_settings_file
-from set.helpers.load import load_ui_language, load_messages
-from set.helpers.prompts import ask_menu_choice
+from set.helpers.app_env import ensure_settings_file
+from set.helpers.ui_language import load_ui_language, load_messages
+from set.helpers.app_prompts import ask_menu_choice
 
 
 def main():

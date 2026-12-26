@@ -149,7 +149,7 @@ def audit(files):
     """Compare the registry and warn about duplicated or awkward text."""
     import unicodedata
 
-    source = ROOT / "set/helpers/load.py"
+    source = ROOT / "set/helpers/ui_language.py"
     tree = ast.parse(source.read_text(encoding="utf-8-sig"))
 
     entries = [
@@ -163,7 +163,7 @@ def audit(files):
     ]
 
     if len(entries) != 1:
-        raise SystemExit("Check MESSAGE_FILES in set/helpers/load.py")
+        raise SystemExit("Check MESSAGE_FILES in set/helpers/ui_language.py")
 
     names = entries[0]
     listed = {f"{name}.json" for name in names}

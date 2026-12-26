@@ -3,7 +3,7 @@ from sqlite3 import Error, IntegrityError
 
 from data.helpers.create_card import create_card
 from data.helpers.open_db import normalize_spelling, open_database
-from set.helpers.prompts import ask_choice
+from set.helpers.app_prompts import ask_choice
 from .check import card_exists
 
 

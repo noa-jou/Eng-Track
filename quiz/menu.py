@@ -1,4 +1,4 @@
-from set.helpers.limits import MAX_QUIZ_SIZE
+from set.helpers.app_limits import MAX_QUIZ_SIZE
 from contextlib import closing
 
 from data.helpers.open_db import open_database
@@ -6,7 +6,7 @@ from data.helpers.quiz_selection import quiz_candidates
 
 from .manual import run_manual
 from .priority import run_priority
-from set.helpers.prompts import ask_menu_choice
+from set.helpers.app_prompts import ask_menu_choice
 from .review import run_review
 
 

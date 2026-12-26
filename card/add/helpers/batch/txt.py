@@ -1,4 +1,4 @@
-from set.helpers.limits import MAX_BATCH_WORD_LENGTH
+from set.helpers.app_limits import MAX_BATCH_WORD_LENGTH
 import unicodedata
 
 from contextlib import closing
@@ -14,7 +14,7 @@ from data.helpers.open_db import (
 
 from ..single.check import card_exists
 
-from set.helpers.prompts import ask_choice
+from set.helpers.app_prompts import ask_choice
 
 from .report import (
     Entry,

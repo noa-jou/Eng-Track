@@ -1,8 +1,8 @@
-from set.helpers.limits import MAX_QUIZ_SIZE
+from set.helpers.app_limits import MAX_QUIZ_SIZE
 import random
 from collections import Counter
 from .session import run_quiz
-from set.helpers.prompts import ask_choice
+from set.helpers.app_prompts import ask_choice
 from .helpers.prompts import ask_number
 
 

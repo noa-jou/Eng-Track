@@ -1,7 +1,7 @@
 """Browse a list and pick a row by its number on the current page."""
 
-from .limits import PAGE_SIZE
-from .prompts import ask_choice
+from .app_limits import PAGE_SIZE
+from .app_prompts import ask_choice
 
 
 def render_card(number, row):

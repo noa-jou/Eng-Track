@@ -75,12 +75,16 @@ Eng-Track/
 │   ├── menus.py                Application settings
 │   ├── transfer.py             Database management menu
 │   ├── helpers/
-│   │   ├── check.py            Settings validation
-│   │   ├── env.py              Paths, names and defaults
-│   │   ├── link.py             Google service URLs
-│   │   ├── load.py             Load settings and messages
+│   │   ├── api_key.py          Google API key management
+│   │   ├── env.py              Defaults and .env file access
+│   │   ├── google_urls.py      Google service URLs
+│   │   ├── guides.py           Setup and billing guidance
+│   │   ├── limits.py           Application limits and defaults
+│   │   ├── monthly_usage.py    Monthly word usage and allowance
+│   │   ├── pagination.py       Search result navigation
 │   │   ├── prompts.py          Shared input validation
-│   │   └── save.py             Save settings and track usage
+│   │   ├── translation_settings.py  Translation languages and word limit
+│   │   └── ui_language.py      Interface language and messages
 │   └── lang/
 │       ├── en/                 English
 │       └── zh/                 Traditional Chinese

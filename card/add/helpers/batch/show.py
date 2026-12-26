@@ -1,6 +1,6 @@
-from set.helpers.limits import MAX_BATCH_WORD_LENGTH
-from set.helpers.load import load_limit
-from set.helpers.save import remaining_words
+from set.helpers.app_limits import MAX_BATCH_WORD_LENGTH
+from set.helpers.google_guides import show_limit_notice
+from set.helpers.monthly_usage import remaining_words
 
 
 def show_settings(translator, remain, messages):
@@ -121,7 +121,7 @@ def show_reason(result, messages):
     """Display the reason for stopping the batch."""
 
     if result.reason == "batch_limit":
-        load_limit(messages["batch_limit"])
+        show_limit_notice(messages["batch_limit"])
 
     elif result.reason == "common_http_error":
         print(

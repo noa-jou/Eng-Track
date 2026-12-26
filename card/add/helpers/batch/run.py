@@ -3,9 +3,9 @@ from json import JSONDecodeError
 from sqlite3 import Error
 from urllib.error import HTTPError, URLError
 
-from set.helpers.load import load_limit
+from set.helpers.google_guides import show_limit_notice
 
-from set.helpers.save import (
+from set.helpers.monthly_usage import (
     count_success,
     remaining_words,
 )
@@ -70,7 +70,7 @@ def confirm_batch(entries, messages):
 
     # Check whether the entire batch can be translated.
     if len(entries) > remain:
-        load_limit(messages["batch_limit"])
+        show_limit_notice(messages["batch_limit"])
         return None
 
     # Choosing a level confirms the batch.

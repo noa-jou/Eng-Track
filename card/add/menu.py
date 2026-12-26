@@ -1,4 +1,4 @@
-from set.helpers.prompts import ask_menu_choice
+from set.helpers.app_prompts import ask_menu_choice
 
 from .api_entry.batch import enter_batch
 from .api_entry.single import enter_single

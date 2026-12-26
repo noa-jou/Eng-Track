@@ -1,4 +1,4 @@
-from set.helpers.limits import MAX_QUIZ_SIZE
+from set.helpers.app_limits import MAX_QUIZ_SIZE
 
 def start_quiz(db, card_ids, source_quiz_id=None):
     """Save a new quiz and its selected words. Return the new quiz ID."""

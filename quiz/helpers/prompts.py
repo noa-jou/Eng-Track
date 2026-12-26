@@ -1,4 +1,4 @@
-from set.helpers.prompts import ask_until
+from set.helpers.app_prompts import ask_until
 
 
 def ask_number(messages, low, high, default=None):

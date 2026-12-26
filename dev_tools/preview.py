@@ -25,12 +25,12 @@ from data.helpers.quiz_selection import quiz_candidates
 from quiz import manual, priority, retry, review, session
 
 from set import menus, transfer
-from set.helpers import env, load, save
+from set.helpers import app_env, google_guides, ui_language
 
 from stats import view
 
 
-LIMIT = env.DEFAULT_MONTHLY_WORD_LIMIT
+LIMIT = app_env.DEFAULT_MONTHLY_WORD_LIMIT
 
 
 # Keep previous preview commands available.
@@ -71,7 +71,7 @@ def screens(db=None):
                 menus.set_monthly_limit,
             ),
             "set-guide": (
-                load.load_api_guide,
+                google_guides.show_api_guide,
             ),
             "set-data": (
                 transfer.open_transfer_menu,
@@ -80,7 +80,7 @@ def screens(db=None):
                 lambda m: print(m["settings_key_invalid"]),
             ),
             "set-limit-reached": (
-                lambda m: load.load_limit(
+                lambda m: google_guides.show_limit_notice(
                     m["settings_limit_reached"].format(
                         limit=LIMIT
                     )
@@ -250,10 +250,10 @@ def preview(name, m, db, action, *answers):
 
     # Prepare temporary translation settings.
     settings = {
-        env.SOURCE: "en",
-        env.TARGET: "zh-TW",
-        env.LIMIT: str(LIMIT),
-        env.API_KEY_SETTING: (
+        app_env.SOURCE: "en",
+        app_env.TARGET: "zh-TW",
+        app_env.LIMIT: str(LIMIT),
+        app_env.API_KEY_SETTING: (
             "demo" if name.startswith("api-") else None
         ),
     }
@@ -262,9 +262,8 @@ def preview(name, m, db, action, *answers):
     with (
         patch("builtins.input", read),
 
-        patch.object(load, "read_setting", settings.get),
-        patch.object(save, "read_setting", settings.get),
-        patch.object(save, "save_setting"),
+        patch.object(app_env, "read_setting", settings.get),
+        patch.object(app_env, "save_setting"),
 
         patch.object(
             Translator,
@@ -324,7 +323,7 @@ def main():
 
     args = parser.parse_args()
 
-    m = load.load_messages(
+    m = ui_language.load_messages(
         "zh-TW" if args.lang == "zh" else "en"
     )
 

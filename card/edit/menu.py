@@ -1,4 +1,4 @@
-from set.helpers.pagination import pick_item, render_card
+from set.helpers.search_pagination import pick_item, render_card
 from contextlib import closing
 
 from data.helpers.find_cards import (
@@ -11,7 +11,7 @@ from data.helpers.find_cards import (
 
 from data.helpers.open_db import open_database
 
-from set.helpers.prompts import ask_choice, ask_confirm
+from set.helpers.app_prompts import ask_choice, ask_confirm
 
 
 # Map menu choices to editable fields and message keys.

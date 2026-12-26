@@ -108,7 +108,7 @@ Keep message types and formatting placeholders consistent
 across languages.
 
 When adding a new JSON file, register it in `MESSAGE_FILES`
-in `set/helpers/load.py`.
+in `set/helpers/ui_language.py`.
 
 ---
 

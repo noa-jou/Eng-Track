@@ -1,14 +1,12 @@
 from contextlib import closing
 from sqlite3 import Error
-from set.helpers.save import remaining_words
+from set.helpers.monthly_usage import remaining_words
 
 from data.helpers.open_db import normalize_spelling, open_database
-from set.helpers.load import (
-    load_api_key,
-    load_translation_settings,
-    load_limit
-)
- 
+from set.helpers.api_key import load_api_key
+from set.helpers.translation_settings import load_translation_settings
+from set.helpers.google_guides import show_limit_notice
+
 
 def card_exists(db, spelling):
     """Check whether a flashcard already exists."""
@@ -76,7 +74,7 @@ def check_env_setting(messages) -> bool:
         elif remaining_words() < 1:
             print("\n---")
 
-            load_limit(
+            show_limit_notice(
                 messages["settings_limit_reached"].format(
                     limit=limit
                 )

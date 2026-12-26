@@ -1,5 +1,5 @@
 from pathlib import Path
-from set.helpers.prompts import ask_until
+from set.helpers.app_prompts import ask_until
 from .open_db import DATA_DIR
 IMPORT_DIR = DATA_DIR / "import"
 

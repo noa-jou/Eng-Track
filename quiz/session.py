@@ -1,6 +1,6 @@
 from data.helpers.find_cards import get_related_words
 from data.helpers.open_db import normalize_spelling
-from set.helpers.limits import MAX_QUIZ_SIZE
+from set.helpers.app_limits import MAX_QUIZ_SIZE
 from data.helpers.quiz_history import (
     load_quiz_cards,
     quiz_results,
@@ -8,7 +8,7 @@ from data.helpers.quiz_history import (
     start_quiz,
     update_card_level,
 )
-from set.helpers.prompts import ask_choice
+from set.helpers.app_prompts import ask_choice
 
 
 def ask_question(db, quiz_id, card, messages):
