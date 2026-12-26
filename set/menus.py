@@ -24,7 +24,7 @@ from .helpers.load import (
 from .transfer import open_transfer_menu
 
 from .helpers.prompts import (
-    ask_choice,
+    ask_menu_choice,
     ask_until,
 )
 
@@ -105,13 +105,9 @@ def choose_ui_language(messages):
         "2": "zh-TW",
     }
 
-    choice = ask_choice(
-        messages["common_choose_option"],
-        (*languages, "0", ""),
-        messages,
-    )
+    choice = ask_menu_choice(languages, messages)
 
-    if choice in ("", "0"):
+    if choice is None:
         return
 
     # Load and save the selected language.
@@ -145,13 +141,9 @@ def google_translate_direction(messages):
         print(messages["common_back"])
         print()
 
-        choice = ask_choice(
-            messages["common_choose_option"],
-            ("1", "2", "0", ""),
-            messages,
-        )
+        choice = ask_menu_choice(("1", "2"), messages)
 
-        if choice in ("", "0"):
+        if choice is None:
             return
 
         print("\n----")
@@ -219,7 +211,7 @@ def google_api_key(messages):
         else messages["settings_add_key"]
     )
 
-    choices = {"1", "0", ""}
+    choices = {"1"}
 
     print(f"1. {action}")
 
@@ -230,11 +222,7 @@ def google_api_key(messages):
     print(messages["common_back"])
     print()
 
-    choice = ask_choice(
-        messages["common_choose_option"],
-        choices,
-        messages,
-    )
+    choice = ask_menu_choice(choices, messages)
 
     if choice == "1":
         enter_api_key(messages)
@@ -287,13 +275,9 @@ def open_setting_menu(messages):
         print(messages["common_back"])
         print()
 
-        choice = ask_choice(
-            messages["common_choose_option"],
-            ("1", "2", "3", "4", "5", "6", "0", ""),
-            messages,
-        )
+        choice = ask_menu_choice(("1", "2", "3", "4", "5", "6"), messages)
 
-        if choice in ("", "0"):
+        if choice is None:
             return
 
         try:

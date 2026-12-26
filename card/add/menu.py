@@ -1,4 +1,4 @@
-from set.helpers.prompts import ask_choice
+from set.helpers.prompts import ask_menu_choice
 
 from .api_entry.batch import enter_batch
 from .api_entry.single import enter_single
@@ -20,13 +20,9 @@ def open_add_menu(messages):
 
         print()
 
-        choice = ask_choice(
-            messages["common_choose_option"],
-            ("1", "2", "3", "0", ""),
-            messages,
-        )
+        choice = ask_menu_choice(("1", "2", "3"), messages)
 
-        if choice in ("", "0"):
+        if choice is None:
             return
 
         if choice == "1":

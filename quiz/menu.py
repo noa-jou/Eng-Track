@@ -6,7 +6,7 @@ from data.helpers.quiz_selection import quiz_candidates
 
 from .manual import run_manual
 from .priority import run_priority
-from set.helpers.prompts import ask_choice
+from set.helpers.prompts import ask_menu_choice
 from .review import run_review
 
 
@@ -42,13 +42,9 @@ def open_quiz_menu(messages):
             print(messages["common_back"])
             print()
 
-            choice = ask_choice(
-                messages["common_choose_option"],
-                (*modes, "", "0"),
-                messages,
-            )
+            choice = ask_menu_choice(modes, messages)
 
-            if choice in ("", "0"):
+            if choice is None:
                 return
 
             if modes[choice](db, cards, messages) is not None:

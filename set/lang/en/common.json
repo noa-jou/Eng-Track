@@ -10,6 +10,7 @@
   "common_database_error": "Cannot use the flashcard database.\nCheck the format and permissions of data/eng-track.sqlite.\nMake sure data/schema.sql is readable.",
   "common_direction": "Translation direction = {source} → {target}",
   "common_duplicate": "\nA card for '{word}' already exists. Try another word.",
+  "common_enter_option": "Enter / {option}",
   "common_file_choice": "\nEnter a file number or option: ",
   "common_file_directory": "{file_type} file directory:\n{directory}",
   "common_file_empty": "No {file_type} files found.\nPlace your files in the directory above.",

@@ -55,6 +55,7 @@ Common input functions are stored in `set/helpers/prompts.py`.
 | --- | --- |
 | `ask_until()` | Repeat a prompt until the input is valid. |
 | `ask_choice()` | Accept one of the available options. |
+| `ask_menu_choice()` | Return a menu option or `None` for `0` or Enter. |
 | `ask_confirm()` | Require explicit confirmation. |
 
 Letter choices are case-insensitive.

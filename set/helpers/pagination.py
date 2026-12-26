@@ -30,7 +30,7 @@ def pick_item(rows, messages, render, *, title, page=1, finish=None, line="---")
         print(messages["common_page"].format(page=page, pages=pages))
         print()
 
-        choices = {"0"}
+        choices = {"0", ""}
 
         # Display the items on this page.
         for number, item in enumerate(items, 1):
@@ -44,18 +44,28 @@ def pick_item(rows, messages, render, *, title, page=1, finish=None, line="---")
             print(messages["common_previous_page"])
             choices.add("U")
 
+        enter = messages["common_enter_option"]
+        back = messages["common_back_to_search"]
+
+        # Enter advances to the next page or returns to search.
         if page < pages:
-            print(messages["common_next_page"])
+            print(enter.format(option=messages["common_next_page"]))
             choices.add("N")
+            default = "N"
+        else:
+            back = enter.format(option=back)
+            default = "0"
 
         if finish:
             print(finish)
             choices.add("Y")
 
-        print(messages["common_back_to_search"])
+        print(back)
         print()
 
-        key = ask_choice(messages["common_choose_option"], choices, messages)
+        key = ask_choice(
+            messages["common_choose_option"], choices, messages
+        ) or default
 
         if key == "U":
             page -= 1

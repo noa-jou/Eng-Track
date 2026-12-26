@@ -32,6 +32,18 @@ def ask_choice(prompt, choices, messages):
     return value.upper()
 
 
+def ask_menu_choice(choices, messages):
+    """Return a menu option, or None for 0 or Enter."""
+
+    choice = ask_choice(
+        messages["common_choose_option"],
+        (*choices, "0", ""),
+        messages,
+    )
+
+    return None if choice in ("0", "") else choice
+
+
 def ask_confirm(prompt, messages):
     """Proceed only when the user explicitly confirms."""
 

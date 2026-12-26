@@ -9,7 +9,7 @@ from stats.view import open_statistics_menu
 
 from set.helpers.save import ensure_settings_file
 from set.helpers.load import load_ui_language, load_messages
-from set.helpers.prompts import ask_choice
+from set.helpers.prompts import ask_menu_choice
 
 
 def main():
@@ -34,13 +34,9 @@ def main():
 
         print()
 
-        choice = ask_choice(
-            messages["common_choose_option"],
-            ("", "0", "1", "2", "3", "4", "5", "6"),
-            messages,
-        )
+        choice = ask_menu_choice(("1", "2", "3", "4", "5", "6"), messages)
 
-        if choice in ("0", ""):
+        if choice is None:
             return
 
         # Open the selected menu.

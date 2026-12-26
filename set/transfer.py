@@ -15,7 +15,7 @@ from data.helpers.transfer_db import (
 )
 
 from .helpers.prompts import (
-    ask_choice,
+    ask_menu_choice,
     ask_confirm,
 )
 
@@ -36,13 +36,9 @@ def open_transfer_menu(messages):
         print(messages["common_back"])
         print()
 
-        choice = ask_choice(
-            messages["common_choose_option"],
-            ("1", "2", "0", ""),
-            messages,
-        )
+        choice = ask_menu_choice(("1", "2"), messages)
 
-        if choice in ("", "0"):
+        if choice is None:
             return
 
         if choice == "1":
