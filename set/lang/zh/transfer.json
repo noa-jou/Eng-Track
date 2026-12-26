@@ -1,5 +1,6 @@
 {
   "transfer_card_clue": "考前提示必須是非空白文字。",
+  "transfer_card_controls": "請移除換行、Tab 或其他控制字元。",
   "transfer_card_error": "第 {number} 張字卡有誤（{field}）\n{reason}\n已取消匯入，資料未變更。",
   "transfer_card_level": "難度必須是整數 1、2 或 3。",
   "transfer_card_note": "筆記必須是非空白文字。沒有筆記時請填 null。",

@@ -1,7 +1,7 @@
 import json
 from datetime import datetime
 from pathlib import Path
-
+import unicodedata
 from .hints import merge_hint
 from .open_db import DATA_DIR, normalize_spelling
 EXPORT_DIR = DATA_DIR / "export"
@@ -127,8 +127,19 @@ def _read_card(card, number):
     """Validate one imported card and normalize its spellings."""
 
     def read_word(value, field):
-        if not isinstance(value, str) or not value or value != value.strip():
+        if not isinstance(value, str) or not value:
             raise InvalidCard(number, field, "transfer_card_word")
+
+        # Spellings and related words must fit on one input line.
+        if any(
+            unicodedata.category(char) in ("Cc", "Zl", "Zp")
+            for char in value
+        ):
+            raise InvalidCard(number, field, "transfer_card_controls")
+
+        if value != value.strip():
+            raise InvalidCard(number, field, "transfer_card_word")
+
         return normalize_spelling(value)
 
     if not isinstance(card, dict):

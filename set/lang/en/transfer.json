@@ -1,5 +1,6 @@
 {
   "transfer_card_clue": "Enter a non-blank clue.",
+  "transfer_card_controls": "Remove line breaks, tabs or other control characters.",
   "transfer_card_error": "Invalid entry in card {number} ({field})\n{reason}\nImport cancelled. No changes were made.",
   "transfer_card_level": "Use the integer 1, 2 or 3 for the difficulty level.",
   "transfer_card_note": "Enter a non-blank note or use null for no note.",
