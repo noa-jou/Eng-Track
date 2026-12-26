@@ -1,7 +1,7 @@
 <p align="center">
-  <img src="../assets/eng-track-logo.png"
-       width="100"
-       height="100"
+  <img src="../assets/1.png"
+       width="150"
+       height="150"
        alt="Eng-Track">
 </p>
 
