@@ -47,13 +47,6 @@ def record_answer(db, quiz_id, spelling_at_start, *, correct):
         if cursor.rowcount == 0:
             raise ValueError("This quiz item does not exist or already has a result.")
         
-def overall_performance(db):
-    """Return (total answered, total correct) across all quizzes."""
-    return db.execute(
-        "SELECT COUNT(result), COALESCE(SUM(result), 0) FROM quiz_items"
-    ).fetchone()
-    
-    
 def load_quiz_cards(db, card_ids):
     """Load the selected cards in quiz order."""
     cards = []
@@ -69,17 +62,6 @@ def load_quiz_cards(db, card_ids):
             raise ValueError(f"Card {card_id} no longer exists.")
         cards.append(card)
     return cards
-
-
-def quiz_related_words(db, card_id):
-    rows = db.execute(
-        """
-        SELECT spelling FROM card_related_words
-        WHERE card_id = ? ORDER BY spelling
-        """,
-        (card_id,),
-    )
-    return [word for (word,) in rows]
 
 
 def update_card_level(db, card_id, level):

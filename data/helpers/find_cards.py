@@ -107,6 +107,18 @@ def find_cards(db, query):
     ).fetchall()
 
 
+def get_related_words(db, card_id):
+    """Return related words sorted by spelling."""
+    rows = db.execute(
+        """
+        SELECT spelling FROM card_related_words
+        WHERE card_id = ? ORDER BY spelling
+        """,
+        (card_id,),
+    )
+    return [word for (word,) in rows]
+
+
 def get_card_details(db, card_id):
     """Load a flashcard and its related words."""
 
@@ -127,16 +139,6 @@ def get_card_details(db, card_id):
     if row is None:
         return None
 
-    related = db.execute(
-        """
-        SELECT spelling
-        FROM card_related_words
-        WHERE card_id = ?
-        ORDER BY spelling
-        """,
-        (card_id,),
-    ).fetchall()
-
     spelling, clue, note, level, created = row
 
     return {
@@ -145,7 +147,7 @@ def get_card_details(db, card_id):
         "note": note,
         "level": level,
         "created": created,
-        "related": [item[0] for item in related],
+        "related": get_related_words(db, card_id),
     }
 
 

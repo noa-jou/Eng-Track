@@ -22,7 +22,7 @@ from independent modules to the main entry point.
 | Application Python files | 40 |
 | Development tools | 5 |
 | Total Python files | 45 |
-| Direct internal imports | 140 |
+| Direct internal imports | 141 |
 | Dependency levels | 9 |
 
 ---
@@ -138,6 +138,9 @@ data/helpers/quiz_selection.py [3]
 data/helpers/find_quizzes.py [1]
   -> quiz/retry.py
 
+data/helpers/statistics.py [1]
+  -> stats/view.py
+
 dev_tools/check.py [0]
 
 dev_tools/check_docs.py [0]
@@ -152,9 +155,10 @@ dev_tools/dependencies.py [0]
 ## Level 1
 
 ```text
-data/helpers/quiz_history.py [3]
-  -> data/helpers/statistics.py
-  -> dev_tools/preview.py
+data/helpers/find_cards.py [4]
+  -> card/edit/menu.py
+  -> data/helpers/create_card.py
+  -> quiz/manual.py
   -> quiz/session.py
 
 set/helpers/check.py [3]
@@ -167,21 +171,21 @@ set/helpers/pagination.py [3]
   -> quiz/manual.py
   -> quiz/retry.py
 
-data/helpers/create_card.py [2]
-  -> card/add/helpers/single/save.py
-  -> dev_tools/preview.py
-
 data/helpers/files.py [2]
   -> card/add/helpers/batch/txt.py
   -> set/transfer.py
 
-data/helpers/find_cards.py [2]
-  -> card/edit/menu.py
-  -> quiz/manual.py
+data/helpers/quiz_history.py [2]
+  -> dev_tools/preview.py
+  -> quiz/session.py
 
 quiz/helpers/prompts.py [2]
   -> quiz/priority.py
   -> quiz/review.py
+
+stats/view.py [2]
+  -> dev_tools/preview.py
+  -> eng-start.py
 
 data/helpers/transfer_db.py [1]
   -> set/transfer.py
@@ -222,12 +226,13 @@ card/edit/menu.py [2]
   -> dev_tools/preview.py
   -> eng-start.py
 
+data/helpers/create_card.py [2]
+  -> card/add/helpers/single/save.py
+  -> dev_tools/preview.py
+
 set/transfer.py [2]
   -> dev_tools/preview.py
   -> set/menus.py
-
-data/helpers/statistics.py [1]
-  -> stats/view.py
 ```
 
 ---
@@ -269,10 +274,6 @@ quiz/review.py [2]
   -> quiz/menu.py
 
 set/menus.py [2]
-  -> dev_tools/preview.py
-  -> eng-start.py
-
-stats/view.py [2]
   -> dev_tools/preview.py
   -> eng-start.py
 ```

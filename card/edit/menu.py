@@ -9,7 +9,7 @@ from data.helpers.find_cards import (
     update_field,
 )
 
-from data.helpers.open_db import DB_PATH, open_database
+from data.helpers.open_db import open_database
 
 from set.helpers.prompts import ask_choice, ask_confirm
 
@@ -26,7 +26,7 @@ FIELDS = {
 def open_edit_menu(messages):
     """Search for cards or press Enter to browse all cards."""
 
-    with closing(open_database(DB_PATH)) as db:
+    with closing(open_database()) as db:
         while True:
             print(f"\n--\n{messages['menus_home_edit']}\n")
 

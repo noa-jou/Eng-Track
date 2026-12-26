@@ -11,10 +11,6 @@ class QuizSummary:
     answered: int
     correct: int
 
-    @property
-    def complete(self):
-        return self.answered == self.total
-
 
 def _validate_search(text):
     """Accept a year, month, day, or full quiz code."""

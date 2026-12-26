@@ -1,7 +1,7 @@
 from set.helpers.pagination import pick_item
 from contextlib import closing
 from data.helpers.find_quizzes import find_quizzes, get_quiz_items
-from data.helpers.open_db import DB_PATH, open_database
+from data.helpers.open_db import open_database
 from quiz.session import run_quiz
 from set.helpers.prompts import ask_choice
 
@@ -9,7 +9,7 @@ from set.helpers.prompts import ask_choice
 def open_retry_menu(messages):
     """Open the retry screen from the home menu."""
 
-    with closing(open_database(DB_PATH)) as db:
+    with closing(open_database()) as db:
         while True:
             print("\n--")
             print(messages["retry_search_title"])

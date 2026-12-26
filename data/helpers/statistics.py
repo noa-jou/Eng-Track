@@ -1,7 +1,5 @@
 from dataclasses import dataclass
 
-from data.helpers.quiz_history import overall_performance
-
 
 @dataclass(frozen=True)
 class QuizStats:
@@ -67,18 +65,23 @@ def get_statistics(db):
 
     total_quizzes = 0
     total_completed = 0
+    total_answered = 0
+    total_correct = 0
     today_stats = QuizStats(0, 0, 0, 0)
 
     for is_today, quizzes, completed, answered, correct in rows:
         total_quizzes += quizzes
         total_completed += completed
+        total_answered += answered
+        total_correct += correct
         if is_today:
             today_stats = QuizStats(quizzes, completed, answered, correct)
 
-    answered, correct = overall_performance(db)
     return Statistics(
         cards=cards,
         cards_added_today=cards_added_today,
-        overall=QuizStats(total_quizzes, total_completed, answered, correct),
+        overall=QuizStats(
+            total_quizzes, total_completed, total_answered, total_correct
+        ),
         today=today_stats,
     )

@@ -1,8 +1,8 @@
+from data.helpers.find_cards import get_related_words
 from data.helpers.open_db import normalize_spelling
 from set.helpers.limits import MAX_QUIZ_SIZE
 from data.helpers.quiz_history import (
     load_quiz_cards,
-    quiz_related_words,
     quiz_results,
     record_answer,
     start_quiz,
@@ -35,7 +35,7 @@ def ask_question(db, quiz_id, card, messages):
     if note:
         print(messages["quiz_answer_note"].format(note=note))
 
-    related = quiz_related_words(db, card_id)
+    related = get_related_words(db, card_id)
     if related:
         print(messages["quiz_related_words"].format(words=", ".join(related)))
 

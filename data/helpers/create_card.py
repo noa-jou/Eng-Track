@@ -1,3 +1,4 @@
+from .find_cards import get_related_words
 from .open_db import normalize_spelling
 
 
@@ -36,22 +37,12 @@ def create_card(
 
         card_id = cursor.lastrowid
 
-        # Prevent self-links and duplicate relations.
-        seen = {spelling}
+        if not related_words:
+            return card_id
 
-        # Existing references may already have been linked
-        # automatically by the database trigger.
-        seen.update(
-            row[0]
-            for row in db.execute(
-                """
-                SELECT spelling
-                FROM card_related_words
-                WHERE card_id = ?
-                """,
-                (card_id,),
-            )
-        )
+        # The insert trigger may already have linked existing cards.
+        seen = {spelling}
+        seen.update(get_related_words(db, card_id))
 
         # Save additional related words.
         for word in related_words:

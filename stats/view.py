@@ -1,6 +1,6 @@
 from contextlib import closing
 
-from data.helpers.open_db import DB_PATH, open_database
+from data.helpers.open_db import open_database
 from data.helpers.statistics import get_statistics
 from set.helpers.prompts import ask_choice
 
@@ -25,7 +25,7 @@ def show_quiz_stats(stats, messages):
 
 
 def open_statistics_menu(messages):
-    with closing(open_database(DB_PATH)) as db:
+    with closing(open_database()) as db:
         stats = get_statistics(db)
 
     print("\n--")
