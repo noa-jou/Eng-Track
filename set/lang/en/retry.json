@@ -1,7 +1,7 @@
 {
   "retry_all": "Retry all words",
   "retry_back_to_review": "0. Back to quiz review",
-  "retry_confirm_prompt": "Is this the quiz you were looking for?\nEnter = yes | 0 = back to results\n\nChoice: ",
+  "retry_confirm_prompt": "Is this the quiz you were looking for?\nEnter = Yes | 0 = Back to results\n\nChoice: ",
   "retry_deleted_note": "Deleted cards still appear in the original results.\nThey are skipped on a retry.",
   "retry_invalid_search": "Invalid format or date.\nTry 2026, 202612, 20261205, or 20261205-02.",
   "retry_missed_only": "Retry incorrect words",
@@ -15,7 +15,7 @@
   "retry_review_title": "Review quiz · {code}",
   "retry_scope_item": "{number}. {label} ({count})",
   "retry_scope_title": "Choose words to retry · {code}",
-  "retry_search_prompt": "Search by year, month, date, or full quiz ID.\nUse YYYY, YYYYMM, YYYYMMDD, or YYYYMMDD-01.\nEnter = Browse all | 0 = Back to home\n\nSearch: ",
+  "retry_search_prompt": "Search by year, month, date or full quiz ID.\nExamples: 2026, 202612, 20261205, 20261205-02.\n\nEnter = Browse all | 0 = Back to home\n\nSearch: ",
   "retry_search_title": "Retry · Find a quiz",
   "retry_unanswered_only": "Retry unanswered words"
 }

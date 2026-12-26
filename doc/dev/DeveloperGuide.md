@@ -49,7 +49,7 @@ Keep Python files short and focused on a clear purpose.
 
 ## 3. Shared input validation
 
-Common input functions are stored in `set/helpers/prompts.py`.
+Common input functions are stored in `set/helpers/app_prompts.py`.
 
 | Function | Purpose |
 | --- | --- |

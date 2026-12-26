@@ -75,16 +75,16 @@ Eng-Track/
 │   ├── menus.py                Application settings
 │   ├── transfer.py             Database management menu
 │   ├── helpers/
-│   │   ├── api_key.py          Google API key management
-│   │   ├── env.py              Defaults and .env file access
-│   │   ├── google_urls.py      Google service URLs
-│   │   ├── guides.py           Setup and billing guidance
-│   │   ├── limits.py           Application limits and defaults
-│   │   ├── monthly_usage.py    Monthly word usage and allowance
-│   │   ├── pagination.py       Search result navigation
-│   │   ├── prompts.py          Shared input validation
-│   │   ├── translation_settings.py  Translation languages and word limit
-│   │   └── ui_language.py      Interface language and messages
+│   │   ├── api_key.py              Google API key management
+│   │   ├── app_env.py              Defaults and .env file access
+│   │   ├── app_limits.py           Application limits and defaults
+│   │   ├── app_prompts.py          Shared input validation
+│   │   ├── google_guides.py        Setup and billing guidance
+│   │   ├── google_urls.py          Google service URLs
+│   │   ├── monthly_usage.py        Monthly word usage and allowance
+│   │   ├── search_pagination.py    Search result navigation
+│   │   ├── translation_settings.py Translation languages and word limit
+│   │   └── ui_language.py         Interface language and messages
 │   └── lang/
 │       ├── en/                 English
 │       └── zh/                 Traditional Chinese
@@ -93,7 +93,11 @@ Eng-Track/
 │   └── view.py                 Display learning statistics
 │
 ├── dev_tools/
-│   └── check_lang.py           Language consistency checker
+│   ├── check.py                Run all checks
+│   ├── check_docs.py           Check documentation links
+│   ├── check_lang.py           Check language files
+│   ├── dependencies.py         Check or update the dependency map
+│   └── preview.py              Preview interface screens
 │
 └── doc/
     ├── assets/

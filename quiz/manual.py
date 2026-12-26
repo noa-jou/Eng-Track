@@ -16,24 +16,53 @@ def run_manual(db, cards, messages):
 
     limit = min(MAX_QUIZ_SIZE, len(cards))
 
-    while True:
-        chosen = pick_cards(db, limit, messages)
+    chosen = {}
 
-        if not chosen:
+    while True:
+        ids = pick_cards(db, limit, messages, chosen)
+
+        if not ids:
             return None
 
-        random.shuffle(chosen)
+        # Shuffle a copy, keeping the original selection order.
+        random.shuffle(ids)
 
-        quiz_id = run_quiz(messages, db, chosen)
+        while True:
 
-        if quiz_id is not None:
-            return quiz_id
+            quiz_id = run_quiz(
+                messages,
+                db,
+                ids,
+                start_prompt=messages["quiz_pick_preview"],
+            )
+
+            if quiz_id is not None:
+                return quiz_id
+
+            # Keep the selected cards and continue searching.
+            if len(chosen) < limit:
+                print(
+                    messages["quiz_pick_kept"].format(
+                        count=len(chosen)
+                    )
+                )
+                break
+
+            # A full selection has no room for another card.
+            choice = ask_choice(
+                messages["quiz_pick_full"].format(
+                    count=len(chosen)
+                ),
+                ("Y", "0"),
+                messages,
+            )
+
+            if choice == "0":
+                return None
 
 
-def pick_cards(db, limit, messages):
-    """Keep selected words in order and return their card IDs."""
-
-    chosen = {}
+def pick_cards(db, limit, messages, chosen):
+    """Add cards to the current selection and return a copy of its IDs."""
 
     while True:
         print("\n---")

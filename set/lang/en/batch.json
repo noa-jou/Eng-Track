@@ -2,8 +2,8 @@
   "batch_blank_lines": "\nBlank lines ({count})",
   "batch_cancelled": "Batch cancelled. No words sent.",
   "batch_check_error": "Unable to check for existing flashcards.\nBatch stopped.\nPreviously saved cards have been kept.",
-  "batch_choose": "\nTranslate only entries without warnings?\n\nY          = Only entries without warnings ({clean} entries, {clean_chars} characters)\nN          = Include entries with warnings ({total} entries, {total_chars} characters)\n0 or Enter = Cancel batch\n\nGoogle charges by the number of characters sent.\n\nChoice: ",
-  "batch_clean": "New entries",
+  "batch_choose": "\nTranslate only entries without warnings?\n\nY          = Without warnings | Entries = {clean} | Characters = {clean_chars}\nN          = Include warnings | Entries = {total} | Characters = {total_chars}\n0 or Enter = Cancel batch\n\nGoogle charges by the number of characters sent.\n\nChoice: ",
+  "batch_clean": "New entries without warnings",
   "batch_controls": "Contains a tab or control character",
   "batch_database_error": "Unable to open or read the flashcard database.\nBatch cancelled.\nNo words sent.",
   "batch_existing": "Existing flashcards",
@@ -13,7 +13,7 @@
   "batch_first": "Duplicate of line {line}",
   "batch_invalid": "Entries ineligible for translation",
   "batch_level": "\nChoose a difficulty level for the whole batch to start Google translation.\n1 = Easy | 2 = Medium | 3 = Hard | 0 or Enter = Cancel\n\nChoice: ",
-  "batch_limit": "Your remaining allowance is too low for this batch.\nCheck your Google Cloud quota and billing before raising your limit in settings.",
+  "batch_limit": "Your remaining allowance is too low for this batch.\nCheck your Google Cloud quota and billing before raising your limit in Settings.",
   "batch_no_clean": "\nNo entries without warnings. Choose N or cancel the batch.",
   "batch_no_letters": "Contains no letters",
   "batch_no_new": "\nNo new entries to translate.",
@@ -31,5 +31,5 @@
   "batch_unsaved": "Translated entries that could not be saved",
   "batch_unsent": "Entries not sent to Google",
   "batch_usage_error": "The translation succeeded, but Eng-Track could not update your local usage.\nBatch stopped.\nPlease check the settings file before retrying.",
-  "batch_warnings": "New entries requiring attention"
+  "batch_warnings": "New entries with warnings"
 }

@@ -1,4 +1,5 @@
 from data.helpers.find_cards import get_related_words
+from data.helpers.find_quizzes import quiz_references
 from data.helpers.open_db import normalize_spelling
 from set.helpers.app_limits import MAX_QUIZ_SIZE
 from data.helpers.quiz_history import (
@@ -60,7 +61,19 @@ def ask_question(db, quiz_id, card, messages):
     return True
    
 
-def show_results(results, messages):
+def show_references(codes, messages):
+    """Show the current quiz ID and the original ID for retries."""
+
+    if len(codes) == 1:
+        print(messages["quiz_record"].format(code=codes[0]))
+        return
+
+    print(messages["quiz_retry_record"].format(code=codes[0]))
+    print(messages["quiz_original"].format(code=codes[1]))
+
+
+def show_results(results, messages, codes):
+    """Display the quiz results and searchable quiz IDs."""
     complete = all(result is not None for _, result in results)
 
     print()
@@ -75,6 +88,10 @@ def show_results(results, messages):
         if words:
             print(messages[key].format(words=", ".join(words)))
 
+    print()
+    show_references(codes, messages)
+    print(messages["quiz_find_again"])
+
 
 def run_quiz(
     messages,
@@ -83,6 +100,7 @@ def run_quiz(
     source_quiz_id=None,
     *,
     preview=True,
+    start_prompt=None,
 ):
     """Run a quiz and return its ID, or None if cancelled."""
 
@@ -127,7 +145,7 @@ def run_quiz(
 
         print()
         choice = ask_choice(
-            messages["quiz_start_prompt"],
+            start_prompt or messages["quiz_start_prompt"],
             ("0", ""),
             messages,
         )
@@ -143,6 +161,10 @@ def run_quiz(
     )
 
     print("\033[2J\033[3J\033[H", end="", flush=True)
+    codes = quiz_references(db, quiz_id)
+
+    show_references(codes, messages)
+    print()
     print(messages["quiz_leave_info"])
 
     try:
@@ -167,6 +189,7 @@ def run_quiz(
     show_results(
         quiz_results(db, quiz_id),
         messages,
+        codes,
     )
 
     return quiz_id

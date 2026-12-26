@@ -3,7 +3,7 @@
   "single_confirm": "Send '{word}' to Google for translation? (Characters = {count})\nY or Enter = Send | N = Enter another word | 0 = Back\n\nChoice: ",
   "single_empty_translation": "Google returned an empty translation.\nYour remaining allowance is unchanged.\nYou can create this flashcard manually.",
   "single_intro": "You can edit the translation before saving it as a clue.\nA successful translation counts even if you discard the card.",
-  "single_limit": "Remaining monthly word allowance = {remain}\nCheck your Google Cloud quota and billing before raising your limit in settings.",
+  "single_limit": "Remaining monthly word allowance = {remain}\nCheck your Google Cloud quota and billing before raising your limit in Settings.",
   "single_suggestion": "Google translation = {suggestion}",
   "single_word": "Word to translate (0 or Enter = Back): "
 }

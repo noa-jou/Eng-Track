@@ -22,7 +22,7 @@ from independent modules to the main entry point.
 | Application Python files | 42 |
 | Development tools | 5 |
 | Total Python files | 47 |
-| Direct internal imports | 147 |
+| Direct internal imports | 148 |
 | Dependency levels | 9 |
 
 ---
@@ -48,7 +48,7 @@ For example, a change to shared input validation may affect
 automatic review through the following path.
 
 ```text
-set/helpers/prompts.py
+set/helpers/app_prompts.py
   -> quiz/helpers/prompts.py
       -> quiz/review.py
           -> quiz/menu.py
@@ -63,7 +63,7 @@ Standard library imports and file access are excluded.
 ## Level 0
 
 ```text
-set/helpers/prompts.py [18]
+set/helpers/app_prompts.py [18]
   -> card/add/api_entry/single.py
   -> card/add/helpers/batch/txt.py
   -> card/add/helpers/single/save.py
@@ -78,7 +78,7 @@ set/helpers/prompts.py [18]
   -> quiz/retry.py
   -> quiz/session.py
   -> set/helpers/api_key.py
-  -> set/helpers/pagination.py
+  -> set/helpers/search_pagination.py
   -> set/menus.py
   -> set/transfer.py
   -> stats/view.py
@@ -100,7 +100,7 @@ data/helpers/open_db.py [15]
   -> set/transfer.py
   -> stats/view.py
 
-set/helpers/limits.py [11]
+set/helpers/app_limits.py [11]
   -> card/add/helpers/batch/show.py
   -> card/add/helpers/batch/txt.py
   -> data/helpers/quiz_history.py
@@ -109,11 +109,11 @@ set/helpers/limits.py [11]
   -> quiz/priority.py
   -> quiz/review.py
   -> quiz/session.py
-  -> set/helpers/pagination.py
+  -> set/helpers/search_pagination.py
   -> set/helpers/translation_settings.py
   -> set/menus.py
 
-set/helpers/env.py [7]
+set/helpers/app_env.py [7]
   -> dev_tools/preview.py
   -> eng-start.py
   -> set/helpers/api_key.py
@@ -125,7 +125,7 @@ set/helpers/env.py [7]
 set/helpers/google_urls.py [4]
   -> card/add/helpers/api.py
   -> set/helpers/api_key.py
-  -> set/helpers/guides.py
+  -> set/helpers/google_guides.py
   -> set/menus.py
 
 card/add/helpers/batch/report.py [3]
@@ -138,8 +138,9 @@ data/helpers/quiz_selection.py [3]
   -> quiz/menu.py
   -> quiz/review.py
 
-data/helpers/find_quizzes.py [1]
+data/helpers/find_quizzes.py [2]
   -> quiz/retry.py
+  -> quiz/session.py
 
 data/helpers/statistics.py [1]
   -> stats/view.py
@@ -158,7 +159,7 @@ dev_tools/dependencies.py [0]
 ## Level 1
 
 ```text
-set/helpers/guides.py [6]
+set/helpers/google_guides.py [6]
   -> card/add/api_entry/single.py
   -> card/add/helpers/batch/run.py
   -> card/add/helpers/batch/show.py
@@ -183,7 +184,7 @@ set/helpers/api_key.py [3]
   -> card/add/helpers/single/check.py
   -> set/menus.py
 
-set/helpers/pagination.py [3]
+set/helpers/search_pagination.py [3]
   -> card/edit/menu.py
   -> quiz/manual.py
   -> quiz/retry.py
@@ -362,10 +363,10 @@ application workflows.
 
 Pay particular attention to:
 
-- `set/helpers/prompts.py`
+- `set/helpers/app_prompts.py`
 - `data/helpers/open_db.py`
-- `set/helpers/load.py`
-- `set/helpers/save.py`
+- `set/helpers/app_env.py`
+- `set/helpers/app_limits.py`
 
 `dev_tools/check_lang.py` is a standalone development tool.
 It reads application source files and language files without

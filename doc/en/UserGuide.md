@@ -277,7 +277,8 @@ Leave the search field blank and press Enter to browse all cards.
 | Month | `202612` |
 | Date | `20261222` |
 
-Use `N` and `U` to navigate between pages when available.
+Press Enter or `N` for the next page and `U` for the previous page.
+On the last page, Enter returns to search. `0` returns to search from any page.
 
 Select a card to change its spelling, clue, note,
 difficulty or related words.
@@ -316,7 +317,9 @@ After adding a word:
 
 Once the selection limit is reached, only `Y` and `0` are available.
 
-Your quiz contains only the words you selected.
+In the preview, press Enter to start or `0` to keep your selection and go back.
+If the selection is full, you can then press `Y` to see the preview again
+or `0` to discard your selection. Typing `0` in the search field also discards it.
 
 ### Automatic review
 
@@ -411,6 +414,11 @@ Remaining questions are marked as unanswered.
 ## 6. Retrying a quiz
 
 Open **Retry a quiz** to browse previous attempts.
+
+Your quiz ID appears at the beginning and again when you finish
+or leave early. A retry also shows the original quiz ID.
+
+Search by date or full quiz ID.
 
 | Search | Example |
 | --- | --- |
