@@ -72,7 +72,7 @@ def screens(db=None):
                 menus.set_monthly_limit,
             ),
             "set-guide": (
-                google_guides.show_api_guide,
+                menus.open_api_guide,
             ),
             "set-data": (
                 transfer.open_transfer_menu,

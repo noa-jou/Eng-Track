@@ -94,7 +94,6 @@
   "settings_limit_prompt": "每月上限：",
   "settings_limit_reached": "已達每月翻譯上限（{limit} 個單字）。\n調高本機上限前，請先檢查 Google Cloud 的配額及帳單。",
   "settings_limit_reset": "請重新設定",
-  "settings_press_enter_to_return": "按 Enter 返回設定：",
   "settings_remaining_words": "本月已用：{used} 個單字\n本月剩餘：{count} 個單字",
   "settings_remove_key": "移除金鑰",
   "settings_remove_key_confirm": "確定要移除此裝置上儲存的 API 金鑰嗎？\nY = 移除 | N、0 或 Enter = 取消",

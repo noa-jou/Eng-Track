@@ -209,6 +209,15 @@ def google_api_key(messages):
         remove_api_key(messages)
         
 
+def open_api_guide(messages):
+    """Show the guide and wait for 0 or Enter."""
+
+    show_api_guide(messages)
+    print(messages["common_back"])
+    print()
+    ask_menu_choice((), messages)
+
+
 def open_setting_menu(messages):
     """Show current settings and update them after each action."""
 
@@ -272,14 +281,7 @@ def open_setting_menu(messages):
                 set_monthly_limit(messages)
 
             elif choice == "5":
-                show_api_guide(messages)
-
-                ask_until(
-                    messages,
-                    messages["settings_press_enter_to_return"],
-                    lambda text: text == "",
-                    messages["common_invalid_option"],
-                )
+                open_api_guide(messages)
 
             elif choice == "6":
                 open_transfer_menu(messages)

@@ -1,6 +1,5 @@
 {
   "retry_all": "全部重考",
-  "retry_back_to_review": "0. 返回查看原卷",
   "retry_confirm_prompt": "這是你要找的小考嗎？\nEnter = 是 | 0 = 返回搜尋結果\n\n請選擇：",
   "retry_deleted_note": "已刪除的字卡仍列在原卷中。\n重考時會略過這些字卡。",
   "retry_invalid_search": "格式或日期無效。\n可輸入 2026、202612、20261205 或 20261205-02。",

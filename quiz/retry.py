@@ -3,7 +3,7 @@ from contextlib import closing
 from data.helpers.find_quizzes import find_quizzes, get_quiz_items
 from data.helpers.open_db import open_database
 from .session import run_quiz, show_answer_groups
-from set.helpers.app_prompts import read_text, ask_choice
+from set.helpers.app_prompts import read_text, ask_choice, ask_menu_choice
 
 
 def open_retry_menu(messages):
@@ -110,15 +110,12 @@ def choose_retry_scope(db, quiz, items, messages):
 
         if not available:
             print(messages["retry_no_cards"])
-        print(messages["retry_back_to_review"])
 
+        print(messages["common_back"])
         print()
-        choice = ask_choice(
-            messages["common_choose_option"],
-            {"0", *available},
-            messages,
-        )
-        if choice == "0":
+
+        choice = ask_menu_choice(available, messages)
+        if choice is None:
             return False
 
         retry_id = run_quiz(

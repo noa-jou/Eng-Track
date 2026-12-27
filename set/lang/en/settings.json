@@ -94,7 +94,6 @@
   "settings_limit_prompt": "Monthly limit: ",
   "settings_limit_reached": "Monthly word limit reached ({limit}).\nCheck your Google Cloud quota and billing before raising the limit in Settings.",
   "settings_limit_reset": "Set a new limit",
-  "settings_press_enter_to_return": "Press Enter to return to Settings: ",
   "settings_remaining_words": "Words used this month = {used}\nWords remaining this month = {count}",
   "settings_remove_key": "Remove key",
   "settings_remove_key_confirm": "Remove the saved API key from this device?\nY = Remove | N, 0 or Enter = Cancel",
