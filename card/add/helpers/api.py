@@ -63,4 +63,4 @@ class Translator:
         if not isinstance(text, str):
             return ""
 
-        return unescape(text).strip()
+        return unescape(text).strip(" ")

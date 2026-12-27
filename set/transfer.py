@@ -1,3 +1,5 @@
+from json import JSONDecodeError
+from .helpers.app_limits import MAX_WORD_LENGTH
 from contextlib import closing
 from sqlite3 import Error
 
@@ -5,8 +7,6 @@ from data.helpers.files import select_file
 from data.helpers.open_db import open_database
 
 from data.helpers.transfer_db import (
-    InvalidCard,
-    ReservedSpelling,
     SpellingConflict,
     default_export_path,
     export_summary,
@@ -131,7 +131,7 @@ def import_json(messages):
         
         # Import flashcards into the database.
         with closing(open_database()) as db:
-            added, merged, unchanged = import_cards(db, path)
+            added, merged, unchanged, errors = import_cards(db, path)
 
     except SpellingConflict as error:
         print(messages["transfer_import_conflict"].format(word=error))
@@ -141,19 +141,8 @@ def import_json(messages):
         print(messages["transfer_import_file_error"])
         return
 
-    except ReservedSpelling as error:
-        print(
-            messages["transfer_import_reserved"].format(
-                number=error.args[0]
-            )
-        )
-        return
-
-    except InvalidCard as error:
-        number, field, reason = error.args
-        print(messages["transfer_card_error"].format(
-            number=number, field=field, reason=messages[reason]
-        ))
+    except JSONDecodeError as error:
+        print(messages["transfer_syntax"].format(line=error.lineno, col=error.colno))
         return
 
     except ValueError:
@@ -172,3 +161,11 @@ def import_json(messages):
             count=added, merged=merged, unchanged=unchanged
         )
     )
+
+    if errors:
+        print(messages["transfer_errors"].format(count=len(errors)))
+        for number, word, field, reason in errors:
+            print(messages["transfer_card_error"].format(
+                number=number, word=word, field=field,
+                reason=messages[reason].format(limit=MAX_WORD_LENGTH),
+            ))

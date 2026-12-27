@@ -1,8 +1,9 @@
 import json
 from datetime import datetime
 from pathlib import Path
-import unicodedata
-from .hints import merge_hint
+
+from .validation import card_error
+from .hints import merge_hint, split_hints, legacy_parts
 from .open_db import DATA_DIR, normalize_spelling
 EXPORT_DIR = DATA_DIR / "export"
 
@@ -64,7 +65,7 @@ def export_cards(db, path=None):
             by_id[card_id]["related_words"].append(spelling)
 
     content = json.dumps(
-        {"format": "eng-track-cards", "version": 1, "hint_format": "double-quoted-plus", "cards": cards},
+        {"format": "eng-track-cards", "version": 1, "hint_format": "mixed-plus", "cards": cards},
         ensure_ascii=False,
         indent=2,
     )
@@ -115,32 +116,42 @@ def _prepare_existing(db, words):
     return ids, pending
 
 
-class ReservedSpelling(ValueError):
-    """The card spelling is also the command to leave a quiz."""
-
-
 class InvalidCard(ValueError):
     """Report the card number, JSON field and reason for rejection."""
 
 
-def _read_card(card, number):
+def _read_card(card, number, fmt):
     """Validate one imported card and normalize its spellings."""
 
     def read_word(value, field):
         if not isinstance(value, str) or not value:
             raise InvalidCard(number, field, "transfer_card_word")
 
-        # Spellings and related words must fit on one input line.
-        if any(
-            unicodedata.category(char) in ("Cc", "Zl", "Zp")
-            for char in value
-        ):
-            raise InvalidCard(number, field, "transfer_card_controls")
-
-        if value != value.strip():
+        error = card_error(value, word=True)
+        if error:
+            raise InvalidCard(number, field, error)
+        if value != value.strip() or value == "0":
             raise InvalidCard(number, field, "transfer_card_word")
-
         return normalize_spelling(value)
+
+    def read_hint(text, field, sep):
+        if text is None:
+            return []
+        if fmt == "quoted-plus":
+            parts = legacy_parts(text, sep)
+        elif fmt in (None, "double-quoted-plus") and '"' not in text:
+            parts = [text]
+        else:
+            try:
+                parts = split_hints(text, strict=True)
+            except ValueError:
+                raise InvalidCard(number, field, "transfer_bad_hint") from None
+
+        for part in parts:
+            error = card_error(part)
+            if error or not part.strip():
+                raise InvalidCard(number, field, error or "transfer_bad_hint")
+        return parts
 
     if not isinstance(card, dict):
         raise InvalidCard(number, "cards", "transfer_card_object")
@@ -150,10 +161,6 @@ def _read_card(card, number):
     note = card.get("post_answer_hint")
     level = card.get("level")
     related = card.get("related_words")
-
-    # Reserve 0 for leaving a quiz.
-    if isinstance(spelling, str) and spelling.strip() == "0":
-        raise ReservedSpelling(number)
 
     spelling = read_word(spelling, "spelling")
 
@@ -177,6 +184,8 @@ def _read_card(card, number):
             raise InvalidCard(number, field, "common_self_link")
         words.append(word)
 
+    clue = read_hint(clue, "pre_quiz_hint", "+")
+    note = read_hint(note, "post_answer_hint", "+ ")
     return spelling, clue, note, level, words
 
 
@@ -194,16 +203,28 @@ def import_cards(db, path):
     if db.in_transaction:
         raise RuntimeError("Finish the current transaction before importing.")
 
+    fmt = data.get("hint_format")
+    if fmt not in (None, "quoted-plus", "double-quoted-plus", "mixed-plus"):
+        raise ValueError("Unknown hint format")
+
+    errors = []
     entries = []
     words = set()
 
     for number, card in enumerate(data["cards"], start=1):
-        spelling, clue, note, level, related = _read_card(card, number)
+        try:
+            spelling, clue, note, level, related = _read_card(card, number, fmt)
+        except InvalidCard as error:
+            raw = card.get("spelling") if isinstance(card, dict) else None
+            word = repr(raw) if isinstance(raw, str) else "?"
+            errors.append((number, word, *error.args[1:]))
+            continue
         entries.append((spelling, clue, note, level, related))
         words.add(spelling)
         words.update(related)
 
-    hint_format = data.get("hint_format")
+    if not entries:
+        return 0, 0, 0, errors
 
     added, changed, imported = set(), set(), set()
 
@@ -229,17 +250,8 @@ def import_cards(db, path):
 
             # Preserve distinct hints and the higher difficulty.
             values = (
-                merge_hint(
-                    old[0],
-                    clue,
-                    hint_format=hint_format,
-                ),
-                merge_hint(
-                    old[1],
-                    note,
-                    "+ ",
-                    hint_format=hint_format,
-                ),
+                merge_hint(old[0], clue),
+                merge_hint(old[1], note),
                 max(old[2], level),
             )
 
@@ -330,4 +342,4 @@ def import_cards(db, path):
     merged = (changed & imported) - added
     unchanged = imported - added - merged
 
-    return len(added), len(merged), len(unchanged)
+    return len(added), len(merged), len(unchanged), errors

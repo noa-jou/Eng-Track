@@ -133,11 +133,9 @@ Exports are saved in `data/export/` with timestamped filenames.
 4. Enter `Y` to confirm.
 
 Each spelling counts once. Matching cards keep the higher difficulty
-and gain new clues, notes and related words. When creating a card,
-one pair of outer double quotes is removed. Merged clues and notes
-use the same format, such as `"study" + "research"`.
-
-The summary shows new, merged and unchanged cards.
+and gain new clues, notes and related words.
+Invalid cards are skipped and reported. Invalid JSON syntax stops the import.
+A plus sign separates parts. Parts containing a plus sign are quoted automatically.
 
 ## 3. Creating flashcards
 
@@ -146,6 +144,14 @@ Eng-Track offers three ways to create flashcards.
 - Manual entry.
 - Single-word translation.
 - Batch translation from a TXT file.
+
+Spellings and related words have a 50-character limit.
+Card fields cannot contain straight double quotes, slashes, backslashes,
+tabs, line breaks or control characters.
+
+For a single invalid translation, enter a new clue or press 0 to discard the card.
+Batch creation skips the card and reports the reason at the end.
+You can then create the card manually.
 
 ### Understanding a flashcard
 
@@ -194,7 +200,7 @@ Suppose the translation of `light` is `光`.
 | Your input | Saved clue |
 | --- | --- |
 | Enter | `光` |
-| `+輕的` | `"光" + "輕的"` |
+| `+輕的` | `光輕的` |
 | `光線` | `光線` |
 
 A successful translation counts towards your monthly allowance
@@ -283,6 +289,8 @@ On the last page, Enter returns to search. `0` returns to search from any page.
 
 Select a card to change its spelling, clue, note,
 difficulty or related words.
+
+For merged clues or notes, select a part by number or press A to add one.
 
 Enter `D` to delete a card and confirm the deletion.
 

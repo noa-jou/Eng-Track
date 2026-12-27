@@ -1,12 +1,13 @@
 {
+  "transfer_bad_hint": "請檢查提示或筆記中的引號和分隔符號。",
   "transfer_card_clue": "考前提示必須是非空白文字。",
-  "transfer_card_controls": "請移除換行、Tab 或其他控制字元。",
-  "transfer_card_error": "第 {number} 張字卡有誤（{field}）\n{reason}\n已取消匯入，資料未變更。",
+  "transfer_card_error": "第 {number} 張字卡 {word}（{field}）\n{reason}",
   "transfer_card_level": "難度必須是整數 1、2 或 3。",
   "transfer_card_note": "筆記必須是非空白文字。沒有筆記時請填 null。",
   "transfer_card_object": "每張字卡都必須是 JSON 物件。",
   "transfer_card_related": "關聯字必須是陣列。沒有關聯字時請填 []。",
-  "transfer_card_word": "單字必須是非空白文字，開頭和結尾不能有空白。",
+  "transfer_card_word": "單字不可空白、前後有空格或單獨使用 0。",
+  "transfer_errors": "\n格式有誤，略過 = {count} 張",
   "transfer_export": "匯出字卡至 JSON 檔案",
   "transfer_export_confirm": "\n確定要匯出所有字卡嗎？\n\nY = 匯出 | N、0 或 Enter = 取消\n\n請選擇：",
   "transfer_export_done": "匯出完成。\n匯出字卡 = {count} 張\n\n檔案位置：\n{path}",
@@ -21,7 +22,7 @@
   "transfer_import_done": "匯入完成。\n新增字卡 = {count} 張\n合併字卡 = {merged} 張\n沒有變更，略過 = {unchanged} 張",
   "transfer_import_file_error": "無法讀取匯入檔案，請確認檔案路徑及權限。",
   "transfer_import_format_error": "檔案格式或內容無效。請確認這是由 Eng-Track 匯出的 JSON 檔案。",
-  "transfer_import_intro": "請選擇由 Eng-Track 匯出的 JSON 檔案。\n已有字卡會合併不重複的提示、筆記和關聯字，並保留較高的難度。",
-  "transfer_import_reserved": "第 {number} 張字卡的拼法是「0」，這是離開小考的指令。\n請修改拼法後再匯入。本次未匯入任何字卡。",
+  "transfer_import_intro": "請選擇由 Eng-Track 匯出的 JSON 檔案。\n已有字卡會合併不重複的提示、筆記和關聯字，並保留較高的難度。\n有誤的字卡將略過，其餘字卡仍會匯入。",
+  "transfer_syntax": "JSON 格式有誤（第 {line} 行，第 {col} 欄）。資料未變更。",
   "transfer_title": "資料庫管理（匯出／匯入字卡）"
 }

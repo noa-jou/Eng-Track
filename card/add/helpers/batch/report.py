@@ -45,6 +45,7 @@ class BatchReport:
 
     failed: list[Entry] = field(default_factory=list)
     skipped: list[Entry] = field(default_factory=list)
+    rejected: list[tuple[Entry, str]] = field(default_factory=list)
     unsaved: list[Entry] = field(default_factory=list)
     unsent: list[Entry] = field(default_factory=list)
 

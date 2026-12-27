@@ -1,12 +1,13 @@
 {
+  "transfer_bad_hint": "Check the quotes and separators in this hint.",
   "transfer_card_clue": "Enter a non-blank clue.",
-  "transfer_card_controls": "Remove line breaks, tabs or other control characters.",
-  "transfer_card_error": "Invalid entry in card {number} ({field})\n{reason}\nImport cancelled. No changes were made.",
+  "transfer_card_error": "Card {number} {word} ({field})\n{reason}",
   "transfer_card_level": "Use the integer 1, 2 or 3 for the difficulty level.",
   "transfer_card_note": "Enter a non-blank note or use null for no note.",
   "transfer_card_object": "Each card must be a JSON object.",
   "transfer_card_related": "Use an array for related words. Use [] if there are none.",
-  "transfer_card_word": "Enter non-blank text with no leading or trailing whitespace.",
+  "transfer_card_word": "Use a nonempty word without surrounding spaces. 0 is reserved.",
+  "transfer_errors": "\nErrors skipped = {count}",
   "transfer_export": "Export flashcards to a JSON file",
   "transfer_export_confirm": "\nExport all flashcards?\n\nY = Export | N, 0 or Enter = Cancel\n\nChoice: ",
   "transfer_export_done": "Export complete.\nFlashcards exported = {count}\n\nFile location:\n{path}",
@@ -21,7 +22,7 @@
   "transfer_import_done": "Import complete.\nNew cards = {count}\nMerged cards = {merged}\nUnchanged cards skipped = {unchanged}",
   "transfer_import_file_error": "Unable to read the import file. Check the file path and permissions.",
   "transfer_import_format_error": "Invalid file format or content. Please select a JSON file exported by Eng-Track.",
-  "transfer_import_intro": "Select a JSON file exported by Eng-Track.\nMatching cards keep the higher level and gain any new clues,\nnotes and related words.",
-  "transfer_import_reserved": "Card {number} uses '0' as its spelling. This command exits a quiz.\nChange the spelling and try again. No cards were imported.",
+  "transfer_import_intro": "Select a JSON file exported by Eng-Track.\nMatching cards keep the higher level and gain any new clues,\nnotes and related words.\nInvalid cards are skipped. Other cards will be imported.",
+  "transfer_syntax": "Invalid JSON at line {line}, column {col}. No changes were made.",
   "transfer_title": "Database management (export/import flashcards)"
 }

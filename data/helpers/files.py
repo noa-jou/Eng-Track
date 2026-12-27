@@ -51,7 +51,7 @@ def show_files(files, suffix, messages):
     print(messages["common_file_options"])
 
 
-def enter_path(suffix, messages):
+def read_path(suffix, messages):
     """Ask for a file path and explain any path errors."""
 
     file_type = suffix.lstrip(".").upper()
@@ -127,7 +127,7 @@ def select_file(suffix, messages):
 
         # Enter a file path manually.
         if choice == "M":
-            return enter_path(suffix, messages)
+            return read_path(suffix, messages)
 
         # Select a file by number.
         return files[int(choice) - 1]

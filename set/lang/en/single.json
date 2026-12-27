@@ -1,5 +1,6 @@
 {
-  "single_clue": "Choose your pre-quiz clue.\n\nPress Enter to keep the translation.\nStart with + to add another meaning.\nType a new clue to replace the translation.\n\nPre-quiz clue: ",
+  "single_append": "Enter text after +.",
+  "single_clue": "\nEnter = Keep translation | +text = Append text\nType a new clue to replace it.\n\nPre-quiz clue: ",
   "single_confirm": "Send '{word}' to Google for translation? (Characters = {count})\nY or Enter = Send | N = Enter another word | 0 = Back\n\nChoice: ",
   "single_empty_translation": "Google returned an empty translation.\nYour remaining allowance is unchanged.\nYou can create this flashcard manually.",
   "single_intro": "You can edit the translation before saving it as a clue.\nA successful translation counts even if you discard the card.",

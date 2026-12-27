@@ -1,4 +1,4 @@
-from data.helpers.hints import join_hints
+from data.helpers.hints import join_hints, split_hints
 from set.helpers.search_pagination import pick_item, render_card
 from contextlib import closing
 
@@ -12,7 +12,7 @@ from data.helpers.find_cards import (
 
 from data.helpers.open_db import open_database
 
-from set.helpers.app_prompts import read_text, ask_choice, ask_confirm
+from set.helpers.app_prompts import read_text, read_card_text, ask_choice, ask_confirm
 
 
 # Map menu choices to editable fields and message keys.
@@ -124,23 +124,9 @@ def edit_field(db, card_id, card, field, label, messages):
 
     print(f"\n-----\n{messages[label]}: {current}")
 
-    # Allow an existing note to be edited or cleared.
-    if field == "note" and card["note"] is not None:
-        print(messages["edit_note_options"])
-        print()
-
-        choice = ask_choice(
-            messages["common_choose_option"],
-            ("1", "2", "0"),
-            messages,
-        )
-
-        if choice == "0":
-            return
-
-        if choice == "2":
-            print(messages[update_field(db, card_id, field, None)])
-            return
+    if field in ("clue", "note"):
+        edit_hint(db, card_id, card, field, messages)
+        return
 
     # Read and validate the new value.
     while True:
@@ -152,15 +138,13 @@ def edit_field(db, card_id, card, field, label, messages):
             )
 
         else:
-            value = read_text(messages["edit_new_value"], messages)
+            value = read_card_text(messages["edit_new_value"], messages, word=True)
 
         if value in ("", "0"):
             return
 
         if field == "level":
             value = int(value)
-        elif field in ("clue", "note") and value != card[field]:
-            value = join_hints(value)
 
         # Save the change.
         status = update_field(db, card_id, field, value)
@@ -169,6 +153,46 @@ def edit_field(db, card_id, card, field, label, messages):
 
         if status != "edit_duplicate":
             return
+
+
+def edit_hint(db, card_id, card, field, messages):
+    """Replace one segment or add a new one without retyping quotes."""
+
+    parts = split_hints(card[field])
+    index = 0
+
+    if parts and field == "note":
+        print(messages["edit_note_options"])
+        choice = ask_choice(messages["common_choose_option"], ("1", "2", "0"), messages)
+        if choice == "0":
+            return
+        if choice == "2":
+            print(messages[update_field(db, card_id, field, None)])
+            return
+
+    if len(parts) > 1:
+        for n, part in enumerate(parts, 1):
+            print(f"{n}. {part}")
+        print(messages["edit_parts"])
+        numbers = [str(n) for n in range(1, len(parts) + 1)]
+        choice = ask_choice(messages["common_choose_option"],
+                            [*numbers, "A", "", "0"], messages)
+        if choice in ("", "0"):
+            return
+        index = len(parts) if choice == "A" else int(choice) - 1
+
+    while True:
+        value = read_card_text(messages["edit_new_value"], messages)
+        if value in ("", "0"):
+            return
+        if value in parts:
+            if index < len(parts) and value == parts[index]:
+                return
+            print(messages["edit_same_part"])
+            continue
+        parts[index:index + 1] = [value]
+        print(messages[update_field(db, card_id, field, join_hints(*parts))])
+        return
 
 
 def edit_related(db, card_id, messages):
@@ -193,7 +217,11 @@ def edit_related(db, card_id, messages):
         if action == "0":
             return
 
-        word = read_text(messages["edit_relation_word"], messages)
+        prompt = messages["edit_relation_word"]
+        if action == "A":
+            word = read_card_text(prompt, messages, word=True)
+        else:
+            word = read_text(prompt, messages)
 
         if word in ("", "0"):
             continue

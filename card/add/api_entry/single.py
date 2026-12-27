@@ -1,3 +1,4 @@
+from data.helpers.validation import card_error
 from http.client import HTTPException
 from json import JSONDecodeError
 from urllib.error import HTTPError, URLError
@@ -143,7 +144,7 @@ def enter_single(messages):
 
             print(
                 messages["single_suggestion"].format(
-                    suggestion=suggestion
+                    suggestion=repr(suggestion) if card_error(suggestion) else suggestion
                 )
             )
 

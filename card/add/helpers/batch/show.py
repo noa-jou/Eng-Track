@@ -1,4 +1,4 @@
-from set.helpers.app_limits import MAX_BATCH_WORD_LENGTH
+from set.helpers.app_limits import MAX_WORD_LENGTH
 from set.helpers.google_guides import show_limit_notice
 from set.helpers.monthly_usage import remaining_words
 
@@ -88,7 +88,7 @@ def show_inspection(report, messages):
             )
 
             detail = " / ".join(
-                messages[reason].format(limit=MAX_BATCH_WORD_LENGTH)
+                messages[reason].format(limit=MAX_WORD_LENGTH)
                 for reason in reasons
             )
 
@@ -163,6 +163,20 @@ def show_summary(result, level, messages):
 
         else:
             show_remaining(remain, messages)
+
+    if result.rejected:
+        reasons = {
+            "common_quotes": "batch_bad_quotes",
+            "common_slashes": "batch_bad_slashes",
+            "common_controls": "batch_bad_controls",
+        }
+
+        print(messages["batch_rejected"].format(count=len(result.rejected)))
+        for entry, error in result.rejected:
+            reason = messages[reasons.get(error, error)]
+            print(f"  {entry.line:>4}  {entry.text!r}  {reason}")
+
+        print(messages["batch_manual"].format(option=messages["menus_add_manual"]))
 
     # Display entries requiring attention.
     show_entries(

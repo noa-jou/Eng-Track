@@ -1,3 +1,4 @@
+from data.helpers.validation import card_error
 from data.helpers.hints import join_hints
 from http.client import HTTPException
 from json import JSONDecodeError
@@ -210,6 +211,11 @@ def run_batch(entries, level, translator):
                 index + 1,
             )
             break
+
+        error = card_error(translation)
+        if error:
+            result.rejected.append((entry, error))
+            continue
 
         # Save the translated flashcard.
         try:

@@ -1,4 +1,8 @@
-def read_text(prompt, messages, *, retry_prompt=None, reader=None):
+from data.helpers.validation import card_error
+from .app_limits import MAX_WORD_LENGTH
+
+
+def read_text(prompt, messages, *, retry_prompt=None, reader=None, strip=True):
     """Retry unreadable text without treating it as Enter."""
 
     while True:
@@ -9,7 +13,7 @@ def read_text(prompt, messages, *, retry_prompt=None, reader=None):
             # Reject undecodable bytes kept as surrogates.
             value.encode("utf-8")
 
-            return value.strip()
+            return value.strip() if strip else value
 
         except (UnicodeDecodeError, UnicodeEncodeError):
             print(messages["common_input_error"])
@@ -17,6 +21,17 @@ def read_text(prompt, messages, *, retry_prompt=None, reader=None):
 
             if retry_prompt is not None:
                 prompt = retry_prompt
+
+
+def read_card_text(prompt, messages, *, word=False):
+    """Validate the current field before trimming or accepting Enter."""
+
+    while True:
+        text = read_text(prompt, messages, strip=False)
+        error = card_error(text, word=word)
+        if not error:
+            return text.strip()
+        print(messages[error].format(limit=MAX_WORD_LENGTH))
 
 
 def ask_until(messages, prompt, is_valid, error, *, retry_prompt=None):

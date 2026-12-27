@@ -1,4 +1,4 @@
-from set.helpers.app_limits import MAX_BATCH_WORD_LENGTH
+from data.helpers.validation import card_error
 import unicodedata
 
 from contextlib import closing
@@ -57,7 +57,7 @@ def inspect_word_list(path):
 
             report.total = number
 
-            text = normalize_spelling(line.strip())
+            text = normalize_spelling(line.rstrip("\r\n").strip(" "))
 
             # Record blank lines.
             if not text:
@@ -103,16 +103,9 @@ def classify(entry, report):
 
     reasons = []
 
-    # Check the maximum entry length.
-    if len(text) > MAX_BATCH_WORD_LENGTH:
-        reasons.append("batch_too_long")
-
-    # Detect tabs and other control characters.
-    if any(
-        unicodedata.category(char) == "Cc"
-        for char in text
-    ):
-        reasons.append("batch_controls")
+    error = card_error(text, word=True)
+    if error:
+        reasons.append(error)
 
     # Check whether the entry contains any letters.
     if not any(char.isalpha() for char in text):

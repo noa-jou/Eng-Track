@@ -1,10 +1,11 @@
+from data.helpers.validation import card_error
 from data.helpers.hints import join_hints
 from contextlib import closing
 from sqlite3 import Error, IntegrityError
 
 from data.helpers.create_card import create_card
 from data.helpers.open_db import normalize_spelling, open_database
-from set.helpers.app_prompts import read_text, ask_choice
+from set.helpers.app_prompts import read_card_text, ask_choice
 from .check import card_exists
 
 
@@ -12,10 +13,10 @@ class CardCancelled(Exception):
     """Stop the current card creation flow."""
 
 
-def ask(prompt, messages):
+def ask(prompt, messages, *, word=True):
     """Read user input and handle cancellation."""
 
-    value = read_text(prompt, messages)
+    value = read_card_text(prompt, messages, word=word)
 
     if value == "0":
         raise CardCancelled
@@ -23,35 +24,31 @@ def ask(prompt, messages):
     return value
 
 
-def ask_hint(prompt, messages, suggestion=None):
-    """Remove just one outer pair of user-entered double quotes."""
+def replacement(messages):
+    """Require a new clue when the translation cannot be used."""
 
     while True:
+        text = ask(messages["common_replace"], messages, word=False)
+        if text:
+            return text
 
-        text = ask(prompt, messages)
 
-        # A leading + adds another meaning to a translation.
-        append = (
-            suggestion is not None
-            and text.startswith("+")
-        )
+def ask_hint(prompt, messages, suggestion=None):
+    """Read one clue or note. A leading plus extends a translation."""
 
-        if append:
-            text = text[1:].strip()
+    if suggestion is not None:
+        error = card_error(suggestion)
+        if error:
+            print(messages[error])
+            return join_hints(replacement(messages))
 
-        # Remove only the outer quotation marks.
-        if len(text) >= 2 and text[0] == text[-1] == '"':
-
-            text = text[1:-1]
-
-            if not text.strip():
-                print(messages["common_hint_empty"])
+    while True:
+        text = ask(prompt, messages, word=False)
+        if suggestion is not None and text.startswith("+"):
+            if text == "+":
+                print(messages["single_append"])
                 continue
-
-            print(messages["common_hint_unquoted"])
-
-        if append:
-            return join_hints(suggestion, text)
+            text = suggestion + text[1:]
 
         return join_hints(text or suggestion)
 
