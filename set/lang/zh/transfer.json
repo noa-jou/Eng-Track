@@ -23,6 +23,7 @@
   "transfer_import_file_error": "無法讀取匯入檔案，請確認檔案路徑及權限。",
   "transfer_import_format_error": "檔案格式或內容無效。請確認這是由 Eng-Track 匯出的 JSON 檔案。",
   "transfer_import_intro": "請選擇由 Eng-Track 匯出的 JSON 檔案。\n已有字卡會合併不重複的提示、筆記和關聯字，並保留較高的難度。\n有誤的字卡將略過，其餘字卡仍會匯入。",
+  "transfer_no_valid": "沒有符合規則的字卡可供匯入。\n資料庫未變更。",
   "transfer_syntax": "JSON 格式有誤（第 {line} 行，第 {col} 欄）。資料未變更。",
   "transfer_title": "資料庫管理（匯出／匯入字卡）"
 }

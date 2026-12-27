@@ -1,5 +1,6 @@
 {
   "common_back": "0 \\ Enter = Back",
+  "common_back_results": "0 \\ Enter = Back to results",
   "common_back_to_search": "0 = Back to search",
   "common_cancel_help": "(Type 0 at any prompt to discard this card.)",
   "common_card_check_error": "Unable to check whether '{word}' already exists.\nPlease check the database and try again.",

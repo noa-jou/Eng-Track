@@ -22,17 +22,22 @@ def current_usage():
     return var_name, int(value)
 
 
-def remaining_words():
-    """Return the remaining local translation allowance."""
+def monthly_balance():
+    """Return (used, remaining), or (None, None) for an invalid limit."""
 
     limit = check_limit_input(app_env.read_setting(app_env.LIMIT))
-
     if limit is None:
-        return 0
+        return None, None
 
     _, used = current_usage()
+    return used, max(0, limit - used)
 
-    return max(0, limit - used)
+
+def remaining_words():
+    """Block translation until the local limit is valid."""
+
+    _, remain = monthly_balance()
+    return 0 if remain is None else remain
 
 
 def count_success():

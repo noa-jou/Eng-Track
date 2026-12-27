@@ -131,7 +131,11 @@ def enter_single(messages):
             )
 
             # Count each successful translation once.
-            count_success()
+            try:
+                count_success()
+            except (OSError, ValueError):
+                print(messages["single_usage_error"])
+                return
 
             # Let the user customize the pre-quiz clue.
             print("\n-----")

@@ -23,6 +23,7 @@
   "transfer_import_file_error": "Unable to read the import file. Check the file path and permissions.",
   "transfer_import_format_error": "Invalid file format or content. Please select a JSON file exported by Eng-Track.",
   "transfer_import_intro": "Select a JSON file exported by Eng-Track.\nMatching cards keep the higher level and gain any new clues,\nnotes and related words.\nInvalid cards are skipped. Other cards will be imported.",
+  "transfer_no_valid": "No valid flashcards to import.\nNo changes were made.",
   "transfer_syntax": "Invalid JSON at line {line}, column {col}. No changes were made.",
   "transfer_title": "Database management (export/import flashcards)"
 }

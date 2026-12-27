@@ -6,5 +6,6 @@
   "single_intro": "You can edit the translation before saving it as a clue.\nA successful translation counts even if you discard the card.",
   "single_replace": "Translation cannot be saved. Enter a new clue (0 = Skip card): ",
   "single_suggestion": "Google translation = {suggestion}",
+  "single_usage_error": "Translation succeeded, but local usage could not be updated.\nThe card was not saved. Check .env and its write permissions.",
   "single_word": "Word to translate (0 \\ Enter = Back): "
 }

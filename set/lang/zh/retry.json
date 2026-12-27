@@ -5,7 +5,7 @@
   "retry_invalid_search": "格式或日期無效。\n可輸入 2026、202612、20261205 或 20261205-02。",
   "retry_missed_only": "只考答錯的",
   "retry_missed_or_unanswered": "只考答錯和未作答的",
-  "retry_no_cards": "這份小考的字卡都已刪除。",
+  "retry_no_cards": "這份小考的字卡都已刪除，無法重考。",
   "retry_no_history": "目前還沒有小考紀錄。",
   "retry_no_matches": "找不到符合的小考。",
   "retry_none": "無",

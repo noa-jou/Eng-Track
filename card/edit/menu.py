@@ -82,7 +82,7 @@ def show_card(db, card_id, messages):
 
         print(f"5. {messages['edit_related']}: {related}")
         print(messages["edit_delete_option"])
-        print(messages["edit_back_results"])
+        print(messages["common_back_results"])
         print()
 
         choice = ask_choice(

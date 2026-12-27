@@ -5,7 +5,7 @@
   "retry_invalid_search": "Invalid format or date.\nTry 2026, 202612, 20261205, or 20261205-02.",
   "retry_missed_only": "Retry incorrect words",
   "retry_missed_or_unanswered": "Retry incorrect and unanswered words",
-  "retry_no_cards": "All cards from this quiz have been deleted.",
+  "retry_no_cards": "All cards from this quiz have been deleted. You cannot retry it.",
   "retry_no_history": "No quizzes yet.",
   "retry_no_matches": "No matching quizzes.",
   "retry_none": "None",

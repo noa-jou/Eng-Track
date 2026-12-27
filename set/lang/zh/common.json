@@ -1,5 +1,6 @@
 {
   "common_back": "0 \\ Enter = 返回",
+  "common_back_results": "0 \\ Enter = 返回搜尋結果",
   "common_back_to_search": "0 = 返回搜尋",
   "common_cancel_help": "（在任何欄位單獨輸入 0，即可放棄這張字卡。）",
   "common_card_check_error": "無法確認「{word}」是否已有字卡。\n請檢查資料庫後再試。",

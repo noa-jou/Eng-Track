@@ -156,11 +156,12 @@ def import_json(messages):
     # Display the import result.
     print("\n------")
 
-    print(
-        messages["transfer_import_done"].format(
+    if errors and not (added or merged or unchanged):
+        print(messages["transfer_no_valid"])
+    else:
+        print(messages["transfer_import_done"].format(
             count=added, merged=merged, unchanged=unchanged
-        )
-    )
+        ))
 
     if errors:
         print(messages["transfer_errors"].format(count=len(errors)))

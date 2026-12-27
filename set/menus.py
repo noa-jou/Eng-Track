@@ -3,7 +3,7 @@ from .helpers.api_key import enter_api_key, load_api_key, remove_api_key
 from .helpers.google_urls import URLS
 from .helpers.google_guides import show_api_guide, show_limit_notice
 from .helpers.app_limits import MAX_MONTHLY_WORD_LIMIT
-from .helpers.monthly_usage import current_usage, remaining_words
+from .helpers.monthly_usage import monthly_balance
 from .helpers.app_prompts import ask_menu_choice, ask_until
 from .helpers.translation_settings import (
     check_limit_input,
@@ -18,8 +18,7 @@ def set_monthly_limit(messages):
     """Change the local limit without resetting this month's usage."""
 
     try:
-        _, used = current_usage()
-        remain = remaining_words()
+        used, remain = monthly_balance()
 
     except (OSError, ValueError):
         print(messages["settings_file_error"])
@@ -29,13 +28,12 @@ def set_monthly_limit(messages):
     print(messages["settings_limit"])
     print()
 
-    # Display the current month's usage.
-    print(
-        messages["settings_remaining_words"].format(
-            used=used,
-            count=remain,
-        )
-    )
+    if remain is None:
+        print(messages["settings_limit_needs_reset"])
+    else:
+        print(messages["settings_remaining_words"].format(
+            used=used, count=remain
+        ))
 
     print()
 
@@ -44,6 +42,10 @@ def set_monthly_limit(messages):
 
     print()
     print(messages["settings_limit_help"].format(limit=MAX_MONTHLY_WORD_LIMIT))
+    if remain is None:
+        print(messages["common_back"])
+    else:
+        print(messages["settings_keep_limit"])
     print()
 
     # Read and validate the new limit.

@@ -33,6 +33,10 @@ def read_txt(messages):
 
         return inspect_word_list(path)
 
+    except UnicodeDecodeError:
+        print(messages["batch_encoding_error"])
+        return None
+
     except Error:
         print(messages["batch_database_error"])
         return None

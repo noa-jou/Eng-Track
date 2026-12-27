@@ -15,12 +15,18 @@ from set.helpers.app_prompts import ask_menu_choice
 def main():
     """Start Eng-Track and display the main menu."""
 
-    ensure_settings_file()
-
+    messages = None
     while True:
+        try:
+            if messages is None:
+                ensure_settings_file()
+            language = load_ui_language()
+        except (OSError, UnicodeError):
+            for code in ("zh-TW", "en"):
+                print(load_messages(code)["settings_startup_error"])
+            raise SystemExit(1) from None
 
-        # Reload the language when returning from Settings.
-        messages = load_messages(load_ui_language())
+        messages = load_messages(language)
 
         print(f"\n-\n{messages['menus_home_title']}\n")
 
