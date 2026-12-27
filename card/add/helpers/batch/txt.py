@@ -1,4 +1,4 @@
-from data.helpers.validation import card_error
+from data.helpers.validation import card_error, has_controls
 import unicodedata
 
 from contextlib import closing
@@ -57,7 +57,13 @@ def inspect_word_list(path):
 
             report.total = number
 
-            text = normalize_spelling(line.rstrip("\r\n").strip(" "))
+            text = line.rstrip("\r\n")
+
+            # Keep tabs and other control characters for inspection.
+            if not has_controls(text):
+                text = text.strip()
+
+            text = normalize_spelling(text)
 
             # Record blank lines.
             if not text:
