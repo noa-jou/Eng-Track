@@ -1,34 +1,14 @@
 from set.helpers.app_limits import MAX_WORD_LENGTH
-from set.helpers.google_guides import show_limit_notice
+from set.helpers.google_guides import show_limit_notice, show_remaining
 from set.helpers.monthly_usage import remaining_words
 
 
-def show_settings(translator, remain, messages):
-    """Display the current batch translation settings."""
+def show_batch_limit(messages):
+    """Explain why the batch exceeds the remaining allowance."""
 
-    print("\n---")
-    print(messages["batch_file_intro"])
-    print()
+    print(messages["batch_limit"])
+    show_limit_notice(messages["common_limit_warning"])
 
-    print(
-        messages["common_direction"].format(
-            source=translator.source,
-            target=translator.target,
-        )
-    )
-
-    show_remaining(remain, messages)
-
-
-def show_remaining(remain, messages):
-    """Display the remaining monthly translation allowance."""
-
-    print(
-        messages["batch_remaining"].format(
-            count=remain
-        )
-    )
-    
 
 def show_entries(title, entries):
     """Display entries with their original line numbers."""
@@ -121,7 +101,7 @@ def show_reason(result, messages):
     """Display the reason for stopping the batch."""
 
     if result.reason == "batch_limit":
-        show_limit_notice(messages["batch_limit"])
+        show_batch_limit(messages)
 
     elif result.reason == "common_http_error":
         print(
@@ -178,23 +158,10 @@ def show_summary(result, level, messages):
 
         print(messages["batch_manual"].format(option=messages["menus_add_manual"]))
 
-    # Display entries requiring attention.
-    show_entries(
-        messages["batch_failed"],
-        result.failed,
-    )
-
-    show_entries(
-        messages["batch_skipped"],
-        result.skipped,
-    )
-
-    show_entries(
-        messages["batch_unsaved"],
-        result.unsaved,
-    )
-
-    show_entries(
-        messages["batch_unsent"],
-        result.unsent,
-    )
+    for key, entries in (
+        ("batch_failed", result.failed),
+        ("batch_skipped", result.skipped),
+        ("batch_unsaved", result.unsaved),
+        ("batch_unsent", result.unsent),
+    ):
+        show_entries(messages[key], entries)

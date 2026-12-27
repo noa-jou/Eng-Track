@@ -24,11 +24,11 @@ def ask(prompt, messages, *, word=True):
     return value
 
 
-def replacement(messages):
+def ask_replacement_clue(messages):
     """Require a new clue when the translation cannot be used."""
 
     while True:
-        text = ask(messages["common_replace"], messages, word=False)
+        text = ask(messages["single_replace"], messages, word=False)
         if text:
             return text
 
@@ -40,7 +40,7 @@ def ask_hint(prompt, messages, suggestion=None):
         error = card_error(suggestion)
         if error:
             print(messages[error])
-            return join_hints(replacement(messages))
+            return join_hints(ask_replacement_clue(messages))
 
     while True:
         text = ask(prompt, messages, word=False)
@@ -148,8 +148,6 @@ def finish_card(spelling, clue, messages, dash=3):
             word=spelling
         )
     )
-
-    return card_id
 
 
 def save_new_card(

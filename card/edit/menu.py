@@ -217,7 +217,7 @@ def edit_related(db, card_id, messages):
         if action == "0":
             return
 
-        prompt = messages["edit_relation_word"]
+        prompt = f"{messages['common_back']}\n\n{messages['common_related_word']}"
         if action == "A":
             word = read_card_text(prompt, messages, word=True)
         else:

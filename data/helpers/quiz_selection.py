@@ -1,10 +1,15 @@
+from sqlite3 import Row
+
 
 def quiz_candidates(db):
-    """Return each card once, with its creation date and answered attempts."""
-    return db.execute(
+    """Load the fields used for quiz selection."""
+
+    cursor = db.cursor()
+    cursor.row_factory = Row
+    return cursor.execute(
         """
-        SELECT c.id, c.spelling, c.level, c.created_at,
-               COALESCE(attempts.total, 0)
+        SELECT c.id, c.level, c.created_at,
+               COALESCE(attempts.total, 0) AS answered
         FROM cards AS c
         LEFT JOIN (
             SELECT card_id, COUNT(result) AS total

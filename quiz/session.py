@@ -72,6 +72,19 @@ def show_references(codes, messages):
     print(messages["quiz_original"].format(code=codes[1]))
 
 
+def show_answer_groups(rows, messages, *, empty=None):
+    """Group words by result. Retry also displays empty groups."""
+
+    for value, key in (
+        (1, "common_correct"),
+        (0, "common_incorrect"),
+        (None, "common_unanswered"),
+    ):
+        words = [word for word, result, *_ in rows if result == value]
+        if words or empty is not None:
+            print(messages[key].format(words=", ".join(words) or empty))
+
+
 def show_results(results, messages, codes):
     """Display the quiz results and searchable quiz IDs."""
     complete = all(result is not None for _, result in results)
@@ -79,14 +92,7 @@ def show_results(results, messages, codes):
     print()
     print(messages["quiz_complete" if complete else "quiz_stopped"])
 
-    for value, key in (
-        (1, "common_correct"),
-        (0, "common_incorrect"),
-        (None, "common_unanswered"),
-    ):
-        words = [word for word, result in results if result == value]
-        if words:
-            print(messages[key].format(words=", ".join(words)))
+    show_answer_groups(results, messages)
 
     print()
     show_references(codes, messages)

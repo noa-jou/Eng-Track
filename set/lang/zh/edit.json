@@ -20,7 +20,6 @@
   "edit_parts": "輸入編號修改其中一段。\nA = 新增 | 0 或 Enter = 返回\n",
   "edit_related": "關聯字",
   "edit_relation_action": "A = 新增關聯字 | D = 移除關聯字 | 0 = 返回\n請選擇：",
-  "edit_relation_word": "0 或 Enter = 返回\n\n關聯字：",
   "edit_results": "找到 {count} 張字卡",
   "edit_same_part": "已有相同內容，請重新輸入。",
   "edit_saved": "已儲存修改。",

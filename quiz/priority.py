@@ -64,8 +64,8 @@ def ranks(cards, column, preference):
 def select_cards(cards, quotas, date_pref, usage_pref):
     """Rank candidates and fill each difficulty quota."""
 
-    dates = ranks(cards, 3, date_pref)
-    uses = ranks(cards, 4, usage_pref)
+    dates = ranks(cards, "created_at", date_pref)
+    uses = ranks(cards, "answered", usage_pref)
 
     date_scale = max(1, len(dates) - 1)
     use_scale = max(1, len(uses) - 1)
@@ -74,8 +74,8 @@ def select_cards(cards, quotas, date_pref, usage_pref):
         # Give both preferences equal weight.
         # Integer scores preserve exact ties.
         return (
-            dates.get(card[3], 0) * use_scale
-            + uses.get(card[4], 0) * date_scale
+            dates.get(card["created_at"], 0) * use_scale
+            + uses.get(card["answered"], 0) * date_scale
         )
 
     # Randomise candidates before ranking.
@@ -89,10 +89,11 @@ def select_cards(cards, quotas, date_pref, usage_pref):
     remaining = list(quotas)
     ids = []
 
-    for card_id, _, level, _, _ in pool:
-        if remaining[level - 1]:
-            ids.append(card_id)
-            remaining[level - 1] -= 1
+    for card in pool:
+        index = card["level"] - 1
+        if remaining[index]:
+            ids.append(card["id"])
+            remaining[index] -= 1
 
     # Randomise the question order.
     random.shuffle(ids)
@@ -190,7 +191,7 @@ def run_priority(db, cards, messages):
 
     maximum = min(MAX_QUIZ_SIZE, len(cards))
 
-    totals = Counter(card[2] for card in cards)
+    totals = Counter(card["level"] for card in cards)
 
     available = tuple(
         totals[n] for n in (1, 2, 3)

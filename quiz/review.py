@@ -30,7 +30,8 @@ def review_groups(cards, rows, today):
     unseen = []
     upcoming = []
 
-    for card_id, *_ in cards:
+    for card in cards:
+        card_id = card["id"]
 
         # Cards that have never been answered.
         if card_id not in last_day:

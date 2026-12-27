@@ -276,7 +276,7 @@ def open_setting_menu(messages):
 
                 ask_until(
                     messages,
-                    messages["common_press_enter_to_return"],
+                    messages["settings_press_enter_to_return"],
                     lambda text: text == "",
                     messages["common_invalid_option"],
                 )

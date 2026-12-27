@@ -2,7 +2,7 @@ from set.helpers.search_pagination import pick_item
 from contextlib import closing
 from data.helpers.find_quizzes import find_quizzes, get_quiz_items
 from data.helpers.open_db import open_database
-from quiz.session import run_quiz
+from .session import run_quiz, show_answer_groups
 from set.helpers.app_prompts import read_text, ask_choice
 
 
@@ -64,13 +64,7 @@ def review_quiz(db, quiz, messages):
         print(messages["retry_review_title"].format(code=quiz.quiz_code))
         print()
 
-        for result, key in (
-            (1, "common_correct"),
-            (0, "common_incorrect"),
-            (None, "common_unanswered"),
-        ):
-            words = [word for word, saved_result, _ in items if saved_result == result]
-            print(messages[key].format(words=", ".join(words) or messages["retry_none"]))
+        show_answer_groups(items, messages, empty=messages["retry_none"])
 
         if any(card_id is None for _, _, card_id in items):
             print(messages["retry_deleted_note"])

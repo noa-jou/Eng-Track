@@ -5,7 +5,7 @@ from json import JSONDecodeError
 from sqlite3 import Error
 from urllib.error import HTTPError, URLError
 
-from set.helpers.google_guides import show_limit_notice
+from set.helpers.google_guides import show_remaining, show_translation_header
 
 from set.helpers.monthly_usage import (
     count_success,
@@ -19,7 +19,7 @@ from ..api import (
 
 from ..single.check import (
     check_card_exists,
-    check_env_setting,
+    check_translation_settings,
 )
 
 from ..single.save import (
@@ -30,17 +30,13 @@ from ..single.save import (
 
 from .report import BatchReport
 
-from .show import (
-    show_progress,
-    show_remaining,
-    show_settings,
-)
+from .show import show_batch_limit, show_progress
 
 
 def prepare_batch(messages):
     """Check the settings and prepare the translator."""
 
-    if not check_env_setting(messages):
+    if not check_translation_settings(messages):
         return None
 
     try:
@@ -51,7 +47,9 @@ def prepare_batch(messages):
         print(messages["settings_file_error"])
         return None
 
-    show_settings(translator, remain, messages)
+    show_translation_header(
+        messages["batch_file_intro"], translator, remain, messages
+    )
 
     return translator
 
@@ -72,7 +70,7 @@ def confirm_batch(entries, messages):
 
     # Check whether the entire batch can be translated.
     if len(entries) > remain:
-        show_limit_notice(messages["batch_limit"])
+        show_batch_limit(messages)
         return None
 
     # Choosing a level confirms the batch.
