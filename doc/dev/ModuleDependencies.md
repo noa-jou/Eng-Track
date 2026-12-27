@@ -20,9 +20,9 @@ from independent modules to the main entry point.
 | Item | Count |
 | --- | ---: |
 | Application Python files | 44 |
-| Development tools | 5 |
-| Total Python files | 49 |
-| Direct internal imports | 162 |
+| Development tools | 6 |
+| Total Python files | 50 |
+| Direct internal imports | 168 |
 | Dependency levels | 10 |
 
 ---
@@ -63,7 +63,7 @@ Standard library imports and file access are excluded.
 ## Level 0
 
 ```text
-data/helpers/open_db.py [16]
+data/helpers/open_db.py [17]
   -> card/add/api_entry/single.py
   -> card/add/helpers/batch/txt.py
   -> card/add/helpers/single/check.py
@@ -75,6 +75,7 @@ data/helpers/open_db.py [16]
   -> data/helpers/transfer_db.py
   -> data/helpers/validation.py
   -> dev_tools/preview.py
+  -> dev_tools/sandbox.py
   -> quiz/menu.py
   -> quiz/retry.py
   -> quiz/session.py
@@ -96,8 +97,9 @@ set/helpers/app_limits.py [13]
   -> set/menus.py
   -> set/transfer.py
 
-set/helpers/app_env.py [7]
+set/helpers/app_env.py [8]
   -> dev_tools/preview.py
+  -> dev_tools/sandbox.py
   -> eng-start.py
   -> set/helpers/api_key.py
   -> set/helpers/monthly_usage.py
@@ -164,9 +166,10 @@ set/helpers/google_guides.py [6]
   -> dev_tools/preview.py
   -> set/menus.py
 
-data/helpers/find_cards.py [4]
+data/helpers/find_cards.py [5]
   -> card/edit/menu.py
   -> data/helpers/create_card.py
+  -> dev_tools/sandbox.py
   -> quiz/manual.py
   -> quiz/session.py
 
@@ -176,14 +179,15 @@ set/helpers/translation_settings.py [4]
   -> set/helpers/monthly_usage.py
   -> set/menus.py
 
+data/helpers/quiz_history.py [3]
+  -> dev_tools/preview.py
+  -> dev_tools/sandbox.py
+  -> quiz/session.py
+
 set/helpers/ui_language.py [3]
   -> dev_tools/preview.py
   -> eng-start.py
   -> set/menus.py
-
-data/helpers/quiz_history.py [2]
-  -> dev_tools/preview.py
-  -> quiz/session.py
 ```
 
 ---
@@ -219,9 +223,10 @@ set/helpers/monthly_usage.py [5]
   -> card/add/helpers/single/check.py
   -> set/menus.py
 
-data/helpers/create_card.py [2]
+data/helpers/create_card.py [3]
   -> card/add/helpers/single/save.py
   -> dev_tools/preview.py
+  -> dev_tools/sandbox.py
 
 data/helpers/transfer_db.py [1]
   -> set/transfer.py
@@ -367,7 +372,8 @@ card/add/api_entry/batch.py [2]
 card/add/menu.py [1]
   -> eng-start.py
 
-dev_tools/preview.py [0]
+dev_tools/preview.py [1]
+  -> dev_tools/sandbox.py
 ```
 
 ---
@@ -375,6 +381,8 @@ dev_tools/preview.py [0]
 ## Level 9
 
 ```text
+dev_tools/sandbox.py [0]
+
 eng-start.py [0]
 ```
 

@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DOC = ROOT / "doc"
 
 LINK = re.compile(
-    r"""\]\(<?([^\s)>]+)|\b(?:src|href)=["']([^"']+)""",
+    r"""(?:\]\(\s*|^ {0,3}\[[^\]]+\]:\s*)(?:<([^>]+)>|([^\s)>]+))"""
+    r"""|\b(?:src|href)\s*=\s*["']([^"']+)""",
     re.I,
 )
 
@@ -99,6 +100,9 @@ def main():
         for lang in ("en", "zh")
     ]
 
+    if not any(names):
+        raise SystemExit("No guides found in doc/en or doc/zh.")
+
     errors = [
         f"Unpaired guide: {n}"
         for n in sorted(names[0] ^ names[1])
@@ -108,11 +112,10 @@ def main():
 
     for path in docs:
         for number, line in lines(path).items():
-            for md, html in LINK.findall(line):
-                if not valid(path, md or html):
-                    errors.append(
-                        f"{path.relative_to(ROOT)}:{number}: {md or html}"
-                    )
+            for angle, md, html in LINK.findall(line):
+                link = angle or md or html
+                if not valid(path, link):
+                    errors.append(f"{path.relative_to(ROOT)}:{number}: {link}")
 
     if errors:
         raise SystemExit("\n".join(errors))

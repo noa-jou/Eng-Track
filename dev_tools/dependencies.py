@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOC = ROOT / "doc/dev/ModuleDependencies.md"
 
 
-def imports(path, module):
+def imports(path, module, modules):
     """Resolve direct imports without loading the application."""
 
     tree = ast.parse(
@@ -20,19 +20,33 @@ def imports(path, module):
         str(path),
     )
 
+    local = {n.partition(".")[0] for n in modules}
+
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
-            yield from (alias.name for alias in node.names)
+            names = [a.name for a in node.names]
 
         elif isinstance(node, ast.ImportFrom):
             source = "." * node.level + (node.module or "")
-            base = resolve_name(source, module.rpartition(".")[0])
+            try:
+                base = resolve_name(source, module.rpartition(".")[0])
+            except ImportError as error:
+                raise SystemExit(f"{path}:{node.lineno}: {error}") from None
 
-            yield base
-            yield from (
-                base + "." + alias.name
-                for alias in node.names
-            )
+            names = [base]
+            if base not in modules:
+                names.extend(f"{base}.{a.name}" for a in node.names if a.name != "*")
+        else:
+            continue
+
+        for name in names:
+            if name in modules:
+                yield name
+            elif name.partition(".")[0] in local:
+                if not ROOT.joinpath(*name.split(".")).is_dir():
+                    raise SystemExit(
+                        f"{path.relative_to(ROOT)}:{node.lineno}: missing module {name}"
+                    )
 
 
 def generate():
@@ -60,8 +74,7 @@ def generate():
     deps = {
         p: {
             modules[n]
-            for n in imports(ROOT / p, name)
-            if n in modules
+            for n in imports(ROOT / p, name, modules)
         }
         for name, p in modules.items()
     }

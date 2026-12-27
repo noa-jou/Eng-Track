@@ -35,6 +35,9 @@ def main():
 
     print("Syntax", "FAIL" if failed else "PASS", flush=True)
 
+    if failed:
+        return 1
+
     checks = [
         [f"dev_tools/{name}.py"]
         for name in ("check_lang", "check_docs", "dependencies")
@@ -45,6 +48,9 @@ def main():
         checks.append(
             ["-m", "unittest", "discover", "-s", "dev_tools/tests"]
         )
+
+    else:
+        print("SKIP tests (dev_tools/tests not created)", flush=True)
 
     for args in checks:
         code = subprocess.run(

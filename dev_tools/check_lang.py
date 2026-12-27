@@ -110,7 +110,7 @@ def references(tree, prefixes):
                     yield key, node.lineno
 
 
-def scan(prefixes):
+def scan(prefixes, formats, errors):
     """Record one location of each key in the application."""
 
     paths = [ROOT / "eng-start.py"]
@@ -137,6 +137,22 @@ def scan(prefixes):
 
         except (OSError, SyntaxError, ValueError) as error:
             raise SystemExit(f"{name}: {error}") from error
+
+        # Check direct messages["key"].format(...) calls.
+        for call in ast.walk(tree):
+            match call:
+                case ast.Call(ast.Attribute(
+                    ast.Subscript(ast.Name("messages"), ast.Constant(str(key))),
+                    "format",
+                )) if key in formats:
+                    names = {kw.arg for kw in call.keywords}
+                    if call.args or None in names:
+                        continue
+                    required = {f for f, _, _ in formats[key][1] if f.isidentifier()}
+                    if missing := sorted(required - names):
+                        errors.append(
+                            f"{name}:{call.lineno}: {key} missing arguments {missing}"
+                        )
 
         # Keep one source location for each key.
         for key, line in references(tree, prefixes):
@@ -235,6 +251,7 @@ def main():
 
     errors = []
     keys = {}
+    formats = {}
 
     # Compare English and Chinese language files.
     for name in files:
@@ -251,6 +268,8 @@ def main():
                 f"{path.relative_to(ROOT)}: {error}"
             )
             continue
+
+        formats.update(en)
 
         for key in sorted(en.keys() | zh.keys()):
 
@@ -279,7 +298,7 @@ def main():
         for name in files
     )
 
-    used = scan(prefixes)
+    used = scan(prefixes, formats, errors)
 
     # Find keys missing from both languages.
     for key in sorted(used.keys() - keys.keys()):

@@ -264,6 +264,9 @@ def preview(name, m, db, action, *answers):
     # Isolate previews from personal data and Google services.
     with (
         patch("builtins.input", read),
+        patch("sqlite3.connect", side_effect=AssertionError("Use the preview database")),
+        patch("set.helpers.api_key.getpass", read),
+        patch("set.helpers.api_key.validate_api_key", return_value="settings_key_invalid"),
 
         patch.object(app_env, "read_setting", settings.get),
         patch.object(app_env, "save_setting"),
@@ -315,6 +318,7 @@ def main():
         "screen",
         nargs="?",
         default="menu",
+        help="menu, list, all, a screen name or a number (e.g. 3.2)",
     )
 
     parser.add_argument(
@@ -367,7 +371,7 @@ def main():
 
             print(f"\n{m['common_back']}")
 
-            key = read_text("preview.py [list] > ", m).lower()
+            key = read_text("preview.py [list/all] > ", m).lower()
 
             if key in ("", "0"):
                 return
@@ -382,7 +386,7 @@ def main():
             ALIASES.get(key, key),
         )
 
-        if name not in codes.values():
+        if name != "all" and name not in codes.values():
 
             if args.screen != "menu":
                 parser.error(
@@ -392,23 +396,14 @@ def main():
             print(m["common_invalid_option"])
             continue
 
-        print(f"\n=== {name} ===")
-
-        # Create a fresh database for each preview.
-        with closing(open_database(":memory:")) as db:
-
-            for pages in screens(db).values():
-
-                if name in pages:
-
-                    preview(
-                        name,
-                        m,
-                        db,
-                        *pages[name],
-                    )
-
-                    break
+        targets = codes.values() if name == "all" else (name,)
+        for target in targets:
+            print(f"\n=== {target} ===")
+            with closing(open_database(":memory:")) as db:
+                for pages in screens(db).values():
+                    if target in pages:
+                        preview(target, m.copy(), db, *pages[target])
+                        break
 
         if args.screen != "menu":
             return
