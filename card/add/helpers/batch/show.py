@@ -58,7 +58,7 @@ def show_inspection(report, messages):
         ("batch_warnings", report.warnings),
     ):
 
-        print(f"\n{messages[key]} ({len(entries)})")
+        print(messages[key].format(count=len(entries)))
 
         for entry in entries:
 

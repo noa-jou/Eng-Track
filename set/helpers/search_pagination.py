@@ -44,16 +44,15 @@ def pick_item(rows, messages, render, *, title, page=1, finish=None, line="---")
             print(messages["common_previous_page"])
             choices.add("U")
 
-        enter = messages["common_enter_option"]
         back = messages["common_back_to_search"]
 
         # Enter advances to the next page or returns to search.
         if page < pages:
-            print(enter.format(option=messages["common_next_page"]))
+            print(messages["common_next_page"])
             choices.add("N")
             default = "N"
         else:
-            back = enter.format(option=back)
+            back = messages["common_last_page_back"]
             default = "0"
 
         if finish:

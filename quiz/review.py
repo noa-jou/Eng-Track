@@ -104,6 +104,7 @@ def run_review(db, cards, messages):
             messages["quiz_review"].format(
                 due=len(due),
                 unseen=len(unseen),
+                upcoming=len(upcoming),
                 high=maximum,
                 default=default,
             )

@@ -1,6 +1,6 @@
 {
   "statistics_answered": "已作答 = {count} 題",
-  "statistics_back_prompt": "0 或 Enter = 返回首頁\n\n請選擇：",
+  "statistics_back_prompt": "0 \\ Enter = 返回首頁\n\n請選擇：",
   "statistics_cards": "字卡總數 = {count} 張",
   "statistics_cards_added": "新增字卡 = {count} 張",
   "statistics_correct": "答對 = {correct}/{answered} 題（{percent}%）",

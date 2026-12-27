@@ -87,11 +87,11 @@ def show_card(db, card_id, messages):
 
         choice = ask_choice(
             messages["edit_choose_field"],
-            (*FIELDS, "5", "D", "0"),
+            (*FIELDS, "5", "D", "0", ""),
             messages,
         )
 
-        if choice == "0":
+        if choice in ("0", ""):
             return
 
         # Edit a standard field.
@@ -163,8 +163,8 @@ def edit_hint(db, card_id, card, field, messages):
 
     if parts and field == "note":
         print(messages["edit_note_options"])
-        choice = ask_choice(messages["common_choose_option"], ("1", "2", "0"), messages)
-        if choice == "0":
+        choice = ask_choice(messages["common_choose_option"], ("1", "2", "0", ""), messages)
+        if choice in ("0", ""):
             return
         if choice == "2":
             print(messages[update_field(db, card_id, field, None)])
@@ -210,11 +210,11 @@ def edit_related(db, card_id, messages):
 
         action = ask_choice(
             messages["edit_relation_action"],
-            ("A", "D", "0"),
+            ("A", "D", "0", ""),
             messages,
         )
 
-        if action == "0":
+        if action in ("0", ""):
             return
 
         prompt = f"{messages['common_back']}\n\n{messages['common_related_word']}"
