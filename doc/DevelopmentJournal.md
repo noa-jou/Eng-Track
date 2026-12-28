@@ -170,3 +170,57 @@
 4. **Development tools and testing.** I improved the language consistency checker. ChatGPT also tested bilingual workflows using temporary databases and identified several improvements to interface wording and error handling.
 
 5. **Documentation.** I revised the Developer Guide, project file structure and bottom-up module dependency map to reflect the latest changes.
+
+## 24 December 2026
+
+1. **Final review before merging.** ChatGPT tested the English and Traditional Chinese settings, menu navigation and JSON transfer workflows. Exporting 41 cards into an empty database and importing the same file again produced no duplicates.
+
+2. **Branch integration.** I merged the language refactoring work into the terminal edition and updated `master`. The three branches shared the same commit after the merge.
+
+3. **Interface wording.** I revised the manual flashcard creation title in both languages to make it clearer that users can create a complete flashcard themselves.
+
+## 25 December 2026
+
+1. **Testing on another computer.** While testing Eng-Track on a different machine, I noticed several usability issues. I added a reminder explaining how to leave single-word translation and improved the spacing of the retry search screen.
+
+2. **Shared helpers.** I started the `refactor-shared-helpers` branch. I introduced shared pagination, centralised application limits and unified the search rules used by flashcard editing and manual quiz selection.
+
+3. **Spelling and JSON imports.** I improved Unicode handling in spelling assessment and JSON imports so that equivalent Unicode representations of the same spelling could be recognised consistently.
+
+4. **Development tools.** I added tools for checking documentation links, generating module dependencies, previewing terminal screens and running development checks together. I also reorganised the preview menu to follow the application's main menu order.
+
+## 26 December 2026
+
+1. **Search and pagination.** I manually tested flashcard editing, quiz selection and retry searches. I changed quiz search results to display pre-quiz clues alongside spellings and added Enter as a shortcut for moving to the next page or returning to search from the last page.
+
+2. **Bug fixes.** I discovered that returning from manual quiz search results could crash the application. I corrected the selection workflow, restored automatic review and improved JSON import validation and error reporting.
+
+3. **Code organisation.** I removed redundant database queries, shared related-word lookups and simplified repeated menu operations. I also reorganised `set/helpers/` into modules with clearer names and responsibilities.
+
+4. **Quiz navigation.** I decided that returning from the quiz preview should preserve manually selected cards. I also added quiz IDs at the beginning and end of each session, including interrupted quizzes. Retries now display both their own ID and the original quiz ID.
+
+5. **Visual identity.** I introduced new illustrations for the project documentation and updated the READMEs and Markdown files to use them.
+
+## 27 December 2026
+
+1. **Input handling.** After encountering a `UnicodeDecodeError` during automatic review, I improved the shared input functions so that unreadable input could be handled safely without crashing the application or accidentally accepting a default option.
+
+2. **JSON merging.** I redesigned how matching flashcards combine clues, notes and related words. I tested importing two different meanings of `study` and confirmed that repeating the import did not duplicate their content. Literal plus signs such as those in `C++` are also preserved.
+
+3. **Flashcard validation.** I unified input rules across manual creation, Google translation, batch creation, editing and JSON imports. I introduced a shared validation module, applied the 50-character limit to spellings and related words, and allowed individual invalid cards to be skipped with an explanation.
+
+4. **Code and interface review.** I simplified repeated application code, reviewed shared language messages and improved menu navigation in both languages. I made Enter and `0` interchangeable wherever appropriate and clarified error messages and cancellation behaviour.
+
+5. **Offline testing.** I introduced `dev_tools/sandbox.py` to run Eng-Track with temporary data and simulated Google responses. I tested a batch containing four translations and confirmed that three cards were saved while one invalid translation was reported and skipped. I also improved the existing development tools.
+
+## 28 December 2026
+
+1. **Regression tests.** I added 16 automated tests covering flashcard validation, spelling assessment, quiz navigation, JSON merging and offline workflows. I wanted these tests to protect the application against problems we had already encountered during development.
+
+2. **Developer documentation.** I updated the Developer Guide, project file structure and module dependency map. I also added `DevTools.md` to document the six development tools, their commands and the automated testing workflow.
+
+3. **User documentation.** I revised the English and Traditional Chinese User Guides to reflect the current application behaviour, including flashcard validation, search navigation, quiz controls, JSON transfers and database backups.
+
+4. **Quiz design.** I updated both versions of `QuizDesign.md` with practical examples explaining successful practice days, review intervals, difficulty quota adjustments and selection priorities. I also clarified which scheduling decisions were informed by memory research and which remain subject to evaluation through regular use.
+
+5. **Final development checks.** I ran `python3 dev_tools/check.py` successfully. All 16 regression tests passed, together with the syntax checks, dependency checks, 16 Markdown files and 284 message keys across 11 files per language.

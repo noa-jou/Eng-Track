@@ -2,10 +2,12 @@
   <img src="../assets/6.png"
        width="150"
        height="150"
-       alt="logo">
+       alt="Eng-Track">
 </p>
 
 # Quiz Design
+
+[繁體中文](../zh/QuizDesign.md) · [Back to the User Guide](UserGuide.md#5-spelling-quizzes)
 
 ## Why three quiz modes?
 
@@ -15,8 +17,8 @@ Sometimes we know exactly which words we want to practise.
 
 Sometimes we would like someone to arrange our daily review.
 
-At other times, we may simply want to practise more difficult,
-recently added, or less frequently encountered words.
+At other times, we may want to practise more difficult,
+recently added or less frequently encountered words.
 
 Eng-Track provides three quiz modes to accommodate these needs.
 
@@ -28,7 +30,7 @@ Eng-Track provides three quiz modes to accommodate these needs.
 
 Each quiz contains up to 50 different words.
 
-[Back to the User Guide](UserGuide.md#5-spelling-quizzes)
+All three modes shuffle the question order after selecting the cards.
 
 ---
 
@@ -38,33 +40,36 @@ Each quiz contains up to 50 different words.
 
 Give learners complete control over the contents of a quiz.
 
-For example:
+Suppose you frequently confuse these three words.
 
-- Preparing for a spelling test with a specific word list.
-- Practising a few particularly difficult words.
-- Reviewing easily confused spellings.
-- Practising recently created flashcards.
+- quiet
+- quite
+- quit
+
+You can select just these three cards and concentrate on them.
+
+This mode is also useful when preparing for a spelling test
+with a specific word list or practising words you have just learnt.
 
 ### Selection rules
 
-The learner selects every flashcard individually.
+- There is no predefined quiz size.
+- There are no difficulty quotas.
+- The number of selected cards determines the quiz size.
+- Selected cards are excluded from subsequent search results.
 
-There is no predefined quiz size or difficulty quota.
+You can review your selection as you go.
 
-The number of selected cards determines the number of questions.
-
-Selected cards are excluded from subsequent search results
-to prevent duplicate selections.
-
-Once selection is complete, the question order is shuffled.
+Returning from the preview preserves your selected cards,
+allowing you to add more if there is room.
 
 ### Why shuffle the questions?
 
-Practising words in the same order repeatedly may encourage
-learners to rely on the surrounding words to recall an answer.
+If `quite` always follows `quiet`,
+the previous question may gradually become an extra clue.
 
-Shuffling the questions helps reduce this dependency
-and encourages independent recall.
+Shuffling reduces reliance on question order
+and encourages you to recall each spelling independently.
 
 ---
 
@@ -75,25 +80,57 @@ and encourages independent recall.
 Help learners retain previously studied words over time,
 while continuing to introduce new material.
 
-The learner only needs to decide how many words to practise.
+You only need to decide how many words to practise.
 
 Eng-Track arranges the selection.
+
+The default quiz size is 20 questions.
+If you have fewer than 20 cards, all are selected.
 
 ### Spaced repetition
 
 Human memory tends to fade over time.
 
-Distributing practice across multiple sessions can improve
+Distributing practice across different days can improve
 long-term retention.
 
-Eng-Track uses a simplified spaced repetition system
-to determine when each flashcard should next be reviewed.
+Eng-Track uses previous answers to determine
+when each flashcard should next be reviewed.
+
+### Why count practice days?
+
+Imagine spelling a word incorrectly in the morning,
+checking the answer and immediately spelling it correctly
+five times in a row.
+
+Will you still remember it tomorrow?
+
+Those five correct answers may still benefit from
+having seen the answer moments earlier.
+
+Eng-Track records every attempt.
+For review scheduling, it combines each card's answers
+into one result per practice day.
+
+- Multiple correct answers on the same day count as one successful practice day.
+- A single incorrect answer resets the successful streak.
+- Correcting a mistake later that day does not erase the earlier mistake.
+- Days without practice leave the streak intact.
+- Unanswered questions do not affect the review schedule.
+
+The practice date is determined by the local date
+when the quiz started.
+
+Answers from all three quiz modes and retries are included.
 
 ### Review intervals
 
+The interval is measured from the most recent day
+on which you answered the card.
+
 | Consecutive successful practice days | Next suggested review |
-| ---: | --- |
-| 0 | 1 day |
+| ---: | ---: |
+| 0 (at least one mistake) | 1 day |
 | 1 | 1 day |
 | 2 | 3 days |
 | 3 | 7 days |
@@ -102,34 +139,26 @@ to determine when each flashcard should next be reviewed.
 | 6 | 60 days |
 | 7 or more | 90 days |
 
-The review interval increases as the learner accumulates
+The suggested interval increases as you accumulate
 successful practice days.
 
-An incorrect answer resets the streak and schedules
-the next review for the following day.
+### A practical example
 
-These intervals represent Eng-Track's initial design.
-Their effectiveness should be evaluated through regular use.
+Suppose you practise `study` on these three days only.
 
-### Why count practice days?
+| Date | Answers | Successful streak | Next review |
+| --- | --- | ---: | --- |
+| 1 Dec | Correct on your first attempt | 1 | 2 Dec |
+| 4 Dec | Correct again | 2 | 7 Dec |
+| 7 Dec | Incorrect, then correct on a retry | 0 | 8 Dec |
 
-Imagine spelling a word incorrectly in the morning,
-checking the answer, and immediately spelling it correctly
-five times in a row.
+This card has four attempts across three practice days.
 
-Those five correct answers may still benefit from
-short-term memory.
+Although you missed the suggested review on 2 December,
+4 December still counts as your second successful practice day.
 
-Eng-Track therefore applies the following rules:
-
-- Multiple correct answers on the same day count as one successful practice day.
-- A day containing an incorrect answer counts as unsuccessful.
-- Correcting a mistake later that day does not erase the earlier mistake.
-- Days without practice do not interrupt a successful streak.
-- Unanswered questions do not affect the review schedule.
-
-These rules help reduce the influence of immediate retries
-when estimating long-term retention.
+On 7 December, the earlier mistake affects the next review
+even though you answered correctly on a retry.
 
 ### How is today's quiz arranged?
 
@@ -138,30 +167,32 @@ Flashcards are divided into three groups.
 | Group | Description |
 | --- | --- |
 | Due | The suggested review date has arrived or passed. |
-| Unseen | The learner has never submitted an answer. |
-| Upcoming | The suggested review date has not yet arrived. |
+| Never answered | You have never submitted an answer for this card. |
+| Not yet due | The suggested review date is still in the future. |
 
-Approximately 20% of the quiz is initially reserved
-for unseen cards.
+Eng-Track selects cards in the following order.
 
-The remaining places prioritise cards due for review.
+1. Reserve approximately 20% of the quiz for randomly selected, never-answered cards.
+2. Fill the remaining places with cards due for review.
+3. If there is room, select additional never-answered cards.
+4. Finally, use cards that are not yet due to complete the quiz.
 
-For example, a 20-question quiz with sufficient cards
-in both groups would contain:
+The initial reservation is calculated by dividing the quiz size
+by five and rounding to the nearest whole number.
 
-| Group | Questions |
-| --- | ---: |
-| Due | 16 |
-| Unseen | 4 |
-| Total | 20 |
+Here are three possible quizzes containing 20 questions each.
 
-If there are insufficient due cards,
-additional unseen cards are selected.
+| Available cards | Due | Never answered | Not yet due |
+| --- | ---: | ---: | ---: |
+| Plenty of due and never-answered cards | 16 | 4 | 0 |
+| Only 10 due, plenty never answered | 10 | 10 | 0 |
+| Only 10 due and 3 never answered | 10 | 3 | 7 |
 
-Upcoming cards are used only when necessary
-to complete the requested quiz size.
+The 20% reservation can grow when fewer cards are due.
 
-### Why reserve places for unseen words?
+You can still practise when nothing is due today.
+
+### Why reserve places for new words?
 
 Reviewing only previously studied words may delay
 the introduction of newly created flashcards.
@@ -174,11 +205,23 @@ for balancing new learning and long-term retention.
 
 ### Which cards receive priority?
 
-Among cards due for review:
+Among cards due for review
 
 - More overdue cards receive higher priority.
 - Cards missed on their latest practice day receive one additional day of priority.
 - Cards with equal priority are selected randomly.
+
+For example, a card due yesterday that you missed last time
+has the same priority as a card due two days ago
+that you answered correctly.
+
+If only one place remains, Eng-Track selects one at random.
+
+When cards that are not yet due are needed,
+those closest to their review dates are selected first.
+
+Your difficulty ratings do not affect automatic review intervals
+or selection priority.
 
 ### Why hide the word list by default?
 
@@ -186,12 +229,11 @@ Active recall involves retrieving information from memory
 without first looking at the answer.
 
 Previewing every spelling immediately before a quiz
-may influence the results.
+may influence your results.
 
-Automatic review therefore starts without displaying
-the selected words by default.
+Automatic review therefore hides the word list by default.
 
-Learners can still choose to preview them.
+You can still press `V` to preview the selected words.
 
 ---
 
@@ -202,12 +244,12 @@ Learners can still choose to preview them.
 Allow learners to control the direction of their practice
 without selecting every flashcard individually.
 
-For example:
+For example, you might want to
 
-- Practising more difficult words.
-- Revisiting flashcards created a long time ago.
-- Finding words that have rarely been practised.
-- Focusing on recently added and unfamiliar words.
+- Practise more difficult words.
+- Revisit flashcards created a long time ago.
+- Find words that have rarely been practised.
+- Focus on recently added and unfamiliar words.
 
 ### Selection criteria
 
@@ -220,25 +262,24 @@ For example:
 
 ### Difficulty quotas
 
-Learners decide how many questions to include
-from each difficulty level.
-
-For example, a 10-question quiz might contain:
-
-| Difficulty | Questions |
-| --- | ---: |
-| Level 1 (Easy) | 2 |
-| Level 2 (Medium) | 3 |
-| Level 3 (Hard) | 5 |
-
 Only the Easy and Medium quotas need to be entered.
 
 The remaining questions are assigned to Hard.
 
+Entering `0` for both quotas requests an all-Hard quiz.
+
+Suppose you want a ten-question quiz.
+
+| Difficulty | Requested questions |
+| --- | ---: |
+| Level 1 (Easy) | 1 |
+| Level 2 (Medium) | 2 |
+| Level 3 (Hard) | 7 |
+
 ### Insufficient cards at a difficulty level
 
-Eng-Track preserves the requested quotas where possible,
-then fills shortages in the following order.
+Eng-Track reserves as many cards as possible
+for each requested quota before filling shortages.
 
 | Insufficient level | First choice | Second choice |
 | --- | --- | --- |
@@ -246,7 +287,7 @@ then fills shortages in the following order.
 | Medium | Hard | Easy |
 | Hard | Medium | Easy |
 
-For example:
+Suppose your collection contains only three Hard cards.
 
 | Difficulty | Available | Requested | Adjusted |
 | --- | ---: | ---: | ---: |
@@ -255,6 +296,11 @@ For example:
 | Hard | 3 | 7 | 3 |
 | Total | 18 | 10 | 10 |
 
+Four Hard places need filling.
+
+Medium has one spare card,
+so Easy supplies the remaining three.
+
 A level initially assigned zero questions may still
 be used to fill shortages at other levels.
 
@@ -262,49 +308,71 @@ All adjustments are displayed before the quiz begins.
 
 ### Creation date
 
-Learners may prioritise:
-
-- Older flashcards.
-- Newer flashcards.
-- Neither.
+- `F` prioritises older flashcards.
+- `N` prioritises newer flashcards.
+- Enter skips this preference.
 
 ### Answer count
 
-Learners may prioritise:
-
-- More frequently answered flashcards.
-- Less frequently answered flashcards.
-- Neither.
+- `M` prioritises cards with more attempts.
+- `L` prioritises cards with fewer attempts.
+- Enter skips this preference.
 
 Both correct and incorrect answers count as attempts.
+
+Answers from all three quiz modes and retries are included,
+even when several attempts occur on the same day.
 
 Unanswered questions are excluded.
 
 ### How are preferences combined?
 
+Eng-Track ranks creation times and answer counts separately
+across the entire collection.
+
+Identical values share the same rank.
+
 When both preferences are specified,
-Eng-Track calculates a relative ranking for each criterion
+Eng-Track puts the two rankings on the same scale
 and combines them with equal weight.
 
-For example, a learner might prefer:
-
-- Recently created flashcards.
-- Flashcards with fewer answered attempts.
-
-Cards that satisfy both preferences generally receive
-higher selection priority.
-
-Eng-Track uses the combined ranking to fill
-each difficulty quota.
+The combined ranking determines which cards
+fill each difficulty quota.
 
 ### When is selection random?
+
+Suppose your entire collection consists of three Medium cards.
+
+You want two questions and prefer
+
+- More recently created cards.
+- Cards with fewer attempts.
+
+| Word | Date added | Attempts | Recency rank | Attempt rank |
+| --- | --- | ---: | ---: | ---: |
+| apple | Newest | 0 | 1 | 1 |
+| pear | Second newest | 4 | 2 | 3 |
+| plum | Oldest | 1 | 3 | 2 |
+
+`apple` ranks first on both measures,
+so it always gets a place.
+
+`pear` is newer, but `plum` has fewer attempts.
+
+They share the same combined ranking,
+so Eng-Track selects one of them at random.
+
+The selection rules can be summarised as follows.
 
 - With neither preference, cards are selected randomly within each difficulty quota.
 - With one preference, cards sharing the same rank are selected randomly.
 - With both preferences, cards sharing the same combined rank are selected randomly.
 
-This preserves the learner's preferences while giving
-equally ranked cards an opportunity to appear.
+**Selection determines which words appear.
+Shuffling determines when they appear.**
+
+Even though `apple` always gets a place,
+it may be the second question.
 
 ---
 
@@ -332,11 +400,11 @@ and retrieval-based learning.
 - [Test-Enhanced Learning (Roediger & Karpicke, 2006)](https://doi.org/10.1111/j.1467-9280.2006.01693.x)
 - [The Critical Importance of Retrieval for Learning (Karpicke & Roediger, 2008)](https://doi.org/10.1126/science.1152408)
 
-Eng-Track's review intervals, selection ratios and priority
-calculations are design decisions informed by these principles.
+Eng-Track's review intervals, 20% reservation and priority
+calculations are design choices informed by these principles.
 
-Their specific values remain open to improvement
-through practical experience and testing.
+Their effectiveness remains open to evaluation and improvement
+through regular use and testing.
 
 ---
 

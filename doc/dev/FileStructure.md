@@ -7,184 +7,185 @@
 
 # Eng-Track — File Structure
 
-This document provides an overview of the project directories
-and the purpose of each file.
-
 [Developer Guide](DeveloperGuide.md) |
+[Development Tools](DevTools.md) |
 [Module Dependencies](ModuleDependencies.md)
 
 ---
 
 ## Project structure
 
+Run `python3 eng-start.py` from the project root.
+
+Local settings, study data and exports are listed
+separately below.
+
 ```text
 Eng-Track/
-├── eng-start.py                Main menu and startup
+├── eng-start.py                    Startup and main menu
 ├── README.md
 ├── README.zh-TW.md
 ├── .gitignore
 │
 ├── card/
 │   ├── add/
-│   │   ├── menu.py             Card creation menu
-│   │   ├── manual_entry.py     Manual card creation
+│   │   ├── menu.py                 Card creation menu
+│   │   ├── manual_entry.py         Manual card creation
 │   │   ├── api_entry/
-│   │   │   ├── single.py       Single translation
-│   │   │   └── batch.py        Batch translation
+│   │   │   ├── single.py           Translate one word
+│   │   │   └── batch.py            Create cards from a TXT file
 │   │   └── helpers/
-│   │       ├── api.py          Google translation client
+│   │       ├── api.py              Google translation client
 │   │       ├── single/
-│   │       │   ├── check.py    Duplicate and settings checks
-│   │       │   └── save.py     Card details and saving
+│   │       │   ├── check.py        Duplicate and settings checks
+│   │       │   └── save.py         Collect details and save cards
 │   │       └── batch/
-│   │           ├── report.py   Inspection and batch results
-│   │           ├── run.py      Translation and saving
-│   │           ├── show.py     Progress and summaries
-│   │           └── txt.py      TXT inspection and selection
+│   │           ├── report.py       Inspection and batch results
+│   │           ├── run.py          Translate and save entries
+│   │           ├── show.py         Reports and progress
+│   │           └── txt.py          Inspect TXT files and select entries
 │   └── edit/
-│       └── menu.py             Find, edit and delete cards
+│       └── menu.py                 Find, edit and delete cards
 │
 ├── data/
-│   ├── schema.sql              SQLite database schema
-│   ├── eng-track.sqlite        Local database
-│   ├── export/                 Exported JSON collections
+│   ├── schema.sql                  SQLite tables, views and triggers
 │   ├── import/
-│   │   └── .gitignore          Exclude personal imports
+│   │   └── .gitignore              Exclude personal import files
 │   └── helpers/
-│       ├── open_db.py          Database access and validation
-│       ├── create_card.py      Create cards and relationships
-│       ├── files.py            Shared TXT and JSON selection
-│       ├── find_cards.py       Card search and editing
-│       ├── find_quizzes.py     Quiz history search
-│       ├── hints.py            Quote and merge clues and notes
-│       ├── quiz_history.py     Record quizzes and answers
-│       ├── quiz_selection.py   Quiz candidates and history
-│       ├── statistics.py       Progress queries
-│       └── transfer_db.py      JSON import, export and merging
+│       ├── create_card.py          Save cards and related words
+│       ├── files.py                Select TXT and JSON files
+│       ├── find_cards.py           Search, update and delete cards
+│       ├── find_quizzes.py         Find quizzes and trace retries
+│       ├── hints.py                Split, join and merge clues and notes
+│       ├── open_db.py              Open, initialise and verify SQLite
+│       ├── quiz_history.py         Record quizzes and answers
+│       ├── quiz_selection.py       Load candidates and daily results
+│       ├── statistics.py           Query study progress
+│       ├── transfer_db.py          Export, import and merge cards
+│       └── validation.py           Validate card text and word length
 │
 ├── quiz/
-│   ├── menu.py                 Quiz mode selection
-│   ├── manual.py               Individual word selection
-│   ├── review.py               Automatic review
-│   ├── priority.py             Selection by criteria
-│   ├── retry.py                Retry previous quizzes
-│   ├── session.py              Questions, feedback and results
+│   ├── menu.py                     Quiz mode selection
+│   ├── manual.py                   Pick individual words
+│   ├── review.py                   Schedule automatic review
+│   ├── priority.py                 Select by criteria and quotas
+│   ├── session.py                  Ask questions, score and show results
+│   ├── retry.py                    Find and retry previous quizzes
 │   └── helpers/
-│       └── prompts.py          Quiz sizes and quotas
+│       └── prompts.py              Quiz sizes and quotas
 │
 ├── set/
-│   ├── menus.py                Application settings
-│   ├── transfer.py             Database management menu
+│   ├── menus.py                    Settings menus
+│   ├── transfer.py                 JSON import and export menus
 │   ├── helpers/
-│   │   ├── api_key.py              Google API key management
-│   │   ├── app_env.py              Defaults and .env file access
-│   │   ├── app_limits.py           Application limits and defaults
-│   │   ├── app_prompts.py          Shared input validation
-│   │   ├── google_guides.py        Setup and billing guidance
-│   │   ├── google_urls.py          Google service URLs
-│   │   ├── monthly_usage.py        Monthly word usage and allowance
-│   │   ├── search_pagination.py    Search result navigation
-│   │   ├── translation_settings.py Translation languages and word limit
-│   │   └── ui_language.py         Interface language and messages
+│   │   ├── api_key.py              Manage the Google API key
+│   │   ├── app_env.py              Paths, defaults and .env access
+│   │   ├── app_limits.py           Shared limits and defaults
+│   │   ├── app_prompts.py          Read and validate input
+│   │   ├── google_guides.py        Setup, usage and billing messages
+│   │   ├── google_urls.py          Google service links
+│   │   ├── monthly_usage.py        Track local translation usage
+│   │   ├── search_pagination.py    Browse and select search results
+│   │   ├── translation_settings.py Languages and monthly limit
+│   │   └── ui_language.py          Load messages and save language
 │   └── lang/
-│       ├── en/                 English
-│       └── zh/                 Traditional Chinese
+│       ├── en/                     English
+│       └── zh/                     Traditional Chinese
 │
 ├── stats/
-│   └── view.py                 Display learning statistics
+│   └── view.py                     Display learning statistics
 │
 ├── dev_tools/
-│   ├── check.py                Run all checks
-│   ├── check_docs.py           Check documentation links
-│   ├── check_lang.py           Check language files
-│   ├── dependencies.py         Check or update the dependency map
-│   └── preview.py              Preview interface screens
+│   ├── check.py                    Run checks and tests
+│   ├── check_docs.py               Check local documentation links
+│   ├── check_lang.py               Check messages and Python references
+│   ├── dependencies.py             Check or refresh the dependency map
+│   ├── preview.py                  Preview screens with scripted input
+│   ├── sandbox.py                  Run an interactive offline session
+│   └── tests/
+│       ├── test_cards.py           Card rules, editing and pagination
+│       ├── test_quiz.py            Selection, input, scoring and results
+│       ├── test_sandbox.py         Offline application workflows
+│       └── test_transfer.py        JSON transfers and merging
 │
 └── doc/
-    ├── assets/
-    │   └── eng-track-logo.png
+    ├── assets/                     Logo and guide illustrations
     ├── Desktop-vs-Terminal.md
     ├── DevelopmentJournal.md
     ├── dev/
     │   ├── DeveloperGuide.md
+    │   ├── DevTools.md
     │   ├── FileStructure.md
     │   └── ModuleDependencies.md
-    ├── en/
-    └── zh/
+    ├── en/                         English guides
+    └── zh/                         Traditional Chinese guides
 ```
-
-Generated files and directories may be absent before
-the application is first used.
 
 ---
 
 ## Language files
 
-Both `set/lang/en/` and `set/lang/zh/` contain the following
-11 files.
+Both `set/lang/en/` and `set/lang/zh/` contain the same files.
 
-| File | Purpose |
+| File | Messages |
 | --- | --- |
-| `batch.json` | Batch translation and TXT inspection |
-| `common.json` | Shared prompts, messages and errors |
+| `batch.json` | TXT inspection and batch translation |
+| `common.json` | Shared prompts, navigation and errors |
 | `edit.json` | Flashcard editing |
 | `manual.json` | Manual card creation |
-| `menus.json` | Main and card creation menus |
-| `quiz.json` | Quiz selection and practice |
+| `menus.json` | Main, card creation and quiz menus |
+| `quiz.json` | Quiz selection, questions and results |
 | `retry.json` | Quiz history and retries |
-| `settings.json` | Application and translation settings |
+| `settings.json` | Interface and translation settings |
 | `single.json` | Single-word translation |
 | `statistics.json` | Learning statistics |
 | `transfer.json` | JSON import and export |
 
 ---
 
+## Local data
+
+| Path | Contents |
+| --- | --- |
+| `.env` | Settings, API key and monthly usage |
+| `data/eng-track.sqlite` | Flashcards and quiz history |
+| `data/import/` | TXT word lists and JSON files for import |
+| `data/export/` | Exported JSON collections |
+| `__pycache__/` | Generated Python bytecode |
+
+Personal settings, study data and exported collections
+are excluded from version control.
+
+---
+
 ## Database
 
-The local database is stored beside `schema.sql`.
+Eng-Track creates the SQLite database beside `schema.sql`
+on first access.
 
 | Table | Contents |
 | --- | --- |
 | `cards` | Spellings, clues, notes and difficulty levels |
 | `related_words` | Relationships between words |
-| `quizzes` | Quiz sessions |
+| `quizzes` | Quiz sessions and retry references |
 | `quiz_items` | Individual questions and answer results |
 
-The `card_related_words` view provides access to related
-spellings.
+The `card_related_words` view provides access to
+relationships in both directions.
+
+JSON exports include flashcards and related words.
+They exclude quiz history and personal settings.
 
 ---
 
-## Local and generated files
+## User documentation
 
-| Path | Contents |
-| --- | --- |
-| `.env` | Personal settings, API key and monthly usage |
-| `data/eng-track.sqlite` | Personal flashcards and quiz history |
-| `data/import/` | TXT word lists and JSON collections |
-| `data/export/` | Exported flashcard collections |
-| `__pycache__/` | Python bytecode |
-
-Personal settings, study data and generated files are excluded
-from version control.
-
----
-
-## Documentation
-
-Both `doc/en/` and `doc/zh/` use identical filenames.
-
-| File | Purpose |
-| --- | --- |
-| `Installation.md` | Installation instructions |
-| `UserGuide.md` | Application usage |
-| `GoogleAPISetUpGuide.md` | Google Cloud configuration |
-| `QuizDesign.md` | Quiz selection and review principles |
-
-Development documentation is stored in `doc/dev/`.
-
-The development journal and the comparison between the desktop
-and terminal editions are stored directly in `doc/`.
+| Guide | English | Traditional Chinese |
+| --- | --- | --- |
+| Installation | [EN](../en/Installation.md) | [繁中](../zh/Installation.md) |
+| User Guide | [EN](../en/UserGuide.md) | [繁中](../zh/UserGuide.md) |
+| Google API Setup | [EN](../en/GoogleAPISetUpGuide.md) | [繁中](../zh/GoogleAPISetUpGuide.md) |
+| Quiz Design | [EN](../en/QuizDesign.md) | [繁中](../zh/QuizDesign.md) |
 
 ---
 

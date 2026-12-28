@@ -2,519 +2,427 @@
   <img src="../assets/8.png"
        width="150"
        height="150"
-       alt="logo">
+       alt="Eng-Track">
 </p>
 
 # Eng-Track User Guide
 
-Eng-Track is a terminal-based vocabulary learning application.
-Create your own flashcards, practise spelling and track your progress.
+[繁體中文使用手冊](../zh/UserGuide.md) · [Installation Guide](Installation.md)
+
+Create flashcards, practise spelling and track your progress
+in a terminal.
 
 The main learning features work offline.
-Automatic translation is an optional Google Cloud Translation service.
-
-[繁體中文使用手冊](../zh/UserGuide.md)
-
-## Contents
-
-1. [Getting started](#1-getting-started)
-2. [Settings](#2-settings)
-3. [Creating flashcards](#3-creating-flashcards)
-4. [Finding and editing flashcards](#4-finding-and-editing-flashcards)
-5. [Spelling quizzes](#5-spelling-quizzes)
-6. [Retrying a quiz](#6-retrying-a-quiz)
-7. [Statistics](#7-statistics)
-8. [Backups and privacy](#8-backups-and-privacy)
+You only need an API key if you want Google to translate words for you.
 
 ## 1. Getting started
 
-See the [Installation Guide](Installation.md) for installation instructions.
-
-Open a terminal in the Eng-Track project directory and run:
+Open a terminal in the Eng-Track folder and run the following command.
 
 ```bash
 python3 eng-start.py
 ```
 
+Windows users can run `py -3 eng-start.py`.
+
+All menu paths in this guide start at the home menu.
+Press Enter after each choice.
+
+The interface starts in English.
+Choose `1 → 1 → 2` for Traditional Chinese.
+
 ### Home menu
 
 | Option | Feature |
 | --- | --- |
-| 1 | Settings |
-| 2 | Create flashcards |
-| 3 | Edit flashcards |
-| 4 | Spelling quiz |
-| 5 | Retry a quiz |
-| 6 | Statistics |
-| 0 | Exit |
+| 1 | [Settings](#2-settings) |
+| 2 | [Create flashcards](#3-creating-flashcards) |
+| 3 | [Edit flashcards](#4-finding-and-editing-flashcards) |
+| 4 | [Spelling quiz](#5-spelling-quizzes) |
+| 5 | [Retry a quiz](#6-retrying-a-quiz) |
+| 6 | [Statistics](#7-statistics) |
+| 0 or Enter | Exit |
 
-### Navigation
+For your first quiz, create a card with `2 → 1`,
+then return home and choose `4 → 2`.
 
-Enter the number or command shown on the screen and press Enter.
-
-- `0` usually returns to the previous screen or cancels an operation.
-- Enter may accept a default, skip an option or return.
-- `Y` and `N` answer confirmation questions.
-
-Follow the instructions shown at each prompt.
-
-### Selecting a file
-
-Place TXT word lists and JSON flashcard collections in:
-
-```text
-data/import/
-```
-
-Eng-Track lists files matching the current operation.
-
-| Command | Action |
-| --- | --- |
-| File number | Select a file |
-| `R` | Refresh the list |
-| `M` | Enter a file path manually |
-| `0` or Enter | Return |
-
-You can add files while the application is running and refresh the list.
+Letter commands are case-insensitive.
+The action assigned to Enter depends on the current prompt.
 
 ## 2. Settings
 
-### Interface language
-
-Choose English or Traditional Chinese.
-
-Changing the interface language does not affect your flashcards
-or translation languages.
-
-### Automatic translation
-
-Use your own Google Cloud Translation API key to translate words.
-
-The default translation settings are:
-
-| Setting | Default |
+| Path | Feature |
 | --- | --- |
-| Source language | English (`en`) |
-| Target language | Traditional Chinese (`zh-TW`) |
-| Monthly word limit | 2,000 |
-| API key | Not configured |
+| `1 → 1` | Change the interface language |
+| `1 → 2` | Add, replace or remove your Google Cloud Translation API key |
+| `1 → 3` | Set the translation direction, initially `en → zh-TW` |
+| `1 → 4` | Set the monthly word limit on this device |
+| `1 → 5` | Read the Google translation quick start |
+| `1 → 6` | [Database management (export/import flashcards)](#8-backups-and-privacy) |
 
-Single-word and batch translations share the same monthly allowance.
+The interface language and translation languages are independent.
 
-Eng-Track counts successful translations locally.
-Google Cloud charges depend on the characters submitted and
-its applicable pricing rules.
+### Google translation
 
-The local allowance does not represent your Google Cloud bill
-or remaining free quota.
+See the [Google Translation Setup Guide](GoogleAPISetUpGuide.md)
+for detailed instructions.
 
-See the [Google Cloud Translation Setup Guide](GoogleAPISetUpGuide.md)
-for configuration and billing information.
+The local monthly limit defaults to 2,000 words.
+You can set it between 1 and 9,999.
 
-### Database Management
+Each successful translation counts towards this limit,
+even if you discard the card.
 
-Open Settings → Database Management to transfer flashcards.
+Google bills by character.
 
-Both operations work offline.
-
-#### Exporting flashcards
-
-1. Select **Export flashcards to a JSON file**.
-2. Check the card count and the earliest and latest creation times.
-3. Enter `Y` to confirm, or `N` or Enter to cancel.
-
-Exports are saved in `data/export/` with timestamped filenames.
-
-#### Importing flashcards
-
-1. Place an Eng-Track JSON export in `data/import/`.
-2. Select **Import flashcards from a JSON file**.
-3. Choose the file or enter its path.
-4. Enter `Y` to confirm.
-
-Each spelling counts once. Matching cards keep the higher difficulty
-and gain new clues, notes and related words.
-Invalid cards are skipped and reported. Invalid JSON syntax stops the import.
-A plus sign separates parts. Parts containing a plus sign are quoted automatically.
+**The local word limit cannot cap your Google Cloud charges.**
 
 ## 3. Creating flashcards
 
-Eng-Track offers three ways to create flashcards.
+### Flashcard fields
 
-- Manual entry.
-- Single-word translation.
-- Batch translation from a TXT file.
-
-Spellings and related words have a 50-character limit.
-Card fields cannot contain straight double quotes, slashes, backslashes,
-tabs, line breaks or control characters.
-
-For a single invalid translation, enter a new clue or press 0 to discard the card.
-Batch creation skips the card and reports the reason at the end.
-You can then create the card manually.
-
-### Understanding a flashcard
-
-| Field | Example |
+| Field | Purpose |
 | --- | --- |
-| Spelling | `study` |
-| Pre-quiz clue | `To spend time learning something` |
-| Post-answer note | `I study English every day.` |
-| Difficulty | `2` |
-| Related words | `studying`, `studied`, `studies` |
+| Spelling | The answer you need to type |
+| Pre-quiz clue | The clue shown before answering |
+| Post-answer note | A note or example shown after answering |
+| Difficulty | 1 Easy, 2 Medium, 3 Hard |
+| Related words | Other forms or easily confused words |
 
-The clue appears before you answer.
-The note and related words appear afterwards.
+Spellings and related words can each contain up to 50 characters.
+Clues and notes have no such limit.
 
-### Difficulty levels
+All text fields accept spaces, apostrophes, plus signs,
+curly quotation marks and emoji.
 
-| Level | Difficulty |
+Double quotes `"`, forward slashes `/`, backslashes `\`,
+tabs, line breaks and other control characters are prohibited.
+
+### Manual entry (2 → 1)
+
+1. Enter a word to practise, such as `study`.
+2. Enter a clue, such as `學習`.
+3. Add a note or example, such as `I study English.`, or press Enter to skip.
+4. Choose a spelling difficulty.
+5. Enter related words such as `studied` and `studying`, one per line.
+6. Press Enter on an empty line to save the card.
+
+You can create cards for related words later.
+Once both cards exist, Eng-Track links them in both directions.
+
+When creating a single card, enter `0` on its own to discard it.
+At the word prompt, press Enter to go back.
+
+### Single-word translation (2 → 2)
+
+Enter a word and confirm whether to send it to Google.
+
+| Choice | Action |
 | --- | --- |
-| 1 | Easy |
-| 2 | Medium |
-| 3 | Hard |
+| Y or Enter | Send for translation |
+| N | Enter another word |
+| 0 | Go back |
 
-You can change the difficulty while editing a card or after
-answering a quiz question.
+Once you receive the translation, choose your pre-quiz clue.
 
-### Manual entry
+- Press Enter to keep the translation.
+- Type a new clue to replace it.
+- Start with `+` to append text directly.
 
-Enter a spelling and a clue, followed by an optional note,
-a difficulty level and any related words.
+For example, if Google returns `C++`, typing `+語言`
+produces one clue, `"C++語言"`.
 
-A clue can be a translation, definition or personal memory aid.
+Eng-Track automatically adds quotation marks around clues
+and notes containing literal plus signs.
 
-Enter one related word at a time.
-Leave the field blank and press Enter to finish.
+If the translation contains a prohibited character,
+enter a replacement clue or press `0` to discard the card.
 
-Enter `0` in any field to abandon the current card.
+### Batch translation from a TXT file (2 → 3)
 
-### Single-word translation
+Prepare a UTF-8 TXT file with one word or phrase per line.
 
-Enter a word and confirm the translation request.
-
-You can accept, extend or replace the suggested translation.
-
-Suppose the translation of `light` is `光`.
-
-| Your input | Saved clue |
-| --- | --- |
-| Enter | `光` |
-| `+輕的` | `光輕的` |
-| `光線` | `光線` |
-
-A successful translation counts towards your monthly allowance
-even if you later cancel card creation.
-
-### Batch translation from a TXT file
-
-Prepare a UTF-8 plain text file containing one word or phrase per line.
+Example
 
 ```text
 apple
 banana
+good luck
 well-known
-ice cream
-study
-studying
 ```
 
-Save the file in `data/import/` and select the batch creation option.
+Place the file in `data/import/` and select its number.
 
-Eng-Track inspects the entire file before translation.
+| Choice | Action |
+| --- | --- |
+| R | Refresh the file list |
+| M | Enter a file path manually |
+| 0 or Enter | Cancel file selection |
+
+JSON imports use the same file selection controls.
+
+#### File inspection
+
+Before requesting translations, Eng-Track displays the original
+line numbers and inspection results.
 
 | Category | Action |
 | --- | --- |
 | Blank lines | Skip |
 | Existing flashcards | Skip |
-| New entries without warnings | Eligible for translation |
-| New entries with warnings | Optional |
-| Ineligible entries | Skip |
 | Repeated entries | Keep the first occurrence |
+| Invalid entries or entries without letters | Skip |
+| Entries without warnings | Eligible for translation |
+| Entries with spaces, punctuation or symbols | Let you decide |
 
-Entries containing spaces, punctuation or symbols receive warnings.
+Batch entries must contain at least one letter.
+This includes letters from other writing systems, such as Chinese characters.
 
-Entries are ineligible if they:
+#### Confirming the batch
 
-- Exceed 50 characters after trimming.
-- Contain tabs or other control characters after trimming.
-- Contain no letters.
+Eng-Track shows the entry and character counts for both choices.
 
-The inspection report shows original line numbers, entry counts
-and character counts.
+- `Y` translates only entries without warnings.
+- `N` includes entries with warnings.
+- `0` or Enter cancels the batch.
 
-| Choice | Action |
-| --- | --- |
-| `Y` | Translate only entries without warnings |
-| `N` | Include entries with warnings |
-| `0` or Enter | Cancel the batch |
+Translation begins when you choose a difficulty for the whole batch.
+You can still press `0` or Enter at the difficulty prompt to cancel.
 
-The selected batch must fit within the remaining monthly allowance.
+Cards are saved individually.
 
-Choose a difficulty level to begin translation.
-Enter `0` or press Enter to cancel.
-
-Each successfully created card is saved immediately.
-Previously saved cards remain available if the batch is interrupted.
-
-Review the final summary and edit the generated clues if necessary.
-
-### Related words
-
-Related words can include different word forms, synonyms,
-opposites or commonly confused words.
-
-Examples include `study` and `studying`, or `affect` and `effect`.
-
-A related word can be recorded before its own flashcard exists.
-Eng-Track links the cards automatically when both are available.
+If a translation breaks a card rule, Eng-Track reports the reason,
+skips that card and continues with the remaining entries.
+You can create the skipped card manually later.
 
 ## 4. Finding and editing flashcards
 
-Open **Edit flashcards** to search or browse your collection.
+Choose `3` from the home menu.
 
-Search by spelling, clue, note, related word or creation date.
+Search by part of a spelling, clue, note, related word or date added.
 
-Leave the search field blank and press Enter to browse all cards.
+Search ignores case. Use `YYYY`, `YYYYMM` or `YYYYMMDD` for dates.
 
-| Search | Example |
+Press Enter to browse all cards.
+
+### Search results
+
+Card editing, manual quiz selection and quiz retries share
+the same navigation controls, with up to nine results per page.
+
+| Choice | Action |
 | --- | --- |
-| Partial spelling | `apple` |
-| Year | `2026` |
-| Month | `202612` |
-| Date | `20261222` |
+| A listed number | Select an item |
+| N or Enter | Next page |
+| U | Previous page |
+| 0 | Back to search |
+| Enter on the last page | Back to search |
 
-Press Enter or `N` for the next page and `U` for the previous page.
-On the last page, Enter returns to search. `0` returns to search from any page.
+### Editing a card
 
-Select a card to change its spelling, clue, note,
-difficulty or related words.
+Open a card and choose `1–5` to edit the corresponding field.
 
-For merged clues or notes, select a part by number or press A to add one.
+For a clue or note with multiple parts,
+select a part by number or press `A` to add another.
 
-Enter `D` to delete a card and confirm the deletion.
-
-Previous quiz records retain the original spelling and answer result.
+- `D` deletes the card after confirmation.
+- `0` or Enter returns to the search results.
 
 ## 5. Spelling quizzes
 
-Open **Spelling quiz** and select a quiz mode.
+Each quiz contains up to 50 different cards.
+Each word appears once.
 
-For more information about the design of each quiz mode,
-word selection and spaced repetition,
-see [Quiz Design](QuizDesign.md).
+See [Quiz Design](QuizDesign.md) for the selection rules
+and review schedule behind the three quiz modes.
 
-Each quiz contains up to 50 different words.
+### Pick individual words (4 → 1)
 
-| Mode | Purpose |
+Search for and select the cards you want to practise.
+Your selection determines the quiz size.
+
+After adding a card, choose one of the following.
+
+- `Y` finishes selection.
+- Enter continues searching.
+- `0` lists the selected words.
+
+In the search results, `0` keeps your selection and returns to search.
+
+**At the search prompt, `0` discards your entire selection.**
+
+In the preview, press Enter to start or `0` to keep your selection
+and return to word selection.
+
+If the selection is full, choose `Y` to reopen the preview
+or `0` to discard the selection.
+
+### Automatic review (4 → 2)
+
+Eng-Track uses your previous answers to schedule practice
+and displays three groups of cards.
+
+- Due for review.
+- Never answered.
+- Not yet due.
+
+Enter the number of words to practise or press Enter
+for the default of 20 cards.
+
+If you have fewer than 20 cards, all are selected.
+
+Press Enter to start immediately or `V` to preview the words.
+
+### Choose by criteria (4 → 3)
+
+Set the following four criteria.
+
+| Criterion | Requirement |
 | --- | --- |
-| 1. Pick individual words | Choose every word yourself. |
-| 2. Automatic review | Practise words according to your learning history. |
-| 3. Choose by criteria | Set difficulty quotas and selection preferences. |
+| Quiz size | Required |
+| Difficulty quotas | Required |
+| Date added | Optional |
+| Number of previous attempts | Optional |
 
-### Pick individual words
-
-Search for flashcards or press Enter to browse your collection.
-
-Select a card by its displayed number.
-
-After adding a word:
-
-- `Y` finishes the selection.
-- Enter continues the search.
-- `0` lists the selected words and returns to a new search.
-
-Once the selection limit is reached, only `Y` and `0` are available.
-
-In the preview, press Enter to start or `0` to keep your selection and go back.
-If the selection is full, you can then press `Y` to see the preview again
-or `0` to discard your selection. Typing `0` in the search field also discards it.
-
-### Automatic review
-
-Eng-Track uses your previous answers and the time since
-your last practice to arrange a review.
-
-Enter the number of words you want to practise.
-Press Enter to accept the default of 20 words, or fewer
-if your collection is smaller.
-
-Enter `0` to return.
-
-#### Starting a review
-
-| Command | Action |
-| --- | --- |
-| Enter | Start without seeing the answers |
-| `V` | Preview the selected words |
-| `0` | Return |
-
-### Choose by criteria
-
-Set the following four conditions.
-
-| Condition | Required |
-| --- | --- |
-| Quiz size | Yes |
-| Questions per difficulty level | Yes |
-| Creation date preference | No |
-| Answer count preference | No |
-
-#### Difficulty quotas
-
-Enter the number of Easy and Medium questions.
+Set the Easy and Medium quotas.
 The remaining questions are assigned to Hard.
 
-For example:
+At a quota prompt, `0` means zero questions and Enter goes back.
 
-| Difficulty | Questions |
-| --- | ---: |
-| Easy | 2 |
-| Medium | 3 |
-| Hard | 5 |
-| Total | 10 |
+If a level has too few cards, Eng-Track fills the shortage
+from nearby levels, including levels originally assigned zero.
 
-Enter `0` to request zero questions from a level.
-Press Enter to return.
+Optional preferences include
 
-If a level has insufficient cards, Eng-Track fills the shortage
-using nearby difficulty levels, including levels assigned zero.
+- `F` for older cards or `N` for newer cards.
+- `M` for more attempts or `L` for fewer attempts.
 
-Any adjustments are displayed before you continue.
+Press Enter to skip either preference.
 
-#### Selection preferences
+Skip both for random selection within each difficulty level.
+Equal rankings are also resolved randomly.
 
-| Preference | Command |
-| --- | --- |
-| Older cards first | `F` |
-| Newer cards first | `N` |
-| More answered attempts first | `M` |
-| Fewer answered attempts first | `L` |
+### Answering and stopping
 
-Press Enter to skip a preference or `0` to return.
+Spell the word using the clue.
 
-When both preferences are selected, they receive equal weight.
-Cards with equal combined rankings are selected randomly.
+Grading ignores case and surrounding spaces.
 
-Skipping both preferences produces a random selection
-within each difficulty quota.
+**A blank answer counts as incorrect.**
 
-### Preview and spelling practice
+Enter `0` to stop the quiz.
+The current and remaining questions stay unanswered.
 
-Individual selection and selection by criteria display the chosen
-words before the quiz begins.
+After answering, review your note and related words,
+then reassess the spelling difficulty.
 
-Press Enter to begin or `0` to return.
-
-Read the clue and enter the corresponding word.
-
-Spelling comparisons ignore differences in letter case.
-
-After each answer, you can review the result, notes and related words.
-
-Choose a new difficulty level or press Enter to keep the current one.
-
-Enter `0` to leave the quiz early.
-
-Each submitted answer is recorded immediately.
-Remaining questions are marked as unanswered.
-
+- `1–3` changes the difficulty.
+- Enter keeps the current difficulty.
+- `0` leaves the quiz with your submitted answer saved.
 
 ## 6. Retrying a quiz
 
-Open **Retry a quiz** to browse previous attempts.
+The quiz ID appears when you start, finish or stop a quiz.
 
-Your quiz ID appears at the beginning and again when you finish
-or leave early. A retry also shows the original quiz ID.
-
-Search by date or full quiz ID.
+Choose `5` from the home menu.
+Press Enter to browse all quizzes or search using the following formats.
 
 | Search | Example |
 | --- | --- |
-| All quizzes | Enter |
 | Year | `2026` |
 | Month | `202612` |
-| Date | `20261222` |
-| Quiz ID | `20261222-01` |
+| Date | `20261226` |
+| Full quiz ID | `20261226-03` |
 
-Select a quiz to review its original words and results.
+Review the original results.
+Press Enter to choose what to retry or `0` to return to the results.
 
-Depending on the available cards, you can retry:
+Available retry options include
 
-- All words.
-- Incorrect and unanswered words.
-- Unanswered words only.
-- Incorrect words only.
+1. All words.
+2. Incorrect and unanswered words.
+3. Unanswered words only.
+4. Incorrect words only.
 
-Deleted cards remain visible in the original results and are
-excluded from retries.
+Empty groups are hidden.
 
-Each retry creates a separate quiz record and preserves
-the original results.
+Retries use the current card content and skip deleted cards.
+
+Each retry has its own quiz ID and also displays the original quiz ID.
 
 ## 7. Statistics
 
-Open **Statistics** to view overall and daily progress.
+Choose `6` to view your overall record and today's progress.
 
-The summary includes:
+- Number of flashcards.
+- Number of quizzes, including retries.
+- Complete and incomplete quizzes.
+- Questions answered and accuracy.
 
-- Flashcard counts.
-- Completed and incomplete quizzes.
-- Questions answered.
-- Spelling accuracy.
-
-Accuracy is calculated using answered questions only.
+Only answered questions count towards accuracy.
 
 For example, six correct answers, two incorrect answers
-and two unanswered questions produce an accuracy of 75%.
-
-Quizzes belong to the local calendar day on which they started.
+and two unanswered questions give an accuracy of `6 ÷ 8 = 75%`.
 
 ## 8. Backups and privacy
 
-Eng-Track stores your learning data locally.
+### Exporting flashcards (1 → 6 → 1)
 
-### Choosing a backup method
+Review the card count and the earliest and latest creation dates.
 
-| Data | JSON export | SQLite backup |
-| --- | :---: | :---: |
-| Flashcards and clues | Yes | Yes |
-| Notes and related words | Yes | Yes |
-| Difficulty levels | Yes | Yes |
-| Original creation dates | No | Yes |
-| Quiz history | No | Yes |
-| Review history | No | Yes |
-| Personal settings | No | No |
-| API key | No | No |
+Press `Y` to export the cards to `data/export/`.
 
-Use JSON to transfer or merge flashcard collections.
+The JSON file contains spellings, clues, notes,
+difficulty levels and related words.
 
-To preserve your complete learning history, close Eng-Track
-and copy the database file:
+### Importing flashcards (1 → 6 → 2)
+
+Select a JSON file exported by Eng-Track and press `Y` to confirm.
+
+For matching spellings, Eng-Track will
+
+- Merge distinct clues and notes.
+- Merge distinct related words.
+- Keep the higher difficulty level.
+
+Spelling comparisons are case-sensitive.
+
+For example, if `study` already has the clue `學習`,
+importing another card with the clue `研究` produces
 
 ```text
-data/eng-track.sqlite
+學習 + 研究
 ```
 
-Keep your backup in a safe location outside the project directory.
+Importing the same content again does not duplicate it.
 
-Newly imported JSON cards use their import time as their creation time.
+Invalid cards are reported and skipped.
+Other valid cards are still imported.
 
-### Personal settings
+If the JSON file itself is invalid, the database stays unchanged.
 
-Preferences, API keys and local translation usage are stored in `.env`.
+### Preserving your learning history
 
-The API key is stored as plain text.
+JSON exports exclude original creation times, quiz history
+and personal settings.
+
+Newly imported cards receive the import time as their creation time.
+
+To preserve your full learning history, close Eng-Track
+and copy `data/eng-track.sqlite` to a safe location
+outside the project.
+
+### Privacy
+
+The `.env` file contains personal settings, local translation usage
+and your API key in plain text.
+
 Keep this file private.
 
-### Third-party services
+Check your notes before sharing JSON files.
 
-Selected text is sent to Google Cloud Translation when using
-automatic translation.
-
+Automatic translation sends selected text to Google.
 Avoid submitting sensitive information.
-
-Review your clues and personal notes before sharing a JSON export.
 
 ---
 

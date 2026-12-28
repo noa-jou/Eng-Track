@@ -7,9 +7,10 @@
 
 # Developer Guide
 
-This guide describes the development tools and maintenance
-conventions used in Eng-Track.
+This guide describes the coding conventions and
+maintenance practices used in Eng-Track.
 
+[Development Tools](DevTools.md) |
 [File Structure](FileStructure.md) |
 [Module Dependencies](ModuleDependencies.md) |
 [Development Journal](../DevelopmentJournal.md)
@@ -20,23 +21,23 @@ conventions used in Eng-Track.
 
 Use Python 3.11 or later.
 
+Eng-Track uses the Python standard library.
+
 Run commands from the project root directory.
 
 ```bash
 python3 eng-start.py
 ```
 
-Eng-Track uses the Python standard library.
-
-Development and maintenance tools are stored in `dev_tools/`.
-They are independent of the normal application workflow.
+For development and experimentation, use the
+[offline sandbox](DevTools.md#4-offline-sandbox)
+with temporary settings and sample data.
 
 ---
 
 ## 2. Code organisation
 
-Keep Python files short and focused on a clear purpose.
-
+- Keep Python files short and focused on a clear purpose.
 - Keep menus responsible for user interaction.
 - Keep feature-specific helpers close to their feature.
 - Store reusable database operations in `data/helpers/`.
@@ -45,24 +46,39 @@ Keep Python files short and focused on a clear purpose.
 - Add comments when the reasoning behind a decision
   may be difficult to remember.
 
+### Shared responsibilities
+
+| Module | Responsibility |
+| --- | --- |
+| `data/helpers/validation.py` | Flashcard content validation |
+| `data/helpers/hints.py` | Splitting, joining and merging hints |
+| `data/helpers/files.py` | TXT and JSON file selection |
+| `set/helpers/app_limits.py` | Shared application limits |
+| `set/helpers/app_prompts.py` | Common input validation |
+| `set/helpers/search_pagination.py` | Search result navigation |
+
+See [File Structure](FileStructure.md) for the
+complete project layout.
+
 ---
 
-## 3. Shared input validation
+## 3. User input
 
-Common input functions are stored in `set/helpers/app_prompts.py`.
+Reuse the functions in `set/helpers/app_prompts.py`.
 
 | Function | Purpose |
 | --- | --- |
-| `read_text()` | Retry unreadable input without accepting Enter. |
-| `ask_until()` | Repeat a prompt until the input is valid. |
-| `ask_choice()` | Accept one of the available options. |
-| `ask_menu_choice()` | Return a menu option or `None` for `0` or Enter. |
-| `ask_confirm()` | Require explicit confirmation. |
+| `read_text()` | Retry unreadable input and allow empty responses |
+| `read_card_text()` | Validate flashcard content before trimming spaces |
+| `ask_until()` | Repeat a prompt until the validation rule passes |
+| `ask_choice()` | Accept one of the available options |
+| `ask_menu_choice()` | Return the selected option or `None` for `0` or Enter |
+| `ask_confirm()` | Require explicit confirmation |
 
 Letter choices are case-insensitive.
 
-Include `""` and `"0"` in the available choices only when
-the operation allows them.
+Use `word=True` with `read_card_text()` for spellings
+and related words.
 
 `ask_confirm()` accepts `Y` or `YES` as confirmation.
 
@@ -72,11 +88,11 @@ Keep quiz-specific number validation in
 ### Interface conventions
 
 - Display available options before requesting input.
+- Explain the purpose of Enter and `0`.
 - Avoid repeating the entire menu after invalid input.
-- Explain the purpose of Enter and `0` when necessary.
 - Keep error messages short and actionable.
-- Explain whether any data has already been saved
-  when an operation is interrupted.
+- Explain what has already been saved when an operation
+  is interrupted.
 
 ---
 
@@ -87,7 +103,7 @@ Interface messages are stored in two directories.
 - `set/lang/en/` — English
 - `set/lang/zh/` — Traditional Chinese
 
-Both directories use identical filenames and message keys.
+Keep both directories consistent.
 
 ### Naming conventions
 
@@ -103,68 +119,47 @@ an underscore.
 
 Keep keys in alphabetical order.
 
-Place messages shared by several features in `common.json`.
+Place messages shared by several features in
+`common.json`.
 
-Keep message types and formatting placeholders consistent
-across languages.
+Keep message types and formatting placeholders
+consistent across languages.
 
-When adding a new JSON file, register it in `MESSAGE_FILES`
-in `set/helpers/ui_language.py`.
+When adding a language file, register it in
+`MESSAGE_FILES` in `set/helpers/ui_language.py`.
 
----
-
-## 5. Language consistency checker
-
-Run the following command after changing interface messages
-or their Python references.
-
-```bash
-python3 dev_tools/check_lang.py
-```
-
-The checker examines:
-
-- JSON syntax and duplicate keys.
-- Alphabetical ordering and filename prefixes.
-- Matching language files and message keys.
-- Message types and formatting placeholders.
-- Message references in application source files.
-- Potentially unused message keys.
-
-Missing keys cause the check to fail.
-
-Review unused-key warnings before removing any messages.
-Some references are generated dynamically.
-
-Update `DYNAMIC` in `dev_tools/check_lang.py` when introducing
-new groups of dynamically generated message keys.
-
-The checker reads source files without running the application
-or modifying project files.
+Update `DYNAMIC` in `dev_tools/check_lang.py` when
+introducing new patterns for dynamically generated keys.
 
 ---
 
-## 6. Testing changes
+## 5. Testing changes
 
 Before committing changes:
 
-1. Run the language consistency checker.
-2. Test affected features in both interface languages.
-3. Check valid input, invalid input and cancellation.
-4. Verify that existing data remains intact.
-5. Review the changes with Git.
+1. Review the affected screens in both interface languages.
+2. Test valid input, invalid input and cancellation.
+3. Add regression tests when fixing bugs.
+4. Update the relevant documentation.
+5. Run all development checks and review the Git diff.
 
-Use a separate SQLite database when testing operations
-that modify or delete data.
+```bash
+python3 dev_tools/check.py
+```
 
-Simulate translation requests when testing API-related
-workflows without using the live service.
+Keep automated tests in `dev_tools/tests/`.
 
-Future automated tests can be stored in `dev_tools/tests/`.
+Use temporary databases and simulated translation
+responses when testing operations that modify data
+or consume translation allowance.
+
+See [Development Tools](DevTools.md) for individual
+commands, interface previews, sandbox usage and
+automated testing.
 
 ---
 
-## 7. Maintaining documentation
+## 6. Maintaining documentation
 
 | Change | Document |
 | --- | --- |
@@ -174,11 +169,12 @@ Future automated tests can be stored in `dev_tools/tests/`.
 | Quiz selection and review rules | Quiz Design |
 | Files and directories | File Structure |
 | Internal imports | Module Dependencies |
-| Development tools and conventions | Developer Guide |
+| Coding conventions | Developer Guide |
+| Development tools and tests | Development Tools |
 | Development progress | Development Journal |
 
-Keep the English and Traditional Chinese user documentation
-consistent.
+Keep the English and Traditional Chinese user
+documentation consistent.
 
 [Quiz Design](../en/QuizDesign.md)
 

@@ -7,15 +7,18 @@
 
 # Module Dependencies
 
-This document describes the internal dependencies of Eng-Track,
-from independent modules to the main entry point.
-
 [Return to File Structure](FileStructure.md) |
-[Developer Guide](DeveloperGuide.md)
+[Developer Guide](DeveloperGuide.md) |
+[Development Tools](DevTools.md)
 
 ---
 
 ## Overview
+
+Start with the file you plan to change.
+
+Follow the arrows to find which files import it
+and which features may need testing.
 
 | Item | Count |
 | --- | ---: |
@@ -25,38 +28,54 @@ from independent modules to the main entry point.
 | Direct internal imports | 168 |
 | Dependency levels | 10 |
 
+The totals cover the application and Python files
+directly under `dev_tools/`.
+
+They exclude `dev_tools/tests/`.
+
 ---
 
-## How to read
+## How to read the map
 
 ```text
-A.py [2]
-  -> B.py
-  -> C.py
+set/helpers/search_pagination.py [3]
+  -> card/edit/menu.py
+  -> quiz/manual.py
+  -> quiz/retry.py
 ```
 
-- `B.py` and `C.py` directly import `A.py`.
-- `[2]` indicates the number of importing files.
-- Each importing file counts once.
-- Follow the importing files upwards to trace further dependencies.
+Three files import the pagination helper.
 
-Level 0 contains files with no internal imports.
+After changing it, check card editing, manual quiz
+selection and quiz retries.
 
-Each higher level imports modules from lower levels.
+To trace a change further, look up one of those files
+in its own level.
 
-For example, a change to shared input validation may affect
-automatic review through the following path.
+For example, one path reaches the main menu through
+the quiz menu.
 
 ```text
-set/helpers/app_prompts.py
-  -> quiz/helpers/prompts.py
-      -> quiz/review.py
-          -> quiz/menu.py
-              -> eng-start.py
+set/helpers/search_pagination.py
+  -> quiz/manual.py
+      -> quiz/menu.py
+          -> eng-start.py
 ```
 
-Only direct internal Python imports are included.
-Standard library imports and file access are excluded.
+### Reading the numbers
+
+- Each importing file counts once, even if it imports
+  several functions.
+- `[0]` means no other file in this map imports the
+  module. A script may still run directly.
+- Level 0 contains modules with no internal imports.
+- Each other module sits one level above its
+  highest-level dependency.
+
+The map shows direct internal Python imports.
+
+Standard library imports, file access and commands
+started through subprocesses are excluded.
 
 ---
 
@@ -390,19 +409,21 @@ eng-start.py [0]
 
 ## Maintenance notes
 
-Changes to heavily shared modules may affect several
-application workflows.
+After changing internal imports, run these commands
+from the project root.
 
-Pay particular attention to:
+```bash
+python3 dev_tools/dependencies.py --write
+python3 dev_tools/check.py
+```
 
-- `set/helpers/app_prompts.py`
-- `data/helpers/open_db.py`
-- `set/helpers/app_env.py`
-- `set/helpers/app_limits.py`
+The first command refreshes the overview counts and
+all numbered dependency levels.
 
-`dev_tools/check_lang.py` is a standalone development tool.
-It reads application source files and language files without
-importing the application.
+Keep handwritten explanations outside those sections.
+
+Review and commit the updated dependency map together
+with the code changes.
 
 ---
 
