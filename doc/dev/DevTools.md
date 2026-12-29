@@ -68,9 +68,8 @@ python3 dev_tools/check_docs.py
 Check local Markdown links, images, heading anchors
 and matching English and Traditional Chinese guides.
 
-Review external URLs and paths in plain text or code blocks manually.
-This includes the [file tree](FileStructure.md#project-structure)
-and [dependency examples](ModuleDependencies.md#how-to-read-the-map).
+Check each path listed in the [project tree](FileStructure.md#project-structure).
+Review external URLs and [dependency examples](ModuleDependencies.md#how-to-read-the-map) manually.
 
 ### Module dependencies
 

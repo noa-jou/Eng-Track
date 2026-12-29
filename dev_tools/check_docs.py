@@ -92,6 +92,53 @@ def valid(source, link):
     return target.exists()
 
 
+def tree_errors():
+    """Check the project tree in FileStructure.md."""
+
+    path = DOC / "dev" / "FileStructure.md"
+    label = path.relative_to(ROOT)
+
+    try:
+        rows = path.read_text(encoding="utf-8-sig").splitlines()
+        start = rows.index("Eng-Track/") + 1
+        end = rows.index("```", start)
+
+    except (OSError, ValueError):
+        yield f"{label}: Cannot read the project tree."
+        return
+
+    stack = []
+
+    for number, line in enumerate(rows[start:end], start + 1):
+
+        if not line.strip(" │"):
+            continue
+
+        match = re.match(
+            r"^((?:│   |    )*)[├└]── (\S+)",
+            line,
+        )
+
+        if not match or len(match[1]) // 4 > len(stack):
+            yield f"{label}:{number}: Invalid tree entry."
+            continue
+
+        depth = len(match[1]) // 4
+        name = match[2]
+
+        stack[depth:] = [name.rstrip("/")]
+        target = ROOT.joinpath(*stack)
+
+        found = (
+            target.is_dir()
+            if name.endswith("/")
+            else target.is_file()
+        )
+
+        if not found:
+            yield f"{label}:{number}: Missing {'/'.join(stack)}"
+
+
 def main():
     """Check paired guides and their local links."""
 
@@ -101,12 +148,14 @@ def main():
     ]
 
     if not any(names):
-        raise SystemExit("No guides found in doc/en or doc/zh.")
+        raise SystemExit("No guides found in doc/use/en or doc/use/zh.")
 
     errors = [
         f"Unpaired guide: {n}"
         for n in sorted(names[0] ^ names[1])
     ]
+    
+    errors.extend(tree_errors())
 
     docs = [*ROOT.glob("README*.md"), *DOC.rglob("*.md")]
 
