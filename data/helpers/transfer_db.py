@@ -3,7 +3,7 @@ from datetime import datetime
 from pathlib import Path
 
 from .validation import card_error, checked_word
-from .hints import merge_hint, split_hints, legacy_parts
+from .card_hints import merge_hint, split_hints, legacy_parts
 from .open_db import DATA_DIR, normalize_spelling
 EXPORT_DIR = DATA_DIR / "export"
 

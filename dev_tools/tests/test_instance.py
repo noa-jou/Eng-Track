@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-from data.helpers.instance import acquire_instance_lock
+from data.helpers.lock_db import acquire_instance_lock
 from dev_tools.sandbox import prepare
 from set.helpers.ui_language import load_messages
 

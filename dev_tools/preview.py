@@ -26,7 +26,7 @@ from quiz import manual, priority, retry, review, session
 
 from set import menus, transfer
 from set.helpers.app_prompts import read_text
-from set.helpers import app_env, google_guides, ui_language
+from set.helpers import app_env, google_show, ui_language
 
 from stats import view
 
@@ -81,7 +81,7 @@ def screens(db=None):
                 lambda m: print(m["settings_key_invalid"]),
             ),
             "set-limit-reached": (
-                lambda m: google_guides.show_limit_notice(
+                lambda m: google_show.show_limit_notice(
                     m["settings_limit_reached"].format(
                         limit=LIMIT
                     )

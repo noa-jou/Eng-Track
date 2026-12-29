@@ -1,5 +1,5 @@
 from set.helpers.app_limits import MAX_WORD_LENGTH
-from set.helpers.google_guides import show_limit_notice, show_remaining
+from set.helpers.google_show import show_limit_notice, show_remaining
 from set.helpers.monthly_usage import remaining_words
 
 

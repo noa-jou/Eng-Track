@@ -1,7 +1,7 @@
 from contextlib import closing
 from sqlite3 import DatabaseError, SQLITE_BUSY, SQLITE_LOCKED
 
-from data.helpers.instance import acquire_instance_lock
+from data.helpers.lock_db import acquire_instance_lock
 
 from quiz.menu import open_quiz_menu
 from card.add.menu import open_add_menu

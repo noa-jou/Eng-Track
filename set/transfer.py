@@ -3,7 +3,7 @@ from .helpers.app_limits import MAX_WORD_LENGTH
 from contextlib import closing
 from sqlite3 import Error
 
-from data.helpers.files import select_file
+from data.helpers.local_files import select_file
 from data.helpers.open_db import open_database
 
 from data.helpers.transfer_db import (

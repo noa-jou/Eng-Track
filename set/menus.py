@@ -1,7 +1,7 @@
 from .helpers import app_env
 from .helpers.api_key import enter_api_key, load_api_key, remove_api_key
 from .helpers.google_urls import URLS
-from .helpers.google_guides import show_api_guide, show_limit_notice
+from .helpers.google_show import show_api_guide, show_limit_notice
 from .helpers.app_limits import MAX_MONTHLY_WORD_LIMIT
 from .helpers.monthly_usage import monthly_balance
 from .helpers.app_prompts import ask_menu_choice, ask_until

@@ -8,7 +8,7 @@ from data.helpers.find_quizzes import find_quizzes
 from quiz.retry import review_quiz
 from data.helpers.quiz_history import start_quiz, record_answer
 from data.helpers.quiz_selection import review_days
-from data.helpers.statistics import get_statistics
+from data.helpers.app_statistics import get_statistics
 from data.helpers.create_card import create_card
 from data.helpers.open_db import open_database
 from data.helpers.quiz_history import quiz_results

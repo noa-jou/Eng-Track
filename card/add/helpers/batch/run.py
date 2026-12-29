@@ -1,11 +1,11 @@
 from data.helpers.validation import card_error
-from data.helpers.hints import join_hints
+from data.helpers.card_hints import join_hints
 from http.client import HTTPException
 from json import JSONDecodeError, loads
 from sqlite3 import Error
 from urllib.error import HTTPError, URLError
 
-from set.helpers.google_guides import show_remaining, show_translation_header
+from set.helpers.google_show import show_remaining, show_translation_header
 
 from set.helpers.monthly_usage import (
     count_success,

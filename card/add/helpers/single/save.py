@@ -1,5 +1,5 @@
 from data.helpers.validation import card_error
-from data.helpers.hints import join_hints
+from data.helpers.card_hints import join_hints
 from contextlib import closing
 from sqlite3 import Error, IntegrityError
 

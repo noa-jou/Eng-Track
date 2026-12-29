@@ -5,7 +5,7 @@ from contextlib import closing
 from pathlib import Path
 from sqlite3 import DatabaseError, Error
 
-from data.helpers.files import select_file
+from data.helpers.local_files import select_file
 
 from data.helpers.open_db import (
     normalize_spelling,

@@ -1,4 +1,4 @@
-from data.helpers.hints import join_hints, split_hints
+from data.helpers.card_hints import join_hints, split_hints
 from set.helpers.search_pagination import pick_item, render_card
 from contextlib import closing
 

@@ -4,7 +4,7 @@ from json import JSONDecodeError
 from urllib.error import HTTPError, URLError
 from set.helpers.app_prompts import ask_choice
 from data.helpers.open_db import normalize_spelling
-from set.helpers.google_guides import show_translation_header
+from set.helpers.google_show import show_translation_header
 from set.helpers.monthly_usage import (
     count_success,
     remaining_words,

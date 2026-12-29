@@ -5,7 +5,7 @@ from set.helpers.monthly_usage import remaining_words
 from data.helpers.open_db import normalize_spelling, open_database
 from set.helpers.api_key import load_api_key
 from set.helpers.translation_settings import load_translation_settings
-from set.helpers.google_guides import show_limit_notice, show_remaining
+from set.helpers.google_show import show_limit_notice, show_remaining
 
 
 def card_exists(db, spelling):

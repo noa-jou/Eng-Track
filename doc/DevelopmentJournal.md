@@ -223,4 +223,17 @@
 
 4. **Quiz design.** I updated both versions of `QuizDesign.md` with practical examples explaining successful practice days, review intervals, difficulty quota adjustments and selection priorities. I also clarified which scheduling decisions were informed by memory research and which remain subject to evaluation through regular use.
 
-5. **Final review.** I added a single-session lock, unified spelling and related-word rules, and clarified batch failures. Quiz codes now stay fixed across time zones. The suite covers 30 tests.
+5. **Development checks.** I ran `python3 dev_tools/check.py` successfully. All 16 regression tests passed, together with the syntax checks, dependency checks, 16 Markdown files and 284 message keys across 11 files per language.
+
+## 29 December 2026
+
+1. **Database protection.** I introduced a single-session lock to prevent multiple Eng-Track windows from modifying the same database simultaneously.
+
+2. **Flashcard validation.** I unified spelling and related-word validation across card creation, editing, TXT processing and JSON transfers. Words must contain at least one letter, with additional restrictions on invisible characters and emoji.
+
+3. **Translation reliability.** I improved batch error reporting and ensured that blank translations neither create flashcards nor consume the local monthly allowance.
+
+4. **Simplifying quiz history.** I decided that every quiz, including a retry, should be an independent record. I removed the retry relationship table and simplified the database to four tables. Quiz IDs are now assigned permanently when a quiz begins, regardless of subsequent time zone changes.
+
+5. **Regression testing.** I expanded the regression suite from 16 to 31 tests. All tests passed, together with the language, documentation and dependency checks. The next step is to install and test Eng-Track on another computer.
+
