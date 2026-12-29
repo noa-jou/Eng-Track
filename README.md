@@ -37,7 +37,7 @@ You can change the source and target languages independently in Settings and pra
 Write your own pre-quiz clues or use your Google Cloud Translation API key to retrieve translations. To create flashcards in batches, prepare a TXT file with one word per line and review the list before translation begins.
 
 - **Find your flashcards and refine your clues over time —**  
-Search by spelling, clue, related word, or creation date, then select the field you want to edit. For example, you can add `studying` as a related word to `study`. When you later create a flashcard for `studying`, the two cards are automatically linked.
+Search by spelling, clue, note, related word, or creation date, then select the field you want to edit. For example, you can add `studying` as a related word to `study`. When you later create a flashcard for `studying`, the two cards are automatically linked.
 
 - **Practise spelling whenever you have a few minutes —**  
 Choose every word yourself, let Eng-Track arrange a review based on your learning history, or create a quiz using difficulty quotas and selection preferences. Automatic review uses spaced repetition to help you revisit words over time. Review your notes and related words after each answer.

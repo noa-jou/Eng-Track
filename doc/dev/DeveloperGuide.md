@@ -51,8 +51,10 @@ with temporary settings and sample data.
 | Task | Module |
 | --- | --- |
 | Collect card details and show duplicate warnings | [`card_form.py`](../../card/add/helpers/card_form.py) |
-| Check translation settings and the single-word limit | [`prepare_web.py`](../../card/add/helpers/prepare_web.py) |
-| Check the batch against the remaining allowance | [`batch/run.py`](../../card/add/helpers/batch/run.py) |
+| Check settings and allowance for both translation modes | [`prepare_web.py`](../../card/add/helpers/prepare_web.py) |
+| Send requests and read Google replies | [`google_api.py`](../../card/add/helpers/google_api.py) |
+| Show translation settings and usage notices | [`google_display.py`](../../set/helpers/google_display.py) |
+| Confirm the batch, translate entries and save cards | [`batch/run.py`](../../card/add/helpers/batch/run.py) |
 | Track monthly usage on this device | [`monthly_usage.py`](../../set/helpers/monthly_usage.py) |
 | Validate spellings, related words, clues and notes | [`card_validation.py`](../../data/helpers/card_validation.py) |
 | Find existing cards and check for duplicates | [`manage_cards.py`](../../data/helpers/manage_cards.py) |
@@ -67,6 +69,27 @@ with temporary settings and sample data.
 Use `card_exists(db, spelling)` if you already have a connection.
 For a single lookup, `check_card_exists(spelling)` manages its own connection.
 Use `card_duplicate()` when the user needs a duplicate warning.
+
+### Translation
+
+Both modes call `prepare_translation(messages, title)` once.
+It returns a translator when the settings are valid and at least
+one word remains in the monthly allowance. Otherwise it returns `None`.
+
+For a batch, `confirm_batch()` calls `check_allowance(messages, len(entries))`
+before asking for a difficulty level. If the selection exceeds the
+remaining allowance, Eng-Track sends nothing.
+
+Both modes call `check_allowance(None)` silently before each request.
+`count_success()` records each non-blank translation once,
+even if the card is later discarded or rejected.
+
+### Quizzes
+
+`quiz/new/` contains the menu and three selection modes.
+New quizzes and [retries](../../quiz/retry.py) share
+[`session.py`](../../quiz/helpers/session.py) for questions,
+scoring and results.
 
 See [File Structure](FileStructure.md) for the
 complete project layout.
@@ -89,9 +112,9 @@ Reuse the functions in `set/helpers/app_prompts.py`.
 Letter choices are case-insensitive.
 
 Use `read_card_text(prompt, messages, word=True)` for spellings and related words.
-Keep character and length rules in `input_validation.py`.
+Keep character and length rules in [`card_validation.py`](../../data/helpers/card_validation.py).
 Use `checked_word()` to validate and normalise words before storage.
-JSON import and export share `_read_card()` in `transfer_db.py`.
+JSON import and export share `_read_card()` in [`card_transfer.py`](../../data/helpers/card_transfer.py).
 
 `ask_confirm()` accepts `Y` or `YES` as confirmation.
 
@@ -186,10 +209,10 @@ automated testing.
 | Development tools and tests | Development Tools |
 | Development progress | Development Journal |
 
-Keep the English and Traditional Chinese user
-documentation consistent.
+Keep `doc/use/en/` and `doc/use/zh/` in sync.
+Store shared images in `doc/pic/`.
 
-[Quiz Design](../use/en/QuizDesign.md)
+Quiz Design · [English](../use/en/QuizDesign.md) | [繁體中文](../use/zh/QuizDesign.md)
 
 ---
 

@@ -40,11 +40,11 @@ They exclude `dev_tools/tests/`.
 ```text
 set/helpers/search_pagination.py [3]
   -> card/edit/menu.py
-  -> quiz/manual.py
+  -> quiz/new/manual.py
   -> quiz/retry.py
 ```
 
-Three files import the pagination helper.
+`A -> B` means B imports A. Here, `[3]` counts the files that import the pagination helper.
 
 After changing it, check card editing, manual quiz
 selection and quiz retries.
@@ -57,8 +57,8 @@ the quiz menu.
 
 ```text
 set/helpers/search_pagination.py
-  -> quiz/manual.py
-      -> quiz/menu.py
+  -> quiz/new/manual.py
+      -> quiz/new/menu.py
           -> eng-start.py
 ```
 
@@ -76,6 +76,9 @@ The map shows direct internal Python imports.
 
 Standard library imports, file access and commands
 started through subprocesses are excluded.
+
+`dev_tools/check.py` is at Level 0 because it imports no project
+modules. It runs the other checks in separate processes.
 
 ---
 
@@ -98,7 +101,7 @@ data/helpers/open_db.py [17]
   -> quiz/helpers/session.py
   -> quiz/new/menu.py
   -> quiz/retry.py
-  -> set/card_transfer_meun.py
+  -> set/card_transfer_menu.py
   -> stats/view.py
 
 set/helpers/app_limits.py [13]
@@ -110,7 +113,7 @@ set/helpers/app_limits.py [13]
   -> quiz/new/menu.py
   -> quiz/new/priority.py
   -> quiz/new/review.py
-  -> set/card_transfer_meun.py
+  -> set/card_transfer_menu.py
   -> set/helpers/app_prompts.py
   -> set/helpers/search_pagination.py
   -> set/helpers/translation_settings.py
@@ -224,7 +227,7 @@ set/helpers/app_prompts.py [19]
   -> quiz/new/menu.py
   -> quiz/new/priority.py
   -> quiz/retry.py
-  -> set/card_transfer_meun.py
+  -> set/card_transfer_menu.py
   -> set/helpers/api_key.py
   -> set/helpers/search_pagination.py
   -> set/menus.py
@@ -248,7 +251,7 @@ set/helpers/monthly_usage.py [5]
   -> set/menus.py
 
 data/helpers/card_transfer.py [1]
-  -> set/card_transfer_meun.py
+  -> set/card_transfer_menu.py
 ```
 
 ---
@@ -285,7 +288,7 @@ card/add/helpers/batch/show.py [2]
 
 data/helpers/local_files.py [2]
   -> card/add/helpers/batch/txt.py
-  -> set/card_transfer_meun.py
+  -> set/card_transfer_menu.py
 
 quiz/helpers/prompts.py [2]
   -> quiz/new/priority.py
@@ -337,7 +340,7 @@ quiz/retry.py [2]
   -> dev_tools/preview.py
   -> eng-start.py
 
-set/card_transfer_meun.py [2]
+set/card_transfer_menu.py [2]
   -> dev_tools/preview.py
   -> set/menus.py
 ```

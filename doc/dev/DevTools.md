@@ -68,7 +68,9 @@ python3 dev_tools/check_docs.py
 Check local Markdown links, images, heading anchors
 and matching English and Traditional Chinese guides.
 
-External URLs are excluded from this check.
+Review external URLs and paths in plain text or code blocks manually.
+This includes the [file tree](FileStructure.md#project-structure)
+and [dependency examples](ModuleDependencies.md#how-to-read-the-map).
 
 ### Module dependencies
 
@@ -255,6 +257,7 @@ python3 -m unittest discover -s dev_tools/tests -p 'test_quiz.py' -v
 
 ```bash
 python3 -m unittest -v dev_tools.tests.test_quiz.QuizTests.test_spelling
+python3 -m unittest -v dev_tools.tests.test_translation.TranslationTests.test_allowance
 ```
 
 ### Test coverage
@@ -266,7 +269,7 @@ python3 -m unittest -v dev_tools.tests.test_quiz.QuizTests.test_spelling
 | `test_quiz.py` | Fixed codes, retries, spelling, input, selection and scoring |
 | `test_transfer.py` | JSON export, import, merging and invalid entries |
 | `test_sandbox.py` | Offline batch creation, invalid TXT files and deleted quiz cards |
-| `test_translation.py` | Blank replies, network errors and HTTP status codes |
+| `test_translation.py` | Shared allowance checks, blank replies, network errors and HTTP status codes |
 | `test_words.py` | Unicode, field editing, TXT and JSON validation |
 
 Tests use in-memory databases or temporary sandbox

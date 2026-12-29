@@ -35,9 +35,9 @@ Eng-Track/
 │   │   │   ├── single.py           Translate one word
 │   │   │   └── batch.py            Create cards from a TXT file
 │   │   └── helpers/
-│   │       ├── api.py                 Google translation client
-│   │       ├── card_form.py           Collect card details and flag duplicates
-│   │       ├── translation_checks.py  Check translation settings and limits
+│   │       ├── card_form.py        Collect card details and flag duplicates
+│   │       ├── google_api.py       Send translation requests to Google
+│   │       ├── prepare_web.py      Check settings and translation allowance
 │   │       └── batch/
 │   │           ├── report.py       Inspection and batch results
 │   │           ├── run.py          Translate and save entries
@@ -55,36 +55,37 @@ Eng-Track/
 │   └── helpers/
 │       ├── app_statistics.py       Query study progress
 │       ├── card_hints.py           Split, join and merge clues and notes
+│       ├── card_transfer.py        Export, import and merge cards
+│       ├── card_validation.py      Validate words, clues and notes
 │       ├── create_card.py          Save cards and related words
-│       ├── find_cards.py           Find, update and delete cards
 │       ├── find_quizzes.py         Find quizzes and load their questions
-│       ├── input_validation.py     Validate words, clues and notes
 │       ├── local_files.py          Select TXT and JSON files
 │       ├── lock_db.py              Limit sessions to one per database
+│       ├── manage_cards.py         Find, edit and delete cards
 │       ├── open_db.py              Open, initialise and verify SQLite
 │       ├── quiz_history.py         Record quizzes and answers
-│       ├── quiz_selection.py       Load candidates and daily results
-│       └── transfer_db.py          Export, import and merge cards
+│       └── quiz_selection.py       Load candidates and daily results
 │
 ├── quiz/
-│   ├── menu.py                     Quiz mode selection
-│   ├── manual.py                   Pick individual words
-│   ├── review.py                   Schedule automatic review
-│   ├── priority.py                 Select by criteria and quotas
-│   ├── session.py                  Ask questions, score and show results
 │   ├── retry.py                    Find and retry previous quizzes
+│   ├── new/
+│   │   ├── menu.py                 Choose a quiz mode
+│   │   ├── manual.py               Pick individual words
+│   │   ├── review.py               Schedule automatic review
+│   │   └── priority.py             Select by criteria and quotas
 │   └── helpers/
-│       └── prompts.py              Quiz sizes and quotas
+│       ├── prompts.py              Quiz sizes and quotas
+│       └── session.py              Run and score new quizzes and retries
 │
 ├── set/
 │   ├── menus.py                    Settings menus
-│   ├── transfer.py                 JSON import and export menus
+│   ├── card_transfer_menu.py       JSON import and export menus
 │   ├── helpers/
 │   │   ├── api_key.py              Manage the Google API key
 │   │   ├── app_env.py              Paths, defaults and .env access
 │   │   ├── app_limits.py           Shared limits and defaults
 │   │   ├── app_prompts.py          Read and validate input
-│   │   ├── google_show.py          Show setup instructions and usage notices
+│   │   ├── google_display.py       Show setup instructions and usage notices
 │   │   ├── google_urls.py          Google service links
 │   │   ├── monthly_usage.py        Track local translation usage
 │   │   ├── search_pagination.py    Browse and select search results
@@ -110,11 +111,11 @@ Eng-Track/
 │       ├── test_quiz.py            Selection, input, scoring and results
 │       ├── test_sandbox.py         Offline application workflows
 │       ├── test_transfer.py        JSON transfers and merging
-│       ├── test_translation.py     Google replies and batch errors
+│       ├── test_translation.py     Allowance, Google replies and errors
 │       └── test_words.py           Spelling and related word validation
 │
 └── doc/
-    ├── assets/                     Logo and guide illustrations
+    ├── pic/                        Logo and guide illustrations
     ├── Desktop-vs-Terminal.md
     ├── DevelopmentJournal.md
     ├── dev/

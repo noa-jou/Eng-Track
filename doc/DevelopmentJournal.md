@@ -227,13 +227,12 @@
 
 ## 29 December 2026
 
-1. **Database protection.** I added a lock so only one Eng-Track session can use a database at a time. I also added `data/export/.gitignore` to keep the export folder in Git while excluding its contents.
+1. **Local data.** I added a database lock and excluded personal exports from Git. Removing the retry relationship table left four tables. Each quiz keeps its own code across time zones.
 
-2. **Flashcard validation.** I separated card prompts, translation checks and database operations. Card creation, editing, TXT imports and JSON transfers now share the rules in `input_validation.py`. Spellings and related words must contain a letter and pass checks for invisible characters and emoji.
+2. **Flashcards.** I separated card forms from database operations. Creation, editing, TXT input and JSON transfers now share `card_validation.py`. Spellings and related words must include a letter and exclude invisible characters and emoji.
 
-3. **Batch translation.** I improved error messages. With three words left, the sandbox accepted a batch of three and sent nothing for a batch of four. Blank replies use no local allowance. A successful translation still counts if the translated text breaks a card rule.
+3. **Translation.** I moved setup and allowance checks for both modes into `prepare_web.py` and clarified batch errors. With three words left, the sandbox accepted three and blocked four before sending. Only non-blank translations count, even if a card is rejected.
 
-4. **Quiz history.** I removed the retry relationship table, leaving four tables. Each quiz, including a retry, gets its own permanent code when it starts. Changing time zones leaves that code intact.
+4. **Project layout.** I grouped the three quiz modes under `quiz/new/`. They share `quiz/helpers/session.py` with retries. I updated the file tree and import examples, including the new quiz paths.
 
-5. **Verification.** I expanded the regression suite from 16 to 31 tests. All 31 passed after the refactor, along with the language, documentation and dependency checks. I still plan to test a fresh installation on another computer.
-
+5. **Verification.** I expanded the regression suite from 16 to 32 tests. All checks passed. I still plan to test a fresh installation on another computer.
