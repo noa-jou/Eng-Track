@@ -2,7 +2,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from .input_validation import card_error, checked_word
+from .card_validation import card_error, checked_word
 from .card_hints import merge_hint, split_hints, legacy_parts
 from .open_db import DATA_DIR, normalize_spelling
 EXPORT_DIR = DATA_DIR / "export"

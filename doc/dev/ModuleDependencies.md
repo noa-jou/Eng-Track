@@ -87,12 +87,12 @@ data/helpers/open_db.py [17]
   -> card/add/helpers/batch/txt.py
   -> card/add/helpers/card_form.py
   -> card/edit/menu.py
+  -> data/helpers/card_transfer.py
+  -> data/helpers/card_validation.py
   -> data/helpers/create_card.py
-  -> data/helpers/find_cards.py
-  -> data/helpers/input_validation.py
   -> data/helpers/local_files.py
   -> data/helpers/lock_db.py
-  -> data/helpers/transfer_db.py
+  -> data/helpers/manage_cards.py
   -> dev_tools/preview.py
   -> dev_tools/sandbox.py
   -> quiz/menu.py
@@ -103,7 +103,7 @@ data/helpers/open_db.py [17]
 
 set/helpers/app_limits.py [13]
   -> card/add/helpers/batch/show.py
-  -> data/helpers/input_validation.py
+  -> data/helpers/card_validation.py
   -> data/helpers/quiz_history.py
   -> quiz/manual.py
   -> quiz/menu.py
@@ -130,12 +130,12 @@ data/helpers/card_hints.py [4]
   -> card/add/helpers/batch/run.py
   -> card/add/helpers/card_form.py
   -> card/edit/menu.py
-  -> data/helpers/transfer_db.py
+  -> data/helpers/card_transfer.py
 
 set/helpers/google_urls.py [4]
-  -> card/add/helpers/api.py
+  -> card/add/helpers/google_api.py
   -> set/helpers/api_key.py
-  -> set/helpers/google_show.py
+  -> set/helpers/google_display.py
   -> set/menus.py
 
 card/add/helpers/batch/report.py [3]
@@ -168,27 +168,27 @@ dev_tools/dependencies.py [0]
 ## Level 1
 
 ```text
-data/helpers/input_validation.py [8]
+data/helpers/card_validation.py [8]
   -> card/add/api_entry/single.py
   -> card/add/helpers/batch/run.py
   -> card/add/helpers/batch/txt.py
   -> card/add/helpers/card_form.py
+  -> data/helpers/card_transfer.py
   -> data/helpers/create_card.py
-  -> data/helpers/find_cards.py
-  -> data/helpers/transfer_db.py
+  -> data/helpers/manage_cards.py
   -> set/helpers/app_prompts.py
 
-set/helpers/google_show.py [6]
+set/helpers/google_display.py [6]
   -> card/add/api_entry/single.py
   -> card/add/helpers/batch/run.py
   -> card/add/helpers/batch/show.py
-  -> card/add/helpers/translation_checks.py
+  -> card/add/helpers/prepare_add.py
   -> dev_tools/preview.py
   -> set/menus.py
 
 set/helpers/translation_settings.py [4]
-  -> card/add/helpers/api.py
-  -> card/add/helpers/translation_checks.py
+  -> card/add/helpers/google_api.py
+  -> card/add/helpers/prepare_add.py
   -> set/helpers/monthly_usage.py
   -> set/menus.py
 
@@ -232,7 +232,7 @@ set/helpers/app_prompts.py [19]
   -> set/transfer.py
   -> stats/view.py
 
-data/helpers/find_cards.py [8]
+data/helpers/manage_cards.py [8]
   -> card/add/helpers/batch/run.py
   -> card/add/helpers/batch/txt.py
   -> card/add/helpers/card_form.py
@@ -246,10 +246,10 @@ set/helpers/monthly_usage.py [5]
   -> card/add/api_entry/single.py
   -> card/add/helpers/batch/run.py
   -> card/add/helpers/batch/show.py
-  -> card/add/helpers/translation_checks.py
+  -> card/add/helpers/prepare_add.py
   -> set/menus.py
 
-data/helpers/transfer_db.py [1]
+data/helpers/card_transfer.py [1]
   -> set/transfer.py
 ```
 
@@ -272,8 +272,8 @@ data/helpers/create_card.py [4]
   -> dev_tools/sandbox.py
 
 set/helpers/api_key.py [3]
-  -> card/add/helpers/api.py
-  -> card/add/helpers/translation_checks.py
+  -> card/add/helpers/google_api.py
+  -> card/add/helpers/prepare_add.py
   -> set/menus.py
 
 set/helpers/search_pagination.py [3]
@@ -309,7 +309,7 @@ card/add/helpers/card_form.py [4]
   -> card/add/manual_entry.py
   -> dev_tools/preview.py
 
-card/add/helpers/api.py [3]
+card/add/helpers/google_api.py [3]
   -> card/add/api_entry/single.py
   -> card/add/helpers/batch/run.py
   -> dev_tools/preview.py
@@ -318,7 +318,7 @@ card/add/helpers/batch/txt.py [2]
   -> card/add/api_entry/batch.py
   -> dev_tools/preview.py
 
-card/add/helpers/translation_checks.py [2]
+card/add/helpers/prepare_add.py [2]
   -> card/add/api_entry/single.py
   -> card/add/helpers/batch/run.py
 

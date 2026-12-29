@@ -2,7 +2,7 @@ from contextlib import closing
 from sqlite3 import IntegrityError
 
 from .open_db import normalize_spelling, open_database
-from .input_validation import checked_word
+from .card_validation import checked_word
 
 
 EDIT_COLUMNS = {

@@ -1,5 +1,5 @@
 from set.helpers.api_key import load_api_key
-from set.helpers.google_show import show_limit_notice, show_remaining
+from set.helpers.google_display import show_limit_notice, show_remaining
 from set.helpers.monthly_usage import remaining_words
 from set.helpers.translation_settings import load_translation_settings
 

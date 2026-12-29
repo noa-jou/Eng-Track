@@ -5,9 +5,9 @@ from tempfile import TemporaryDirectory
 from unittest import TestCase
 
 from data.helpers.create_card import create_card
-from data.helpers.find_cards import get_card_details
+from data.helpers.manage_cards import get_card_details
 from data.helpers.open_db import open_database
-from data.helpers.transfer_db import export_cards, import_cards
+from data.helpers.card_transfer import export_cards, import_cards
 
 
 class TransferTests(TestCase):

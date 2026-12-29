@@ -1,26 +1,26 @@
 from data.helpers.create_card import save_new_card
-from data.helpers.find_cards import check_card_exists
-from data.helpers.input_validation import card_error
+from data.helpers.manage_cards import check_card_exists
+from data.helpers.card_validation import card_error
 from data.helpers.card_hints import join_hints
 from http.client import HTTPException
 from json import JSONDecodeError, loads
 from sqlite3 import Error
 from urllib.error import HTTPError, URLError
 
-from set.helpers.google_show import show_remaining, show_translation_header
+from set.helpers.google_display import show_remaining, show_translation_header
 
 from set.helpers.monthly_usage import (
     count_success,
     remaining_words,
 )
 
-from ..api import (
+from ..google_api import (
     MissingAPIKeyError,
     Translator,
 )
 
 from ..card_form import CardCancelled, ask_level
-from ..translation_checks import check_translation_settings
+from ..prepare_add import check_translation_settings
 
 from .report import BatchReport
 

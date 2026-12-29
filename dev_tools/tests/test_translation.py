@@ -7,7 +7,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError, URLError
 
 from card.add.api_entry import single
-from card.add.helpers import api
+from card.add.helpers import google_api
 from card.add.helpers.batch import run, show
 from card.add.helpers.batch.report import Entry
 from set.helpers.ui_language import load_messages
@@ -26,10 +26,10 @@ def error(code, message):
 class TranslationTests(TestCase):
     def setUp(self):
         self.out = self.enterContext(redirect_stdout(StringIO()))
-        self.request = self.enterContext(patch.object(api, "urlopen"))
-        self.enterContext(patch.object(api, "load_api_key", return_value="demo"))
+        self.request = self.enterContext(patch.object(google_api, "urlopen"))
+        self.enterContext(patch.object(google_api, "load_api_key", return_value="demo"))
         self.enterContext(patch.object(
-            api, "load_translation_settings", return_value=("en", "zh-TW", 20)
+            google_api, "load_translation_settings", return_value=("en", "zh-TW", 20)
         ))
         self.m = load_messages("zh-TW")
 
@@ -57,7 +57,7 @@ class TranslationTests(TestCase):
             patch.object(run, "save_new_card") as save,
             patch.object(show, "remaining_words", return_value=20),
         ):
-            result = run.run_batch(entries, 1, api.Translator())
+            result = run.run_batch(entries, 1, google_api.Translator())
             show.show_summary(result, 1, self.m)
             show.show_summary(result, 1, load_messages("en"))
         self.assertEqual(count.call_count, result.created)

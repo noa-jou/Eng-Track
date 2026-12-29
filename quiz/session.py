@@ -1,4 +1,4 @@
-from data.helpers.find_cards import get_related_words
+from data.helpers.manage_cards import get_related_words
 from data.helpers.open_db import normalize_spelling
 from set.helpers.app_limits import MAX_QUIZ_SIZE
 from data.helpers.quiz_history import (

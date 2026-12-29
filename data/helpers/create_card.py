@@ -1,9 +1,9 @@
 from contextlib import closing
 from sqlite3 import IntegrityError
 
-from .find_cards import card_exists, get_related_words
+from .manage_cards import card_exists, get_related_words
 from .open_db import open_database
-from .input_validation import checked_word
+from .card_validation import checked_word
 
 
 def create_card(

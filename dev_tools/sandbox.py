@@ -130,7 +130,7 @@ def seed():
     """Add sample cards, quizzes and one quiz with a deleted card."""
 
     from data.helpers.create_card import create_card
-    from data.helpers.find_cards import delete_card
+    from data.helpers.manage_cards import delete_card
     from data.helpers.open_db import open_database
     from data.helpers.quiz_history import start_quiz
     from dev_tools.preview import sample_data

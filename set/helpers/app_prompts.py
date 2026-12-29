@@ -1,4 +1,4 @@
-from data.helpers.input_validation import card_error
+from data.helpers.card_validation import card_error
 from .app_limits import MAX_WORD_LENGTH
 
 

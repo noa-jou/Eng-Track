@@ -1,20 +1,20 @@
-from data.helpers.input_validation import card_error
+from data.helpers.card_validation import card_error
 from http.client import HTTPException
 from json import JSONDecodeError
 from urllib.error import HTTPError, URLError
 from set.helpers.app_prompts import ask_choice
 from data.helpers.open_db import normalize_spelling
-from set.helpers.google_show import show_translation_header
+from set.helpers.google_display import show_translation_header
 from set.helpers.monthly_usage import (
     count_success,
     remaining_words,
 )
-from ..helpers.api import (
+from ..helpers.google_api import (
     MissingAPIKeyError,
     Translator,
 )
 from ..helpers.card_form import CardCancelled, ask, ask_hint, card_duplicate, finish_card
-from ..helpers.translation_checks import check_translation_settings, single_limit_reached
+from ..helpers.prepare_add import check_translation_settings, single_limit_reached
 
 
 def enter_single(messages):

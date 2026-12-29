@@ -6,7 +6,7 @@ from sqlite3 import Error
 from data.helpers.local_files import select_file
 from data.helpers.open_db import open_database
 
-from data.helpers.transfer_db import (
+from data.helpers.card_transfer import (
     InvalidCard,
     SpellingConflict,
     default_export_path,

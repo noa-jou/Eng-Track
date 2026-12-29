@@ -2,9 +2,9 @@ from sqlite3 import Error
 
 from data.helpers.card_hints import join_hints
 from data.helpers.create_card import save_new_card
-from data.helpers.find_cards import check_card_exists
+from data.helpers.manage_cards import check_card_exists
 from data.helpers.open_db import normalize_spelling
-from data.helpers.input_validation import card_error
+from data.helpers.card_validation import card_error
 from set.helpers.app_prompts import ask_choice, read_card_text
 
 

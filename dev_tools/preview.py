@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from card.add import manual_entry
 from card.add.api_entry import batch, single
-from card.add.helpers.api import Translator
+from card.add.helpers.google_api import Translator
 from card.add.helpers.batch.report import Entry, WordListReport
 from card.add.helpers.batch.txt import classify
 from card.add.helpers import card_form
@@ -26,7 +26,7 @@ from quiz import manual, priority, retry, review, session
 
 from set import menus, transfer
 from set.helpers.app_prompts import read_text
-from set.helpers import app_env, google_show, ui_language
+from set.helpers import app_env, google_display, ui_language
 
 from stats import view
 
@@ -81,7 +81,7 @@ def screens(db=None):
                 lambda m: print(m["settings_key_invalid"]),
             ),
             "set-limit-reached": (
-                lambda m: google_show.show_limit_notice(
+                lambda m: google_display.show_limit_notice(
                     m["settings_limit_reached"].format(
                         limit=LIMIT
                     )

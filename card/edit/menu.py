@@ -2,7 +2,7 @@ from data.helpers.card_hints import join_hints, split_hints
 from set.helpers.search_pagination import pick_item, render_card
 from contextlib import closing
 
-from data.helpers.find_cards import (
+from data.helpers.manage_cards import (
     change_relation,
     delete_card,
     find_cards,
