@@ -26,7 +26,7 @@ from quiz import retry
 from quiz.helpers import session
 from quiz.new import manual, priority, review
 
-from set import card_transfer_meun, menus
+from set import card_transfer_menu, menus
 from set.helpers.app_prompts import read_text
 from set.helpers import app_env, google_display, ui_language
 
@@ -77,7 +77,7 @@ def screens(db=None):
                 menus.open_api_guide,
             ),
             "set-data": (
-                card_transfer_meun.open_transfer_menu,
+                card_transfer_menu.open_transfer_menu,
             ),
             "set-api-key-error": (
                 lambda m: print(m["settings_key_invalid"]),
