@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../assets/8.png"
+  <img src="../../pic/8.png"
        width="150"
        height="150"
        alt="Eng-Track">
@@ -408,4 +408,4 @@ JSON 不包含原始建卡時間、小考紀錄及個人設定。
 
 ---
 
-[返回繁體中文首頁](../../README.zh-TW.md)
+[返回繁體中文首頁](../../../README.zh-TW.md)

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="doc/assets/eng-track-logo.png"
+  <img src="doc/pic/eng-track-logo.png"
        width="150"
        height="150"
        alt="logo">
@@ -50,7 +50,7 @@ Export your flashcards and related words together as a JSON file and import them
 
 ## Documentation
 
-- [User Guide](doc/en/UserGuide.md) — Learn how to use Eng-Track.
+- [User Guide](doc/use/en/UserGuide.md) — Learn how to use Eng-Track.
 - [Developer Guide](doc/dev/DeveloperGuide.md) — Explore and modify Eng-Track.
 
 ## Copyright and Licensing

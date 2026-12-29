@@ -96,7 +96,7 @@ def main():
     """Check paired guides and their local links."""
 
     names = [
-        {f.name for f in (DOC / lang).glob("*.md")}
+        {f.name for f in (DOC / "use" / lang).glob("*.md")}
         for lang in ("en", "zh")
     ]
 

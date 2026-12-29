@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="doc/assets/eng-track-logo.png"
+  <img src="doc/pic/eng-track-logo.png"
        width="150"
        height="150"
        alt="logo">
@@ -44,7 +44,7 @@ Eng-Track 是我在 GitHub 上的第一個專案，也是第一個讓我覺得�
 
 ## 使用與開發指南
 
-- [使用者指南](doc/zh/UserGuide.md) — 了解如何使用 Eng-Track。
+- [使用者指南](doc/use/zh/UserGuide.md) — 了解如何使用 Eng-Track。
 - [開發者指南（英文）](doc/dev/DeveloperGuide.md) — 了解及修改 Eng-Track。
 
 ## 著作權與授權條款

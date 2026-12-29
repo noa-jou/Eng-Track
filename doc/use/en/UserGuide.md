@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../assets/8.png"
+  <img src="../../pic/8.png"
        width="150"
        height="150"
        alt="Eng-Track">
@@ -439,4 +439,4 @@ Avoid submitting sensitive information.
 
 ---
 
-[Return to README](../../README.md)
+[Return to README](../../../README.md)

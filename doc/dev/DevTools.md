@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="../assets/10.png"
+  <img src="../pic/10.png"
        width="150"
        height="150"
        alt="Eng-Track">
