@@ -2,6 +2,7 @@
   "menus_add_batch": "讀 TXT 檔單字清單，並用 Google 翻譯批次建卡",
   "menus_add_manual": "手動建立完整的單字卡",
   "menus_add_translate": "用 Google 翻譯建立單張字卡",
+  "menus_database_busy": "另一個 Eng-Track 視窗正在使用此資料庫，請先關閉該視窗。",
   "menus_home_add": "建立字卡",
   "menus_home_edit": "修改字卡",
   "menus_home_exit": "0 \\ Enter = 離開程式",
@@ -10,6 +11,7 @@
   "menus_home_settings": "設定",
   "menus_home_statistics": "統計",
   "menus_home_title": "Eng-Track",
+  "menus_lock_error": "無法鎖定資料庫，請檢查 data 資料夾的讀寫權限。",
   "menus_quiz_manual": "逐字選題小考",
   "menus_quiz_priority": "依條件選題小考",
   "menus_quiz_review": "自動安排複習"

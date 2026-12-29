@@ -63,4 +63,7 @@ class Translator:
         if not isinstance(text, str):
             return ""
 
-        return unescape(text).strip(" ")
+        # Whitespace alone is not a translation. Preserve controls in
+        # nonempty replies for the usual card validation.
+        text = unescape(text).strip(" ")
+        return text if text.strip() else ""

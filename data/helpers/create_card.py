@@ -1,5 +1,5 @@
 from .find_cards import get_related_words
-from .open_db import normalize_spelling
+from .validation import checked_word
 
 
 def create_card(
@@ -13,7 +13,7 @@ def create_card(
 ):
     """Save a flashcard and its related words together."""
 
-    spelling = normalize_spelling(spelling)
+    spelling = checked_word(spelling)
 
     with db:
         # Create the flashcard.
@@ -46,7 +46,7 @@ def create_card(
 
         # Save additional related words.
         for word in related_words:
-            word = normalize_spelling(word)
+            word = checked_word(word)
 
             if word in seen:
                 continue

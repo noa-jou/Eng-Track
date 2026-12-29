@@ -1,5 +1,4 @@
 from data.helpers.find_cards import get_related_words
-from data.helpers.find_quizzes import quiz_references
 from data.helpers.open_db import normalize_spelling
 from set.helpers.app_limits import MAX_QUIZ_SIZE
 from data.helpers.quiz_history import (
@@ -61,17 +60,6 @@ def ask_question(db, quiz_id, card, messages):
     return True
    
 
-def show_references(codes, messages):
-    """Show the current quiz ID and the original ID for retries."""
-
-    if len(codes) == 1:
-        print(messages["quiz_record"].format(code=codes[0]))
-        return
-
-    print(messages["quiz_retry_record"].format(code=codes[0]))
-    print(messages["quiz_original"].format(code=codes[1]))
-
-
 def show_answer_groups(rows, messages, *, empty=None):
     """Group words by result. Retry also displays empty groups."""
 
@@ -85,8 +73,8 @@ def show_answer_groups(rows, messages, *, empty=None):
             print(messages[key].format(words=", ".join(words) or empty))
 
 
-def show_results(results, messages, codes):
-    """Display the quiz results and searchable quiz IDs."""
+def show_results(results, messages, code):
+    """Display the quiz results and the current quiz ID."""
     complete = all(result is not None for _, result in results)
 
     print()
@@ -95,7 +83,7 @@ def show_results(results, messages, codes):
     show_answer_groups(results, messages)
 
     print()
-    show_references(codes, messages)
+    print(messages["quiz_record"].format(code=code))
     print(messages["quiz_find_again"])
 
 
@@ -103,7 +91,6 @@ def run_quiz(
     messages,
     db,
     card_ids,
-    source_quiz_id=None,
     *,
     preview=True,
     start_prompt=None,
@@ -160,16 +147,11 @@ def run_quiz(
             return None
        
     # Create the quiz only after confirmation.
-    quiz_id = start_quiz(
-        db,
-        card_ids,
-        source_quiz_id=source_quiz_id,
-    )
+    quiz_id, code = start_quiz(db, card_ids)
 
     print("\033[2J\033[3J\033[H", end="", flush=True)
-    codes = quiz_references(db, quiz_id)
 
-    show_references(codes, messages)
+    print(messages["quiz_record"].format(code=code))
     print()
     print(messages["quiz_leave_info"])
 
@@ -195,7 +177,7 @@ def run_quiz(
     show_results(
         quiz_results(db, quiz_id),
         messages,
-        codes,
+        code,
     )
 
     return quiz_id

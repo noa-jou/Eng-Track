@@ -250,9 +250,12 @@ python3 -m unittest -v dev_tools.tests.test_quiz.QuizTests.test_spelling
 | File | Purpose |
 | --- | --- |
 | `test_cards.py` | Card validation, translation clues, pagination and editing |
-| `test_quiz.py` | Spelling, scoring, input handling, selection and bilingual results |
+| `test_instance.py` | Concurrent launches, crashes and lock errors |
+| `test_quiz.py` | Fixed codes, retries, spelling, input, selection and scoring |
 | `test_transfer.py` | JSON export, import, merging and invalid entries |
 | `test_sandbox.py` | Offline batch creation, invalid TXT files and deleted quiz cards |
+| `test_translation.py` | Blank replies, network errors and HTTP status codes |
+| `test_words.py` | Unicode, field editing, TXT and JSON validation |
 
 Tests use in-memory databases or temporary sandbox
 sessions.

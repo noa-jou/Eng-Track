@@ -51,6 +51,7 @@ with temporary settings and sample data.
 | Module | Responsibility |
 | --- | --- |
 | `data/helpers/validation.py` | Flashcard content validation |
+| `data/helpers/instance.py` | Hold the per-database lock until exit |
 | `data/helpers/hints.py` | Splitting, joining and merging hints |
 | `data/helpers/files.py` | TXT and JSON file selection |
 | `set/helpers/app_limits.py` | Shared application limits |
@@ -78,7 +79,8 @@ Reuse the functions in `set/helpers/app_prompts.py`.
 Letter choices are case-insensitive.
 
 Use `word=True` with `read_card_text()` for spellings
-and related words.
+and related words. Keep Unicode word checks in `validation.py`.
+Use `checked_word()` for storage. JSON export and import share `_read_card()`.
 
 `ask_confirm()` accepts `Y` or `YES` as confirmation.
 

@@ -1,6 +1,7 @@
 from sqlite3 import IntegrityError
 
 from .open_db import normalize_spelling
+from .validation import checked_word
 
 
 EDIT_COLUMNS = {
@@ -157,7 +158,7 @@ def update_field(db, card_id, field, value):
     column = EDIT_COLUMNS[field]
 
     if field == "spelling":
-        value = normalize_spelling(value)
+        value = checked_word(value)
 
     try:
         with db:
@@ -202,7 +203,7 @@ def change_relation(db, card_id, action, word):
     if action not in ("A", "D"):
         return "common_invalid_option"
 
-    word = normalize_spelling(word)
+    word = checked_word(word) if action == "A" else normalize_spelling(word)
 
     with db:
         db.execute("BEGIN IMMEDIATE")

@@ -103,13 +103,6 @@ def show_reason(result, messages):
     if result.reason == "batch_limit":
         show_batch_limit(messages)
 
-    elif result.reason == "common_http_error":
-        print(
-            messages["common_http_error"].format(
-                code=result.http_code
-            )
-        )
-
     elif result.reason:
         print(messages[result.reason])
 
@@ -158,8 +151,13 @@ def show_summary(result, level, messages):
 
         print(messages["batch_manual"].format(option=messages["menus_add_manual"]))
 
+    if result.failed:
+        print(messages["batch_failed"])
+        for entry, reason, code in result.failed:
+            detail = messages[reason].format(code=code)
+            print(f"  {entry.line:>4}  {entry.text!r}  {detail}")
+
     for key, entries in (
-        ("batch_failed", result.failed),
         ("batch_skipped", result.skipped),
         ("batch_unsaved", result.unsaved),
         ("batch_unsent", result.unsent),

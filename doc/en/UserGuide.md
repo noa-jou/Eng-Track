@@ -31,6 +31,8 @@ Press Enter after each choice.
 The interface starts in English.
 Choose `1 → 1 → 2` for Traditional Chinese.
 
+Only one Eng-Track window can use a database at a time.
+
 ### Home menu
 
 | Option | Feature |
@@ -73,6 +75,7 @@ You can set it between 1 and 9,999.
 Each successful translation counts towards this limit,
 even if you discard the card.
 
+Blank translations are flagged as failed. They create no card and do not count towards local usage.
 Google bills by character.
 
 **The local word limit cannot cap your Google Cloud charges.**
@@ -92,8 +95,12 @@ Google bills by character.
 Spellings and related words can each contain up to 50 characters.
 Clues and notes have no such limit.
 
-All text fields accept spaces, apostrophes, plus signs,
-curly quotation marks and emoji.
+All text fields accept ordinary spaces, apostrophes, plus signs and curly quotes.
+Spellings and related words must include a letter from any language.
+`C++` and `學習` qualify. `+123` and `!!!` do not.
+Spellings and related words exclude invisible characters, special spaces and emoji.
+Clues and notes may include emoji. The same rules apply to manual entry,
+Google translation, editing, TXT lists and JSON transfers.
 
 Double quotes `"`, forward slashes `/`, backslashes `\`,
 tabs, line breaks and other control characters are prohibited.
@@ -175,9 +182,6 @@ line numbers and inspection results.
 | Entries without warnings | Eligible for translation |
 | Entries with spaces, punctuation or symbols | Let you decide |
 
-Batch entries must contain at least one letter.
-This includes letters from other writing systems, such as Chinese characters.
-
 #### Confirming the batch
 
 Eng-Track shows the entry and character counts for both choices.
@@ -189,7 +193,9 @@ Eng-Track shows the entry and character counts for both choices.
 Translation begins when you choose a difficulty for the whole batch.
 You can still press `0` or Enter at the difficulty prompt to cancel.
 
-Cards are saved individually.
+Cards are saved individually. Failed entries show the line, word and reason.
+Blank translations are skipped. Network or language configuration errors
+stop the batch and leave saved cards intact.
 
 If a translation breaks a card rule, Eng-Track reports the reason,
 skips that card and continues with the remaining entries.
@@ -323,6 +329,7 @@ then reassess the spelling difficulty.
 ## 6. Retrying a quiz
 
 The quiz ID appears when you start, finish or stop a quiz.
+It keeps the original local date and number even after a time zone change.
 
 Choose `5` from the home menu.
 Press Enter to browse all quizzes or search using the following formats.
@@ -348,7 +355,7 @@ Empty groups are hidden.
 
 Retries use the current card content and skip deleted cards.
 
-Each retry has its own quiz ID and also displays the original quiz ID.
+Each retry gets a new quiz ID. The earlier results stay unchanged.
 
 ## 7. Statistics
 
@@ -371,6 +378,9 @@ and two unanswered questions give an accuracy of `6 ÷ 8 = 75%`.
 Review the card count and the earliest and latest creation dates.
 
 Press `Y` to export the cards to `data/export/`.
+
+If a card fails the import rules, export stops at the first error.
+Correct the card and export again.
 
 The JSON file contains spellings, clues, notes,
 difficulty levels and related words.

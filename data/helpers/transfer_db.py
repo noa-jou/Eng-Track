@@ -2,7 +2,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from .validation import card_error
+from .validation import card_error, checked_word
 from .hints import merge_hint, split_hints, legacy_parts
 from .open_db import DATA_DIR, normalize_spelling
 EXPORT_DIR = DATA_DIR / "export"
@@ -63,6 +63,14 @@ def export_cards(db, path=None):
             """
         ):
             by_id[card_id]["related_words"].append(spelling)
+
+    # Validate the same snapshot we write. Never export a partial backup.
+    for number, card in enumerate(cards, 1):
+        try:
+            _read_card(card, number, "mixed-plus")
+        except InvalidCard as error:
+            error.word = repr(card["spelling"])
+            raise
 
     content = json.dumps(
         {"format": "eng-track-cards", "version": 1, "hint_format": "mixed-plus", "cards": cards},
@@ -127,12 +135,10 @@ def _read_card(card, number, fmt):
         if not isinstance(value, str) or not value:
             raise InvalidCard(number, field, "transfer_card_word")
 
-        error = card_error(value, word=True)
-        if error:
-            raise InvalidCard(number, field, error)
-        if value != value.strip() or value == "0":
-            raise InvalidCard(number, field, "transfer_card_word")
-        return normalize_spelling(value)
+        try:
+            return checked_word(value)
+        except ValueError as error:
+            raise InvalidCard(number, field, str(error)) from None
 
     def read_hint(text, field, sep):
         if text is None:

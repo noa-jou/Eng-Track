@@ -65,7 +65,7 @@ def inspect_word_list(path):
 
             # Keep tabs and other control characters for inspection.
             if not has_controls(text):
-                text = text.strip()
+                text = text.strip(" ")
 
             text = normalize_spelling(text)
 
@@ -116,10 +116,6 @@ def classify(entry, report):
     error = card_error(text, word=True)
     if error:
         reasons.append(error)
-
-    # Check whether the entry contains any letters.
-    if not any(char.isalpha() for char in text):
-        reasons.append("batch_no_letters")
 
     # Invalid entries are always skipped.
     if reasons:

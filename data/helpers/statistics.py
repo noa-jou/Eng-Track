@@ -44,7 +44,7 @@ def get_statistics(db):
         """
         WITH quiz_totals AS (
             SELECT q.id,
-                   date(q.started_at, 'localtime') AS quiz_day,
+                   substr(q.quiz_code, 1, 8) AS quiz_day,
                    COUNT(*) AS questions,
                    COUNT(i.result) AS answered,
                    COUNT(CASE WHEN i.result = 1 THEN 1 END) AS correct
@@ -60,7 +60,7 @@ def get_statistics(db):
         FROM quiz_totals
         GROUP BY is_today
         """,
-        (today,),
+        (today.replace("-", ""),),
     ).fetchall()
 
     total_quizzes = 0

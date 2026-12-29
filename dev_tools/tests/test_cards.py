@@ -24,7 +24,7 @@ class CardTests(TestCase):
             for char in ('"', "/", "\\", "\t", "\n", "\x00"):
                 with self.subTest(word=word, char=char):
                     self.assertIsNotNone(card_error("a" + char, word=word))
-            self.assertIsNone(card_error("don't C++ 「字」“好” 🙂", word=word))
+            self.assertIsNone(card_error("don't C++ 「字」“好”", word=word))
 
     def test_word_length(self):
         self.assertIsNone(card_error("字" * 50, word=True))

@@ -3,6 +3,7 @@
 *.sqlite-journal
 *.sqlite-wal
 *.sqlite-shm
+*.sqlite.lock
 export/
 
 # Python bytecode

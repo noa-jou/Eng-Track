@@ -223,4 +223,4 @@
 
 4. **Quiz design.** I updated both versions of `QuizDesign.md` with practical examples explaining successful practice days, review intervals, difficulty quota adjustments and selection priorities. I also clarified which scheduling decisions were informed by memory research and which remain subject to evaluation through regular use.
 
-5. **Final development checks.** I ran `python3 dev_tools/check.py` successfully. All 16 regression tests passed, together with the syntax checks, dependency checks, 16 Markdown files and 284 message keys across 11 files per language.
+5. **Final review.** I added a single-session lock, unified spelling and related-word rules, and clarified batch failures. Quiz codes now stay fixed across time zones. The suite covers 30 tests.

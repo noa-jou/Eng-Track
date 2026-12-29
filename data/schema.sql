@@ -20,8 +20,7 @@ CREATE TABLE related_words (
 
 CREATE TABLE quizzes (
     id INTEGER PRIMARY KEY,
-    started_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    source_quiz_id INTEGER REFERENCES quizzes(id)
+    quiz_code TEXT NOT NULL UNIQUE
 );
 
 CREATE TABLE quiz_items (

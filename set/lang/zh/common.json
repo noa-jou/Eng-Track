@@ -27,6 +27,7 @@
   "common_level": "這個單字對你來說有多難拼？\n1 = 容易 | 2 = 中等 | 3 = 困難\n難度：",
   "common_limit_warning": "在「設定」中調高上限前，請先檢查 Google Cloud 的配額及帳單。",
   "common_next_page": "Enter / N = 下一頁",
+  "common_no_letters": "拼字及關聯字須含字母或文字，例如 A 或「學」。",
   "common_note": "作答後想看到什麼？\n（Enter = 略過）\n\n筆記或例句：",
   "common_page": "第 {page} 頁，共 {pages} 頁",
   "common_previous_page": "U = 上一頁",
@@ -39,5 +40,6 @@
   "common_slashes": "請移除正斜線（/）和反斜線（\\）。",
   "common_too_long": "請勿超過 {limit} 個字元。",
   "common_unanswered": "未作答 = {words}",
-  "common_unsaved": "無法儲存「{word}」的字卡。\n請檢查資料庫及磁碟剩餘空間。"
+  "common_unsaved": "無法儲存「{word}」的字卡。\n請檢查資料庫及磁碟剩餘空間。",
+  "common_word_symbols": "拼字及關聯字不可含隱藏字元、特殊空白或 Emoji。"
 }

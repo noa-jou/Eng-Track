@@ -7,6 +7,7 @@ from data.helpers.files import select_file
 from data.helpers.open_db import open_database
 
 from data.helpers.transfer_db import (
+    InvalidCard,
     SpellingConflict,
     default_export_path,
     export_summary,
@@ -88,6 +89,15 @@ def export_json(messages):
 
         with closing(open_database()) as db:
             count = export_cards(db, path)
+
+    except InvalidCard as error:
+        number, field, reason = error.args
+        print(messages["transfer_export_invalid"])
+        print(messages["transfer_card_error"].format(
+            number=number, word=error.word, field=field,
+            reason=messages[reason].format(limit=MAX_WORD_LENGTH),
+        ))
+        return
 
     except (OSError, ValueError, RuntimeError, Error):
         print(messages["transfer_export_error"])

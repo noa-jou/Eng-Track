@@ -22,10 +22,10 @@ and which features may need testing.
 
 | Item | Count |
 | --- | ---: |
-| Application Python files | 44 |
+| Application Python files | 45 |
 | Development tools | 6 |
-| Total Python files | 50 |
-| Direct internal imports | 168 |
+| Total Python files | 51 |
+| Direct internal imports | 170 |
 | Dependency levels | 10 |
 
 The totals cover the application and Python files
@@ -88,9 +88,9 @@ data/helpers/open_db.py [17]
   -> card/add/helpers/single/check.py
   -> card/add/helpers/single/save.py
   -> card/edit/menu.py
-  -> data/helpers/create_card.py
   -> data/helpers/files.py
   -> data/helpers/find_cards.py
+  -> data/helpers/instance.py
   -> data/helpers/transfer_db.py
   -> data/helpers/validation.py
   -> dev_tools/preview.py
@@ -148,9 +148,8 @@ data/helpers/quiz_selection.py [3]
   -> quiz/menu.py
   -> quiz/review.py
 
-data/helpers/find_quizzes.py [2]
+data/helpers/find_quizzes.py [1]
   -> quiz/retry.py
-  -> quiz/session.py
 
 data/helpers/statistics.py [1]
   -> stats/view.py
@@ -169,11 +168,13 @@ dev_tools/dependencies.py [0]
 ## Level 1
 
 ```text
-data/helpers/validation.py [6]
+data/helpers/validation.py [8]
   -> card/add/api_entry/single.py
   -> card/add/helpers/batch/run.py
   -> card/add/helpers/batch/txt.py
   -> card/add/helpers/single/save.py
+  -> data/helpers/create_card.py
+  -> data/helpers/find_cards.py
   -> data/helpers/transfer_db.py
   -> set/helpers/app_prompts.py
 
@@ -184,13 +185,6 @@ set/helpers/google_guides.py [6]
   -> card/add/helpers/single/check.py
   -> dev_tools/preview.py
   -> set/menus.py
-
-data/helpers/find_cards.py [5]
-  -> card/edit/menu.py
-  -> data/helpers/create_card.py
-  -> dev_tools/sandbox.py
-  -> quiz/manual.py
-  -> quiz/session.py
 
 set/helpers/translation_settings.py [4]
   -> card/add/helpers/api.py
@@ -207,6 +201,9 @@ set/helpers/ui_language.py [3]
   -> dev_tools/preview.py
   -> eng-start.py
   -> set/menus.py
+
+data/helpers/instance.py [1]
+  -> eng-start.py
 ```
 
 ---
@@ -235,17 +232,19 @@ set/helpers/app_prompts.py [19]
   -> set/transfer.py
   -> stats/view.py
 
+data/helpers/find_cards.py [5]
+  -> card/edit/menu.py
+  -> data/helpers/create_card.py
+  -> dev_tools/sandbox.py
+  -> quiz/manual.py
+  -> quiz/session.py
+
 set/helpers/monthly_usage.py [5]
   -> card/add/api_entry/single.py
   -> card/add/helpers/batch/run.py
   -> card/add/helpers/batch/show.py
   -> card/add/helpers/single/check.py
   -> set/menus.py
-
-data/helpers/create_card.py [3]
-  -> card/add/helpers/single/save.py
-  -> dev_tools/preview.py
-  -> dev_tools/sandbox.py
 
 data/helpers/transfer_db.py [1]
   -> set/transfer.py
@@ -262,6 +261,11 @@ quiz/session.py [5]
   -> quiz/priority.py
   -> quiz/retry.py
   -> quiz/review.py
+
+data/helpers/create_card.py [3]
+  -> card/add/helpers/single/save.py
+  -> dev_tools/preview.py
+  -> dev_tools/sandbox.py
 
 set/helpers/api_key.py [3]
   -> card/add/helpers/api.py

@@ -43,14 +43,18 @@ class BatchReport:
 
     created: int = 0
 
-    failed: list[Entry] = field(default_factory=list)
+    failed: list[tuple[Entry, str, int | None]] = field(default_factory=list)
     skipped: list[Entry] = field(default_factory=list)
     rejected: list[tuple[Entry, str]] = field(default_factory=list)
     unsaved: list[Entry] = field(default_factory=list)
     unsent: list[Entry] = field(default_factory=list)
 
     reason: str | None = None
-    http_code: int | None = None
+
+    def fail(self, entry, reason, code=None):
+        """Keep the reason and HTTP status with the failed line."""
+
+        self.failed.append((entry, reason, code))
 
     def stop(self, reason, entries, start):
         """Record the reason for stopping and the unsent entries."""

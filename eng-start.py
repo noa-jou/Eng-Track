@@ -1,4 +1,7 @@
-from sqlite3 import DatabaseError
+from contextlib import closing
+from sqlite3 import DatabaseError, SQLITE_BUSY, SQLITE_LOCKED
+
+from data.helpers.instance import acquire_instance_lock
 
 from quiz.menu import open_quiz_menu
 from card.add.menu import open_add_menu
@@ -12,8 +15,28 @@ from set.helpers.ui_language import load_ui_language, load_messages
 from set.helpers.app_prompts import ask_menu_choice
 
 
+def startup_error(key):
+    """Report a failure before the interface language is available."""
+    for code in ("zh-TW", "en"):
+        print(load_messages(code)[key])
+    raise SystemExit(1) from None
+
+
 def main():
-    """Start Eng-Track and display the main menu."""
+    """Lock this database before initializing settings or opening menus."""
+    try:
+        lock = acquire_instance_lock()
+    except (OSError, DatabaseError) as error:
+        if getattr(error, "sqlite_errorcode", None) in (SQLITE_BUSY, SQLITE_LOCKED):
+            startup_error("menus_database_busy")
+        startup_error("menus_lock_error")
+
+    with closing(lock):
+        home_menu()
+
+
+def home_menu():
+    """Display the main menu until the user exits."""
 
     messages = None
     while True:
@@ -22,9 +45,7 @@ def main():
                 ensure_settings_file()
             language = load_ui_language()
         except (OSError, UnicodeError):
-            for code in ("zh-TW", "en"):
-                print(load_messages(code)["settings_startup_error"])
-            raise SystemExit(1) from None
+            startup_error("settings_startup_error")
 
         messages = load_messages(language)
 

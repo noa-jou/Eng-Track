@@ -28,6 +28,9 @@ def read_card_text(prompt, messages, *, word=False):
 
     while True:
         text = read_text(prompt, messages, strip=False)
+        # Empty input and 0 are commands. Never trim hidden characters here.
+        if word and text.strip(" ") in ("", "0"):
+            return text.strip(" ")
         error = card_error(text, word=word)
         if not error:
             return text.strip()

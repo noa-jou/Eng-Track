@@ -55,8 +55,9 @@ Eng-Track/
 │       ├── create_card.py          Save cards and related words
 │       ├── files.py                Select TXT and JSON files
 │       ├── find_cards.py           Search, update and delete cards
-│       ├── find_quizzes.py         Find quizzes and trace retries
+│       ├── find_quizzes.py         Find quizzes and load their questions
 │       ├── hints.py                Split, join and merge clues and notes
+│       ├── instance.py             Limit sessions to one per database
 │       ├── open_db.py              Open, initialise and verify SQLite
 │       ├── quiz_history.py         Record quizzes and answers
 │       ├── quiz_selection.py       Load candidates and daily results
@@ -104,9 +105,12 @@ Eng-Track/
 │   ├── sandbox.py                  Run an interactive offline session
 │   └── tests/
 │       ├── test_cards.py           Card rules, editing and pagination
+│       ├── test_instance.py        Session lock and recovery
 │       ├── test_quiz.py            Selection, input, scoring and results
 │       ├── test_sandbox.py         Offline application workflows
-│       └── test_transfer.py        JSON transfers and merging
+│       ├── test_transfer.py        JSON transfers and merging
+│       ├── test_translation.py     Google replies and batch errors
+│       └── test_words.py           Spelling and related word validation
 │
 └── doc/
     ├── assets/                     Logo and guide illustrations
@@ -149,6 +153,7 @@ Both `set/lang/en/` and `set/lang/zh/` contain the same files.
 | --- | --- |
 | `.env` | Settings, API key and monthly usage |
 | `data/eng-track.sqlite` | Flashcards and quiz history |
+| `data/eng-track.sqlite.lock` | Session lock. Leave this file in place, even after exit. |
 | `data/import/` | TXT word lists and JSON files for import |
 | `data/export/` | Exported JSON collections |
 | `__pycache__/` | Generated Python bytecode |
@@ -167,7 +172,7 @@ on first access.
 | --- | --- |
 | `cards` | Spellings, clues, notes and difficulty levels |
 | `related_words` | Relationships between words |
-| `quizzes` | Quiz sessions and retry references |
+| `quizzes` | Internal IDs and fixed quiz codes |
 | `quiz_items` | Individual questions and answer results |
 
 The `card_related_words` view provides access to

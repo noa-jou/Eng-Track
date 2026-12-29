@@ -36,71 +36,24 @@ def _validate_search(text):
     )
 
 
-_QUIZ_CODES = """
-WITH RECURSIVE dated AS (
-    SELECT id, strftime('%Y%m%d', started_at, 'localtime') AS day
-    FROM quizzes
-),
-numbered AS (
-    SELECT id, day,
-           row_number() OVER (
-               PARTITION BY day ORDER BY id
-           ) AS daily_number
-    FROM dated
-),
-labelled AS (
-    SELECT id, day, daily_number,
-           printf('%s-%02d', day, daily_number) AS quiz_code
-    FROM numbered
-)
-"""
-
-
-def quiz_references(db, quiz_id):
-    """Return the current quiz code and the original code for retries."""
-
-    rows = db.execute(
-        _QUIZ_CODES + """
-        , history(id, parent) AS (
-            SELECT id, source_quiz_id
-            FROM quizzes
-            WHERE id = :id
-
-            UNION
-
-            SELECT q.id, q.source_quiz_id
-            FROM quizzes AS q
-            JOIN history AS h ON q.id = h.parent
-        )
-        SELECT quiz_code
-        FROM labelled JOIN history USING (id)
-        WHERE id = :id OR parent IS NULL
-        ORDER BY (id = :id) DESC
-        """,
-        {"id": quiz_id},
-    )
-
-    return [code for (code,) in rows]
-
-
 def find_quizzes(db, prefix=""):
     """Find quizzes by date or exact quiz code. Blank lists all quizzes."""
     text = prefix.strip()
     _validate_search(text)
 
     rows = db.execute(
-        _QUIZ_CODES + """
+        """
         SELECT q.id, q.quiz_code,
             count(*) AS total,
             count(i.result) AS answered,
             count(CASE WHEN i.result = 1 THEN 1 END) AS correct
-        FROM labelled AS q
+        FROM quizzes AS q
         JOIN quiz_items AS i ON i.quiz_id = q.id
-        WHERE q.quiz_code = :search OR q.day LIKE :search || '%'
-        GROUP BY q.id, q.quiz_code, q.day, q.daily_number
-        ORDER BY q.day DESC, q.daily_number DESC
+        WHERE q.quiz_code GLOB :search
+        GROUP BY q.id
+        ORDER BY substr(q.quiz_code, 1, 8) DESC, q.id DESC
         """,
-        {"search": text},
+        {"search": text if "-" in text else text + "*"},
     )
     return [QuizSummary(*row) for row in rows]
 

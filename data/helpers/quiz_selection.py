@@ -28,7 +28,8 @@ def review_days(db):
         """
         SELECT
             i.card_id,
-            date(q.started_at, 'localtime') AS day,
+            substr(q.quiz_code, 1, 4) || '-' || substr(q.quiz_code, 5, 2)
+                || '-' || substr(q.quiz_code, 7, 2) AS day,
             MIN(i.result)
 
         FROM quiz_items AS i

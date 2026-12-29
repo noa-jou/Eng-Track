@@ -1,15 +1,25 @@
+from datetime import date
 from set.helpers.app_limits import MAX_QUIZ_SIZE
 
-def start_quiz(db, card_ids, source_quiz_id=None):
-    """Save a new quiz and its selected words. Return the new quiz ID."""
+def start_quiz(db, card_ids):
+    """Save an independent quiz and return its ID and code."""
     card_ids = list(card_ids)
     if not 1 <= len(card_ids) <= MAX_QUIZ_SIZE:
         raise ValueError(f"A quiz must contain between 1 and {MAX_QUIZ_SIZE} cards.")
 
     with db:
+        if not db.in_transaction:
+            db.execute("BEGIN IMMEDIATE")
+        day = date.today().strftime("%Y%m%d")
+        number = db.execute(
+            "SELECT COALESCE(MAX(CAST(substr(quiz_code, 10) AS INTEGER)), 0) + 1 "
+            "FROM quizzes WHERE quiz_code GLOB ?",
+            (day + "-*",),
+        ).fetchone()[0]
+        code = f"{day}-{number:02d}"
         quiz_id = db.execute(
-            "INSERT INTO quizzes (source_quiz_id) VALUES (?)",
-            (source_quiz_id,),
+            "INSERT INTO quizzes (quiz_code) VALUES (?)",
+            (code,),
         ).lastrowid
 
         for card_id in card_ids:
@@ -25,7 +35,8 @@ def start_quiz(db, card_ids, source_quiz_id=None):
             if item.rowcount == 0:
                 raise ValueError(f"Card {card_id} no longer exists.")
 
-    return quiz_id
+    return quiz_id, code
+
 
 def record_answer(db, quiz_id, spelling_at_start, *, correct):
     """Save the first result for one word in a quiz."""

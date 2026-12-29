@@ -119,7 +119,7 @@ into one result per practice day.
 - Unanswered questions do not affect the review schedule.
 
 The practice date is determined by the local date
-when the quiz started.
+when the quiz started. Reviews and statistics use that date from the stored quiz ID.
 
 Answers from all three quiz modes and retries are included.
 

@@ -3,6 +3,12 @@ from io import StringIO
 from unittest import TestCase
 from unittest.mock import patch
 
+from datetime import date
+from data.helpers.find_quizzes import find_quizzes
+from quiz.retry import review_quiz
+from data.helpers.quiz_history import start_quiz, record_answer
+from data.helpers.quiz_selection import review_days
+from data.helpers.statistics import get_statistics
 from data.helpers.create_card import create_card
 from data.helpers.open_db import open_database
 from data.helpers.quiz_history import quiz_results
@@ -18,6 +24,44 @@ class QuizTests(TestCase):
         self.out = self.enterContext(redirect_stdout(StringIO()))
         self.m = load_messages("zh-TW")
         self.ids = [create_card(self.db, w, "hint", 1) for w in ("café", "pear", "tea")]
+
+    def test_fixed_codes(self):
+        with patch("data.helpers.quiz_history.date") as clock:
+            clock.today.return_value = date(2026, 12, 27)
+            a, _ = start_quiz(self.db, self.ids)
+            record_answer(self.db, a, "tea", correct=True)
+            clock.today.return_value = date(2026, 12, 28)
+            start_quiz(self.db, self.ids)
+            _, code = start_quiz(self.db, self.ids)
+        self.assertEqual(code, "20261228-02")
+        self.assertEqual(find_quizzes(self.db, "20261227-01")[0].quiz_id, a)
+        self.assertEqual(list(review_days(self.db)), [(self.ids[2], "2026-12-27", 1)])
+        self.assertEqual(get_statistics(self.db).overall.total, 3)
+
+    def test_independent_retry(self):
+        first, code = start_quiz(self.db, self.ids)
+        record_answer(self.db, first, "tea", correct=False)
+        before = quiz_results(self.db, first)
+        keys = ["", "4", "", "tea", ""]
+        with patch("builtins.input", side_effect=keys):
+            review_quiz(self.db, find_quizzes(self.db, code)[0], self.m)
+        retry, original = find_quizzes(self.db)
+        self.assertEqual(original.quiz_id, first)
+        self.assertNotEqual(retry.quiz_code, code)
+        self.assertEqual(quiz_results(self.db, first), before)
+        self.assertEqual(quiz_results(self.db, retry.quiz_id), [("tea", 1)])
+        label = self.m["quiz_record"].format(code=retry.quiz_code)
+        self.assertEqual(self.out.getvalue().count(label), 2)
+
+    def test_daily_numbers(self):
+        with patch("data.helpers.quiz_history.date") as clock:
+            clock.today.return_value = date(2026, 1, 1)
+            with self.assertRaises(ValueError):
+                start_quiz(self.db, [999])
+            for _ in range(100):
+                start_quiz(self.db, self.ids)
+        self.assertEqual(find_quizzes(self.db, "202601")[0].quiz_code, "20260101-100")
+        self.assertEqual(len(find_quizzes(self.db, "20260101-10")), 1)
 
     def test_spelling(self):
         keys = ["", "CAFE\u0301", "", "peer", "", "tea", ""]

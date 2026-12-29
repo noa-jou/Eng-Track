@@ -10,7 +10,7 @@ DB_PATH = DATA_DIR / "eng-track.sqlite"
 SCHEMA_PATH = DATA_DIR / "schema.sql"
 
 APPLICATION_ID = 0x4554524B  # ETRK (Eng TRacK)
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 3
 
 
 def normalize_spelling(text):

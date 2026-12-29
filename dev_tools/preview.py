@@ -133,13 +133,13 @@ def screens(db=None):
             "quiz-wrong": (
                 lambda m: session.show_results(
                     [("apple", 0), ("pear", 0)], m,
-                    ["20261226-01"],
+                    "20261226-01",
                 ),
             ),
             "quiz-partial": (
                 lambda m: session.show_results(
                     [("apple", 0), ("pear", None)], m,
-                    ["20261228-02", "20261226-03"],
+                    "20261228-02",
                 ),
             ),
         },
@@ -178,7 +178,7 @@ def sample_data(db):
 
     for i in range(12):
 
-        quiz_id = start_quiz(db, ids[:3])
+        quiz_id, _ = start_quiz(db, ids[:3])
 
         record_answer(
             db, quiz_id, "word0", correct=True

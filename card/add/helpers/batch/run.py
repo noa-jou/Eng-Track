@@ -1,7 +1,7 @@
 from data.helpers.validation import card_error
 from data.helpers.hints import join_hints
 from http.client import HTTPException
-from json import JSONDecodeError
+from json import JSONDecodeError, loads
 from sqlite3 import Error
 from urllib.error import HTTPError, URLError
 
@@ -86,6 +86,35 @@ def confirm_batch(entries, messages):
         return None
 
 
+def _http_reason(error):
+    """Identify shared API failures without displaying Google's raw response."""
+
+    if error.code in (401, 403):
+        return "batch_access_denied"
+    if error.code == 429:
+        return "batch_rate_limit"
+    if error.code >= 500:
+        return "batch_unavailable"
+
+    # HTTP 400 can also be caused by one particular entry.
+    if error.code == 400:
+        try:
+            message = loads(error.read(8192))["error"]["message"]
+        except (OSError, HTTPException, ValueError, TypeError, KeyError):
+            return "common_http_error"
+
+        if isinstance(message, str) and any(
+            term in message.casefold()
+            for term in (
+                "source language", "target language", "language code",
+                "language pair", "unsupported language", "invalid language",
+            )
+        ):
+            return "batch_bad_languages"
+
+    return "common_http_error"
+
+
 def run_batch(entries, level, translator):
     """Translate and save the confirmed entries."""
 
@@ -146,54 +175,31 @@ def run_batch(entries, level, translator):
             break
 
         except HTTPError as error:
-            result.failed.append(entry)
+            with error:
+                reason = _http_reason(error)
+            result.fail(entry, reason, error.code)
+            if reason == "common_http_error":
+                continue
 
-            if (
-                error.code in (401, 403, 429)
-                or error.code >= 500
-            ):
-                result.http_code = error.code
-
-                result.stop(
-                    "common_http_error",
-                    entries,
-                    index + 1,
-                )
-                break
-
-            continue
-
-        except (
-            URLError,
-            TimeoutError,
-            ConnectionError,
-            HTTPException,
-        ):
-            result.failed.append(entry)
-
-            result.stop(
-                "common_connection_error",
-                entries,
-                index + 1,
-            )
+            result.stop("batch_stopped", entries, index + 1)
             break
 
-        except JSONDecodeError:
-            result.failed.append(entry)
+        except (URLError, TimeoutError, ConnectionError, HTTPException):
+            result.fail(entry, "batch_connection_error")
+            result.stop("batch_stopped", entries, index + 1)
+            break
+
+        except (JSONDecodeError, UnicodeDecodeError):
+            result.fail(entry, "batch_bad_response")
             continue
 
         except (OSError, ValueError):
-            result.failed.append(entry)
-
-            result.stop(
-                "batch_translation_error",
-                entries,
-                index + 1,
-            )
+            result.fail(entry, "batch_translation_error")
+            result.stop("batch_stopped", entries, index + 1)
             break
 
         if not translation:
-            result.failed.append(entry)
+            result.fail(entry, "batch_empty_translation")
             continue
 
         # Count each successful translation once.
