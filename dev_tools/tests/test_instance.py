@@ -44,7 +44,7 @@ class InstanceTests(TestCase):
     def test_crash_releases_lock(self):
         subprocess.run(
             [sys.executable, "-B", "-c",
-             "import os; from data.helpers.instance import acquire_instance_lock; "
+             "import os; from data.helpers.lock_db import acquire_instance_lock; "
              "lock = acquire_instance_lock(); os._exit(0)"],
             cwd=self.root, check=True, timeout=10,
         )
