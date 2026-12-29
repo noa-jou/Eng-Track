@@ -2,7 +2,7 @@ from set.helpers.search_pagination import pick_item
 from contextlib import closing
 from data.helpers.find_quizzes import find_quizzes, get_quiz_items
 from data.helpers.open_db import open_database
-from .session import run_quiz, show_answer_groups
+from .helpers.session import run_quiz, show_answer_groups
 from set.helpers.app_prompts import read_text, ask_choice, ask_menu_choice
 
 

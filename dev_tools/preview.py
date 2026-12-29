@@ -7,6 +7,9 @@ from contextlib import closing
 from pathlib import Path
 from unittest.mock import patch
 
+from quiz.helpers import session
+from quiz.new import manual, priority, review
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from card.add import manual_entry
@@ -22,9 +25,9 @@ from data.helpers.open_db import open_database
 from data.helpers.quiz_history import start_quiz, record_answer
 from data.helpers.quiz_selection import quiz_candidates
 
-from quiz import manual, priority, retry, review, session
+from quiz import retry
 
-from set import menus, transfer
+from set import card_transfer_meun, menus
 from set.helpers.app_prompts import read_text
 from set.helpers import app_env, google_display, ui_language
 
@@ -75,7 +78,7 @@ def screens(db=None):
                 menus.open_api_guide,
             ),
             "set-data": (
-                transfer.open_transfer_menu,
+                card_transfer_meun.open_transfer_menu,
             ),
             "set-api-key-error": (
                 lambda m: print(m["settings_key_invalid"]),

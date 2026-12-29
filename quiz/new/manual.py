@@ -5,7 +5,7 @@ from set.helpers.app_prompts import read_text, ask_choice
 from data.helpers.manage_cards import find_cards
 
 import random
-from .session import run_quiz
+from ..helpers.session import run_quiz
 
 
 def run_manual(db, cards, messages):

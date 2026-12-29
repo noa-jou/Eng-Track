@@ -122,8 +122,9 @@ Eng-Track/
     │   ├── DevTools.md
     │   ├── FileStructure.md
     │   └── ModuleDependencies.md
-    ├── en/                         English guides
-    └── zh/                         Traditional Chinese guides
+    └── use/
+        ├── en/                     English guides
+        └── zh/                     Traditional Chinese guides
 ```
 
 ---
@@ -188,10 +189,10 @@ They exclude quiz history and personal settings.
 
 | Guide | English | Traditional Chinese |
 | --- | --- | --- |
-| Installation | [EN](../en/Installation.md) | [繁中](../zh/Installation.md) |
-| User Guide | [EN](../en/UserGuide.md) | [繁中](../zh/UserGuide.md) |
-| Google API Setup | [EN](../en/GoogleAPISetUpGuide.md) | [繁中](../zh/GoogleAPISetUpGuide.md) |
-| Quiz Design | [EN](../en/QuizDesign.md) | [繁中](../zh/QuizDesign.md) |
+| Installation | [EN](../use/en/Installation.md) | [繁中](../use/zh/Installation.md) |
+| User Guide | [EN](../use/en/UserGuide.md) | [繁中](../use/zh/UserGuide.md) |
+| Google API Setup | [EN](../use/en/GoogleAPISetUpGuide.md) | [繁中](../use/zh/GoogleAPISetUpGuide.md) |
+| Quiz Design | [EN](../use/en/QuizDesign.md) | [繁中](../use/zh/QuizDesign.md) |
 
 ---
 

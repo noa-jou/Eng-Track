@@ -13,8 +13,8 @@ from data.helpers.create_card import create_card
 from data.helpers.open_db import open_database
 from data.helpers.quiz_history import quiz_results
 from data.helpers.quiz_selection import quiz_candidates
-from quiz.manual import run_manual
-from quiz.session import run_quiz, show_answer_groups
+from quiz.new.manual import run_manual
+from quiz.helpers.session import run_quiz, show_answer_groups
 from set.helpers.ui_language import load_messages
 
 

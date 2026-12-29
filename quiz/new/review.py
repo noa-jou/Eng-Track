@@ -2,8 +2,8 @@ from set.helpers.app_limits import MAX_QUIZ_SIZE, DEFAULT_REVIEW_SIZE
 import random
 from datetime import date
 from data.helpers.quiz_selection import review_days
-from .helpers.prompts import ask_number
-from .session import run_quiz
+from ..helpers.prompts import ask_number
+from ..helpers.session import run_quiz
 
 
 # Review intervals in days, indexed by successful days.

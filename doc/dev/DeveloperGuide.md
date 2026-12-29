@@ -51,11 +51,11 @@ with temporary settings and sample data.
 | Task | Module |
 | --- | --- |
 | Collect card details and show duplicate warnings | [`card_form.py`](../../card/add/helpers/card_form.py) |
-| Check translation settings and the single-word limit | [`translation_checks.py`](../../card/add/helpers/translation_checks.py) |
+| Check translation settings and the single-word limit | [`prepare_web.py`](../../card/add/helpers/prepare_web.py) |
 | Check the batch against the remaining allowance | [`batch/run.py`](../../card/add/helpers/batch/run.py) |
 | Track monthly usage on this device | [`monthly_usage.py`](../../set/helpers/monthly_usage.py) |
-| Validate spellings, related words, clues and notes | [`input_validation.py`](../../data/helpers/input_validation.py) |
-| Find existing cards and check for duplicates | [`find_cards.py`](../../data/helpers/find_cards.py) |
+| Validate spellings, related words, clues and notes | [`card_validation.py`](../../data/helpers/card_validation.py) |
+| Find existing cards and check for duplicates | [`manage_cards.py`](../../data/helpers/manage_cards.py) |
 | Save a card and its related words together | [`create_card.py`](../../data/helpers/create_card.py) |
 | Split, join and merge clues and notes | [`card_hints.py`](../../data/helpers/card_hints.py) |
 | Select TXT and JSON files | [`local_files.py`](../../data/helpers/local_files.py) |
@@ -189,7 +189,7 @@ automated testing.
 Keep the English and Traditional Chinese user
 documentation consistent.
 
-[Quiz Design](../en/QuizDesign.md)
+[Quiz Design](../use/en/QuizDesign.md)
 
 ---
 

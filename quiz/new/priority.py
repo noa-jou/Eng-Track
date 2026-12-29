@@ -1,9 +1,9 @@
 from set.helpers.app_limits import MAX_QUIZ_SIZE
 import random
 from collections import Counter
-from .session import run_quiz
+from ..helpers.session import run_quiz
 from set.helpers.app_prompts import ask_choice
-from .helpers.prompts import ask_number
+from ..helpers.prompts import ask_number
 
 
 def adjust_quotas(wanted, available):

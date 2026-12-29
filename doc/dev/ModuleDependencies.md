@@ -95,26 +95,26 @@ data/helpers/open_db.py [17]
   -> data/helpers/manage_cards.py
   -> dev_tools/preview.py
   -> dev_tools/sandbox.py
-  -> quiz/menu.py
+  -> quiz/helpers/session.py
+  -> quiz/new/menu.py
   -> quiz/retry.py
-  -> quiz/session.py
-  -> set/transfer.py
+  -> set/card_transfer_meun.py
   -> stats/view.py
 
 set/helpers/app_limits.py [13]
   -> card/add/helpers/batch/show.py
   -> data/helpers/card_validation.py
   -> data/helpers/quiz_history.py
-  -> quiz/manual.py
-  -> quiz/menu.py
-  -> quiz/priority.py
-  -> quiz/review.py
-  -> quiz/session.py
+  -> quiz/helpers/session.py
+  -> quiz/new/manual.py
+  -> quiz/new/menu.py
+  -> quiz/new/priority.py
+  -> quiz/new/review.py
+  -> set/card_transfer_meun.py
   -> set/helpers/app_prompts.py
   -> set/helpers/search_pagination.py
   -> set/helpers/translation_settings.py
   -> set/menus.py
-  -> set/transfer.py
 
 set/helpers/app_env.py [8]
   -> dev_tools/preview.py
@@ -145,8 +145,8 @@ card/add/helpers/batch/report.py [3]
 
 data/helpers/quiz_selection.py [3]
   -> dev_tools/preview.py
-  -> quiz/menu.py
-  -> quiz/review.py
+  -> quiz/new/menu.py
+  -> quiz/new/review.py
 
 data/helpers/app_statistics.py [1]
   -> stats/view.py
@@ -195,7 +195,7 @@ set/helpers/translation_settings.py [4]
 data/helpers/quiz_history.py [3]
   -> dev_tools/preview.py
   -> dev_tools/sandbox.py
-  -> quiz/session.py
+  -> quiz/helpers/session.py
 
 set/helpers/ui_language.py [3]
   -> dev_tools/preview.py
@@ -221,15 +221,15 @@ set/helpers/app_prompts.py [19]
   -> dev_tools/preview.py
   -> eng-start.py
   -> quiz/helpers/prompts.py
-  -> quiz/manual.py
-  -> quiz/menu.py
-  -> quiz/priority.py
+  -> quiz/helpers/session.py
+  -> quiz/new/manual.py
+  -> quiz/new/menu.py
+  -> quiz/new/priority.py
   -> quiz/retry.py
-  -> quiz/session.py
+  -> set/card_transfer_meun.py
   -> set/helpers/api_key.py
   -> set/helpers/search_pagination.py
   -> set/menus.py
-  -> set/transfer.py
   -> stats/view.py
 
 data/helpers/manage_cards.py [8]
@@ -239,8 +239,8 @@ data/helpers/manage_cards.py [8]
   -> card/edit/menu.py
   -> data/helpers/create_card.py
   -> dev_tools/sandbox.py
-  -> quiz/manual.py
-  -> quiz/session.py
+  -> quiz/helpers/session.py
+  -> quiz/new/manual.py
 
 set/helpers/monthly_usage.py [5]
   -> card/add/api_entry/single.py
@@ -250,7 +250,7 @@ set/helpers/monthly_usage.py [5]
   -> set/menus.py
 
 data/helpers/card_transfer.py [1]
-  -> set/transfer.py
+  -> set/card_transfer_meun.py
 ```
 
 ---
@@ -258,12 +258,12 @@ data/helpers/card_transfer.py [1]
 ## Level 3
 
 ```text
-quiz/session.py [5]
+quiz/helpers/session.py [5]
   -> dev_tools/preview.py
-  -> quiz/manual.py
-  -> quiz/priority.py
+  -> quiz/new/manual.py
+  -> quiz/new/priority.py
+  -> quiz/new/review.py
   -> quiz/retry.py
-  -> quiz/review.py
 
 data/helpers/create_card.py [4]
   -> card/add/helpers/batch/run.py
@@ -278,7 +278,7 @@ set/helpers/api_key.py [3]
 
 set/helpers/search_pagination.py [3]
   -> card/edit/menu.py
-  -> quiz/manual.py
+  -> quiz/new/manual.py
   -> quiz/retry.py
 
 card/add/helpers/batch/show.py [2]
@@ -287,11 +287,11 @@ card/add/helpers/batch/show.py [2]
 
 data/helpers/local_files.py [2]
   -> card/add/helpers/batch/txt.py
-  -> set/transfer.py
+  -> set/card_transfer_meun.py
 
 quiz/helpers/prompts.py [2]
-  -> quiz/priority.py
-  -> quiz/review.py
+  -> quiz/new/priority.py
+  -> quiz/new/review.py
 
 stats/view.py [2]
   -> dev_tools/preview.py
@@ -326,23 +326,23 @@ card/edit/menu.py [2]
   -> dev_tools/preview.py
   -> eng-start.py
 
-quiz/manual.py [2]
+quiz/new/manual.py [2]
   -> dev_tools/preview.py
-  -> quiz/menu.py
+  -> quiz/new/menu.py
 
-quiz/priority.py [2]
+quiz/new/priority.py [2]
   -> dev_tools/preview.py
-  -> quiz/menu.py
+  -> quiz/new/menu.py
+
+quiz/new/review.py [2]
+  -> dev_tools/preview.py
+  -> quiz/new/menu.py
 
 quiz/retry.py [2]
   -> dev_tools/preview.py
   -> eng-start.py
 
-quiz/review.py [2]
-  -> dev_tools/preview.py
-  -> quiz/menu.py
-
-set/transfer.py [2]
+set/card_transfer_meun.py [2]
   -> dev_tools/preview.py
   -> set/menus.py
 ```
@@ -367,7 +367,7 @@ set/menus.py [2]
 card/add/helpers/batch/run.py [1]
   -> card/add/api_entry/batch.py
 
-quiz/menu.py [1]
+quiz/new/menu.py [1]
   -> eng-start.py
 ```
 

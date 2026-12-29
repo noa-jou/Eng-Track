@@ -11,7 +11,7 @@ from .helpers.translation_settings import (
     validate_language_code,
 )
 from .helpers.ui_language import load_messages, save_language
-from .transfer import open_transfer_menu
+from .card_transfer_meun import open_transfer_menu
 
 
 def set_monthly_limit(messages):
