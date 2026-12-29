@@ -14,7 +14,7 @@ from ..helpers.google_api import (
     Translator,
 )
 from ..helpers.card_form import CardCancelled, ask, ask_hint, card_duplicate, finish_card
-from ..helpers.prepare_add import check_translation_settings, single_limit_reached
+from ..helpers.prepare_web import check_translation_settings, single_limit_reached
 
 
 def enter_single(messages):

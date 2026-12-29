@@ -182,13 +182,13 @@ set/helpers/google_display.py [6]
   -> card/add/api_entry/single.py
   -> card/add/helpers/batch/run.py
   -> card/add/helpers/batch/show.py
-  -> card/add/helpers/prepare_add.py
+  -> card/add/helpers/prepare_web.py
   -> dev_tools/preview.py
   -> set/menus.py
 
 set/helpers/translation_settings.py [4]
   -> card/add/helpers/google_api.py
-  -> card/add/helpers/prepare_add.py
+  -> card/add/helpers/prepare_web.py
   -> set/helpers/monthly_usage.py
   -> set/menus.py
 
@@ -246,7 +246,7 @@ set/helpers/monthly_usage.py [5]
   -> card/add/api_entry/single.py
   -> card/add/helpers/batch/run.py
   -> card/add/helpers/batch/show.py
-  -> card/add/helpers/prepare_add.py
+  -> card/add/helpers/prepare_web.py
   -> set/menus.py
 
 data/helpers/card_transfer.py [1]
@@ -273,7 +273,7 @@ data/helpers/create_card.py [4]
 
 set/helpers/api_key.py [3]
   -> card/add/helpers/google_api.py
-  -> card/add/helpers/prepare_add.py
+  -> card/add/helpers/prepare_web.py
   -> set/menus.py
 
 set/helpers/search_pagination.py [3]
@@ -318,7 +318,7 @@ card/add/helpers/batch/txt.py [2]
   -> card/add/api_entry/batch.py
   -> dev_tools/preview.py
 
-card/add/helpers/prepare_add.py [2]
+card/add/helpers/prepare_web.py [2]
   -> card/add/api_entry/single.py
   -> card/add/helpers/batch/run.py
 

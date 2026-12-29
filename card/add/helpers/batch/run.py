@@ -20,7 +20,7 @@ from ..google_api import (
 )
 
 from ..card_form import CardCancelled, ask_level
-from ..prepare_add import check_translation_settings
+from ..prepare_web import check_translation_settings
 
 from .report import BatchReport
 
