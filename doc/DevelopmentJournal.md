@@ -227,13 +227,13 @@
 
 ## 29 December 2026
 
-1. **Database protection.** I introduced a single-session lock to prevent multiple Eng-Track windows from modifying the same database simultaneously.
+1. **Database protection.** I added a lock so only one Eng-Track session can use a database at a time. I also added `data/export/.gitignore` to keep the export folder in Git while excluding its contents.
 
-2. **Flashcard validation.** I unified spelling and related-word validation across card creation, editing, TXT processing and JSON transfers. Words must contain at least one letter, with additional restrictions on invisible characters and emoji.
+2. **Flashcard validation.** I separated card prompts, translation checks and database operations. Card creation, editing, TXT imports and JSON transfers now share the rules in `input_validation.py`. Spellings and related words must contain a letter and pass checks for invisible characters and emoji.
 
-3. **Translation reliability.** I improved batch error reporting and ensured that blank translations neither create flashcards nor consume the local monthly allowance.
+3. **Batch translation.** I improved error messages. With three words left, the sandbox accepted a batch of three and sent nothing for a batch of four. Blank replies use no local allowance. A successful translation still counts if the translated text breaks a card rule.
 
-4. **Simplifying quiz history.** I decided that every quiz, including a retry, should be an independent record. I removed the retry relationship table and simplified the database to four tables. Quiz IDs are now assigned permanently when a quiz begins, regardless of subsequent time zone changes.
+4. **Quiz history.** I removed the retry relationship table, leaving four tables. Each quiz, including a retry, gets its own permanent code when it starts. Changing time zones leaves that code intact.
 
-5. **Regression testing.** I expanded the regression suite from 16 to 31 tests. All tests passed, together with the language, documentation and dependency checks. The next step is to install and test Eng-Track on another computer.
+5. **Verification.** I expanded the regression suite from 16 to 31 tests. All 31 passed after the refactor, along with the language, documentation and dependency checks. I still plan to test a fresh installation on another computer.
 

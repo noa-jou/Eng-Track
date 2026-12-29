@@ -35,10 +35,9 @@ Eng-Track/
 │   │   │   ├── single.py           Translate one word
 │   │   │   └── batch.py            Create cards from a TXT file
 │   │   └── helpers/
-│   │       ├── api.py              Google translation client
-│   │       ├── single/
-│   │       │   ├── check.py        Duplicate and settings checks
-│   │       │   └── save.py         Collect details and save cards
+│   │       ├── api.py                 Google translation client
+│   │       ├── card_form.py           Collect card details and flag duplicates
+│   │       ├── translation_checks.py  Check translation settings and limits
 │   │       └── batch/
 │   │           ├── report.py       Inspection and batch results
 │   │           ├── run.py          Translate and save entries
@@ -49,21 +48,23 @@ Eng-Track/
 │
 ├── data/
 │   ├── schema.sql                  SQLite tables, views and triggers
+│   ├── export/
+│   │   └── .gitignore              Keep exported collections out of Git
 │   ├── import/
-│   │   └── .gitignore              Exclude personal import files
+│   │   └── .gitignore              Keep personal import files out of Git
 │   └── helpers/
+│       ├── app_statistics.py       Query study progress
+│       ├── card_hints.py           Split, join and merge clues and notes
 │       ├── create_card.py          Save cards and related words
-│       ├── files.py                Select TXT and JSON files
-│       ├── find_cards.py           Search, update and delete cards
+│       ├── find_cards.py           Find, update and delete cards
 │       ├── find_quizzes.py         Find quizzes and load their questions
-│       ├── hints.py                Split, join and merge clues and notes
-│       ├── instance.py             Limit sessions to one per database
+│       ├── input_validation.py     Validate words, clues and notes
+│       ├── local_files.py          Select TXT and JSON files
+│       ├── lock_db.py              Limit sessions to one per database
 │       ├── open_db.py              Open, initialise and verify SQLite
 │       ├── quiz_history.py         Record quizzes and answers
 │       ├── quiz_selection.py       Load candidates and daily results
-│       ├── statistics.py           Query study progress
-│       ├── transfer_db.py          Export, import and merge cards
-│       └── validation.py           Validate card text and word length
+│       └── transfer_db.py          Export, import and merge cards
 │
 ├── quiz/
 │   ├── menu.py                     Quiz mode selection
@@ -83,7 +84,7 @@ Eng-Track/
 │   │   ├── app_env.py              Paths, defaults and .env access
 │   │   ├── app_limits.py           Shared limits and defaults
 │   │   ├── app_prompts.py          Read and validate input
-│   │   ├── google_guides.py        Setup, usage and billing messages
+│   │   ├── google_show.py          Show setup instructions and usage notices
 │   │   ├── google_urls.py          Google service links
 │   │   ├── monthly_usage.py        Track local translation usage
 │   │   ├── search_pagination.py    Browse and select search results

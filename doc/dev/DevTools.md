@@ -209,6 +209,18 @@ Eng-Track counts the translation towards local usage,
 skips the invalid card and continues processing the
 remaining entries.
 
+### Checking the batch allowance
+
+Start a fresh sandbox. Enter `1 → 4 → 3 → 0` to set a limit of
+three words and return to the main menu.
+
+1. Enter `2 → 3 → 1 → N`. The four selected entries exceed the limit.
+   Eng-Track sends nothing and returns to the card creation menu.
+2. From that menu, enter `3 → 1 → Y → 1`. The three selected entries
+   fit exactly. The sandbox translates all three and saves two cards.
+   The translation for `quote` counts towards usage even though the
+   card is rejected. The remaining allowance is zero.
+
 ### Ending a session
 
 Press `0` or Enter at the main menu.

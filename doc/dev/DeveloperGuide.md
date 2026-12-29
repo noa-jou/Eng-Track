@@ -48,15 +48,25 @@ with temporary settings and sample data.
 
 ### Shared responsibilities
 
-| Module | Responsibility |
+| Task | Module |
 | --- | --- |
-| `data/helpers/validation.py` | Flashcard content validation |
-| `data/helpers/instance.py` | Hold the per-database lock until exit |
-| `data/helpers/hints.py` | Splitting, joining and merging hints |
-| `data/helpers/files.py` | TXT and JSON file selection |
-| `set/helpers/app_limits.py` | Shared application limits |
-| `set/helpers/app_prompts.py` | Common input validation |
-| `set/helpers/search_pagination.py` | Search result navigation |
+| Collect card details and show duplicate warnings | [`card_form.py`](../../card/add/helpers/card_form.py) |
+| Check translation settings and the single-word limit | [`translation_checks.py`](../../card/add/helpers/translation_checks.py) |
+| Check the batch against the remaining allowance | [`batch/run.py`](../../card/add/helpers/batch/run.py) |
+| Track monthly usage on this device | [`monthly_usage.py`](../../set/helpers/monthly_usage.py) |
+| Validate spellings, related words, clues and notes | [`input_validation.py`](../../data/helpers/input_validation.py) |
+| Find existing cards and check for duplicates | [`find_cards.py`](../../data/helpers/find_cards.py) |
+| Save a card and its related words together | [`create_card.py`](../../data/helpers/create_card.py) |
+| Split, join and merge clues and notes | [`card_hints.py`](../../data/helpers/card_hints.py) |
+| Select TXT and JSON files | [`local_files.py`](../../data/helpers/local_files.py) |
+| Prevent concurrent sessions on the same database | [`lock_db.py`](../../data/helpers/lock_db.py) |
+| Define shared limits | [`app_limits.py`](../../set/helpers/app_limits.py) |
+| Prompt again after invalid input | [`app_prompts.py`](../../set/helpers/app_prompts.py) |
+| Navigate search results | [`search_pagination.py`](../../set/helpers/search_pagination.py) |
+
+Use `card_exists(db, spelling)` if you already have a connection.
+For a single lookup, `check_card_exists(spelling)` manages its own connection.
+Use `card_duplicate()` when the user needs a duplicate warning.
 
 See [File Structure](FileStructure.md) for the
 complete project layout.
@@ -78,9 +88,10 @@ Reuse the functions in `set/helpers/app_prompts.py`.
 
 Letter choices are case-insensitive.
 
-Use `word=True` with `read_card_text()` for spellings
-and related words. Keep Unicode word checks in `validation.py`.
-Use `checked_word()` for storage. JSON export and import share `_read_card()`.
+Use `read_card_text(prompt, messages, word=True)` for spellings and related words.
+Keep character and length rules in `input_validation.py`.
+Use `checked_word()` to validate and normalise words before storage.
+JSON import and export share `_read_card()` in `transfer_db.py`.
 
 `ask_confirm()` accepts `Y` or `YES` as confirmation.
 

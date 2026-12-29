@@ -190,6 +190,9 @@ Eng-Track shows the entry and character counts for both choices.
 - `N` includes entries with warnings.
 - `0` or Enter cancels the batch.
 
+If the selected entries exceed your remaining monthly allowance,
+Eng-Track cancels the batch without sending any words to Google.
+
 Translation begins when you choose a difficulty for the whole batch.
 You can still press `0` or Enter at the difficulty prompt to cancel.
 
