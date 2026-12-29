@@ -1,5 +1,4 @@
-from .helpers.single.check import card_duplicate
-from .helpers.single.save import CardCancelled, ask, ask_hint, finish_card
+from .helpers.card_form import CardCancelled, ask, ask_hint, card_duplicate, finish_card
 
 
 def enter_card(messages):

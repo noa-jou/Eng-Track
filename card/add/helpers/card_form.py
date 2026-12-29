@@ -1,12 +1,36 @@
-from data.helpers.validation import card_error
-from data.helpers.card_hints import join_hints
-from contextlib import closing
-from sqlite3 import Error, IntegrityError
+from sqlite3 import Error
 
-from data.helpers.create_card import create_card
-from data.helpers.open_db import normalize_spelling, open_database
-from set.helpers.app_prompts import read_card_text, ask_choice
-from .check import card_exists
+from data.helpers.card_hints import join_hints
+from data.helpers.create_card import save_new_card
+from data.helpers.find_cards import check_card_exists
+from data.helpers.open_db import normalize_spelling
+from data.helpers.input_validation import card_error
+from set.helpers.app_prompts import ask_choice, read_card_text
+
+
+def card_duplicate(spelling, messages):
+    """Check for duplicate flashcards and display a warning."""
+
+    try:
+        exists = check_card_exists(spelling)
+
+    except (Error, OSError, ValueError):
+        print()
+        print(
+            messages["common_card_check_error"].format(
+                word=spelling
+            )
+        )
+        return None
+
+    if exists:
+        print(
+            messages["common_duplicate"].format(
+                word=spelling
+            )
+        )
+
+    return exists
 
 
 class CardCancelled(Exception):
@@ -148,30 +172,3 @@ def finish_card(spelling, clue, messages, dash=3):
             word=spelling
         )
     )
-
-
-def save_new_card(
-    spelling,
-    clue,
-    level,
-    note=None,
-    related_words=(),
-    ):
-    """Save one flashcard using a short database connection."""
-
-    with closing(open_database()) as db:
-        try:
-            return create_card(
-                db,
-                spelling,
-                clue,
-                level,
-                post_answer_hint=note,
-                related_words=related_words,
-            )
-
-        except IntegrityError:
-            if card_exists(db, spelling):
-                return None
-
-            raise

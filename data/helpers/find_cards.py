@@ -1,7 +1,8 @@
+from contextlib import closing
 from sqlite3 import IntegrityError
 
-from .open_db import normalize_spelling
-from .validation import checked_word
+from .open_db import normalize_spelling, open_database
+from .input_validation import checked_word
 
 
 EDIT_COLUMNS = {
@@ -10,6 +11,27 @@ EDIT_COLUMNS = {
     "note": "post_answer_hint",
     "level": "level",
 }
+
+
+def card_exists(db, spelling):
+    """Check whether a flashcard already exists."""
+
+    return db.execute(
+        """
+        SELECT 1
+        FROM cards
+        WHERE spelling = ?
+        """,
+        (normalize_spelling(spelling),),
+    ).fetchone() is not None
+
+
+def check_card_exists(spelling):
+    """Check one spelling using a short database connection."""
+
+    with closing(open_database()) as db:
+        return card_exists(db, spelling)
+
 
 def _search_key(text):
     """Normalize text for case-insensitive searches."""

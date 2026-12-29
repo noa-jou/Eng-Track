@@ -1,4 +1,4 @@
-from data.helpers.validation import card_error, has_controls
+from data.helpers.input_validation import card_error, has_controls
 import unicodedata
 
 from contextlib import closing
@@ -12,7 +12,7 @@ from data.helpers.open_db import (
     open_database,
 )
 
-from ..single.check import card_exists
+from data.helpers.find_cards import card_exists
 
 from set.helpers.app_prompts import ask_choice
 

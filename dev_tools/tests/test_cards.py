@@ -3,12 +3,12 @@ from io import StringIO
 from unittest import TestCase
 from unittest.mock import patch
 
-from card.add.helpers.single.save import ask_hint
+from card.add.helpers.card_form import ask_hint
 from card.edit.menu import show_card
 from data.helpers.create_card import create_card
 from data.helpers.find_cards import get_card_details
 from data.helpers.open_db import open_database
-from data.helpers.validation import card_error
+from data.helpers.input_validation import card_error
 from set.helpers.app_limits import PAGE_SIZE
 from set.helpers.search_pagination import pick_item, render_card
 from set.helpers.ui_language import load_messages

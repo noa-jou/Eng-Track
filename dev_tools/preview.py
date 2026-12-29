@@ -14,7 +14,7 @@ from card.add.api_entry import batch, single
 from card.add.helpers.api import Translator
 from card.add.helpers.batch.report import Entry, WordListReport
 from card.add.helpers.batch.txt import classify
-from card.add.helpers.single import check, save as card_save
+from card.add.helpers import card_form
 from card.edit import menu as edit
 
 from data.helpers.create_card import create_card
@@ -278,13 +278,13 @@ def preview(name, m, db, action, *answers):
         ),
 
         patch.object(
-            check,
+            card_form,
             "check_card_exists",
             return_value=False,
         ),
 
         patch.object(
-            card_save,
+            card_form,
             "save_new_card",
             return_value=1,
         ),

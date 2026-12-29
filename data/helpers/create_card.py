@@ -1,5 +1,9 @@
-from .find_cards import get_related_words
-from .validation import checked_word
+from contextlib import closing
+from sqlite3 import IntegrityError
+
+from .find_cards import card_exists, get_related_words
+from .open_db import open_database
+from .input_validation import checked_word
 
 
 def create_card(
@@ -65,3 +69,30 @@ def create_card(
             seen.add(word)
 
     return card_id
+
+
+def save_new_card(
+    spelling,
+    clue,
+    level,
+    note=None,
+    related_words=(),
+):
+    """Save one flashcard using a short database connection."""
+
+    with closing(open_database()) as db:
+        try:
+            return create_card(
+                db,
+                spelling,
+                clue,
+                level,
+                post_answer_hint=note,
+                related_words=related_words,
+            )
+
+        except IntegrityError:
+            if card_exists(db, spelling):
+                return None
+
+            raise

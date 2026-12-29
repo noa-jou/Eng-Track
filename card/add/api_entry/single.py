@@ -1,4 +1,4 @@
-from data.helpers.validation import card_error
+from data.helpers.input_validation import card_error
 from http.client import HTTPException
 from json import JSONDecodeError
 from urllib.error import HTTPError, URLError
@@ -13,17 +13,8 @@ from ..helpers.api import (
     MissingAPIKeyError,
     Translator,
 )
-from ..helpers.single.check import (
-    card_duplicate,
-    check_translation_settings,
-    single_limit_reached,
-)
-from ..helpers.single.save import (
-    CardCancelled,
-    ask,
-    ask_hint,
-    finish_card,
-)
+from ..helpers.card_form import CardCancelled, ask, ask_hint, card_duplicate, finish_card
+from ..helpers.translation_checks import check_translation_settings, single_limit_reached
 
 
 def enter_single(messages):
