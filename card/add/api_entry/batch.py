@@ -1,3 +1,5 @@
+from ..helpers.prepare_web import prepare_translation
+
 from ..helpers.batch.txt import (
     read_txt,
     review_word_list,
@@ -9,7 +11,6 @@ from ..helpers.batch.show import (
 )
 
 from ..helpers.batch.run import (
-    prepare_batch,
     confirm_batch,
     run_batch,
 )
@@ -18,8 +19,11 @@ from ..helpers.batch.run import (
 def enter_batch(messages):
     """Create multiple flashcards from a TXT file."""
 
-    # Prepare the translation settings.
-    translator = prepare_batch(messages)
+    # Prepare the translator.
+    translator = prepare_translation(
+        messages,
+        messages["batch_file_intro"],
+    )
 
     if translator is None:
         return

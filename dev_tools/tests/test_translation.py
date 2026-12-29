@@ -7,7 +7,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError, URLError
 
 from card.add.api_entry import single
-from card.add.helpers import google_api
+from card.add.helpers import google_api, prepare_web
 from card.add.helpers.batch import run, show
 from card.add.helpers.batch.report import Entry
 from set.helpers.ui_language import load_messages
@@ -31,14 +31,39 @@ class TranslationTests(TestCase):
         self.enterContext(patch.object(
             google_api, "load_translation_settings", return_value=("en", "zh-TW", 20)
         ))
+        self.enterContext(
+            patch.object(
+                prepare_web,
+                "load_api_key",
+                return_value="demo",
+            )
+        )
+
+        self.balance = self.enterContext(
+            patch.object(
+                prepare_web,
+                "remaining_words",
+                return_value=20,
+            )
+        )
         self.m = load_messages("zh-TW")
+        
+    def test_allowance(self):
+        """Check single and batch translation allowances."""
+
+        self.balance.return_value = 3
+
+        self.assertTrue(prepare_web.check_allowance(None))
+        self.assertTrue(prepare_web.check_allowance(self.m, 3))
+        self.assertFalse(prepare_web.check_allowance(self.m, 4))
+
+        self.balance.return_value = 0
+
+        self.assertFalse(prepare_web.check_allowance(None))
 
     def test_single_blank_reply_is_not_counted(self):
         self.request.return_value = translation("&nbsp; \u3000")
-        self.enterContext(patch.object(single, "check_translation_settings", return_value=True))
         self.enterContext(patch.object(single, "card_duplicate", return_value=False))
-        self.enterContext(patch.object(single, "remaining_words", return_value=20))
-        self.enterContext(patch.object(single, "single_limit_reached", return_value=False))
         self.enterContext(patch("builtins.input", side_effect=["apple", ""]))
         count = self.enterContext(patch.object(single, "count_success"))
         save = self.enterContext(patch.object(single, "finish_card"))
@@ -52,7 +77,6 @@ class TranslationTests(TestCase):
         self.request.side_effect = responses
         with (
             patch.object(run, "check_card_exists", return_value=False),
-            patch.object(run, "remaining_words", return_value=20),
             patch.object(run, "count_success") as count,
             patch.object(run, "save_new_card") as save,
             patch.object(show, "remaining_words", return_value=20),

@@ -17,7 +17,7 @@ class Translator:
     """Manage translation settings and Google API requests."""
 
     def __init__(self):
-        self.source, self.target, _ = load_translation_settings()
+        self.source, self.target, self.limit = load_translation_settings()
         self._key = None
 
     def translate_word(self, word):

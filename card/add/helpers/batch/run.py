@@ -1,79 +1,42 @@
-from data.helpers.create_card import save_new_card
-from data.helpers.manage_cards import check_card_exists
-from data.helpers.card_validation import card_error
-from data.helpers.card_hints import join_hints
 from http.client import HTTPException
 from json import JSONDecodeError, loads
 from sqlite3 import Error
 from urllib.error import HTTPError, URLError
 
-from set.helpers.google_display import show_remaining, show_translation_header
+from data.helpers.card_hints import join_hints
+from data.helpers.card_validation import card_error
+from data.helpers.create_card import save_new_card
+from data.helpers.manage_cards import check_card_exists
 
-from set.helpers.monthly_usage import (
-    count_success,
-    remaining_words,
-)
-
-from ..google_api import (
-    MissingAPIKeyError,
-    Translator,
-)
+from set.helpers.monthly_usage import count_success
 
 from ..card_form import CardCancelled, ask_level
-from ..prepare_web import check_translation_settings
+from ..google_api import MissingAPIKeyError
+from ..prepare_web import check_allowance
 
 from .report import BatchReport
-
 from .show import show_batch_limit, show_progress
 
 
-def prepare_batch(messages):
-    """Check the settings and prepare the translator."""
-
-    if not check_translation_settings(messages):
-        return None
-
-    try:
-        translator = Translator()
-        remain = remaining_words()
-
-    except (OSError, ValueError):
-        print(messages["settings_file_error"])
-        return None
-
-    show_translation_header(
-        messages["batch_file_intro"], translator, remain, messages
-    )
-
-    return translator
-
-
 def confirm_batch(entries, messages):
-    """Check the allowance and confirm the difficulty level."""
-
-    try:
-        remain = remaining_words()
-
-    except (OSError, ValueError):
-        print(messages["settings_file_error"])
-        return None
+    """Check the whole batch before asking for a difficulty."""
 
     print()
 
-    show_remaining(remain, messages)
-
-    # Check whether the entire batch can be translated.
-    if len(entries) > remain:
-        show_batch_limit(messages)
-        return None
-
-    # Choosing a level confirms the batch.
     try:
+        if not check_allowance(messages, len(entries)):
+            show_batch_limit(messages)
+            return None
+
         return ask_level(
             messages["batch_level"],
             messages,
             allow_empty=True,
         )
+
+    except (OSError, ValueError):
+        print(messages["settings_file_error"])
+        return None
 
     except CardCancelled:
         print(messages["batch_cancelled"])
@@ -138,7 +101,7 @@ def run_batch(entries, level, translator):
 
         # Check the allowance before each request.
         try:
-            if remaining_words() < 1:
+            if not check_allowance(None):
                 result.stop(
                     "batch_limit",
                     entries,

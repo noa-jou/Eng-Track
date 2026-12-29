@@ -7,9 +7,6 @@ from contextlib import closing
 from pathlib import Path
 from unittest.mock import patch
 
-from quiz.helpers import session
-from quiz.new import manual, priority, review
-
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from card.add import manual_entry
@@ -26,6 +23,8 @@ from data.helpers.quiz_history import start_quiz, record_answer
 from data.helpers.quiz_selection import quiz_candidates
 
 from quiz import retry
+from quiz.helpers import session
+from quiz.new import manual, priority, review
 
 from set import card_transfer_meun, menus
 from set.helpers.app_prompts import read_text

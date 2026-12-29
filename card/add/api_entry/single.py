@@ -1,36 +1,45 @@
-from data.helpers.card_validation import card_error
 from http.client import HTTPException
 from json import JSONDecodeError
 from urllib.error import HTTPError, URLError
-from set.helpers.app_prompts import ask_choice
+
+from data.helpers.card_validation import card_error
 from data.helpers.open_db import normalize_spelling
-from set.helpers.google_display import show_translation_header
-from set.helpers.monthly_usage import (
-    count_success,
-    remaining_words,
+
+from set.helpers.app_prompts import ask_choice
+from set.helpers.google_display import (
+    show_limit_notice,
+    show_remaining,
 )
-from ..helpers.google_api import (
-    MissingAPIKeyError,
-    Translator,
+from set.helpers.monthly_usage import count_success
+
+from ..helpers.google_api import MissingAPIKeyError
+
+from ..helpers.card_form import (
+    CardCancelled,
+    ask,
+    ask_hint,
+    card_duplicate,
+    finish_card,
 )
-from ..helpers.card_form import CardCancelled, ask, ask_hint, card_duplicate, finish_card
-from ..helpers.prepare_web import check_translation_settings, single_limit_reached
+
+from ..helpers.prepare_web import (
+    check_allowance,
+    prepare_translation,
+)
 
 
 def enter_single(messages):
     """Create flashcards using Google Cloud Translation."""
 
-    # Check translation settings before starting.
-    if not check_translation_settings(messages):
+    translator = prepare_translation(
+        messages,
+        messages["menus_add_translate"],
+    )
+
+    if translator is None:
         return
 
     try:
-        translator = Translator()
-        remain = remaining_words()
-
-        show_translation_header(
-            messages["menus_add_translate"], translator, remain, messages
-        )
         print(messages["common_limit_warning"])
         print()
         print(messages["single_intro"])
@@ -78,8 +87,8 @@ def enter_single(messages):
                 continue
 
             # Check the allowance immediately before sending.
-            if single_limit_reached(messages):
-                return
+            if not check_allowance(None):
+                break
 
             # Request a translation from Google.
             try:
@@ -146,8 +155,11 @@ def enter_single(messages):
             )
 
             # Check the allowance before creating another card.
-            if single_limit_reached(messages):
-                return
+            if not check_allowance(None):
+                break
+
+        show_remaining(0, messages)
+        show_limit_notice(messages["common_limit_warning"])
 
     except CardCancelled:
         return

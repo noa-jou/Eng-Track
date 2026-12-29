@@ -26,7 +26,7 @@ and which features may need testing.
 | Development tools | 6 |
 | Total Python files | 51 |
 | Direct internal imports | 170 |
-| Dependency levels | 9 |
+| Dependency levels | 10 |
 
 The totals cover the application and Python files
 directly under `dev_tools/`.
@@ -178,24 +178,22 @@ data/helpers/card_validation.py [8]
   -> data/helpers/manage_cards.py
   -> set/helpers/app_prompts.py
 
-set/helpers/google_display.py [6]
+set/helpers/google_display.py [5]
   -> card/add/api_entry/single.py
-  -> card/add/helpers/batch/run.py
   -> card/add/helpers/batch/show.py
   -> card/add/helpers/prepare_web.py
   -> dev_tools/preview.py
-  -> set/menus.py
-
-set/helpers/translation_settings.py [4]
-  -> card/add/helpers/google_api.py
-  -> card/add/helpers/prepare_web.py
-  -> set/helpers/monthly_usage.py
   -> set/menus.py
 
 data/helpers/quiz_history.py [3]
   -> dev_tools/preview.py
   -> dev_tools/sandbox.py
   -> quiz/helpers/session.py
+
+set/helpers/translation_settings.py [3]
+  -> card/add/helpers/google_api.py
+  -> set/helpers/monthly_usage.py
+  -> set/menus.py
 
 set/helpers/ui_language.py [3]
   -> dev_tools/preview.py
@@ -309,18 +307,15 @@ card/add/helpers/card_form.py [4]
   -> card/add/manual_entry.py
   -> dev_tools/preview.py
 
-card/add/helpers/google_api.py [3]
+card/add/helpers/google_api.py [4]
   -> card/add/api_entry/single.py
   -> card/add/helpers/batch/run.py
+  -> card/add/helpers/prepare_web.py
   -> dev_tools/preview.py
 
 card/add/helpers/batch/txt.py [2]
   -> card/add/api_entry/batch.py
   -> dev_tools/preview.py
-
-card/add/helpers/prepare_web.py [2]
-  -> card/add/api_entry/single.py
-  -> card/add/helpers/batch/run.py
 
 card/edit/menu.py [2]
   -> dev_tools/preview.py
@@ -352,9 +347,10 @@ set/card_transfer_meun.py [2]
 ## Level 5
 
 ```text
-card/add/api_entry/single.py [2]
-  -> card/add/menu.py
-  -> dev_tools/preview.py
+card/add/helpers/prepare_web.py [3]
+  -> card/add/api_entry/batch.py
+  -> card/add/api_entry/single.py
+  -> card/add/helpers/batch/run.py
 
 card/add/manual_entry.py [2]
   -> card/add/menu.py
@@ -363,9 +359,6 @@ card/add/manual_entry.py [2]
 set/menus.py [2]
   -> dev_tools/preview.py
   -> eng-start.py
-
-card/add/helpers/batch/run.py [1]
-  -> card/add/api_entry/batch.py
 
 quiz/new/menu.py [1]
   -> eng-start.py
@@ -376,6 +369,19 @@ quiz/new/menu.py [1]
 ## Level 6
 
 ```text
+card/add/api_entry/single.py [2]
+  -> card/add/menu.py
+  -> dev_tools/preview.py
+
+card/add/helpers/batch/run.py [1]
+  -> card/add/api_entry/batch.py
+```
+
+---
+
+## Level 7
+
+```text
 card/add/api_entry/batch.py [2]
   -> card/add/menu.py
   -> dev_tools/preview.py
@@ -383,7 +389,7 @@ card/add/api_entry/batch.py [2]
 
 ---
 
-## Level 7
+## Level 8
 
 ```text
 card/add/menu.py [1]
@@ -395,7 +401,7 @@ dev_tools/preview.py [1]
 
 ---
 
-## Level 8
+## Level 9
 
 ```text
 dev_tools/sandbox.py [0]
