@@ -56,15 +56,15 @@ Eng-Track/
 │       ├── app_statistics.py       Query study progress
 │       ├── card_hints.py           Split, join and merge clues and notes
 │       ├── card_transfer.py        Export, import and merge cards
-│       ├── card_validation.py      Validate words, clues and notes
-│       ├── create_card.py          Save cards and related words
-│       ├── find_quizzes.py         Find quizzes and load their questions
+│       ├── card_validation.py      Validate card fields and related words
+│       ├── create_card.py          Insert cards and save related words
+│       ├── find_quizzes.py         Find quizzes and load quiz results
 │       ├── local_files.py          Select TXT and JSON files
 │       ├── lock_db.py              Limit sessions to one per database
 │       ├── manage_cards.py         Find, edit and delete cards
-│       ├── open_db.py              Open, initialise and verify SQLite
+│       ├── open_db.py              Open, create and upgrade the database
 │       ├── quiz_history.py         Record quizzes and answers
-│       └── quiz_selection.py       Load candidates and daily results
+│       └── quiz_selection.py       Load answer counts and daily results
 │
 ├── quiz/
 │   ├── retry.py                    Find and retry previous quizzes
@@ -168,18 +168,36 @@ are excluded from version control.
 
 ## Database
 
-Eng-Track creates the SQLite database beside `schema.sql`
-on first access.
+[`open_db.py`](../../data/helpers/open_db.py) creates `data/eng-track.sqlite`
+from [`schema.sql`](../../data/schema.sql) on first use.
+
+Opening a v3 database upgrades it to v4 in one transaction.
+Only questions that still reference a card carry over.
 
 | Table | Contents |
 | --- | --- |
-| `cards` | Spellings, clues, notes and difficulty levels |
-| `related_words` | Relationships between words |
+| `cards` | Current spelling, clue, note, difficulty and creation time |
+| `related_words` | A link to another card or a spelling awaiting a card |
 | `quizzes` | Internal IDs and fixed quiz codes |
-| `quiz_items` | One result per (quiz_id, card_id). Deleting a card removes its results. |
+| `quiz_items` | One row per `(quiz_id, card_id)`. Results are `1` for correct, `0` for incorrect and `NULL` for unanswered. |
 
-The `card_related_words` view provides access to
-relationships in both directions.
+### Related words
+
+Python records the relationship once. SQLite triggers link a stored
+spelling to its card when the card becomes available.
+
+The `card_related_words` view shows the link in both directions.
+
+### Quiz history
+
+Results use the current spelling from `cards`. Renaming a card keeps
+its scores. Deleting it removes its quiz items through `ON DELETE CASCADE`.
+Cards linked to it keep its spelling as a related word.
+
+Empty quizzes keep their codes to prevent reuse. They disappear from
+search results and statistics.
+
+### JSON exports
 
 JSON exports include flashcards and related words.
 They exclude quiz history and personal settings.

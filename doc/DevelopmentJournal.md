@@ -236,3 +236,23 @@
 4. **Project layout.** I grouped the three quiz modes under `quiz/new/`. They share `quiz/helpers/session.py` with retries. I updated the file tree and import examples, including the new quiz paths.
 
 5. **Verification.** I expanded the regression suite from 16 to 32 tests. All checks passed. I still plan to test a fresh installation on another computer.
+
+## 30 December 2026
+
+1. **Starting a quiz.** I wanted to browse a word list without accidentally starting a quiz. All three modes and retries now require `Y` to start. Once I have selected every card or reached 50, I can view the list once and then start or cancel.
+
+2. **Small collections.** With only two cards in my collection, setting difficulty quotas and ranking preferences felt unnecessary. In *Choose by criteria*, I now pick just the quiz size when I have one or two cards.
+
+3. **Shared prompts.** I put choices on separate lines and reused the same search prompt for editing cards, picking quiz words and finding past quizzes.
+
+## 31 December 2026
+
+1. **Quiz history.** I decided to keep one spelling per card. In schema v4, correcting a spelling updates past quizzes without changing the original marks. Deleting a card removes its questions from scores and statistics.
+
+2. **Related words.** I wondered why the JSON importer needed to handle links when SQLite already had triggers. The importer records new relationships. SQLite connects the cards once both exist.
+
+3. **Shared code.** Manual entry and single-word translation now share `ask_spelling()`. Card creation and JSON import use `insert_card()`, and quiz results and retries share `get_quiz_items()`.
+
+4. **Menus.** I followed the quiz menu's example and mapped option numbers to functions in the home, settings, card creation and data management menus.
+
+5. **Verification.** I ran `dev_tools/check.py`. All 35 tests passed, and both interface languages had 297 message keys.

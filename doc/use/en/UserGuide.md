@@ -120,6 +120,9 @@ Once both cards exist, Eng-Track links them in both directions.
 When creating a single card, enter `0` on its own to discard it.
 At the word prompt, press Enter to go back.
 
+If the word already has a card, both single-card modes ask for another
+word. Eng-Track skips the translation request for duplicates.
+
 ### Single-word translation (2 → 2)
 
 Enter a word and confirm whether to send it to Google.
@@ -250,19 +253,19 @@ and review schedule behind the three quiz modes.
 Search for and select the cards you want to practise.
 Your selection determines the quiz size.
 
-If you can still add cards, `Y` opens the preview, Enter continues
-searching and `0` lists your selection.
+While you can still add cards, press `Y` to preview your selection,
+Enter to keep searching or `0` to list your words.
 
-In the list, `0` or Enter returns to search with your selection intact.
+From that list, `0` or Enter returns to search and keeps your selection.
 
-In the results, `0` returns to search.
+In search results, `0` returns to search.
 At the search prompt, `0` discards the selection.
 
-After selecting every card or reaching 50, press `Y` to start
-or Enter to see the list.
+Once you have selected every card or reached 50, press `Y` to start,
+Enter to see the list or `0` to cancel.
 
-At final confirmation, `Y` starts the quiz
-and `0` discards the selection.
+When viewing a full list or the final preview, the only options
+are `Y` to start and `0` to cancel.
 
 ### Automatic review (4 → 2)
 
@@ -366,6 +369,8 @@ Editing a spelling updates past quizzes without regrading answers.
 Deleting a card removes its questions from every quiz. Scores and
 statistics use the remaining questions. Empty quizzes are hidden
 and excluded from statistics.
+
+Creating the same word again does not restore its previous results.
 
 ## 7. Statistics
 

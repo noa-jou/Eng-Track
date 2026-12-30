@@ -130,7 +130,13 @@ cd ~/Eng-Track
 
 Then run the start command for your operating system from step 3.
 
-When an update is available, you can get it from the same folder:
+## Updating Eng-Track
+
+Close Eng-Track and [back up your database](UserGuide.md#preserving-your-learning-history)
+before updating. The first time Eng-Track opens a v3 database, it upgrades
+it to v4 and removes quiz items for deleted cards.
+
+Run the following command in the project folder.
 
 ```bash
 git pull --ff-only
