@@ -4,7 +4,7 @@
   "edit_choose_field": "Field number or command: ",
   "edit_clue": "Pre-quiz clue",
   "edit_created": "Date added",
-  "edit_delete_confirm": "Delete the card for '{word}'?\nY = Delete\nN, 0 or Enter = Keep\n\n{common_choose_option}",
+  "edit_delete_confirm": "Delete the card for '{word}'?\nThis also deletes the card's quiz results and updates your statistics.\nY = Delete\nN, 0 or Enter = Keep\n\n{common_choose_option}",
   "edit_delete_option": "\nD. Delete this card",
   "edit_deleted": "Card deleted.",
   "edit_duplicate": "A card with this spelling already exists.\nTry another spelling.",

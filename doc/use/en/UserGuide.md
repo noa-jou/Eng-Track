@@ -234,7 +234,7 @@ Open a card and choose `1–5` to edit the corresponding field.
 For a clue or note with multiple parts,
 select a part by number or press `A` to add another.
 
-- `D` deletes the card after confirmation.
+- `D` deletes the card and its quiz results after confirmation.
 - `0` or Enter returns to the search results.
 
 ## 5. Spelling quizzes
@@ -346,7 +346,7 @@ Press Enter to browse all quizzes or search using the following formats.
 | Date | `20261226` |
 | Full quiz ID | `20261226-03` |
 
-Review the original results.
+Review the quiz results.
 Press Enter to choose what to retry or `0` to return to the results.
 
 At the retry preview, `Y` starts and `0` returns to the retry options.
@@ -360,9 +360,12 @@ Available retry options include
 
 Empty groups are hidden.
 
-Retries use the current card content and skip deleted cards.
+Each retry gets a new ID and leaves earlier answers unchanged.
 
-Each retry gets a new quiz ID. The earlier results stay unchanged.
+Editing a spelling updates past quizzes without regrading answers.
+Deleting a card removes its questions from every quiz. Scores and
+statistics use the remaining questions. Empty quizzes are hidden
+and excluded from statistics.
 
 ## 7. Statistics
 

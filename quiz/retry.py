@@ -58,7 +58,7 @@ def browse_results(db, quizzes, messages):
 
 
 def review_quiz(db, quiz, messages):
-    """Show the original results before offering any retry options."""
+    """Show results for the remaining cards before offering any retry options."""
     while True:
         items = get_quiz_items(db, quiz.quiz_id)
 
@@ -67,17 +67,6 @@ def review_quiz(db, quiz, messages):
         print()
 
         show_answer_groups(items, messages, empty=messages["common_none"])
-
-        if all(card_id is None for _, _, card_id in items):
-            print()
-            print(messages["retry_no_cards"])
-            print(messages["common_back_results"])
-            print()
-            ask_menu_choice((), messages)
-            return False
-
-        if any(card_id is None for _, _, card_id in items):
-            print(messages["retry_deleted_note"])
 
         print()
         choice = ask_choice(
@@ -110,7 +99,7 @@ def choose_retry_scope(db, quiz, items, messages):
         for number, key, results in scopes:
             card_ids = [
                 card_id for _, result, card_id in items
-                if card_id is not None and result in results
+                if result in results
             ]
             if card_ids:
                 available[number] = card_ids

@@ -170,8 +170,7 @@ python3 dev_tools/sandbox.py en --bad-limit
 A default session includes:
 
 - 100 flashcards (`word0` to `word99`)
-- 13 quizzes, including incomplete quizzes
-- A quiz whose only flashcard has been deleted
+- 12 visible quizzes, including incomplete quizzes
 - Sample TXT and JSON import files
 
 The sample import files remain available when using
@@ -201,7 +200,7 @@ Follow the options from the main menu.
 | `2 → 3 → 1 → Y → 1` | Translate 3 entries and save 2 cards |
 | `2 → 3 → 2` | Report a UTF-8 error for `invalid.txt` |
 | `1 → 6 → 2 → 1 → Y` | Reject the invalid card in `invalid.json` |
-| `5 → Enter → 1` | Review a quiz whose only card was deleted |
+| `5 → Enter → 1` | Review quiz 12. Quiz 13 has no cards left and is hidden. |
 
 In both batch examples, the translation for `quote`
 contains double quotes.

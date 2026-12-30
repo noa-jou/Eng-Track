@@ -91,6 +91,10 @@ New quizzes and [retries](../../quiz/retry.py) share
 [`session.py`](../../quiz/helpers/session.py) for questions,
 scoring and results.
 
+Opening a v3 database upgrades it to v4 in one transaction.
+Results use card IDs and display the current spelling.
+Empty quizzes keep their codes to prevent reuse.
+
 See [File Structure](FileStructure.md) for the
 complete project layout.
 

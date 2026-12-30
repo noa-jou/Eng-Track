@@ -59,13 +59,14 @@ def find_quizzes(db, prefix=""):
 
 
 def get_quiz_items(db, quiz_id):
-    """Return (original spelling, result, current card ID) for each quiz word."""
+    """Return (current spelling, result, card ID) for each quiz word."""
     return db.execute(
         """
-        SELECT spelling_at_start, result, card_id
-        FROM quiz_items
-        WHERE quiz_id = ?
-        ORDER BY spelling_at_start COLLATE NOCASE
+        SELECT c.spelling, i.result, i.card_id
+        FROM quiz_items AS i
+        JOIN cards AS c ON c.id = i.card_id
+        WHERE i.quiz_id = ?
+        ORDER BY c.spelling COLLATE NOCASE
         """,
         (quiz_id,),
     ).fetchall()

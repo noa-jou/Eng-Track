@@ -4,7 +4,7 @@
   "edit_choose_field": "欄位編號或指令：",
   "edit_clue": "考前提示",
   "edit_created": "建卡時間",
-  "edit_delete_confirm": "確定刪除「{word}」的字卡嗎？\nY = 刪除\nN、0 或 Enter = 保留\n\n{common_choose_option}",
+  "edit_delete_confirm": "確定刪除「{word}」的字卡嗎？\n這張字卡的歷次作答紀錄也會刪除，統計將隨之更新。\nY = 刪除\nN、0 或 Enter = 保留\n\n{common_choose_option}",
   "edit_delete_option": "\nD. 刪除整張字卡",
   "edit_deleted": "已刪除字卡。",
   "edit_duplicate": "這個拼字已有字卡。\n請輸入其他拼字。",

@@ -25,8 +25,8 @@ def start_quiz(db, card_ids):
         for card_id in card_ids:
             item = db.execute(
                 """
-                INSERT INTO quiz_items (quiz_id, card_id, spelling_at_start)
-                SELECT ?, id, spelling
+                INSERT INTO quiz_items (quiz_id, card_id)
+                SELECT ?, id
                 FROM cards
                 WHERE id = ?
                 """,
@@ -38,7 +38,7 @@ def start_quiz(db, card_ids):
     return quiz_id, code
 
 
-def record_answer(db, quiz_id, spelling_at_start, *, correct):
+def record_answer(db, quiz_id, card_id, *, correct):
     """Save the first result for one word in a quiz."""
     if not isinstance(correct, bool):
         raise TypeError("correct must be True or False.")
@@ -49,10 +49,10 @@ def record_answer(db, quiz_id, spelling_at_start, *, correct):
             UPDATE quiz_items
             SET result = ?
             WHERE quiz_id = ?
-              AND spelling_at_start = ?
+              AND card_id = ?
               AND result IS NULL
             """,
-            (int(correct), quiz_id, spelling_at_start),
+            (int(correct), quiz_id, card_id),
         )
 
         if cursor.rowcount == 0:
@@ -83,8 +83,11 @@ def update_card_level(db, card_id, level):
 def quiz_results(db, quiz_id):
     return db.execute(
         """
-        SELECT spelling_at_start, result FROM quiz_items
-        WHERE quiz_id = ? ORDER BY spelling_at_start
+        SELECT c.spelling, i.result
+        FROM quiz_items AS i
+        JOIN cards AS c ON c.id = i.card_id
+        WHERE i.quiz_id = ?
+        ORDER BY c.spelling
         """,
         (quiz_id,),
     ).fetchall()

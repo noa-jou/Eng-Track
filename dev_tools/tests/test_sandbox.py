@@ -37,5 +37,7 @@ class SandboxTests(TestCase):
         self.assertIn(load_messages("en")["batch_encoding_error"], out)
 
     def test_deleted_quiz_card(self):
-        out = sandbox("zh", ["5", "", "1", "", "0", "0", "0"])
-        self.assertIn(load_messages("zh-TW")["retry_no_cards"], out)
+        out = sandbox("zh", ["5", "", "1", "0", "0", "0", "0"])
+        # The empty quiz is hidden. The first visible quiz includes word0.
+        correct = load_messages("zh-TW")["common_correct"]
+        self.assertIn(correct.format(words="word0"), out)

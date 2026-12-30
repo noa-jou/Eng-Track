@@ -10,7 +10,7 @@ DB_PATH = DATA_DIR / "eng-track.sqlite"
 SCHEMA_PATH = DATA_DIR / "schema.sql"
 
 APPLICATION_ID = 0x4554524B  # ETRK (Eng TRacK)
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 
 
 def normalize_spelling(text):
@@ -19,7 +19,7 @@ def normalize_spelling(text):
     return unicodedata.normalize("NFC", text)
 
 
-def _is_current(db):
+def _schema_version(db):
     """Check the database identity and schema version."""
 
     app_id = db.execute(
@@ -31,12 +31,12 @@ def _is_current(db):
     ).fetchone()[0]
 
     if app_id == APPLICATION_ID:
-        if version != SCHEMA_VERSION:
+        if version not in (3, SCHEMA_VERSION):
             raise sqlite3.DatabaseError(
                 f"Unsupported Eng-Track schema version {version}."
             )
 
-        return True
+        return version
 
     has_objects = db.execute(
         "SELECT 1 FROM sqlite_master LIMIT 1"
@@ -47,27 +47,55 @@ def _is_current(db):
             "Not an Eng-Track database."
         )
 
-    return False
+    return 0
+
+
+def _upgrade_v3(db):
+    """Keep only quiz items that still reference a card."""
+
+    db.execute("ALTER TABLE quiz_items RENAME TO quiz_items_v3")
+
+    db.execute("""
+        CREATE TABLE quiz_items (
+            quiz_id INTEGER NOT NULL REFERENCES quizzes(id) ON DELETE CASCADE,
+            card_id INTEGER NOT NULL REFERENCES cards(id) ON DELETE CASCADE,
+            result INTEGER CHECK (result IN (0, 1)),
+            PRIMARY KEY (quiz_id, card_id)
+        );
+    """)
+
+    db.execute("""
+        INSERT INTO quiz_items (quiz_id, card_id, result)
+        SELECT i.quiz_id, i.card_id, i.result
+        FROM quiz_items_v3 AS i
+        JOIN cards AS c ON c.id = i.card_id
+    """)
+
+    db.execute("DROP TABLE quiz_items_v3")
 
 
 def open_database(path=DB_PATH):
-    """Open an existing database or initialize a new one."""
+    """Open, create or upgrade an Eng-Track database."""
 
     db = sqlite3.connect(path)
 
     try:
         db.execute("PRAGMA foreign_keys = ON")
 
-        # Existing databases do not need a write lock.
-        if _is_current(db):
+        if _schema_version(db) == SCHEMA_VERSION:
             return db
 
-        # Initialize a new database.
         with db:
             db.execute("BEGIN IMMEDIATE")
 
-            # Another process may have initialized it first.
-            if _is_current(db):
+            version = _schema_version(db)
+
+            if version == SCHEMA_VERSION:
+                return db
+
+            if version == 3:
+                _upgrade_v3(db)
+                db.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
                 return db
 
             # Read the database schema.

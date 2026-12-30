@@ -30,7 +30,7 @@ class QuizTests(TestCase):
         with patch("data.helpers.quiz_history.date") as clock:
             clock.today.return_value = date(2026, 12, 27)
             a, _ = start_quiz(self.db, self.ids)
-            record_answer(self.db, a, "tea", correct=True)
+            record_answer(self.db, a, self.ids[2], correct=True)
             clock.today.return_value = date(2026, 12, 28)
             start_quiz(self.db, self.ids)
             _, code = start_quiz(self.db, self.ids)
@@ -41,7 +41,7 @@ class QuizTests(TestCase):
 
     def test_independent_retry(self):
         first, code = start_quiz(self.db, self.ids)
-        record_answer(self.db, first, "tea", correct=False)
+        record_answer(self.db, first, self.ids[2], correct=False)
         before = quiz_results(self.db, first)
         keys = ["", "4", "Y", "tea", ""]
         with patch("builtins.input", side_effect=keys):

@@ -25,11 +25,9 @@ CREATE TABLE quizzes (
 
 CREATE TABLE quiz_items (
     quiz_id INTEGER NOT NULL REFERENCES quizzes(id) ON DELETE CASCADE,
-    card_id INTEGER REFERENCES cards(id) ON DELETE SET NULL,
-    spelling_at_start TEXT NOT NULL,
+    card_id INTEGER NOT NULL REFERENCES cards(id) ON DELETE CASCADE,
     result INTEGER CHECK (result IN (0, 1)),
-
-    PRIMARY KEY (quiz_id, spelling_at_start)
+    PRIMARY KEY (quiz_id, card_id)
 );
 
 -- A and B share one link, whichever card the learner entered it from.

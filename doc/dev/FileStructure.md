@@ -176,7 +176,7 @@ on first access.
 | `cards` | Spellings, clues, notes and difficulty levels |
 | `related_words` | Relationships between words |
 | `quizzes` | Internal IDs and fixed quiz codes |
-| `quiz_items` | Individual questions and answer results |
+| `quiz_items` | One result per (quiz_id, card_id). Deleting a card removes its results. |
 
 The `card_related_words` view provides access to
 relationships in both directions.

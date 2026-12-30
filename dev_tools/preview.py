@@ -183,17 +183,17 @@ def sample_data(db):
         quiz_id, _ = start_quiz(db, ids[:3])
 
         record_answer(
-            db, quiz_id, "word0", correct=True
+            db, quiz_id, ids[0], correct=True
         )
 
         record_answer(
-            db, quiz_id, "word1", correct=False
+            db, quiz_id, ids[1], correct=False
         )
 
         # Leave half of the quizzes unfinished.
         if i % 2 == 0:
             record_answer(
-                db, quiz_id, "word2", correct=True
+                db, quiz_id, ids[2], correct=True
             )
 
 

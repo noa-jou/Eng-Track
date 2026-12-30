@@ -38,7 +38,6 @@ def review_days(db):
             ON q.id = i.quiz_id
 
         WHERE i.result IS NOT NULL
-          AND i.card_id IS NOT NULL
 
         GROUP BY i.card_id, day
 

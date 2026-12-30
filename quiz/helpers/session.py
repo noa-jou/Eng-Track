@@ -24,7 +24,7 @@ def ask_question(db, quiz_id, card, messages):
         return False
 
     correct = normalize_spelling(answer).casefold() == normalize_spelling(spelling).casefold()
-    record_answer(db, quiz_id, spelling, correct=correct)
+    record_answer(db, quiz_id, card_id, correct=correct)
 
     print()
     if correct:
