@@ -123,6 +123,6 @@ def choose_retry_scope(db, quiz, items, messages):
         if choice is None:
             return False
 
-        retry_id = run_quiz(messages, db, available[choice])
+        retry_id = run_quiz(messages, db, available[choice], mode="retry")
         if retry_id is not None:
             return True

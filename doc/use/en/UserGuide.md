@@ -250,21 +250,19 @@ and review schedule behind the three quiz modes.
 Search for and select the cards you want to practise.
 Your selection determines the quiz size.
 
-After adding a card, choose one of the following.
+If you can still add cards, `Y` opens the preview, Enter continues
+searching and `0` lists your selection.
 
-- `Y` finishes selection.
-- Enter continues searching.
-- `0` lists the selected words.
+In the list, `0` or Enter returns to search with your selection intact.
 
-In the search results, `0` keeps your selection and returns to search.
+In the results, `0` returns to search.
+At the search prompt, `0` discards the selection.
 
-**At the search prompt, `0` discards your entire selection.**
+After selecting every card or reaching 50, press `Y` to start
+or Enter to see the list.
 
-In the preview, press Enter to start or `0` to keep your selection
-and return to word selection.
-
-If the selection is full, choose `Y` to reopen the preview
-or `0` to discard the selection.
+At final confirmation, `Y` starts the quiz
+and `0` discards the selection.
 
 ### Automatic review (4 → 2)
 
@@ -280,11 +278,13 @@ for the default of 20 cards.
 
 If you have fewer than 20 cards, all are selected.
 
-Press Enter to start immediately or `V` to preview the words.
+Press `V` to preview, `Y` to start or `0` to cancel.
 
 ### Choose by criteria (4 → 3)
 
-Set the following four criteria.
+With one or two cards, choose only the quiz size. If you request one of two cards, the choice is random.
+
+With three or more cards, set the following criteria.
 
 | Criterion | Requirement |
 | --- | --- |
@@ -310,6 +310,8 @@ Press Enter to skip either preference.
 
 Skip both for random selection within each difficulty level.
 Equal rankings are also resolved randomly.
+
+At the preview, press `Y` to start or `0` to cancel.
 
 ### Answering and stopping
 
@@ -346,6 +348,8 @@ Press Enter to browse all quizzes or search using the following formats.
 
 Review the original results.
 Press Enter to choose what to retry or `0` to return to the results.
+
+At the retry preview, `Y` starts and `0` returns to the retry options.
 
 Available retry options include
 

@@ -5,7 +5,7 @@ from set.helpers.app_prompts import read_text, ask_choice
 from data.helpers.manage_cards import find_cards
 
 import random
-from ..helpers.session import run_quiz
+from ..helpers.session import run_quiz, show_selected
 
 
 def run_manual(db, cards, messages):
@@ -16,53 +16,27 @@ def run_manual(db, cards, messages):
 
     limit = min(MAX_QUIZ_SIZE, len(cards))
 
+    chosen = pick_cards(db, limit, messages)
+
+    if not chosen:
+        return None
+
+    ids = list(chosen)
+    random.shuffle(ids)
+
+    return run_quiz(
+        messages,
+        db,
+        ids,
+        mode="manual",
+        full_selection=chosen if len(chosen) == limit else None,
+    )
+
+
+def pick_cards(db, limit, messages):
+    """Keep the selection until the user finishes or cancels."""
+
     chosen = {}
-
-    while True:
-        ids = pick_cards(db, limit, messages, chosen)
-
-        if not ids:
-            return None
-
-        # Shuffle a copy, keeping the original selection order.
-        random.shuffle(ids)
-
-        while True:
-
-            quiz_id = run_quiz(
-                messages,
-                db,
-                ids,
-                start_prompt=messages["quiz_pick_preview"],
-            )
-
-            if quiz_id is not None:
-                return quiz_id
-
-            # Keep the selected cards and continue searching.
-            if len(chosen) < limit:
-                print(
-                    messages["quiz_pick_kept"].format(
-                        count=len(chosen)
-                    )
-                )
-                break
-
-            # A full selection has no room for another card.
-            choice = ask_choice(
-                messages["quiz_pick_full"].format(
-                    count=len(chosen)
-                ),
-                ("Y", "0"),
-                messages,
-            )
-
-            if choice == "0":
-                return None
-
-
-def pick_cards(db, limit, messages, chosen):
-    """Add cards to the current selection and return a copy of its IDs."""
 
     while True:
         print("\n---")
@@ -101,7 +75,7 @@ def pick_cards(db, limit, messages, chosen):
 
         # Finish with the cards already selected.
         if card == "Y":
-            return list(chosen)
+            return chosen
 
         # Add the selected card.
         card_id, word, _ = card
@@ -115,48 +89,37 @@ def pick_cards(db, limit, messages, chosen):
             )
         )
 
-        if finish_selection(chosen, limit, messages):
-            return list(chosen)
+        # A full selection goes directly to confirmation.
+        if len(chosen) == limit:
+            return chosen
 
-
-def finish_selection(chosen, limit, messages):
-    """Finish the selection or return to a fresh search."""
-
-    can_add = len(chosen) < limit
-
-    prompt = messages[
-        "quiz_pick_again" if can_add else "quiz_pick_last"
-    ]
-
-    choices = ("Y", "", "0") if can_add else ("Y", "0")
-
-    while True:
         print()
+        print(messages["quiz_pick_done"])
+        print(messages["quiz_pick_again"])
+        print(messages["quiz_pick_list"].format(key="0"))
+        print()
+
+        prompt = messages["common_choose_option"]
 
         action = ask_choice(
             prompt,
-            choices,
+            ("Y", "", "0"),
             messages,
         )
 
-        if action == "Y":
-            return True
-
-        # Display all selected words in selection order.
+        # Show the selected words once.
         if action == "0":
+            show_selected(messages, chosen)
 
-            print("-----\n")
-
-            print(
-                messages["quiz_pick_selected"].format(
-                    count=len(chosen)
-                )
-            )
-
+            print(messages["quiz_pick_done"])
+            print(messages["common_last_page_back"])
             print()
 
-            for number, word in enumerate(chosen.values(), 1):
-                print(f"{number}. {word}")
+            action = ask_choice(
+                prompt,
+                ("Y", "", "0"),
+                messages,
+            )
 
-        if can_add:
-            return False
+        if action == "Y":
+            return chosen

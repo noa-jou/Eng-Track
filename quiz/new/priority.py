@@ -199,8 +199,13 @@ def run_priority(db, cards, messages):
 
     prompt = messages["common_choose_option"]
 
-    print(f"\n---\n{messages['menus_quiz_priority']}\n")
-    print(messages["quiz_rules"])
+    simple = len(cards) <= 2
+
+    print(f"\n---\n{messages['menus_quiz_priority']}")
+
+    if not simple:
+        print()
+        print(messages["quiz_rules"])
 
     step = "count"
 
@@ -208,18 +213,24 @@ def run_priority(db, cards, messages):
 
         # Step 1: Quiz size.
         if step == "count":
-            print(
-                messages["quiz_size"].format(
-                    high=maximum
-                )
-            )
+            print("\n----")
+            print(messages["quiz_size"].format(high=maximum))
+            print(messages["common_back"])
+            print()
 
-            count = ask_number(
-                messages, 1, maximum
-            )
+            count = ask_number(messages, 1, maximum)
 
             if count is None:
                 return None
+
+            # Small collections only need a quiz size.
+            if simple:
+                ids = random.sample(
+                    [c["id"] for c in cards],
+                    count,
+                )
+
+                return run_quiz(messages, db, ids)
 
             step = "quota"
 
@@ -234,6 +245,9 @@ def run_priority(db, cards, messages):
         # Step 3: Creation date.
         elif step == "date":
             print(messages["quiz_date"])
+            print(messages["common_no_preference"])
+            print(messages["common_back_zero"])
+            print()
 
             date = ask_choice(
                 prompt,
@@ -246,6 +260,9 @@ def run_priority(db, cards, messages):
         # Step 4: Answer count.
         elif step == "usage":
             print(messages["quiz_usage"])
+            print(messages["common_no_preference"])
+            print(messages["common_back_zero"])
+            print()
 
             usage = ask_choice(
                 prompt,
@@ -261,7 +278,4 @@ def run_priority(db, cards, messages):
                 cards, quotas, date, usage
             )
 
-            quiz_id = run_quiz(messages, db, ids)
-
-            if quiz_id is not None:
-                return quiz_id
+            return run_quiz(messages, db, ids)

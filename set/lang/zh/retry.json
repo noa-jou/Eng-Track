@@ -1,6 +1,7 @@
 {
   "retry_all": "全部重考",
-  "retry_confirm_prompt": "這是你要找的小考嗎？\nEnter = 是 | 0 = 返回搜尋結果\n\n請選擇：",
+  "retry_cancel": "0 = 取消並返回",
+  "retry_confirm_prompt": "這是你要找的小考嗎？\nEnter = 是\n0 = 返回搜尋結果\n\n請選擇：",
   "retry_deleted_note": "已刪除的字卡仍列在原卷中。\n重考時會略過這些字卡。",
   "retry_invalid_search": "格式或日期無效。\n可輸入 2026、202612、20261205 或 20261205-02。",
   "retry_missed_only": "只考答錯的",
@@ -14,7 +15,7 @@
   "retry_review_title": "查看原卷 · {code}",
   "retry_scope_item": "{number}. {label}（{count} 題）",
   "retry_scope_title": "選擇重考範圍 · {code}",
-  "retry_search_prompt": "可用年份、年月、日期或完整小考編號搜尋。\n例如 2026、202612、20261205 或 20261205-02。\n\nEnter = 瀏覽全部 | 0 = 返回首頁\n\n搜尋：",
+  "retry_search_prompt": "可用年份、年月、日期或完整小考編號搜尋。\n例如 2026、202612、20261205 或 20261205-02。\n\nEnter = 瀏覽全部\n0 = 返回首頁\n\n搜尋：",
   "retry_search_title": "重考 · 搜尋小考",
   "retry_unanswered_only": "只考未作答的"
 }

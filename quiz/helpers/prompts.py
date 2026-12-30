@@ -23,7 +23,7 @@ def ask_number(messages, low, high, default=None):
 
     answer = ask_until(
         messages,
-        messages["quiz_number"],
+        messages["common_choose_option"],
         valid,
         messages["quiz_range"].format(
             low=low,

@@ -87,14 +87,112 @@ def show_results(results, messages, code):
     print(messages["quiz_find_again"])
 
 
-def run_quiz(
-    messages,
-    db,
-    card_ids,
-    *,
-    preview=True,
-    start_prompt=None,
-):
+def show_selected(messages, chosen):
+    """List the words in selection order."""
+
+    print("\n-----\n")
+    print(messages["quiz_pick_selected"].format(count=len(chosen)))
+    print()
+
+    for i, word in enumerate(chosen.values(), 1):
+        print(f"{i}. {word}")
+
+    print()
+
+
+def confirm_start(messages, cards, mode, full_selection):
+    """Require Y before recording any quiz."""
+
+    prompt = messages["common_choose_option"]
+    cancel = messages["common_cancel_back"]
+    start = messages["common_start_quiz"]
+
+    if mode == "manual":
+        cancel = messages["quiz_discard"]
+
+    elif mode == "retry":
+        cancel = messages["retry_cancel"]
+
+    # No more cards can be added.
+    if full_selection is not None:
+        print()
+
+        print(
+            start,
+            messages["quiz_pick_list"].format(key="Enter"),
+            cancel,
+            "",
+            sep="\n",
+        )
+
+        action = ask_choice(
+            prompt,
+            ("Y", "", "0"),
+            messages,
+        )
+
+        if action:
+            return action == "Y"
+
+        show_selected(messages, full_selection)
+
+        if len(full_selection) == MAX_QUIZ_SIZE:
+            print(
+                messages["quiz_pick_full"].format(
+                    limit=MAX_QUIZ_SIZE
+                )
+            )
+        else:
+            print(messages["quiz_pick_all"])
+
+        print()
+
+    else:
+        # Automatic review hides the words by default.
+        if mode == "review":
+            print(
+                messages["quiz_ready"].format(
+                    count=len(cards)
+                )
+            )
+
+            print(
+                messages["quiz_view"],
+                start,
+                cancel,
+                "",
+                sep="\n",
+            )
+
+            action = ask_choice(
+                prompt,
+                ("V", "Y", "0"),
+                messages,
+            )
+
+            if action != "V":
+                return action == "Y"
+
+        # Preview the selected words.
+        print(messages["quiz_preview_title"])
+        print()
+
+        for i, card in enumerate(cards, 1):
+            print(f"{i:>2}. {card[1]}")
+
+        print()
+
+    # Final confirmation never accepts Enter.
+    print(start, cancel, "", sep="\n")
+
+    return ask_choice(
+        prompt,
+        ("Y", "0"),
+        messages,
+    ) == "Y"
+
+
+def run_quiz(messages, db, card_ids, *, mode="priority", full_selection=None):
     """Run a quiz and return its ID, or None if cancelled."""
 
     card_ids = list(card_ids)
@@ -109,43 +207,9 @@ def run_quiz(
 
     cards = load_quiz_cards(db, card_ids)
 
-    # Automatic review hides the answers by default.
-    if not preview:
-        print(
-            messages["quiz_ready"].format(
-                count=len(cards)
-            )
-        )
+    if not confirm_start(messages, cards, mode, full_selection):
+        return None
 
-        choice = ask_choice(
-            messages["quiz_view"],
-            ("V", "0", ""),
-            messages,
-        )
-
-        if choice == "0":
-            return None
-
-        preview = choice == "V"
-
-    # Preview the selected words.
-    if preview:
-        print(messages["quiz_preview_title"])
-        print()
-
-        for n, card in enumerate(cards, 1):
-            print(f"{n:>2}. {card[1]}")
-
-        print()
-        choice = ask_choice(
-            start_prompt or messages["quiz_start_prompt"],
-            ("0", ""),
-            messages,
-        )
-
-        if choice == "0":
-            return None
-       
     # Create the quiz only after confirmation.
     quiz_id, code = start_quiz(db, card_ids)
 

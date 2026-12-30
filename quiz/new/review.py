@@ -97,28 +97,31 @@ def run_review(db, cards, messages):
         date.today(),
     )
 
-    while True:
-        print(f"\n---\n{messages['menus_quiz_review']}")
+    print(f"\n---\n{messages['menus_quiz_review']}")
 
-        print(
-            messages["quiz_review"].format(
-                due=len(due),
-                unseen=len(unseen),
-                upcoming=len(upcoming),
-                high=maximum,
-                default=default,
-            )
+    print(
+        messages["quiz_review"].format(
+            due=len(due),
+            unseen=len(unseen),
+            upcoming=len(upcoming),
         )
+    )
 
-        count = ask_number(messages, 1, maximum, default)
-        if count is None:
-            return None
+    print(messages["quiz_size"].format(high=maximum))
+    print(messages["quiz_default"].format(default=default))
+    print(messages["common_back_zero"])
+    print()
 
-        # Reserve about 20% for new cards, then fill any shortage.
-        n = min(len(unseen), round(count / 5))
-        ids = (unseen[:n] + due + unseen[n:] + upcoming)[:count]
-        random.shuffle(ids)
+    count = ask_number(messages, 1, maximum, default)
 
-        quiz_id = run_quiz(messages, db, ids, preview=False)
-        if quiz_id is not None:
-            return quiz_id
+    if count is None:
+        return None
+
+    # Reserve about 20% for new cards, then fill any shortage.
+    n = min(len(unseen), round(count / 5))
+
+    ids = (unseen[:n] + due + unseen[n:] + upcoming)[:count]
+
+    random.shuffle(ids)
+
+    return run_quiz(messages, db, ids, mode="review")

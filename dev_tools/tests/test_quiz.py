@@ -14,6 +14,7 @@ from data.helpers.open_db import open_database
 from data.helpers.quiz_history import quiz_results
 from data.helpers.quiz_selection import quiz_candidates
 from quiz.new.manual import run_manual
+from quiz.new.priority import run_priority
 from quiz.helpers.session import run_quiz, show_answer_groups
 from set.helpers.ui_language import load_messages
 
@@ -42,7 +43,7 @@ class QuizTests(TestCase):
         first, code = start_quiz(self.db, self.ids)
         record_answer(self.db, first, "tea", correct=False)
         before = quiz_results(self.db, first)
-        keys = ["", "4", "", "tea", ""]
+        keys = ["", "4", "Y", "tea", ""]
         with patch("builtins.input", side_effect=keys):
             review_quiz(self.db, find_quizzes(self.db, code)[0], self.m)
         retry, original = find_quizzes(self.db)
@@ -64,14 +65,14 @@ class QuizTests(TestCase):
         self.assertEqual(len(find_quizzes(self.db, "20260101-10")), 1)
 
     def test_spelling(self):
-        keys = ["", "CAFE\u0301", "", "peer", "", "tea", ""]
+        keys = ["Y", "CAFE\u0301", "", "peer", "", "tea", ""]
         with patch("builtins.input", side_effect=keys):
             q = run_quiz(self.m, self.db, self.ids)
         results = dict(quiz_results(self.db, q))
         self.assertEqual(results, {"café": 1, "pear": 0, "tea": 1})
 
     def test_blank_is_wrong_but_stop_is_unanswered(self):
-        with patch("builtins.input", side_effect=["", "", "", "0"]):
+        with patch("builtins.input", side_effect=["Y", "", "", "0"]):
             q = run_quiz(self.m, self.db, self.ids)
         results = dict(quiz_results(self.db, q))
         self.assertEqual(results, {"café": 0, "pear": None, "tea": None})
@@ -81,18 +82,55 @@ class QuizTests(TestCase):
     def test_bad_input_then_preview_and_cancel(self):
         bad = UnicodeDecodeError("utf-8", b"\xff", 0, 1, "invalid")
         with patch("builtins.input", side_effect=[bad, "\udcff", "v", "0"]):
-            q = run_quiz(self.m, self.db, self.ids, preview=False)
+            q = run_quiz(self.m, self.db, self.ids, mode="review")
         self.assertIsNone(q)
         output = self.out.getvalue()
         self.assertEqual(output.count(self.m["common_input_error"]), 2)
         self.assertIn(self.m["quiz_preview_title"], output)
         self.assertIsNone(self.db.execute("SELECT id FROM quizzes").fetchone())
 
-    def test_back_keeps_selected_cards(self):
-        keys = ["pear", "1", "y", "0", "", "0", "tea", "1", "y", "", "0"]
+    def test_list_keeps_selected_cards(self):
+        keys = ["pear", "1", "0", "", "tea", "1", "y", "Y", "0"]
+
         with patch("builtins.input", side_effect=keys):
             q = run_manual(self.db, quiz_candidates(self.db), self.m)
-        self.assertEqual(dict(quiz_results(self.db, q)), {"pear": None, "tea": None})
+
+        self.assertEqual(
+            dict(quiz_results(self.db, q)),
+            {"pear": None, "tea": None},
+        )
+
+    def test_full_list_cannot_repeat_or_start_on_enter(self):
+        keys = ["", "1", "", "", "1", "", "", "1", "", "", "0"]
+
+        with patch("builtins.input", side_effect=keys):
+            self.assertIsNone(
+                run_manual(self.db, quiz_candidates(self.db), self.m)
+            )
+
+        title = self.m["quiz_pick_selected"].format(count=3)
+
+        self.assertEqual(self.out.getvalue().count(title), 1)
+        self.assertFalse(find_quizzes(self.db))
+
+    def test_two_cards_skip_criteria(self):
+        cards = quiz_candidates(self.db)[:2]
+
+        with patch("builtins.input", side_effect=["1", "y", "0"]):
+            q = run_priority(self.db, cards, self.m)
+
+        self.assertEqual(len(quiz_results(self.db, q)), 1)
+        self.assertNotIn(self.m["quiz_stock"], self.out.getvalue())
+
+    def test_start_requires_y(self):
+        for mode in ("manual", "priority", "review", "retry"):
+            with self.subTest(mode=mode), patch(
+                "builtins.input", side_effect=["", "0"]
+            ):
+                self.assertIsNone(
+                    run_quiz(self.m, self.db, self.ids, mode=mode)
+                )
+                self.assertFalse(find_quizzes(self.db))
 
     def test_results_in_both_languages(self):
         for lang in ("en", "zh-TW"):

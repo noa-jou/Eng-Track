@@ -60,8 +60,8 @@ with a specific word list or practising words you have just learnt.
 
 You can review your selection as you go.
 
-Returning from the preview preserves your selected cards,
-allowing you to add more if there is room.
+With a full selection, `Y` starts immediately and Enter shows the list.
+At the preview, `0` discards the selection.
 
 ### Why shuffle the questions?
 
@@ -252,6 +252,8 @@ For example, you might want to
 - Focus on recently added and unfamiliar words.
 
 ### Selection criteria
+
+With one or two cards, choose only the quiz size. If you request one of two cards, the choice is random.
 
 | Criterion | Required |
 | --- | --- |
