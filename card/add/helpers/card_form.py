@@ -8,31 +8,6 @@ from data.helpers.card_validation import card_error
 from set.helpers.app_prompts import ask_choice, read_card_text
 
 
-def card_duplicate(spelling, messages):
-    """Check for duplicate flashcards and display a warning."""
-
-    try:
-        exists = check_card_exists(spelling)
-
-    except (Error, OSError, ValueError):
-        print()
-        print(
-            messages["common_card_check_error"].format(
-                word=spelling
-            )
-        )
-        return None
-
-    if exists:
-        print(
-            messages["common_duplicate"].format(
-                word=spelling
-            )
-        )
-
-    return exists
-
-
 class CardCancelled(Exception):
     """Stop the current card creation flow."""
 
@@ -46,6 +21,29 @@ def ask(prompt, messages, *, word=True):
         raise CardCancelled
 
     return value
+
+
+def ask_spelling(prompt, messages):
+    """Return a new spelling, or None to retry after a duplicate."""
+
+    word = normalize_spelling(ask(prompt, messages))
+
+    if not word:
+        raise CardCancelled
+
+    try:
+        exists = check_card_exists(word)
+
+    except (Error, OSError, ValueError):
+        print()
+        print(messages["common_card_check_error"].format(word=word))
+        raise CardCancelled from None
+
+    if exists:
+        print(messages["common_duplicate"].format(word=word))
+        return None
+
+    return word
 
 
 def ask_replacement_clue(messages):
@@ -95,8 +93,6 @@ def ask_level(prompt, messages, allow_empty=False):
 
 def finish_card(spelling, clue, messages, dash=3):
     """Collect the remaining details and save one flashcard."""
-
-    spelling = normalize_spelling(spelling)
 
     # Collect an optional post-answer note.
     print()

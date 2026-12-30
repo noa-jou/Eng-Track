@@ -1,4 +1,4 @@
-from .helpers.card_form import CardCancelled, ask, ask_hint, card_duplicate, finish_card
+from .helpers.card_form import CardCancelled, ask_hint, ask_spelling, finish_card
 
 
 def enter_card(messages):
@@ -11,17 +11,9 @@ def enter_card(messages):
             print(messages["common_cancel_help"])
             print()
 
-            spelling = ask(messages["manual_word"], messages)
+            spelling = ask_spelling(messages["manual_word"], messages)
 
-            if not spelling:
-                return
-
-            duplicate = card_duplicate(spelling, messages)
-
-            if duplicate is None: # DB Error
-                return
-
-            if duplicate:
+            if spelling is None:
                 continue
 
             print()

@@ -9,13 +9,10 @@ def quiz_candidates(db):
     return cursor.execute(
         """
         SELECT c.id, c.level, c.created_at,
-               COALESCE(attempts.total, 0) AS answered
+               COUNT(i.result) AS answered
         FROM cards AS c
-        LEFT JOIN (
-            SELECT card_id, COUNT(result) AS total
-            FROM quiz_items
-            GROUP BY card_id
-        ) AS attempts ON attempts.card_id = c.id
+        LEFT JOIN quiz_items AS i ON i.card_id = c.id
+        GROUP BY c.id
         ORDER BY c.id
         """
     ).fetchall()

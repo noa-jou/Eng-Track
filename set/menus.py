@@ -223,6 +223,15 @@ def open_api_guide(messages):
 def open_setting_menu(messages):
     """Show current settings and update them after each action."""
 
+    actions = {
+        "1": choose_ui_language,
+        "2": google_api_key,
+        "3": google_translate_direction,
+        "4": set_monthly_limit,
+        "5": open_api_guide,
+        "6": open_transfer_menu,
+    }
+
     while True:
 
         # Reload the current settings.
@@ -264,29 +273,13 @@ def open_setting_menu(messages):
         print(messages["common_back"])
         print()
 
-        choice = ask_menu_choice(("1", "2", "3", "4", "5", "6"), messages)
+        choice = ask_menu_choice(actions, messages)
 
         if choice is None:
             return
 
         try:
-            if choice == "1":
-                choose_ui_language(messages)
-
-            elif choice == "2":
-                google_api_key(messages)
-
-            elif choice == "3":
-                google_translate_direction(messages)
-
-            elif choice == "4":
-                set_monthly_limit(messages)
-
-            elif choice == "5":
-                open_api_guide(messages)
-
-            elif choice == "6":
-                open_transfer_menu(messages)
+            actions[choice](messages)
 
         except (OSError, UnicodeError):
             print(messages["common_settings_error"])

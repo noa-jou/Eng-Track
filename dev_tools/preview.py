@@ -134,13 +134,13 @@ def screens(db=None):
             ),
             "quiz-wrong": (
                 lambda m: session.show_results(
-                    [("apple", 0), ("pear", 0)], m,
+                    [("apple", 0, 1), ("pear", 0, 2)], m,
                     "20261226-01",
                 ),
             ),
             "quiz-partial": (
                 lambda m: session.show_results(
-                    [("apple", 0), ("pear", None)], m,
+                    [("apple", 0, 1), ("pear", None, 2)], m,
                     "20261228-02",
                 ),
             ),

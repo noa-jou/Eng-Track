@@ -25,7 +25,7 @@ and which features may need testing.
 | Application Python files | 45 |
 | Development tools | 6 |
 | Total Python files | 51 |
-| Direct internal imports | 171 |
+| Direct internal imports | 173 |
 | Dependency levels | 10 |
 
 The totals cover the application and Python files
@@ -85,8 +85,7 @@ modules. It runs the other checks in separate processes.
 ## Level 0
 
 ```text
-data/helpers/open_db.py [17]
-  -> card/add/api_entry/single.py
+data/helpers/open_db.py [16]
   -> card/add/helpers/batch/txt.py
   -> card/add/helpers/card_form.py
   -> card/edit/menu.py
@@ -129,11 +128,12 @@ set/helpers/app_env.py [8]
   -> set/helpers/ui_language.py
   -> set/menus.py
 
-data/helpers/card_hints.py [4]
+data/helpers/card_hints.py [5]
   -> card/add/helpers/batch/run.py
   -> card/add/helpers/card_form.py
   -> card/edit/menu.py
   -> data/helpers/card_transfer.py
+  -> data/helpers/create_card.py
 
 set/helpers/google_urls.py [4]
   -> card/add/helpers/google_api.py
@@ -151,11 +151,12 @@ data/helpers/quiz_selection.py [3]
   -> quiz/new/menu.py
   -> quiz/new/review.py
 
+data/helpers/find_quizzes.py [2]
+  -> quiz/helpers/session.py
+  -> quiz/retry.py
+
 data/helpers/app_statistics.py [1]
   -> stats/view.py
-
-data/helpers/find_quizzes.py [1]
-  -> quiz/retry.py
 
 dev_tools/check.py [0]
 
@@ -249,9 +250,6 @@ set/helpers/monthly_usage.py [5]
   -> card/add/helpers/prepare_web.py
   -> set/menus.py
 
-data/helpers/card_transfer.py [1]
-  -> set/card_transfer_menu.py
-
 dev_tools/check_lang.py [0]
 ```
 
@@ -260,18 +258,19 @@ dev_tools/check_lang.py [0]
 ## Level 3
 
 ```text
+data/helpers/create_card.py [5]
+  -> card/add/helpers/batch/run.py
+  -> card/add/helpers/card_form.py
+  -> data/helpers/card_transfer.py
+  -> dev_tools/preview.py
+  -> dev_tools/sandbox.py
+
 quiz/helpers/session.py [5]
   -> dev_tools/preview.py
   -> quiz/new/manual.py
   -> quiz/new/priority.py
   -> quiz/new/review.py
   -> quiz/retry.py
-
-data/helpers/create_card.py [4]
-  -> card/add/helpers/batch/run.py
-  -> card/add/helpers/card_form.py
-  -> dev_tools/preview.py
-  -> dev_tools/sandbox.py
 
 set/helpers/api_key.py [3]
   -> card/add/helpers/google_api.py
@@ -341,9 +340,8 @@ quiz/retry.py [2]
   -> dev_tools/preview.py
   -> eng-start.py
 
-set/card_transfer_menu.py [2]
-  -> dev_tools/preview.py
-  -> set/menus.py
+data/helpers/card_transfer.py [1]
+  -> set/card_transfer_menu.py
 ```
 
 ---
@@ -360,9 +358,9 @@ card/add/manual_entry.py [2]
   -> card/add/menu.py
   -> dev_tools/preview.py
 
-set/menus.py [2]
+set/card_transfer_menu.py [2]
   -> dev_tools/preview.py
-  -> eng-start.py
+  -> set/menus.py
 
 quiz/new/menu.py [1]
   -> eng-start.py
@@ -376,6 +374,10 @@ quiz/new/menu.py [1]
 card/add/api_entry/single.py [2]
   -> card/add/menu.py
   -> dev_tools/preview.py
+
+set/menus.py [2]
+  -> dev_tools/preview.py
+  -> eng-start.py
 
 card/add/helpers/batch/run.py [1]
   -> card/add/api_entry/batch.py

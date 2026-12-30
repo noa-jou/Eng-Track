@@ -77,3 +77,28 @@ def checked_word(text):
     if error:
         raise ValueError(error)
     return normalize_spelling(text.strip())
+
+
+def card_fields_error(clue, note, level):
+    """Return the first invalid field and its message key."""
+    if not isinstance(clue, str) or not clue.strip():
+        return ("pre_quiz_hint", "transfer_card_clue")
+
+    if note is not None and (not isinstance(note, str) or not note.strip()):
+        return ("post_answer_hint", "transfer_card_note")
+
+    if type(level) is not int or level not in (1, 2, 3):
+        return ("level", "transfer_card_level")
+
+    return None
+
+
+def hint_error(parts):
+    """Check the actual text, excluding the quotes used to store a plus sign."""
+    for part in parts:
+        error = card_error(part)
+
+        if error or not part.strip():
+            return error or "transfer_bad_hint"
+
+    return None

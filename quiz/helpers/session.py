@@ -1,9 +1,9 @@
+from data.helpers.find_quizzes import get_quiz_items
 from data.helpers.manage_cards import get_related_words
 from data.helpers.open_db import normalize_spelling
 from set.helpers.app_limits import MAX_QUIZ_SIZE
 from data.helpers.quiz_history import (
     load_quiz_cards,
-    quiz_results,
     record_answer,
     start_quiz,
     update_card_level,
@@ -68,14 +68,14 @@ def show_answer_groups(rows, messages, *, empty=None):
         (0, "common_incorrect"),
         (None, "common_unanswered"),
     ):
-        words = [word for word, result, *_ in rows if result == value]
+        words = [word for word, result, _ in rows if result == value]
         if words or empty is not None:
             print(messages[key].format(words=", ".join(words) or empty))
 
 
 def show_results(results, messages, code):
     """Display the quiz results and the current quiz ID."""
-    complete = all(result is not None for _, result in results)
+    complete = all(result is not None for _, result, _ in results)
 
     print()
     print(messages["quiz_complete" if complete else "quiz_stopped"])
@@ -238,10 +238,8 @@ def run_quiz(messages, db, card_ids, *, mode="priority", full_selection=None):
     except (KeyboardInterrupt, EOFError):
         print()
 
-    show_results(
-        quiz_results(db, quiz_id),
-        messages,
-        code,
-    )
+    # Results use case-sensitive order. Retry keeps the database's NOCASE order.
+    items = get_quiz_items(db, quiz_id)
+    show_results(sorted(items), messages, code)
 
     return quiz_id

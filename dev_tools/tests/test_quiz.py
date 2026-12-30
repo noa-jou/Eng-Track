@@ -4,14 +4,13 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from datetime import date
-from data.helpers.find_quizzes import find_quizzes
+from data.helpers.find_quizzes import find_quizzes, get_quiz_items
 from quiz.retry import review_quiz
 from data.helpers.quiz_history import start_quiz, record_answer
 from data.helpers.quiz_selection import review_days
 from data.helpers.app_statistics import get_statistics
 from data.helpers.create_card import create_card
 from data.helpers.open_db import open_database
-from data.helpers.quiz_history import quiz_results
 from data.helpers.quiz_selection import quiz_candidates
 from quiz.new.manual import run_manual
 from quiz.new.priority import run_priority
@@ -25,6 +24,12 @@ class QuizTests(TestCase):
         self.out = self.enterContext(redirect_stdout(StringIO()))
         self.m = load_messages("zh-TW")
         self.ids = [create_card(self.db, w, "hint", 1) for w in ("café", "pear", "tea")]
+
+    def results(self, quiz_id):
+        return {
+            word: result
+            for word, result, _ in get_quiz_items(self.db, quiz_id)
+        }
 
     def test_fixed_codes(self):
         with patch("data.helpers.quiz_history.date") as clock:
@@ -42,15 +47,15 @@ class QuizTests(TestCase):
     def test_independent_retry(self):
         first, code = start_quiz(self.db, self.ids)
         record_answer(self.db, first, self.ids[2], correct=False)
-        before = quiz_results(self.db, first)
+        before = get_quiz_items(self.db, first)
         keys = ["", "4", "Y", "tea", ""]
         with patch("builtins.input", side_effect=keys):
             review_quiz(self.db, find_quizzes(self.db, code)[0], self.m)
         retry, original = find_quizzes(self.db)
         self.assertEqual(original.quiz_id, first)
         self.assertNotEqual(retry.quiz_code, code)
-        self.assertEqual(quiz_results(self.db, first), before)
-        self.assertEqual(quiz_results(self.db, retry.quiz_id), [("tea", 1)])
+        self.assertEqual(get_quiz_items(self.db, first), before)
+        self.assertEqual(get_quiz_items(self.db, retry.quiz_id), [("tea", 1, self.ids[2])])
         label = self.m["quiz_record"].format(code=retry.quiz_code)
         self.assertEqual(self.out.getvalue().count(label), 2)
 
@@ -68,13 +73,13 @@ class QuizTests(TestCase):
         keys = ["Y", "CAFE\u0301", "", "peer", "", "tea", ""]
         with patch("builtins.input", side_effect=keys):
             q = run_quiz(self.m, self.db, self.ids)
-        results = dict(quiz_results(self.db, q))
+        results = self.results(q)
         self.assertEqual(results, {"café": 1, "pear": 0, "tea": 1})
 
     def test_blank_is_wrong_but_stop_is_unanswered(self):
         with patch("builtins.input", side_effect=["Y", "", "", "0"]):
             q = run_quiz(self.m, self.db, self.ids)
-        results = dict(quiz_results(self.db, q))
+        results = self.results(q)
         self.assertEqual(results, {"café": 0, "pear": None, "tea": None})
         counts = [r["answered"] for r in quiz_candidates(self.db)]
         self.assertEqual(counts, [1, 0, 0])
@@ -96,7 +101,7 @@ class QuizTests(TestCase):
             q = run_manual(self.db, quiz_candidates(self.db), self.m)
 
         self.assertEqual(
-            dict(quiz_results(self.db, q)),
+            self.results(q),
             {"pear": None, "tea": None},
         )
 
@@ -119,7 +124,7 @@ class QuizTests(TestCase):
         with patch("builtins.input", side_effect=["1", "y", "0"]):
             q = run_priority(self.db, cards, self.m)
 
-        self.assertEqual(len(quiz_results(self.db, q)), 1)
+        self.assertEqual(len(get_quiz_items(self.db, q)), 1)
         self.assertNotIn(self.m["quiz_stock"], self.out.getvalue())
 
     def test_start_requires_y(self):
@@ -136,7 +141,7 @@ class QuizTests(TestCase):
         for lang in ("en", "zh-TW"):
             with self.subTest(lang=lang), redirect_stdout(StringIO()) as out:
                 m = load_messages(lang)
-                show_answer_groups([("apple", 1), ("pear", 0), ("tea", None)], m)
+                show_answer_groups([("apple", 1, 1), ("pear", 0, 2), ("tea", None, 3)], m)
                 self.assertEqual(out.getvalue().splitlines(), [
                     m["common_correct"].format(words="apple"),
                     m["common_incorrect"].format(words="pear"),

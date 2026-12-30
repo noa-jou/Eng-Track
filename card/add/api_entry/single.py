@@ -3,7 +3,6 @@ from json import JSONDecodeError
 from urllib.error import HTTPError, URLError
 
 from data.helpers.card_validation import card_error
-from data.helpers.open_db import normalize_spelling
 
 from set.helpers.app_prompts import ask_choice
 from set.helpers.google_display import (
@@ -16,9 +15,8 @@ from ..helpers.google_api import MissingAPIKeyError
 
 from ..helpers.card_form import (
     CardCancelled,
-    ask,
     ask_hint,
-    card_duplicate,
+    ask_spelling,
     finish_card,
 )
 
@@ -50,20 +48,9 @@ def enter_single(messages):
             # Read and normalize the spelling.
             print("\n----")
 
-            word = normalize_spelling(
-                ask(messages["single_word"], messages)
-            )
+            word = ask_spelling(messages["single_word"], messages)
 
-            if not word: # Enter = ('') = return to upper page
-                return
-
-            # Check for an existing flashcard.
-            duplicate = card_duplicate(word, messages)
-
-            if duplicate is None: # DB broken
-                return
-
-            if duplicate:
+            if word is None:
                 continue
 
             # Confirm the translation request.

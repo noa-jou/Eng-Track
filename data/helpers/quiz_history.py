@@ -78,16 +78,3 @@ def load_quiz_cards(db, card_ids):
 def update_card_level(db, card_id, level):
     with db:
         db.execute("UPDATE cards SET level = ? WHERE id = ?", (level, card_id))
-
-
-def quiz_results(db, quiz_id):
-    return db.execute(
-        """
-        SELECT c.spelling, i.result
-        FROM quiz_items AS i
-        JOIN cards AS c ON c.id = i.card_id
-        WHERE i.quiz_id = ?
-        ORDER BY c.spelling
-        """,
-        (quiz_id,),
-    ).fetchall()

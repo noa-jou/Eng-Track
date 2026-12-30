@@ -68,7 +68,7 @@ with temporary settings and sample data.
 
 Use `card_exists(db, spelling)` if you already have a connection.
 For a single lookup, `check_card_exists(spelling)` manages its own connection.
-Use `card_duplicate()` when the user needs a duplicate warning.
+Use `ask_spelling()` for manual and translated single-card entry.
 
 ### Translation
 

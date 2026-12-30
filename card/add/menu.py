@@ -8,6 +8,12 @@ from .manual_entry import enter_card
 def open_add_menu(messages):
     """Open the flashcard creation menu."""
 
+    actions = {
+        "1": enter_card,
+        "2": enter_single,
+        "3": enter_batch,
+    }
+
     while True:
         print("\n--")
         print(messages["menus_home_add"])
@@ -20,16 +26,9 @@ def open_add_menu(messages):
 
         print()
 
-        choice = ask_menu_choice(("1", "2", "3"), messages)
+        choice = ask_menu_choice(actions, messages)
 
         if choice is None:
             return
 
-        if choice == "1":
-            enter_card(messages)
-
-        elif choice == "2":
-            enter_single(messages)
-
-        elif choice == "3":
-            enter_batch(messages)
+        actions[choice](messages)

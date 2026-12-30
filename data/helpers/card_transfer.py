@@ -2,7 +2,8 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from .card_validation import card_error, checked_word
+from .create_card import insert_card
+from .card_validation import card_fields_error, checked_word, hint_error
 from .card_hints import merge_hint, split_hints, legacy_parts
 from .open_db import DATA_DIR, normalize_spelling
 EXPORT_DIR = DATA_DIR / "export"
@@ -153,10 +154,9 @@ def _read_card(card, number, fmt):
             except ValueError:
                 raise InvalidCard(number, field, "transfer_bad_hint") from None
 
-        for part in parts:
-            error = card_error(part)
-            if error or not part.strip():
-                raise InvalidCard(number, field, error or "transfer_bad_hint")
+        error = hint_error(parts)
+        if error:
+            raise InvalidCard(number, field, error)
         return parts
 
     if not isinstance(card, dict):
@@ -170,14 +170,9 @@ def _read_card(card, number, fmt):
 
     spelling = read_word(spelling, "spelling")
 
-    if not isinstance(clue, str) or not clue.strip():
-        raise InvalidCard(number, "pre_quiz_hint", "transfer_card_clue")
-
-    if note is not None and (not isinstance(note, str) or not note.strip()):
-        raise InvalidCard(number, "post_answer_hint", "transfer_card_note")
-
-    if type(level) is not int or level not in (1, 2, 3):
-        raise InvalidCard(number, "level", "transfer_card_level")
+    problem = card_fields_error(clue, note, level)
+    if problem:
+        raise InvalidCard(number, *problem)
 
     if not isinstance(related, list):
         raise InvalidCard(number, "related_words", "transfer_card_related")
@@ -195,20 +190,8 @@ def _read_card(card, number, fmt):
     return spelling, clue, note, level, words
 
 
-def import_cards(db, path):
-    data = json.loads(Path(path).read_text(encoding="utf-8"))
-    if (
-        not isinstance(data, dict)
-        or data.get("format") != "eng-track-cards"
-        or type(data.get("version")) is not int
-        or data["version"] != 1
-        or not isinstance(data.get("cards"), list)
-    ):
-        raise ValueError("Expected an Eng-Track version 1 card export.")
-
-    if db.in_transaction:
-        raise RuntimeError("Finish the current transaction before importing.")
-
+def _read_cards(data):
+    """Collect valid entries, referenced spellings and individual errors."""
     fmt = data.get("hint_format")
     if fmt not in (None, "quoted-plus", "double-quoted-plus", "mixed-plus"):
         raise ValueError("Unknown hint format")
@@ -229,119 +212,150 @@ def import_cards(db, path):
         words.add(spelling)
         words.update(related)
 
-    if not entries:
-        return 0, 0, 0, errors
+    return entries, words, errors
+
+
+def _merge_cards(db, entries, ids, pending_links):
+    """Save all cards before inserting their relations."""
 
     added, changed, imported = set(), set(), set()
 
+    for spelling, clue, note, level, related in entries:
+        card_id = ids.get(spelling)
+        old = (None, None, 0)
+
+        # Load the existing hints and difficulty.
+        if card_id is not None:
+
+            old = tuple(db.execute(
+                """
+                SELECT pre_quiz_hint, post_answer_hint, level
+                FROM cards
+                WHERE id = ?
+                """,
+                (card_id,),
+            ).fetchone())
+
+        # Preserve distinct hints and the higher difficulty.
+        values = (
+            merge_hint(old[0], clue),
+            merge_hint(old[1], note),
+            max(old[2], level),
+        )
+
+        # Create a new flashcard.
+        if card_id is None:
+
+            card_id, _ = insert_card(db, spelling, *values)
+            ids[spelling] = card_id
+            added.add(card_id)
+
+        # Update only when the card has changed.
+        elif values != old:
+
+            db.execute(
+                """
+                UPDATE cards
+                SET pre_quiz_hint = ?,
+                    post_answer_hint = ?,
+                    level = ?
+                WHERE id = ?
+                """,
+                (*values, card_id),
+            )
+
+            changed.add(card_id)
+
+        imported.add(card_id)
+        pending_links.append((card_id, related))
+
+    return added, changed, imported
+
+
+def _import_relations(db, ids, pending_links):
+    """Write missing relations. SQLite resolves spellings to card IDs."""
+
+    changed = set()
+
+    # A single relationship is visible on both cards.
+    names = {
+        i: word
+        for word, i in ids.items()
+    }
+
+    seen = {
+        (i, word)
+        for i, word in db.execute(
+            "SELECT card_id, spelling FROM card_related_words"
+        )
+    }
+
+    links = []
+
+    # Add only missing relationships.
+    for owner, related in pending_links:
+
+        for word in related:
+
+            if (owner, word) in seen:
+                continue
+
+            links.append((owner, word))
+            seen.add((owner, word))
+            changed.add(owner)
+
+            if word in ids:
+
+                changed.add(ids[word])
+
+                if owner in names:
+                    seen.add((ids[word], names[owner]))
+
+    db.executemany(
+        """
+        INSERT INTO related_words (
+            card_id,
+            related_spelling
+        )
+        VALUES (?, ?)
+        """,
+        links,
+    )
+
+    return changed
+
+
+def import_cards(db, path):
+    """Import valid cards and their relations in one transaction."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    if (
+        not isinstance(data, dict)
+        or data.get("format") != "eng-track-cards"
+        or type(data.get("version")) is not int
+        or data["version"] != 1
+        or not isinstance(data.get("cards"), list)
+    ):
+        raise ValueError("Expected an Eng-Track version 1 card export.")
+
+    if db.in_transaction:
+        raise RuntimeError("Finish the current transaction before importing.")
+
+    entries, words, errors = _read_cards(data)
+
+    if not entries:
+        return 0, 0, 0, errors
+
     with db:
         db.execute("BEGIN IMMEDIATE")
+
         ids, pending_links = _prepare_existing(db, words)
 
-        for spelling, clue, note, level, related in entries:
-            card_id = ids.get(spelling)
-            old = (None, None, 0)
+        added, changed, imported = _merge_cards(
+            db, entries, ids, pending_links
+        )
 
-            # Load the existing hints and difficulty.
-            if card_id is not None:
-
-                old = tuple(db.execute(
-                    """
-                    SELECT pre_quiz_hint, post_answer_hint, level
-                    FROM cards
-                    WHERE id = ?
-                    """,
-                    (card_id,),
-                ).fetchone())
-
-            # Preserve distinct hints and the higher difficulty.
-            values = (
-                merge_hint(old[0], clue),
-                merge_hint(old[1], note),
-                max(old[2], level),
-            )
-
-            # Create a new flashcard.
-            if card_id is None:
-
-                card_id = db.execute(
-                    """
-                    INSERT INTO cards (
-                        spelling,
-                        pre_quiz_hint,
-                        post_answer_hint,
-                        level
-                    )
-                    VALUES (?, ?, ?, ?)
-                    """,
-                    (spelling, *values),
-                ).lastrowid
-
-                ids[spelling] = card_id
-                added.add(card_id)
-
-            # Update only when the card has changed.
-            elif values != old:
-
-                db.execute(
-                    """
-                    UPDATE cards
-                    SET pre_quiz_hint = ?,
-                        post_answer_hint = ?,
-                        level = ?
-                    WHERE id = ?
-                    """,
-                    (*values, card_id),
-                )
-
-                changed.add(card_id)
-
-            imported.add(card_id)
-            pending_links.append((card_id, related))
-
-        # A single relationship is visible on both cards.
-        names = {
-            i: word
-            for word, i in ids.items()
-        }
-
-        seen = {
-            (i, word)
-            for i, word in db.execute(
-                "SELECT card_id, spelling FROM card_related_words"
-            )
-        }
-
-        links = []
-
-        # Add only missing relationships.
-        for owner, related in pending_links:
-
-            for word in related:
-
-                if (owner, word) in seen:
-                    continue
-
-                links.append((owner, word))
-                seen.add((owner, word))
-                changed.add(owner)
-
-                if word in ids:
-
-                    changed.add(ids[word])
-
-                    if owner in names:
-                        seen.add((ids[word], names[owner]))
-
-        db.executemany(
-            """
-            INSERT INTO related_words (
-                card_id,
-                related_spelling
-            )
-            VALUES (?, ?)
-            """,
-            links,
+        changed.update(
+            _import_relations(db, ids, pending_links)
         )
 
     # Count each imported card once.

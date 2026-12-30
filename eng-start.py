@@ -39,6 +39,15 @@ def home_menu():
     """Display the main menu until the user exits."""
 
     messages = None
+    actions = {
+        "1": open_setting_menu,
+        "2": open_add_menu,
+        "3": open_edit_menu,
+        "4": open_quiz_menu,
+        "5": open_retry_menu,
+        "6": open_statistics_menu,
+    }
+
     while True:
         try:
             if messages is None:
@@ -61,30 +70,14 @@ def home_menu():
 
         print()
 
-        choice = ask_menu_choice(("1", "2", "3", "4", "5", "6"), messages)
+        choice = ask_menu_choice(actions, messages)
 
         if choice is None:
             return
 
         # Open the selected menu.
         try:
-            if choice == "1":
-                open_setting_menu(messages)
-
-            elif choice == "2":
-                open_add_menu(messages)
-
-            elif choice == "3":
-                open_edit_menu(messages)
-
-            elif choice == "4":
-                open_quiz_menu(messages)
-
-            elif choice == "5":
-                open_retry_menu(messages)
-
-            elif choice == "6":
-                open_statistics_menu(messages)
+            actions[choice](messages)
 
         # Return home if a database operation fails.
         except DatabaseError:

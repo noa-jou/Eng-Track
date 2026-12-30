@@ -3,7 +3,35 @@ from sqlite3 import IntegrityError
 
 from .manage_cards import card_exists, get_related_words
 from .open_db import open_database
-from .card_validation import checked_word
+from .card_validation import card_fields_error, checked_word, hint_error
+from .card_hints import split_hints
+
+
+def insert_card(db, spelling, clue, note, level):
+    """Return the new ID and normalised spelling. The caller commits."""
+
+    spelling = checked_word(spelling)
+
+    problem = card_fields_error(clue, note, level)
+
+    if problem:
+        raise ValueError(*problem)
+
+    for text in (clue, note):
+        error = hint_error(split_hints(text, strict=True))
+
+        if error:
+            raise ValueError(error)
+
+    cursor = db.execute(
+        """
+        INSERT INTO cards (spelling, pre_quiz_hint, post_answer_hint, level)
+        VALUES (?, ?, ?, ?)
+        """,
+        (spelling, clue, note, level),
+    )
+
+    return cursor.lastrowid, spelling
 
 
 def create_card(
@@ -17,29 +45,10 @@ def create_card(
 ):
     """Save a flashcard and its related words together."""
 
-    spelling = checked_word(spelling)
-
     with db:
-        # Create the flashcard.
-        cursor = db.execute(
-            """
-            INSERT INTO cards (
-                spelling,
-                pre_quiz_hint,
-                level,
-                post_answer_hint
-            )
-            VALUES (?, ?, ?, ?)
-            """,
-            (
-                spelling,
-                pre_quiz_hint,
-                level,
-                post_answer_hint,
-            ),
+        card_id, spelling = insert_card(
+            db, spelling, pre_quiz_hint, post_answer_hint, level
         )
-
-        card_id = cursor.lastrowid
 
         if not related_words:
             return card_id

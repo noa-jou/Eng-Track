@@ -63,7 +63,7 @@ class TranslationTests(TestCase):
 
     def test_single_blank_reply_is_not_counted(self):
         self.request.return_value = translation("&nbsp; \u3000")
-        self.enterContext(patch.object(single, "card_duplicate", return_value=False))
+        self.enterContext(patch("card.add.helpers.card_form.check_card_exists", return_value=False))
         self.enterContext(patch("builtins.input", side_effect=["apple", ""]))
         count = self.enterContext(patch.object(single, "count_success"))
         save = self.enterContext(patch.object(single, "finish_card"))

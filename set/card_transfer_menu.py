@@ -24,6 +24,11 @@ from .helpers.app_prompts import (
 def open_transfer_menu(messages):
     """Open the flashcard data management menu."""
 
+    actions = {
+        "1": export_json,
+        "2": import_json,
+    }
+
     while True:
 
         print("\n---")
@@ -37,17 +42,13 @@ def open_transfer_menu(messages):
         print(messages["common_back"])
         print()
 
-        choice = ask_menu_choice(("1", "2"), messages)
+        choice = ask_menu_choice(actions, messages)
 
         if choice is None:
             return
 
-        if choice == "1":
-            export_json(messages)
+        actions[choice](messages)
 
-        elif choice == "2":
-            import_json(messages)
-            
 
 def export_json(messages):
     """Preview and export all flashcards to a JSON file."""
