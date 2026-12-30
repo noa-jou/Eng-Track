@@ -1,5 +1,6 @@
 import ast
 import json
+import sys
 
 from pathlib import Path
 from string import Formatter
@@ -7,6 +8,8 @@ from string import Formatter
 
 ROOT = Path(__file__).resolve().parents[1]
 LANG = ROOT / "set" / "lang"
+sys.path.insert(0, str(ROOT))
+from set.helpers.ui_language import MESSAGE_FILES, load_messages
 
 # Application directories containing Python source files.
 APP_DIRS = ("card", "data/helpers", "quiz", "set", "stats")
@@ -161,27 +164,11 @@ def scan(prefixes, formats, errors):
     return found
 
 
-def audit(files):
-    """Compare the registry and warn about duplicated or awkward text."""
+def audit(files, formats):
+    """Audit both languages after expanding shared messages."""
     import unicodedata
 
-    source = ROOT / "set/helpers/ui_language.py"
-    tree = ast.parse(source.read_text(encoding="utf-8-sig"))
-
-    entries = [
-        ast.literal_eval(n.value)
-        for n in tree.body
-        if isinstance(n, ast.Assign)
-        and any(
-            getattr(t, "id", "") == "MESSAGE_FILES"
-            for t in n.targets
-        )
-    ]
-
-    if len(entries) != 1:
-        raise SystemExit("Check MESSAGE_FILES in set/helpers/ui_language.py")
-
-    names = entries[0]
+    names = MESSAGE_FILES
     listed = {f"{name}.json" for name in names}
 
     if len(listed) != len(names):
@@ -195,15 +182,20 @@ def audit(files):
 
     pairs = {}
 
+    try:
+        en = load_messages("en")
+        zh = load_messages("zh-TW")
+    except ValueError as error:
+        raise SystemExit(error) from error
+
     for name in files:
-        en, zh = (
-            json.loads(
-                (LANG / lang / name).read_text(encoding="utf-8")
-            )
-            for lang in ("en", "zh")
-        )
+        prefix = Path(name).stem + "_"
 
         for key in en:
+            if not key.startswith(prefix):
+                continue
+
+            formats[key] = fields(en[key])
             pair = (en[key], zh[key])
 
             if isinstance(pair[0], str):
@@ -290,7 +282,11 @@ def main():
     if errors:
         raise SystemExit("\n".join(errors))
 
-    audit(files)
+    shared = {
+        field for _, params in formats.values()
+        for field, _, _ in params if field.startswith("common_")
+    }
+    audit(files, formats)
 
     # Build prefixes from language filenames.
     prefixes = tuple(
@@ -307,7 +303,7 @@ def main():
         )
 
     # Report potentially unused keys.
-    for key in sorted(keys.keys() - used.keys()):
+    for key in sorted(keys.keys() - used.keys() - shared):
         print(
             f"WARNING: {keys[key]}: possibly unused key {key}"
         )

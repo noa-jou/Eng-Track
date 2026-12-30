@@ -211,7 +211,7 @@ def update_field(db, card_id, field, value):
         raise
 
     return (
-        "edit_saved"
+        "common_changes_saved"
         if updated.rowcount
         else "edit_card_missing"
     )
@@ -301,7 +301,7 @@ def change_relation(db, card_id, action, word):
                 (card_id, other_id, other_id, card_id),
             )
 
-    return "edit_saved"
+    return "common_changes_saved"
 
 
 def delete_card(db, card_id):

@@ -95,7 +95,7 @@ def enter_single(messages):
                 suggestion = translator.translate_word(word)
 
             except MissingAPIKeyError:
-                print(messages["settings_key_missing"])
+                print(messages["common_key_missing"])
                 return
 
             except HTTPError as error:
@@ -165,4 +165,4 @@ def enter_single(messages):
         return
 
     except (OSError, ValueError):
-        print(messages["settings_file_error"])
+        print(messages["common_settings_error"])

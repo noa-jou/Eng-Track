@@ -25,7 +25,7 @@ and which features may need testing.
 | Application Python files | 45 |
 | Development tools | 6 |
 | Total Python files | 51 |
-| Direct internal imports | 170 |
+| Direct internal imports | 171 |
 | Dependency levels | 10 |
 
 The totals cover the application and Python files
@@ -161,8 +161,6 @@ dev_tools/check.py [0]
 
 dev_tools/check_docs.py [0]
 
-dev_tools/check_lang.py [0]
-
 dev_tools/dependencies.py [0]
 ```
 
@@ -188,6 +186,12 @@ set/helpers/google_display.py [5]
   -> dev_tools/preview.py
   -> set/menus.py
 
+set/helpers/ui_language.py [4]
+  -> dev_tools/check_lang.py
+  -> dev_tools/preview.py
+  -> eng-start.py
+  -> set/menus.py
+
 data/helpers/quiz_history.py [3]
   -> dev_tools/preview.py
   -> dev_tools/sandbox.py
@@ -196,11 +200,6 @@ data/helpers/quiz_history.py [3]
 set/helpers/translation_settings.py [3]
   -> card/add/helpers/google_api.py
   -> set/helpers/monthly_usage.py
-  -> set/menus.py
-
-set/helpers/ui_language.py [3]
-  -> dev_tools/preview.py
-  -> eng-start.py
   -> set/menus.py
 
 data/helpers/lock_db.py [1]
@@ -252,6 +251,8 @@ set/helpers/monthly_usage.py [5]
 
 data/helpers/card_transfer.py [1]
   -> set/card_transfer_menu.py
+
+dev_tools/check_lang.py [0]
 ```
 
 ---

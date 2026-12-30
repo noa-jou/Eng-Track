@@ -16,7 +16,7 @@ def prepare_translation(messages, title):
         translator = Translator()
 
         if not load_api_key():
-            notice = messages["settings_key_missing"]
+            notice = messages["common_key_missing"]
 
         elif not translator.source:
             notice = messages["settings_source_missing"]
@@ -47,7 +47,7 @@ def prepare_translation(messages, title):
             return None
 
     except (OSError, ValueError):
-        notice = messages["settings_file_error"]
+        notice = messages["common_settings_error"]
 
     print("\n---")
     print(notice)

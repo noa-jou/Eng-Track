@@ -150,10 +150,14 @@ an underscore.
 | --- | --- |
 | `common.json` | `common_choose_option` |
 | `batch.json` | `batch_blank_lines` |
-| `quiz.json` | `quiz_pick_search` |
-| `settings.json` | `settings_saved` |
+| `quiz.json` | `quiz_pick_number` |
+| `settings.json` | `settings_limit` |
 
 Keep keys in alphabetical order.
+
+All three searches use `common_search_prompt`. Longer prompts
+can include a shared label like `{common_choose_option}`.
+Shared references expand once. Python fills in `{count}` later.
 
 Place messages shared by several features in
 `common.json`.

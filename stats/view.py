@@ -33,12 +33,12 @@ def open_statistics_menu(messages):
 
     print()
     print(messages["statistics_overall"])
-    print(messages["statistics_cards"].format(count=stats.cards))
+    print(messages["common_cards"].format(count=stats.cards))
     show_quiz_stats(stats.overall, messages)
 
     print()
     print(messages["statistics_today"])
-    print(messages["statistics_cards_added"].format(count=stats.cards_added_today))
+    print(messages["common_cards_added"].format(count=stats.cards_added_today))
     show_quiz_stats(stats.today, messages)
 
     print()

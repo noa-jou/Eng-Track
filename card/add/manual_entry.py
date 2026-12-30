@@ -26,7 +26,7 @@ def enter_card(messages):
 
             print()
 
-            clue = ask_hint(messages["manual_clue"], messages)
+            clue = ask_hint(messages["common_clue_prompt"], messages)
 
             while not clue:
                 clue = ask_hint(messages["manual_clue_required"], messages)

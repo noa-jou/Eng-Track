@@ -1,4 +1,5 @@
 import json
+import re
 
 from . import app_env
 
@@ -51,7 +52,23 @@ def load_messages(language):
 
         messages.update(section)
 
-    return messages
+    # Expand shared labels before inserting user input.
+    reference = re.compile(r"\{(common_[^{}]*)\}")
+
+    def insert(match):
+        key = match[1]
+        text = messages.get(key)
+
+        if not isinstance(text, str) or reference.search(text):
+            raise ValueError(f"Missing or nested shared message: {key}")
+
+        return text
+
+    return {
+        key: [reference.sub(insert, line) for line in value]
+        if isinstance(value, list) else reference.sub(insert, value)
+        for key, value in messages.items()
+    }
 
 
 def load_ui_language():

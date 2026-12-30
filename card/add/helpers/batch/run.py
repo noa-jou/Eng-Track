@@ -35,7 +35,7 @@ def confirm_batch(entries, messages):
         )
 
     except (OSError, ValueError):
-        print(messages["settings_file_error"])
+        print(messages["common_settings_error"])
         return None
 
     except CardCancelled:
@@ -111,7 +111,7 @@ def run_batch(entries, level, translator):
 
         except (OSError, ValueError):
             result.stop(
-                "settings_file_error",
+                "common_settings_error",
                 entries,
                 index,
             )
@@ -125,7 +125,7 @@ def run_batch(entries, level, translator):
 
         except MissingAPIKeyError:
             result.stop(
-                "settings_key_missing",
+                "common_key_missing",
                 entries,
                 index,
             )
@@ -156,7 +156,7 @@ def run_batch(entries, level, translator):
             break
 
         if not translation:
-            result.fail(entry, "batch_empty_translation")
+            result.fail(entry, "common_empty_translation")
             continue
 
         # Count each successful translation once.

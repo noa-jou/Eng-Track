@@ -1,8 +1,6 @@
 {
   "statistics_answered": "Questions answered = {count}",
-  "statistics_back_prompt": "0 \\ Enter = Return home\n\nChoice: ",
-  "statistics_cards": "Total flashcards = {count}",
-  "statistics_cards_added": "Flashcards added = {count}",
+  "statistics_back_prompt": "0 \\ Enter = Return home\n\n{common_choose_option}",
   "statistics_correct": "Correct = {correct}/{answered} ({percent}%)",
   "statistics_no_answers": "Accuracy = No answers yet",
   "statistics_overall": "* Overall record",

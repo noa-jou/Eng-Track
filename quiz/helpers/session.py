@@ -46,7 +46,7 @@ def ask_question(db, quiz_id, card, messages):
     print(messages["quiz_level_choices"])
 
     choice = ask_choice(
-        messages["quiz_change_level_prompt"],
+        messages["common_level_prompt"],
         ("1", "2", "3", "0", ""),
         messages,
     )

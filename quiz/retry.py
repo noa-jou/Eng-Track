@@ -14,7 +14,9 @@ def open_retry_menu(messages):
             print("\n--")
             print(messages["retry_search_title"])
             print()
-            search = read_text(messages["retry_search_prompt"], messages)
+            print(messages["retry_search_help"])
+            print()
+            search = read_text(messages["common_search_prompt"], messages)
             if search == "0":
                 return
 
@@ -64,7 +66,7 @@ def review_quiz(db, quiz, messages):
         print(messages["retry_review_title"].format(code=quiz.quiz_code))
         print()
 
-        show_answer_groups(items, messages, empty=messages["retry_none"])
+        show_answer_groups(items, messages, empty=messages["common_none"])
 
         if all(card_id is None for _, _, card_id in items):
             print()

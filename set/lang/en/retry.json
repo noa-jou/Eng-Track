@@ -1,7 +1,7 @@
 {
   "retry_all": "Retry all words",
   "retry_cancel": "0 = Cancel and return to retry options",
-  "retry_confirm_prompt": "Is this the quiz you were looking for?\nEnter = Yes\n0 = Back to results\n\nChoice: ",
+  "retry_confirm_prompt": "Is this the quiz you were looking for?\nEnter = Yes\n0 = Back to results\n\n{common_choose_option}",
   "retry_deleted_note": "Deleted cards still appear in the original results.\nThey are skipped on a retry.",
   "retry_invalid_search": "Invalid format or date.\nTry 2026, 202612, 20261205, or 20261205-02.",
   "retry_missed_only": "Retry incorrect words",
@@ -9,13 +9,12 @@
   "retry_no_cards": "All cards from this quiz have been deleted. You cannot retry it.",
   "retry_no_history": "No quizzes yet.",
   "retry_no_matches": "No matching quizzes.",
-  "retry_none": "None",
   "retry_result_item": "{number}. {code} | {answered}/{total} answered | {correct} correct",
   "retry_results_title": "Search results",
   "retry_review_title": "Review quiz · {code}",
   "retry_scope_item": "{number}. {label} ({count})",
   "retry_scope_title": "Choose words to retry · {code}",
-  "retry_search_prompt": "Search by year, month, date or full quiz ID.\nExamples: 2026, 202612, 20261205, 20261205-02.\n\nEnter = Browse all\n0 = Back to home\n\nSearch: ",
+  "retry_search_help": "Search by year, month, date or full quiz ID.\nExamples: 2026, 202612, 20261205, 20261205-02.",
   "retry_search_title": "Retry · Find a quiz",
   "retry_unanswered_only": "Retry unanswered words"
 }

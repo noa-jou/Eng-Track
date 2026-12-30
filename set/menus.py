@@ -21,7 +21,7 @@ def set_monthly_limit(messages):
         used, remain = monthly_balance()
 
     except (OSError, ValueError):
-        print(messages["settings_file_error"])
+        print(messages["common_settings_error"])
         return
 
     print("\n---")
@@ -64,7 +64,7 @@ def set_monthly_limit(messages):
 
     app_env.save_setting(app_env.LIMIT, int(value))
 
-    print(messages["settings_saved"])
+    print(messages["common_changes_saved"])
 
 
 def choose_ui_language(messages):
@@ -149,7 +149,7 @@ def google_translate_direction(messages):
 
         app_env.save_setting(setting, value)
 
-        print(messages["settings_saved"])
+        print(messages["common_changes_saved"])
 
 
 def google_api_key(messages):
@@ -232,7 +232,7 @@ def open_setting_menu(messages):
             has_key = bool(load_api_key())
 
         except (OSError, UnicodeError):
-            print(messages["settings_file_error"])
+            print(messages["common_settings_error"])
             return
 
         # Prepare the setting summaries.
@@ -289,4 +289,4 @@ def open_setting_menu(messages):
                 open_transfer_menu(messages)
 
         except (OSError, UnicodeError):
-            print(messages["settings_file_error"])
+            print(messages["common_settings_error"])

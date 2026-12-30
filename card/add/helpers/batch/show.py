@@ -126,13 +126,13 @@ def show_summary(result, level, messages):
     # Display the remaining translation allowance.
     if result.reason not in (
         "batch_usage_error",
-        "settings_file_error",
+        "common_settings_error",
     ):
         try:
             remain = remaining_words()
 
         except (OSError, ValueError):
-            print(messages["settings_file_error"])
+            print(messages["common_settings_error"])
 
         else:
             show_remaining(remain, messages)

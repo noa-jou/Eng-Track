@@ -91,7 +91,7 @@ class TranslationTests(TestCase):
     def test_batch_continues_after_blank_and_generic_bad_request(self):
         result = self.batch(translation("&#x3000;"), error(400, "Bad input"), translation("三"))
         self.assertEqual(result.created, 1)
-        self.assertIn(self.m["batch_empty_translation"], self.out.getvalue())
+        self.assertIn(self.m["common_empty_translation"], self.out.getvalue())
         self.assertIn("HTTP 400", self.out.getvalue())
         self.assertNotIn("batch_bad_languages", [reason for _, reason, _ in result.failed])
 

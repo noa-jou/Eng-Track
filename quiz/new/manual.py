@@ -43,7 +43,7 @@ def pick_cards(db, limit, messages):
 
         print(messages["common_card_search"])
         print()
-        query = read_text(messages["quiz_pick_search"], messages)
+        query = read_text(messages["common_search_prompt"], messages)
 
         if query == "0":
             return None
@@ -56,7 +56,7 @@ def pick_cards(db, limit, messages):
 
         if not rows:
             print("----\n")
-            print(messages["quiz_pick_no_match"])
+            print(messages["common_no_matching_cards"])
             continue
 
         # Browse matching cards.

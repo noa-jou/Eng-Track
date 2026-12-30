@@ -33,7 +33,7 @@ def open_edit_menu(messages):
 
             print(messages["common_card_search"])
             print()
-            query = read_text(messages["edit_search_prompt"], messages)
+            query = read_text(messages["common_search_prompt"], messages)
 
             if query == "0":
                 return
@@ -47,7 +47,7 @@ def show_results(db, query, messages):
     while True:
         rows = find_cards(db, query)
         if not rows:
-            print(messages["edit_no_results"])
+            print(messages["common_no_matching_cards"])
             return
 
         page, card = pick_item(
@@ -75,10 +75,10 @@ def show_card(db, card_id, messages):
 
         # Display editable fields.
         for number, (field, label) in FIELDS.items():
-            value = card[field] if card[field] is not None else messages["edit_empty"]
+            value = card[field] if card[field] is not None else messages["common_none"]
             print(f"{number}. {messages[label]}: {value}")
 
-        related = ", ".join(card["related"]) or messages["edit_empty"]
+        related = ", ".join(card["related"]) or messages["common_none"]
 
         print(f"5. {messages['edit_related']}: {related}")
         print(messages["edit_delete_option"])
@@ -120,7 +120,7 @@ def show_card(db, card_id, messages):
 def edit_field(db, card_id, card, field, label, messages):
     """Edit one field and retry if the spelling already exists."""
 
-    current = card[field] if card[field] is not None else messages["edit_empty"]
+    current = card[field] if card[field] is not None else messages["common_none"]
 
     print(f"\n-----\n{messages[label]}: {current}")
 
@@ -204,7 +204,7 @@ def edit_related(db, card_id, messages):
         if card is None:
             return
 
-        related = ", ".join(card["related"]) or messages["edit_empty"]
+        related = ", ".join(card["related"]) or messages["common_none"]
 
         print(f"\n-----\n{messages['edit_related']}: {related}")
 
