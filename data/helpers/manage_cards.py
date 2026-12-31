@@ -24,6 +24,14 @@ def card_exists(db, spelling):
         """,
         (normalize_spelling(spelling),),
     ).fetchone() is not None
+    
+    
+def has_cards(db):
+    """Return whether the collection contains any flashcards."""
+
+    return db.execute(
+        "SELECT 1 FROM cards LIMIT 1"
+    ).fetchone() is not None
 
 
 def check_card_exists(spelling):

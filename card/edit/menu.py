@@ -7,6 +7,7 @@ from data.helpers.manage_cards import (
     delete_card,
     find_cards,
     get_card_details,
+    has_cards,
     update_field,
 )
 
@@ -28,37 +29,51 @@ def open_edit_menu(messages):
     """Search for cards or press Enter to browse all cards."""
 
     with closing(open_database()) as db:
-        while True:
+        while has_cards(db):
             print(f"\n--\n{messages['menus_home_edit']}\n")
 
             print(messages["common_card_search"])
             print()
-            query = read_text(messages["common_search_prompt"], messages)
+
+            query = read_text(
+                messages["common_search_prompt"], messages
+            )
 
             if query == "0":
                 return
 
             show_results(db, query, messages)
 
+        print(messages["edit_empty"])
+
 
 def show_results(db, query, messages):
     """Reload the results after editing or deleting a card."""
-    page = 1
-    while True:
-        rows = find_cards(db, query)
-        if not rows:
-            print(messages["common_no_matching_cards"])
-            return
 
+    rows = find_cards(db, query)
+
+    if not rows:
+        print(messages["common_no_matching_cards"])
+        return
+
+    page = 1
+
+    while rows:
         page, card = pick_item(
             rows, messages, render_card,
-            title=messages["edit_results"].format(count=len(rows)),
+            title=messages["edit_results"].format(
+                count=len(rows)
+            ),
             page=page,
         )
+
         if card is None:
             return
+
         show_card(db, card[0], messages)
 
+        rows = find_cards(db, query)
+        
 
 def show_card(db, card_id, messages):
     """Show the current card and offer editing or deletion."""

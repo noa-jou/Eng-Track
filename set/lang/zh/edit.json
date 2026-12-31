@@ -10,6 +10,7 @@
   "edit_delete_option": "\nD. 刪除整張字卡",
   "edit_deleted": "已刪除字卡。",
   "edit_duplicate": "這個拼字已有字卡。\n請輸入其他拼字。",
+  "edit_empty": "目前沒有可修改的字卡。",
   "edit_level": "拼字難度",
   "edit_new_level": "{common_level_options}\n{common_back}\n\n{common_level_prompt}",
   "edit_new_value": "{common_back}\n\n新內容：",

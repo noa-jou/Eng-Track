@@ -210,7 +210,7 @@ They exclude quiz history and personal settings.
 | --- | --- | --- |
 | Installation | [EN](../use/en/Installation.md) | [繁中](../use/zh/Installation.md) |
 | User Guide | [EN](../use/en/UserGuide.md) | [繁中](../use/zh/UserGuide.md) |
-| Google API Setup | [EN](../use/en/GoogleAPISetUpGuide.md) | [繁中](../use/zh/GoogleAPISetUpGuide.md) |
+| Google API Setup | [EN](../use/en/GoogleAPISetUp.md) | [繁中](../use/zh/GoogleAPISetUp.md) |
 | Quiz Design | [EN](../use/en/QuizDesign.md) | [繁中](../use/zh/QuizDesign.md) |
 | Card hints | [EN](../use/en/CardHints.md) | [繁中](../use/zh/CardHints.md) |
 

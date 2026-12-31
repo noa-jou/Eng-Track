@@ -10,6 +10,7 @@
   "edit_delete_option": "\nD. Delete this card",
   "edit_deleted": "Card deleted.",
   "edit_duplicate": "A card with this spelling already exists.\nTry another spelling.",
+  "edit_empty": "No flashcards to edit.",
   "edit_level": "Spelling difficulty",
   "edit_new_level": "{common_level_options}\n{common_back}\n\n{common_level_prompt}",
   "edit_new_value": "{common_back}\n\nNew value: ",
