@@ -1,41 +1,53 @@
 from set.helpers.search_pagination import pick_item
 from contextlib import closing
-from data.helpers.find_quizzes import find_quizzes, get_quiz_items
 from data.helpers.open_db import open_database
 from .helpers.session import run_quiz, show_answer_groups
 from set.helpers.app_prompts import read_text, ask_choice, ask_menu_choice
+from data.helpers.find_quizzes import (
+    find_quizzes,
+    get_quiz_items,
+    has_quizzes,
+)
 
 
 def open_retry_menu(messages):
     """Open the retry screen from the home menu."""
 
     with closing(open_database()) as db:
+
+        # Return home if there are no quizzes to retry.
+        if not has_quizzes(db):
+            print(messages["retry_no_history"])
+            return
+
         while True:
             print("\n--")
             print(messages["retry_search_title"])
             print()
             print(messages["retry_search_help"])
             print()
-            search = read_text(messages["common_search_prompt"], messages)
+
+            search = read_text(
+                messages["common_search_prompt"], messages
+            )
+
             if search == "0":
                 return
 
             try:
                 quizzes = find_quizzes(db, search)
+
             except ValueError:
                 print("\n" + messages["retry_invalid_search"])
                 continue
 
             if not quizzes:
-                if not search:
-                    print("\n" + messages["retry_no_history"])
-                    return
                 print("\n" + messages["retry_no_matches"])
                 continue
 
             if browse_results(db, quizzes, messages):
                 return
-
+            
 
 def browse_results(db, quizzes, messages):
     """Keep the current page when returning from quiz review."""

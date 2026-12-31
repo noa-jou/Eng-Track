@@ -25,7 +25,7 @@ and which features may need testing.
 | Application Python files | 45 |
 | Development tools | 6 |
 | Total Python files | 51 |
-| Direct internal imports | 173 |
+| Direct internal imports | 174 |
 | Dependency levels | 10 |
 
 The totals cover the application and Python files
@@ -233,7 +233,7 @@ set/helpers/app_prompts.py [19]
   -> set/menus.py
   -> stats/view.py
 
-data/helpers/manage_cards.py [8]
+data/helpers/manage_cards.py [9]
   -> card/add/helpers/batch/run.py
   -> card/add/helpers/batch/txt.py
   -> card/add/helpers/card_form.py
@@ -242,6 +242,7 @@ data/helpers/manage_cards.py [8]
   -> dev_tools/sandbox.py
   -> quiz/helpers/session.py
   -> quiz/new/manual.py
+  -> set/card_transfer_menu.py
 
 set/helpers/monthly_usage.py [5]
   -> card/add/api_entry/single.py

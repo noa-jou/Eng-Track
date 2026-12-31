@@ -36,6 +36,14 @@ def _validate_search(text):
     )
 
 
+def has_quizzes(db):
+    """Return whether any quiz still has at least one question."""
+
+    return db.execute(
+        "SELECT 1 FROM quiz_items LIMIT 1"
+    ).fetchone() is not None
+
+
 def find_quizzes(db, prefix=""):
     """Find quizzes by date or exact quiz code. Blank lists all quizzes."""
     text = prefix.strip()

@@ -297,6 +297,7 @@ def preview(name, m, db, action, *answers):
             return_value=sample_report(),
         ),
 
+        patch.object(card_transfer_menu, "open_database", return_value=db),
         patch.object(edit, "open_database", return_value=db),
         patch.object(retry, "open_database", return_value=db),
         patch.object(view, "open_database", return_value=db),

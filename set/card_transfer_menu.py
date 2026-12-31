@@ -2,10 +2,9 @@ from json import JSONDecodeError
 from .helpers.app_limits import MAX_WORD_LENGTH
 from contextlib import closing
 from sqlite3 import Error
-
+from data.helpers.manage_cards import has_cards
 from data.helpers.local_files import select_file
 from data.helpers.open_db import open_database
-
 from data.helpers.card_transfer import (
     InvalidCard,
     SpellingConflict,
@@ -14,7 +13,6 @@ from data.helpers.card_transfer import (
     export_cards,
     import_cards,
 )
-
 from .helpers.app_prompts import (
     ask_menu_choice,
     ask_confirm,
@@ -24,20 +22,23 @@ from .helpers.app_prompts import (
 def open_transfer_menu(messages):
     """Open the flashcard data management menu."""
 
-    actions = {
-        "1": export_json,
-        "2": import_json,
-    }
-
     while True:
+
+        # Refresh available options after each import.
+        with closing(open_database()) as db:
+            can_export = has_cards(db)
 
         print("\n---")
         print(messages["transfer_title"])
         print()
 
-        print(f"1. {messages['transfer_export']}")
-        print(f"2. {messages['transfer_import']}")
+        actions = {"2": import_json}
 
+        if can_export:
+            actions["1"] = export_json
+            print(f"1. {messages['transfer_export']}")
+
+        print(f"2. {messages['transfer_import']}")
         print()
         print(messages["common_back"])
         print()
