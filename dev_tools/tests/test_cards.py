@@ -48,7 +48,7 @@ class CardTests(TestCase):
     def test_edit_one_part(self):
         db = self.enterContext(closing(open_database(":memory:")))
         card = create_card(db, "cpp", '"C++" + 語言', 1, "A + B")
-        keys = ["2", "2", "程式語言", "3", "1", "1", "A+", ""]
+        keys = ["2", "2", "程式語言", "3", "1", "A+", ""]
         with patch("builtins.input", side_effect=keys):
             show_card(db, card, self.m)
         saved = get_card_details(db, card)

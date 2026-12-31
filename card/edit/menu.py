@@ -120,13 +120,12 @@ def show_card(db, card_id, messages):
 def edit_field(db, card_id, card, field, label, messages):
     """Edit one field and retry if the spelling already exists."""
 
-    current = card[field] if card[field] is not None else messages["common_none"]
-
-    print(f"\n-----\n{messages[label]}: {current}")
-
     if field in ("clue", "note"):
+        print(f"\n-----\n{messages[label]}\n")
         edit_hint(db, card_id, card, field, messages)
         return
+
+    print(f"\n-----\n{messages[label]}: {card[field]}")
 
     # Read and validate the new value.
     while True:
@@ -156,43 +155,103 @@ def edit_field(db, card_id, card, field, label, messages):
 
 
 def edit_hint(db, card_id, card, field, messages):
-    """Replace one segment or add a new one without retyping quotes."""
+    """Edit one part at a time. Always keep at least one clue."""
 
     parts = split_hints(card[field])
-    index = 0
+    numbers = [str(i) for i in range(1, len(parts) + 1)]
+    action = "A"
 
-    if parts and field == "note":
-        print(messages["edit_note_options"])
-        choice = ask_choice(messages["common_choose_option"], ("1", "2", "0", ""), messages)
-        if choice in ("0", ""):
-            return
-        if choice == "2":
-            print(messages[update_field(db, card_id, field, None)])
-            return
+    if parts:
+        for number, part in zip(numbers, parts):
+            print(f"{number}. {part}")
 
-    if len(parts) > 1:
-        for n, part in enumerate(parts, 1):
-            print(f"{n}. {part}")
+        options = [*numbers, "A", "0", ""]
         print(messages["edit_parts"])
-        numbers = [str(n) for n in range(1, len(parts) + 1)]
-        choice = ask_choice(messages["common_choose_option"],
-                            [*numbers, "A", "", "0"], messages)
-        if choice in ("", "0"):
-            return
-        index = len(parts) if choice == "A" else int(choice) - 1
 
-    while True:
-        value = read_card_text(messages["edit_new_value"], messages)
-        if value in ("", "0"):
+        if len(parts) > 1 or field == "note":
+            options.append("D")
+            print(messages["edit_remove_part"])
+
+        if field == "note" and len(parts) > 1:
+            options.append("C")
+            print(messages["edit_clear_notes"])
+
+        print(messages["common_back"])
+        print()
+
+        action = ask_choice(
+            messages["common_choose_option"],
+            options,
+            messages,
+        )
+
+        if action in ("", "0"):
             return
-        if value in parts:
+
+    # Clear the entire post-answer note.
+    if action == "C":
+        if not ask_confirm(messages["edit_clear_confirm"], messages):
+            return
+
+        parts.clear()
+
+    # Delete one part.
+    elif action == "D":
+        index = 0
+
+        if len(parts) > 1:
+            number = ask_choice(
+                messages["edit_remove_number"],
+                [*numbers, "0", ""],
+                messages,
+            )
+
+            if number in ("", "0"):
+                return
+
+            index = int(number) - 1
+
+        prompt = messages["edit_remove_confirm"].format(
+            part=parts[index]
+        )
+
+        if not ask_confirm(prompt, messages):
+            return
+
+        parts.pop(index)
+
+    # Add or replace one part.
+    else:
+        index = len(parts) if action == "A" else int(action) - 1
+
+        while True:
+            value = read_card_text(
+                messages["edit_new_value"],
+                messages,
+            )
+
+            if value in ("", "0"):
+                return
+
             if index < len(parts) and value == parts[index]:
                 return
+
+            if value not in parts:
+                break
+
             print(messages["edit_same_part"])
-            continue
+
         parts[index:index + 1] = [value]
-        print(messages[update_field(db, card_id, field, join_hints(*parts))])
-        return
+
+    # Save the updated clue or note.
+    status = update_field(
+        db,
+        card_id,
+        field,
+        join_hints(*parts),
+    )
+
+    print(messages[status])
 
 
 def edit_related(db, card_id, messages):

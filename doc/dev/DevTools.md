@@ -1,19 +1,24 @@
 <p align="center">
-  <img src="../pic/10.png"
-       width="150"
-       height="150"
-       alt="Eng-Track">
+  <img src="../pic/10.png" width="150" height="150" alt="Eng-Track">
 </p>
 
 # Development Tools
 
-[Developer Guide](DeveloperGuide.md) |
-[File Structure](FileStructure.md)
+Run commands from the Eng-Track project root.
 
-Run all commands from the project root directory.
+The tools use Python 3.11 or later and the standard library.
 
-Python 3.11 or later is required.
-All development tools use the Python standard library.
+## Contents
+
+| I want to… | Use |
+| --- | --- |
+| [Check everything before committing](#1-before-committing) | `check.py` |
+| [Check English and Traditional Chinese messages](#language-files) | `check_lang.py` |
+| [Check documentation links and the project tree](#documentation) | `check_docs.py` |
+| [Check imports or refresh the dependency map](#module-dependencies) | `dependencies.py` |
+| [See how a screen looks](#3-interface-previews) | `preview.py` |
+| [Try a workflow with disposable data](#4-offline-sandbox) | `sandbox.py` |
+| [Run a specific test or the full suite](#5-automated-tests) | `unittest` |
 
 ---
 
@@ -23,21 +28,27 @@ All development tools use the Python standard library.
 python3 dev_tools/check.py
 ```
 
-Run all development checks in sequence.
+This runs the following checks in order.
 
-- Python syntax
-- Language consistency
-- Documentation links
-- Module dependencies
-- Automated tests
+1. Python syntax
+2. Language files
+3. Documentation
+4. Module dependencies
+5. Automated tests
 
-A syntax error stops the run.
+### Understanding the output
 
-Check that every stage passes and that the automated
-tests finish with `OK`.
+| Output | What to do |
+| --- | --- |
+| `Syntax FAIL` | Fix the reported Python error first. The remaining checks did not run. |
+| `FAIL` | Read the error above that line. Later checks may still pass. |
+| `WARNING` | Review the message even if the check passes. |
+| `SKIP tests` | Check that `dev_tools/tests/` exists. |
+| All stages pass | Confirm that tests ran and finished with `OK`. |
 
-If `SKIP tests` appears, check whether `dev_tools/tests/`
-exists.
+Previews and interactive sandbox sessions are separate.
+
+Use them when changing a screen or its behaviour.
 
 ---
 
@@ -49,15 +60,17 @@ exists.
 python3 dev_tools/check_lang.py
 ```
 
-Check JSON syntax, duplicate keys, alphabetical ordering,
-filename prefixes, formatting placeholders and Python
-message references.
+Checks the English and Traditional Chinese language files.
 
-Both interface languages must have matching files,
-keys and value types.
+- JSON syntax and duplicate keys
+- Alphabetical ordering
+- Filename prefixes
+- Matching keys and value types
+- Formatting placeholders
+- Python message references
 
-Review unused-key warnings before removing messages.
-Some keys are selected dynamically at runtime.
+Before deleting a key marked `possibly unused`,
+check whether Python builds its name at runtime.
 
 ### Documentation
 
@@ -65,11 +78,16 @@ Some keys are selected dynamically at runtime.
 python3 dev_tools/check_docs.py
 ```
 
-Check local Markdown links, images, heading anchors
-and matching English and Traditional Chinese guides.
+Checks the following items.
 
-Check each path listed in the [project tree](FileStructure.md#project-structure).
-Review external URLs and [dependency examples](ModuleDependencies.md#how-to-read-the-map) manually.
+- Local Markdown links
+- Image paths
+- Heading anchors
+- Matching English and Traditional Chinese guide filenames
+- Paths listed in the [project tree](FileStructure.md#project-structure)
+
+Review external links and the accuracy of translated
+content manually.
 
 ### Module dependencies
 
@@ -77,37 +95,46 @@ Review external URLs and [dependency examples](ModuleDependencies.md#how-to-read
 python3 dev_tools/dependencies.py
 ```
 
-Check for missing internal modules, circular imports
-and an outdated dependency map.
+Checks for missing internal modules, circular imports
+and an outdated [dependency map](ModuleDependencies.md).
 
-After changing internal imports, regenerate the map.
+The map covers application modules and top-level
+development tools, excluding `dev_tools/tests/`.
+
+If the map is outdated, regenerate it and review the changes.
 
 ```bash
 python3 dev_tools/dependencies.py --write
+git diff -- doc/dev/ModuleDependencies.md
 ```
 
-Review the changes in
-[Module Dependencies](ModuleDependencies.md).
-
-The dependency map covers application modules and
-top-level development tools. It excludes `dev_tools/tests/`.
+The `--write` option updates the generated sections
+of `ModuleDependencies.md`.
 
 ---
 
 ## 3. Interface previews
 
-Preview individual screens using sample data and
-simulated keyboard input.
+Use a preview to check wording, spacing and menu choices.
 
-### Interactive menu
+Each screen starts with a fresh in-memory database
+and simulated keyboard input.
+
+### Open the preview menu
+
+Traditional Chinese is the default.
 
 ```bash
 python3 dev_tools/preview.py
+```
+
+For English:
+
+```bash
 python3 dev_tools/preview.py menu en
 ```
 
-Traditional Chinese (`zh`) is the default.
-Use `en` for English.
+### Preview menu controls
 
 | Input | Action |
 | --- | --- |
@@ -119,34 +146,33 @@ Use `en` for English.
 
 ### Direct commands
 
-```bash
-python3 dev_tools/preview.py list
-python3 dev_tools/preview.py edit-card zh
-python3 dev_tools/preview.py 3.2 en
-```
+| Task | Command |
+| --- | --- |
+| List screen names and numbers | `python3 dev_tools/preview.py list` |
+| Preview by name | `python3 dev_tools/preview.py edit-card zh` |
+| Preview by number | `python3 dev_tools/preview.py 3.2 en` |
+| Preview every screen in Chinese | `python3 dev_tools/preview.py all zh` |
+| Preview every screen in English | `python3 dev_tools/preview.py all en` |
 
-### Preview all screens
+A preview stops when it runs out of simulated answers.
 
-```bash
-python3 dev_tools/preview.py all zh
-python3 dev_tools/preview.py all en
-```
-
-Each preview uses a fresh in-memory database.
-
-The preview stops at the first prompt without a
-simulated answer. Use the sandbox for interactive testing.
+To enter your own answers, use the
+[offline sandbox](#4-offline-sandbox).
 
 ---
 
 ## 4. Offline sandbox
 
-Run Eng-Track with temporary settings, a separate
-database and simulated Google translation responses.
-
 ```bash
 python3 dev_tools/sandbox.py
 ```
+
+The sandbox runs Eng-Track with temporary settings,
+a separate database and simulated Google responses.
+
+The API key `demo` is already configured.
+
+No Google Cloud charges are incurred.
 
 ### Available options
 
@@ -163,81 +189,110 @@ Options can be combined.
 python3 dev_tools/sandbox.py en
 python3 dev_tools/sandbox.py zh --empty
 python3 dev_tools/sandbox.py en --bad-limit
+python3 dev_tools/sandbox.py en --empty --bad-limit
 ```
 
 ### Sample data
 
-A default session includes:
+A fresh default session includes:
 
 - 100 flashcards (`word0` to `word99`)
 - 12 visible quizzes, including incomplete quizzes
 - Sample TXT and JSON import files
 
-The sample import files remain available when using
-`--empty`.
+Sample import files remain available with `--empty`.
 
-### Simulated Google translation
+### Simulated translations
 
-Use `demo` as the API key.
-
-| Input | Simulated translation |
+| Input | Translation |
 | --- | --- |
 | `apple` | 蘋果 |
 | `quote` | `"test"` |
 | Other words | `Demo` followed by the word |
 
-The sandbox simulates translation requests and monthly
-usage locally. No Google Cloud charges are incurred.
+The translation for `quote` deliberately contains
+double quotes to test invalid translation handling.
 
 ### Sample workflows
 
-Start a fresh default session for each example.
-Follow the options from the main menu.
+Start a **fresh default session for each row**.
+
+Follow the choices from the home menu.
 
 | Input sequence | Expected result |
 | --- | --- |
-| `2 → 3 → 1 → N → 1` | Translate 4 entries and save 3 cards |
-| `2 → 3 → 1 → Y → 1` | Translate 3 entries and save 2 cards |
-| `2 → 3 → 2` | Report a UTF-8 error for `invalid.txt` |
-| `1 → 6 → 2 → 1 → Y` | Reject the invalid card in `invalid.json` |
-| `5 → Enter → 1` | Review quiz 12. Quiz 13 has no cards left and is hidden. |
+| `2 → 3 → 1 → Y → 1` | Translate 3 entries and save 2 cards. |
+| `2 → 3 → 1 → N → 1` | Include `good luck`, translate 4 entries and save 3 cards. |
+| `2 → 3 → 2` | Report invalid UTF-8 in `invalid.txt`. |
+| `1 → 6 → 2 → 1 → Y` | Skip the invalid card in `invalid.json`. No cards change. |
+| `5 → Enter → 1` | Review the quiz ending in `-12`. Quiz `-13` has no cards left and is hidden. |
 
-In both batch examples, the translation for `quote`
-contains double quotes.
-
-Eng-Track counts the translation towards local usage,
-skips the invalid card and continues processing the
-remaining entries.
+Both batch examples count `quote` towards monthly usage,
+reject its translation and continue processing
+the remaining words.
 
 ### Checking the batch allowance
 
-Start a fresh sandbox. Enter `1 → 4 → 3 → 0` to set a limit of
-three words and return to the main menu.
+Start a fresh sandbox and complete all three steps
+**in the same session**.
 
-1. Enter `2 → 3 → 1 → N`. The four selected entries exceed the limit.
-   Eng-Track sends nothing and returns to the card creation menu.
-2. From that menu, enter `3 → 1 → Y → 1`. The three selected entries
-   fit exactly. The sandbox translates all three and saves two cards.
-   The translation for `quote` counts towards usage even though the
-   card is rejected. The remaining allowance is zero.
+#### Step 1. Set a three-word limit
+
+From the home menu, enter:
+
+```text
+1 → 4 → 3 → 0
+```
+
+The monthly word limit becomes three.
+
+#### Step 2. Exceed the allowance
+
+```text
+2 → 3 → 1 → N
+```
+
+Four entries exceed the remaining allowance.
+
+Nothing is sent.
+You return to Create flashcards with three words left.
+
+#### Step 3. Use the exact allowance
+
+From Create flashcards, enter:
+
+```text
+3 → 1 → Y → 1
+```
+
+Three entries fit exactly.
+
+| Result | Expected value |
+| --- | --- |
+| Successful translations | 3 |
+| Saved flashcards | 2 |
+| Rejected translations | 1 |
+| Remaining allowance | 0 |
 
 ### Ending a session
 
-Press `0` or Enter at the main menu.
+Press `0` or Enter at the home menu.
 
 The temporary project, database, settings and exported
 files are automatically removed on normal exit.
 
-**Copy any exports you wish to keep before exiting.**
+**Copy any exports you want to keep before exiting.**
 
-Manual file paths can still access files outside the
-temporary directory.
+Manual file paths can still access files outside
+the sandbox.
 
 ---
 
 ## 5. Automated tests
 
 Regression tests are stored in `dev_tools/tests/`.
+
+Use `-v` to display individual test names and results.
 
 ### Run all tests
 
@@ -253,25 +308,29 @@ python3 -m unittest discover -s dev_tools/tests -p 'test_quiz.py' -v
 
 ### Run one test method
 
+Check spelling evaluation.
+
 ```bash
 python3 -m unittest -v dev_tools.tests.test_quiz.QuizTests.test_spelling
+```
+
+Check translation allowance.
+
+```bash
 python3 -m unittest -v dev_tools.tests.test_translation.TranslationTests.test_allowance
 ```
 
 ### Test coverage
 
-| File | Purpose |
+| File | What it covers |
 | --- | --- |
-| `test_cards.py` | Card validation, translation clues, pagination and editing |
-| `test_instance.py` | Concurrent launches, crashes and lock errors |
-| `test_quiz.py` | Fixed codes, retries, spelling, input, selection and scoring |
-| `test_transfer.py` | JSON export, import, merging and invalid entries |
-| `test_sandbox.py` | Offline batch creation, invalid TXT files and deleted quiz cards |
-| `test_translation.py` | Shared allowance checks, blank replies, network errors and HTTP status codes |
-| `test_words.py` | Unicode, field editing, TXT and JSON validation |
-
-Tests use in-memory databases or temporary sandbox
-sessions.
+| `test_cards.py` | Card input, translation clues, pagination and editing |
+| `test_instance.py` | Concurrent launches, crashes and database lock errors |
+| `test_quiz.py` | Quiz codes, retries, selection, input and scoring |
+| `test_sandbox.py` | Offline batches, invalid TXT files and deleted quiz cards |
+| `test_transfer.py` | JSON imports, merging and literal plus signs |
+| `test_translation.py` | Allowance, blank replies, network and HTTP errors |
+| `test_words.py` | Unicode, field validation, TXT input and JSON round trips |
 
 ### Understanding test results
 
@@ -282,11 +341,14 @@ sessions.
 | `E` | An unexpected error occurred |
 | `OK` | The test run succeeded |
 
-Use `-v` to display individual test names and results.
+When fixing a bug, add a regression test to the
+relevant file.
 
-When fixing a bug, add a regression test to help
-prevent it from returning.
+Run that test first, then repeat the
+[full check](#1-before-committing).
 
 ---
 
-[Return to the Developer Guide](DeveloperGuide.md)
+[Back to contents](#contents) |
+[Developer Guide](DeveloperGuide.md) |
+[File Structure](FileStructure.md)
