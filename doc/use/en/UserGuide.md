@@ -39,7 +39,7 @@ Both work offline.
 **Translation languages** sets the direction for Google translation.
 
 Set up your API key using the
-[Google Translation Setup Guide](GoogleAPISetUpGuide.md).
+[Google Translation Setup Guide](GoogleAPISetUp.md).
 
 The monthly word limit counts successful translations on this device.
 

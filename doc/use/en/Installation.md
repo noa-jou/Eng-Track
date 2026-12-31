@@ -11,7 +11,8 @@ You’ll need Git to download and update Eng-Track, and Python to run it.
 
 ## 1. Open a terminal and check for Git and Python
 
-Follow the instructions for your operating system. Eng-Track has been tested with Python 3.11 in the Linux environment on a Chromebook.
+Follow the instructions for your operating system.
+Eng-Track has been tested with Python 3.11 on Linux.
 
 ### Windows
 
@@ -74,9 +75,9 @@ brew install python
 python3 --version
 ```
 
-### Chromebook, Debian, or Ubuntu
+### Linux (Debian, Ubuntu, etc)
 
-On a Chromebook, enable the **Linux development environment** in Settings, then open the Linux **Terminal**. On Debian or Ubuntu, open your terminal.
+Open the **Terminal**. 
 
 Check for Git and Python:
 
@@ -112,7 +113,7 @@ You only need to run `git clone` once.
 py -3 eng-start.py
 ```
 
-**macOS, Chromebook, Debian, or Ubuntu**
+**macOS, Linux**
 
 ```bash
 python3 eng-start.py

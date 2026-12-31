@@ -36,7 +36,7 @@ Windows 可用 `py -3 eng-start.py`。
 「翻譯語言」決定 Google 的翻譯方向。
 
 使用 Google 翻譯前，請先設定 API 金鑰。
-詳見[翻譯設定指南](GoogleAPISetUpGuide.md)。
+詳見[翻譯設定指南](GoogleAPISetUp.md)。
 
 「每月單字上限」只計算本機成功翻譯的單字。
 

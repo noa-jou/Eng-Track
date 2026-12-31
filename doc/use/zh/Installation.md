@@ -11,7 +11,7 @@
 
 ## 1. 開啟終端機，準備 Git 和 Python
 
-選擇你的作業系統。Eng-Track 已在 Chromebook 的 Linux 環境使用 Python 3.11 實測。
+選擇你的作業系統。Eng-Track 已在 Linux 環境使用 Python 3.11 實測。
 
 ### Windows
 
@@ -74,9 +74,9 @@ brew install python
 python3 --version
 ```
 
-### Chromebook、Debian 或 Ubuntu
+### Linux (Debian 或 Ubuntu 等)
 
-Chromebook 第一次使用 Linux 時，先在系統設定中啟用「Linux 開發環境」，然後開啟 Linux 終端機。Debian 或 Ubuntu 使用者可直接開啟終端機。
+使用者可直接開啟終端機。
 
 ```bash
 git --version
@@ -110,7 +110,7 @@ cd Eng-Track
 py -3 eng-start.py
 ```
 
-**macOS、Chromebook、Debian 或 Ubuntu**
+**macOS、Linux**
 
 ```bash
 python3 eng-start.py
