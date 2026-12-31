@@ -72,6 +72,19 @@ Checks the English and Traditional Chinese language files.
 Before deleting a key marked `possibly unused`,
 check whether Python builds its name at runtime.
 
+#### Automatically sort keys
+
+```bash
+python3 dev_tools/check_lang.py --sort
+```
+
+Use `--sort` after adding or renaming message keys.
+
+Only files with unsorted keys are rewritten.
+All other checks must pass before any files are updated.
+
+Running `check_lang.py` without `--sort` leaves all files unchanged.
+
 ### Documentation
 
 ```bash
@@ -241,7 +254,7 @@ Start a fresh sandbox and complete all three steps
 From the home menu, enter:
 
 ```text
-1 → 4 → 3 → 0
+1 → 5 → 3 → 0
 ```
 
 The monthly word limit becomes three.

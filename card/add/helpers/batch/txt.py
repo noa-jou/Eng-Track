@@ -15,6 +15,7 @@ from data.helpers.open_db import (
 from data.helpers.manage_cards import card_exists
 
 from set.helpers.app_prompts import ask_choice
+from set.helpers.monthly_usage import remaining_words
 
 from .report import (
     Entry,
@@ -155,36 +156,47 @@ def review_word_list(report, messages):
         print(messages["batch_no_new"])
         return []
 
-    # Calculate the number of entries and characters.
-    prompt = messages["batch_choose"].format(
-        clean=len(clean),
-        clean_chars=sum(len(entry.text) for entry in clean),
-        total=len(candidates),
-        total_chars=sum(len(entry.text) for entry in candidates),
+    try:
+        remain = remaining_words()
+    except (OSError, ValueError):
+        print(messages["common_settings_error"])
+        return []
+
+    print(messages["batch_remaining"].format(count=remain))
+    print()
+
+    def option(key, entries):
+        print(messages[key].format(
+            count=len(entries),
+            chars=sum(len(entry.text) for entry in entries),
+        ))
+
+    choices = ["Y", "YES", "0", ""]
+
+    if clean:
+        print(messages["batch_choose"])
+        option("batch_only_clean", clean)
+
+        if report.warnings:
+            option("batch_include", candidates)
+            choices.extend(("N", "NO"))
+
+    else:
+        option("batch_only_warnings", candidates)
+
+    print(messages["batch_cancel_option"])
+
+    answer = ask_choice(
+        messages["common_choose_option"],
+        choices,
+        messages,
     )
 
-    while True:
-        answer = ask_choice(
-            prompt,
-            ("Y", "YES", "N", "NO", "0", ""),
-            messages,
-        )
+    if answer in ("0", ""):
+        print(messages["batch_cancelled"])
+        return []
 
-        # Cancel the entire batch.
-        if answer in ("", "0"):
-            print(messages["batch_cancelled"])
-            return []
+    if answer in ("N", "NO"):
+        return candidates
 
-        # Include entries with warnings.
-        if answer in ("N", "NO"):
-            return candidates
-
-        # Translate only entries without warnings.
-        if clean:
-            return clean
-
-        # No clean entries are available.
-        print(messages["batch_no_clean"])
-        print()
-
-        prompt = messages["common_choose_option"]
+    return clean or report.warnings

@@ -1,9 +1,11 @@
+import argparse
 import ast
 import json
 import sys
 
 from pathlib import Path
 from string import Formatter
+from tempfile import TemporaryDirectory
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,7 +50,7 @@ def fields(value):
     )
 
 
-def read(path):
+def read(path, pending=None):
     """Validate one language file."""
 
     data = json.loads(
@@ -61,7 +63,9 @@ def read(path):
 
     # Check alphabetical order.
     if list(data) != sorted(data):
-        raise ValueError("Keys are not sorted")
+        if pending is None:
+            raise ValueError("Keys are not sorted")
+        pending[path] = data
 
     result = {}
 
@@ -233,6 +237,14 @@ def audit(files, formats):
 def main():
     """Compare language files and check application references."""
 
+    parser = argparse.ArgumentParser(allow_abbrev=False)
+    parser.add_argument(
+        "--sort",
+        action="store_true",
+        help="Sort language keys if all other checks pass.",
+    )
+    pending = {} if parser.parse_args().sort else None
+
     files = sorted({
         path.name
         for path in LANG.glob("*/*.json")
@@ -250,10 +262,10 @@ def main():
 
         try:
             path = LANG / "en" / name
-            en = read(path)
+            en = read(path, pending)
 
             path = LANG / "zh" / name
-            zh = read(path)
+            zh = read(path, pending)
 
         except (OSError, ValueError) as error:
             errors.append(
@@ -311,6 +323,16 @@ def main():
     # Report the inspection results.
     if errors:
         raise SystemExit("\n".join(errors))
+
+    if pending:
+        for path, data in pending.items():
+            text = json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True)
+            with TemporaryDirectory(dir=path.parent) as folder:
+                temp = Path(folder) / path.name
+                temp.write_text(text + "\n", encoding="utf-8")
+                temp.chmod(path.stat().st_mode)
+                temp.replace(path)
+            print(f"Sorted: {path.relative_to(ROOT)}")
 
     print(
         f"OK: {len(files)} files, "

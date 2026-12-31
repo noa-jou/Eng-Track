@@ -26,7 +26,7 @@ def ask_number(messages, low, high, default=None):
         messages["common_choose_option"],
         valid,
         messages["quiz_range"].format(
-            low=low,
+            low=0,
             high=high,
         ),
     )

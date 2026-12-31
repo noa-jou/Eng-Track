@@ -36,7 +36,7 @@ Both work offline.
 ## 2. Settings
 
 **Interface language** controls the menus.
-**Translation languages** sets the direction for Google translation.
+Choose the source and target languages under **Google translation languages**.
 
 Set up your API key using the
 [Google Translation Setup Guide](GoogleAPISetUp.md).
@@ -47,7 +47,7 @@ The monthly word limit counts successful translations on this device.
 
 ### Export and import flashcards
 
-Open **Settings → Database management**.
+Open **Settings → Local database management**.
 
 - Export saves all your cards as a JSON file in `data/export/`.
 - To import, place an Eng-Track JSON export in `data/import/` and select it from the list.
@@ -75,8 +75,8 @@ Keep `.env` private because it may contain your API key.
 | Single-word translation | Translate a word with Google, then keep or edit the translation. |
 | TXT batch | Place a UTF-8 text file in `data/import/` with one word or phrase per line. |
 
-For a batch, `Y` selects new entries without warnings.
-`N` includes entries with warnings too.
+If only one group is available, press `Y` to select it.
+With both groups, `Y` selects entries without warnings and `N` selects both.
 
 Choosing a difficulty starts translation.
 
@@ -120,8 +120,8 @@ the current and remaining questions unanswered.
 Press Enter to browse past quizzes or search by year,
 month, date or full quiz ID, such as `20261226-03`.
 
-Select a quiz and press Enter to retry all questions,
-incorrect answers, unanswered questions or both groups.
+Press Enter to confirm the quiz. If prompted, choose all questions,
+mistakes, unanswered questions or both groups. Press `Y` to start.
 
 Each retry gets a new ID and preserves your earlier results.
 

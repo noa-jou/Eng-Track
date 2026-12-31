@@ -1,4 +1,5 @@
 {
+  "edit_add_word": "A = 新增關聯字",
   "edit_already_related": "已經有這個關聯字了。",
   "edit_card_missing": "這張字卡已不存在。",
   "edit_choose_field": "欄位編號或指令：",
@@ -18,10 +19,10 @@
   "edit_note": "作答後筆記",
   "edit_parts": "\n輸入編號修改其中一段。\nA = 新增一段",
   "edit_related": "關聯字",
-  "edit_relation_action": "A = 新增關聯字\nD = 移除關聯字\n{common_back}\n\n{common_choose_option}",
   "edit_remove_confirm": "\n確定刪除「{part}」嗎？\nY = 刪除\n{common_cancel_confirm}\n\n{common_choose_option}",
   "edit_remove_number": "\n{common_back}\n\n要刪除哪一段？請輸入編號：",
   "edit_remove_part": "D = 刪除一段",
+  "edit_remove_word": "D = 移除關聯字",
   "edit_results": "找到 {count} 張字卡",
   "edit_same_part": "已有相同內容，請重新輸入。",
   "edit_spelling": "拼字"

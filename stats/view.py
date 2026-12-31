@@ -5,8 +5,12 @@ from data.helpers.app_statistics import get_statistics
 from set.helpers.app_prompts import ask_choice
 
 def show_quiz_stats(stats, messages):
+    print(messages["statistics_total"].format(total=stats.total))
+
+    if not stats.total:
+        return
+
     print(messages["statistics_quiz_counts"].format(
-        total=stats.total,
         completed=stats.completed,
         unfinished=stats.unfinished,
     ))

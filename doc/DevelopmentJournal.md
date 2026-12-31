@@ -20,7 +20,7 @@
 | 7–20 December 2026 | Code organisation, translation and data management |
 | 22–24 December 2026 | Quiz redesign, language files and shared input handling |
 | 25–29 December 2026 | Usability, bug fixes, development tools and regression tests |
-| 30–31 December 2026 | Simplification, database design and documentation |
+| 30–31 December 2026 | Simplification, usability and documentation |
 
 ---
 
@@ -541,29 +541,31 @@
    removes its questions from scores and statistics.
 
 2. **Questioning complexity.** I asked ChatGPT to review the
-   application for unnecessary functions, parameters and duplicated
-   logic. I reviewed the suggestions individually and requested
-   explanations whenever I did not understand the purpose of a
-   proposed change. We consolidated several database operations
-   and menu functions.
+   application for redundant data, duplicated logic and unnecessary
+   functions. I reviewed each suggestion individually and asked
+   for explanations before agreeing to changes. My priority was
+   to keep the application simple enough to maintain myself.
 
-3. **Editing merged hints.** I realised that the ability to merge
-   different meanings would be of limited use if I could not
-   conveniently edit them afterwards. ChatGPT proposed a revised
-   editing workflow and drafted the implementation. I tested
-   individual additions, modifications, literal plus signs,
-   invalid characters and cancellation in the sandbox.
+3. **Editing merged hints.** I questioned how users could edit
+   individual meanings after importing and merging flashcards.
+   ChatGPT proposed a revised editing workflow, which I tested
+   in the sandbox. I also shortened the Traditional Chinese User
+   Guide and requested separate bilingual guides for card hints.
 
-4. **Documentation.** I shortened the Traditional Chinese User Guide
-   and asked ChatGPT to synchronise the English edition. We created
-   separate `CardHints.md` guides and reorganised the developer
-   documentation. I also asked ChatGPT to revise this journal
-   so that our individual contributions and design discussions
-   would remain visible.
+4. **Testing with an empty database.** While testing on another
+   machine, I noticed that several menus offered actions that
+   could not be performed. I asked ChatGPT to identify similar
+   situations throughout the application. We reviewed which
+   choices could be omitted and which decisions should remain
+   with the user, particularly when translation charges were
+   involved.
 
-5. **Verification.** I ran the complete development checks.
-   All 35 automated tests passed. Both interface languages contained
-   301 message keys, and all 18 Markdown files passed the
-   documentation checks.
+5. **Improving maintenance.** After repeatedly arranging language
+   keys by hand, I asked whether this could be automated.
+   ChatGPT proposed and tested a `--sort` option for
+   `check_lang.py`, while keeping ordinary checks read-only.
+   We also revised the developer documentation and this journal
+   to make the development process and our individual
+   contributions clearer.
 
 ---

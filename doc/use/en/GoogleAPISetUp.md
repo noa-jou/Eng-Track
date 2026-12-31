@@ -147,10 +147,10 @@ You can configure your translation languages and monthly limit before deciding w
 
 ### Setting translation languages and limits
 
-Open **Settings → 3. Translation languages** to configure
+Open **Settings → Google translation languages** to configure
 the source and target languages.
 
-Open **Settings → 4. Monthly word limit** to set a local
+Open **Settings → Monthly API word limit on this device** to set a local
 monthly allowance between 1 and 9,999 words.
 
 Changing the limit preserves the current month's usage.

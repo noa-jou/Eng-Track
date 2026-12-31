@@ -1,4 +1,5 @@
 {
+  "common_api_setup": "如需更詳細的說明，請參閱 doc/use/zh/GoogleAPISetUp.md。\n\n從 Google Cloud 複製 API 金鑰，再貼到 Eng-Track。",
   "common_back": "0 \\ Enter = 返回",
   "common_back_results": "0 \\ Enter = 返回搜尋結果",
   "common_back_to_search": "0 = 返回搜尋",
@@ -22,7 +23,6 @@
   "common_direction": "翻譯方向 = {source} → {target}",
   "common_duplicate": "\n「{word}」已經有字卡了。請輸入其他單字。",
   "common_empty_translation": "Google 回傳空白譯文",
-  "common_file_choice": "\n請輸入檔案編號或選項：",
   "common_file_directory": "{file_type} 檔案資料夾：\n{directory}",
   "common_file_empty": "找不到 {file_type} 檔案。\n請將檔案放入上述資料夾。",
   "common_file_not_found": "找不到檔案，請確認檔案路徑。",

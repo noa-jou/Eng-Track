@@ -254,11 +254,12 @@ For example, you might want to
 ### Selection criteria
 
 With one or two cards, choose only the quiz size. If you request one of two cards, the choice is random.
+Selecting all cards takes you straight to the preview.
 
 | Criterion | Required |
 | --- | --- |
 | Quiz size | Yes |
-| Difficulty quotas | Yes |
+| Difficulty quotas | Only with multiple levels |
 | Creation date preference | No |
 | Answer count preference | No |
 

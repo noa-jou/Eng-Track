@@ -200,6 +200,7 @@ def run_priority(db, cards, messages):
     prompt = messages["common_choose_option"]
 
     simple = len(cards) <= 2
+    one_level = len(totals) == 1
 
     print(f"\n---\n{messages['menus_quiz_priority']}")
 
@@ -223,8 +224,7 @@ def run_priority(db, cards, messages):
             if count is None:
                 return None
 
-            # Small collections only need a quiz size.
-            if simple:
+            if simple or count == len(cards):
                 ids = random.sample(
                     [c["id"] for c in cards],
                     count,
@@ -232,7 +232,11 @@ def run_priority(db, cards, messages):
 
                 return run_quiz(messages, db, ids)
 
-            step = "quota"
+            if one_level:
+                quotas = tuple(count if n else 0 for n in available)
+                step = "date"
+            else:
+                step = "quota"
 
         # Step 2: Difficulty quotas.
         elif step == "quota":
@@ -255,7 +259,10 @@ def run_priority(db, cards, messages):
                 messages,
             )
 
-            step = "quota" if date == "0" else "usage"
+            if date == "0":
+                step = "count" if one_level else "quota"
+            else:
+                step = "usage"
 
         # Step 4: Answer count.
         elif step == "usage":

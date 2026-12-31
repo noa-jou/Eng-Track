@@ -34,14 +34,8 @@ def show_inspection(report, messages):
         )
     )
 
-    # Display blank lines.
-    print(
-        messages["batch_blank_lines"].format(
-            count=len(report.blank_lines)
-        )
-    )
-
     if report.blank_lines:
+        print(messages["batch_blank_lines"].format(count=len(report.blank_lines)))
         print(
             "  " + ", ".join(
                 str(number)
@@ -58,6 +52,8 @@ def show_inspection(report, messages):
         ("batch_warnings", report.warnings),
     ):
 
+        if not entries:
+            continue
         print(messages[key].format(count=len(entries)))
 
         for entry in entries:

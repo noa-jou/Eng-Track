@@ -168,8 +168,8 @@ def import_json(messages):
     # Display the import result.
     print("\n------")
 
-    if errors and not (added or merged or unchanged):
-        print(messages["transfer_no_valid"])
+    if not (added or merged or unchanged):
+        print(messages["transfer_no_valid" if errors else "transfer_empty"])
     else:
         print(messages["transfer_import_done"].format(
             count=added, merged=merged, unchanged=unchanged

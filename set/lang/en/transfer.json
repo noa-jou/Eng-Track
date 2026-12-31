@@ -7,6 +7,7 @@
   "transfer_card_object": "Each card must be a JSON object.",
   "transfer_card_related": "Use an array for related words. Use [] if there are none.",
   "transfer_card_word": "Enter a non-blank word.",
+  "transfer_empty": "This JSON file contains no flashcards. No changes were made.",
   "transfer_errors": "\nErrors skipped = {count}",
   "transfer_export": "Export flashcards to a JSON file",
   "transfer_export_confirm": "\nExport all flashcards?\n\nY = Export\n{common_cancel_confirm}\n\n{common_choose_option}",
@@ -26,5 +27,5 @@
   "transfer_import_intro": "Select a JSON file exported by Eng-Track.\nMatching cards keep the higher level and gain any new clues,\nnotes and related words.\nInvalid cards are skipped. Other cards will be imported.",
   "transfer_no_valid": "No valid flashcards to import.\nNo changes were made.",
   "transfer_syntax": "Invalid JSON at line {line}, column {col}. No changes were made.",
-  "transfer_title": "Database management (export/import flashcards)"
+  "transfer_title": "Local database management (export/import flashcards)"
 }

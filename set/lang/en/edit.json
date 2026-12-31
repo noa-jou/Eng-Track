@@ -1,4 +1,5 @@
 {
+  "edit_add_word": "A = Add a word",
   "edit_already_related": "This word is already linked.",
   "edit_card_missing": "This card is no longer available.",
   "edit_choose_field": "Field number or command: ",
@@ -18,10 +19,10 @@
   "edit_note": "Post-answer note",
   "edit_parts": "\nChoose a number to edit a part.\nA = Add a part",
   "edit_related": "Related words",
-  "edit_relation_action": "A = Add a word\nD = Remove a word\n{common_back}\n\n{common_choose_option}",
   "edit_remove_confirm": "\nDelete this part?\n{part}\nY = Delete\n{common_cancel_confirm}\n\n{common_choose_option}",
   "edit_remove_number": "\n{common_back}\n\nNumber of the part to delete: ",
   "edit_remove_part": "D = Delete a part",
+  "edit_remove_word": "D = Remove a word",
   "edit_results": "Matching cards = {count}",
   "edit_same_part": "Already included. Try another value.",
   "edit_spelling": "Spelling"

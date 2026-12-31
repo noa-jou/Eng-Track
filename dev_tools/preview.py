@@ -64,6 +64,9 @@ def screens(db=None):
             "set-ui-lang": (
                 menus.choose_ui_language,
             ),
+            "set-guide": (
+                menus.open_api_guide,
+            ),
             "set-api-key": (
                 menus.google_api_key,
             ),
@@ -72,9 +75,6 @@ def screens(db=None):
             ),
             "set-limit": (
                 menus.set_monthly_limit,
-            ),
-            "set-guide": (
-                menus.open_api_guide,
             ),
             "set-data": (
                 card_transfer_menu.open_transfer_menu,

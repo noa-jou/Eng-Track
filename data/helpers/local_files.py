@@ -109,13 +109,13 @@ def select_file(suffix, messages):
         files = find_files(suffix)
 
         show_files(files, suffix, messages)
+        print()
 
         choice = ask_until(
             messages,
-            messages["common_file_choice"],
+            messages["common_choose_option"],
             lambda text: valid_file_choice(text, len(files)),
             messages["common_invalid_option"],
-            retry_prompt=messages["common_choose_option"],
         ).upper()
 
         if choice in ("", "0"):

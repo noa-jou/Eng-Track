@@ -62,6 +62,9 @@ def set_monthly_limit(messages):
     if value in ("", "0"):
         return
 
+    if int(value) == check_limit_input(app_env.read_setting(app_env.LIMIT)):
+        return
+
     app_env.save_setting(app_env.LIMIT, int(value))
 
     print(messages["common_changes_saved"])
@@ -147,6 +150,9 @@ def google_translate_direction(messages):
 
         setting = app_env.SOURCE if choice == "1" else app_env.TARGET
 
+        if value == app_env.read_setting(setting):
+            continue
+
         app_env.save_setting(setting, value)
 
         print(messages["common_changes_saved"])
@@ -174,15 +180,7 @@ def google_api_key(messages):
     print()
 
     if not has_key:
-        print("----")
-
-        print(
-            "\n".join(
-                messages["settings_key_guide_lines"]
-            ).format(**URLS)
-        )
-
-        print("----")
+        print(messages["settings_key_help"])
         print()
 
     action = (
@@ -225,10 +223,10 @@ def open_setting_menu(messages):
 
     actions = {
         "1": choose_ui_language,
-        "2": google_api_key,
-        "3": google_translate_direction,
-        "4": set_monthly_limit,
-        "5": open_api_guide,
+        "2": open_api_guide,
+        "3": google_api_key,
+        "4": google_translate_direction,
+        "5": set_monthly_limit,
         "6": open_transfer_menu,
     }
 
@@ -253,9 +251,19 @@ def open_setting_menu(messages):
             else unset
         )
 
-        direction = f"{source or unset} > {target or unset}"
+        direction = f"{source or unset} → {target or unset}"
 
-        limit_text = limit or messages["settings_limit_reset"]
+        # Format the monthly word limit.
+        if limit is None:
+            limit_text = messages["settings_limit_reset"]
+
+        elif limit == 1:
+            limit_text = messages["settings_limit_one"]
+
+        else:
+            limit_text = messages["settings_limit_words"].format(
+                count=limit
+            )
 
         # Display the settings menu.
         print("\n--")
@@ -263,12 +271,22 @@ def open_setting_menu(messages):
         print()
 
         print(f"1. {messages['settings_language_option']}")
-        print(f"2. {messages['settings_api_key_option']} ({status})")
-        print(f"3. {messages['settings_translation_option']} ({direction})")
-        print(f"4. {messages['settings_limit']} ({limit_text})")
-        print(f"5. {messages['settings_api_guide_option']}")
-        print(f"6. {messages['transfer_title']}")
+        print(f"2. {messages['settings_api_guide_option']}")
 
+        # Display options with their current values.
+        for number, key, value in (
+            (3, "settings_api_key_option", status),
+            (4, "settings_translation_option", direction),
+            (5, "settings_limit", limit_text),
+        ):
+            summary = messages["settings_summary"].format(
+                label=messages[key],
+                value=value,
+            )
+
+            print(f"{number}. {summary}")
+
+        print(f"6. {messages['transfer_title']}")
         print()
         print(messages["common_back"])
         print()

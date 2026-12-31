@@ -1,4 +1,5 @@
 {
+  "common_api_setup": "For more details, see doc/use/en/GoogleAPISetUp.md.\n\nCopy your API key from Google Cloud and paste it into Eng-Track.",
   "common_back": "0 \\ Enter = Back",
   "common_back_results": "0 \\ Enter = Back to results",
   "common_back_to_search": "0 = Back to search",
@@ -22,7 +23,6 @@
   "common_direction": "Translation direction = {source} → {target}",
   "common_duplicate": "\nA card for '{word}' already exists. Try another word.",
   "common_empty_translation": "Google returned a blank translation",
-  "common_file_choice": "\nEnter a file number or option: ",
   "common_file_directory": "{file_type} file directory:\n{directory}",
   "common_file_empty": "No {file_type} files found.\nPlace your files in the directory above.",
   "common_file_not_found": "File not found. Please check the file path.",

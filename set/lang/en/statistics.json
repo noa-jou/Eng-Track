@@ -4,6 +4,7 @@
   "statistics_correct": "Correct = {correct}/{answered} ({percent}%)",
   "statistics_no_answers": "Accuracy = No answers yet",
   "statistics_overall": "* Overall record",
-  "statistics_quiz_counts": "Quizzes = {total}\nComplete = {completed} | Incomplete = {unfinished}",
-  "statistics_today": "* Today's progress"
+  "statistics_quiz_counts": "Complete = {completed} | Incomplete = {unfinished}",
+  "statistics_today": "* Today's progress",
+  "statistics_total": "Quizzes = {total}"
 }

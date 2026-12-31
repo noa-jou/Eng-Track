@@ -11,7 +11,7 @@ from data.helpers.manage_cards import (
     update_field,
 )
 
-from data.helpers.open_db import open_database
+from data.helpers.open_db import normalize_spelling, open_database
 
 from set.helpers.app_prompts import read_text, read_card_text, ask_choice, ask_confirm
 
@@ -159,8 +159,12 @@ def edit_field(db, card_id, card, field, label, messages):
 
         if field == "level":
             value = int(value)
+        else:
+            value = normalize_spelling(value)
 
-        # Save the change.
+        if value == card[field]:
+            return
+
         status = update_field(db, card_id, field, value)
 
         print(messages[status])
@@ -282,11 +286,14 @@ def edit_related(db, card_id, messages):
 
         print(f"\n-----\n{messages['edit_related']}: {related}")
 
-        action = ask_choice(
-            messages["edit_relation_action"],
-            ("A", "D", "0", ""),
-            messages,
-        )
+        choices = ["A", "0", ""]
+        print(messages["edit_add_word"])
+        if card["related"]:
+            print(messages["edit_remove_word"])
+            choices.append("D")
+        print(messages["common_back"])
+        print()
+        action = ask_choice(messages["common_choose_option"], choices, messages)
 
         if action in ("0", ""):
             return

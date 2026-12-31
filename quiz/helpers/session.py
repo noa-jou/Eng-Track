@@ -11,7 +11,7 @@ from data.helpers.quiz_history import (
 from set.helpers.app_prompts import read_text, ask_choice
 
 
-def ask_question(db, quiz_id, card, messages):
+def ask_question(db, quiz_id, card, messages, *, last=False):
     """Return False if the user chooses to leave the quiz."""
     card_id, spelling, clue, note, level = card
 
@@ -44,6 +44,7 @@ def ask_question(db, quiz_id, card, messages):
         label=messages[f"quiz_level_{level}"],
     ))
     print(messages["quiz_level_choices"])
+    print(messages["quiz_level_last" if last else "quiz_level_back"])
 
     choice = ask_choice(
         messages["common_level_prompt"],
@@ -52,7 +53,7 @@ def ask_question(db, quiz_id, card, messages):
     )
 
     if choice == "0":
-        return False
+        return last
 
     if choice:
         update_card_level(db, card_id, int(choice))
@@ -231,7 +232,7 @@ def run_quiz(messages, db, card_ids, *, mode="priority", full_selection=None):
             )
 
             if not ask_question(
-                db, quiz_id, card, messages
+                db, quiz_id, card, messages, last=(number == len(cards))
             ):
                 break
 

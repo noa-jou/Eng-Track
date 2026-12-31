@@ -1,6 +1,6 @@
 {
   "retry_all": "Retry all words",
-  "retry_cancel": "0 = Cancel and return to retry options",
+  "retry_cancel": "0 = Cancel and return",
   "retry_confirm_prompt": "Is this the quiz you were looking for?\nEnter = Yes\n0 = Back to results\n\n{common_choose_option}",
   "retry_invalid_search": "Invalid format or date.\nTry 2026, 202612, 20261205, or 20261205-02.",
   "retry_missed_only": "Retry incorrect words",

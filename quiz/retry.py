@@ -95,6 +95,11 @@ def review_quiz(db, quiz, messages):
 
 def choose_retry_scope(db, quiz, items, messages):
     """Return True after starting a retry, or False to review the original."""
+    outcomes = {result for _, result, _ in items}
+    if len(outcomes) == 1:
+        ids = [card_id for _, _, card_id in items]
+        return run_quiz(messages, db, ids, mode="retry") is not None
+
     scopes = (
         ("1", "retry_all", {1, 0, None}),
         ("2", "retry_missed_or_unanswered", {0, None}),
@@ -109,6 +114,9 @@ def choose_retry_scope(db, quiz, items, messages):
 
         available = {}
         for number, key, results in scopes:
+            # The combined group is unique only with all three outcomes.
+            if number == "2" and len(outcomes) < 3:
+                continue
             card_ids = [
                 card_id for _, result, card_id in items
                 if result in results
