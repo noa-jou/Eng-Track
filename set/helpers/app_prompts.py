@@ -35,6 +35,7 @@ def read_card_text(prompt, messages, *, word=False):
         if not error:
             return text.strip()
         print(messages[error].format(limit=MAX_WORD_LENGTH))
+        print()
 
 
 def ask_until(messages, prompt, is_valid, error, *, retry_prompt=None):
