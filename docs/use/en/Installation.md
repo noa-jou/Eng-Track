@@ -12,7 +12,9 @@ You’ll need Git to download and update Eng-Track, and Python to run it.
 ## 1. Open a terminal and check for Git and Python
 
 Follow the instructions for your operating system.
-Eng-Track has been tested with Python 3.11 on Linux.
+Eng-Track requires Python 3.11 or later.
+It uses only the Python standard library.
+No additional packages are required.
 
 ### Windows
 

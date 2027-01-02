@@ -21,7 +21,7 @@
 | 22–24 December 2026 | Quiz redesign, language files and shared input handling |
 | 25–29 December 2026 | Usability, bug fixes, development tools and regression tests |
 | 30–31 December 2026 | Simplification, usability and documentation |
-
+| 1–2 January 2027 | Manual testing, interface refinements and pre-release checks |
 ---
 
 ## 18 November 2026

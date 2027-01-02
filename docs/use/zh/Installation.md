@@ -11,7 +11,8 @@
 
 ## 1. 開啟終端機，準備 Git 和 Python
 
-選擇你的作業系統。Eng-Track 已在 Linux 環境使用 Python 3.11 實測。
+Eng-Track 需要 Python 3.11 或更新版本。
+程式只使用 Python 標準函式庫，無須另外安裝套件。
 
 ### Windows
 
@@ -22,7 +23,8 @@ git --version
 py -3 --version
 ```
 
-如果兩行都顯示版本號，可以直接前往第 2 步。缺少哪一項，就執行對應的安裝指令。
+如果 Git 已安裝，而且 Python 版本為 3.11 或以上，
+可以直接前往第 2 步。
 
 安裝 Git：
 

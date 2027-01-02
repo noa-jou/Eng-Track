@@ -150,7 +150,7 @@ You can configure your translation languages and monthly limit before deciding w
 Open **Settings → Google translation languages** to configure
 the source and target languages.
 
-Open **Settings → Monthly API word limit on this device** to set a local
+Open **Settings → Local monthly translation limit** to set a local
 monthly allowance between 1 and 9,999 words.
 
 Changing the limit preserves the current month's usage.
@@ -181,8 +181,8 @@ For example, you can use the Traditional Chinese interface while translating Jap
 If you already have a Google Cloud Translation API key, follow these steps.
 
 1. Open Settings.
-2. Select Google Cloud Translation API key.
-3. Choose Add key.
+2. Google Translation API key.
+3. Choose Paste key.
 4. Paste your API key.
 5. Press Enter and wait for verification.
 
@@ -532,7 +532,7 @@ If you need to replace your current API key:
 1. Create a new API key in Google Cloud.
 2. Configure the key restrictions described in Section 5.
 3. Return to Settings in Eng-Track.
-4. Select Google Cloud Translation API key.
+4. Select Google Translation API key.
 5. Choose Replace key.
 6. Enter the new key and complete verification.
 7. After confirming that automatic translation works, delete the previous key if it is no longer required.

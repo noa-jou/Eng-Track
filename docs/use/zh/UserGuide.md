@@ -38,7 +38,7 @@ Windows 可用 `py -3 eng-start.py`。
 使用 Google 翻譯前，請先設定 API 金鑰。
 詳見[翻譯設定指南](GoogleAPISetUp.md)。
 
-「本機使用 API 每月單字上限」只計算本機成功翻譯的單字。
+「本機每月翻譯上限」 只計算本機成功使用 API翻譯的單字。
 
 **Google 依字元計費，費用不受此上限限制。**
 
