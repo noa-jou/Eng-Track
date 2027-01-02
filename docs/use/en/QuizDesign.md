@@ -266,14 +266,15 @@ For example, you might want to
 | --- | --- |
 | Quiz size | Always required |
 | Difficulty quotas | When selecting a subset from a collection with multiple levels |
-| Creation date | Optional with at least two cards |
-| Answer count | Optional when at least one question remains in quiz history |
+| Creation date | Optional when selecting a subset |
+| Answer count | Optional when selecting a subset and quiz history contains at least one question |
 
 Even an unanswered question makes the answer count
 preference available.
 
-When you select all cards, applicable preferences still appear
-and the question order is shuffled as usual.
+When you select all cards, Eng-Track skips difficulty quotas
+and both preferences, shuffles the questions and goes
+straight to the quiz preview.
 
 ### Difficulty quotas
 

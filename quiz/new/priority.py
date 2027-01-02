@@ -226,10 +226,12 @@ def run_priority(db, cards, messages):
             if count is None:
                 return None
 
-            use_quotas = (
-                count < len(cards)
-                and len(totals) > 1
-            )
+            # Skip selection criteria when using all cards.
+            if count == len(cards):
+                ids = select_cards(cards, available, "", "")
+                return run_quiz(messages, db, ids)
+
+            use_quotas = len(totals) > 1
 
             if use_quotas:
                 step = "quota"

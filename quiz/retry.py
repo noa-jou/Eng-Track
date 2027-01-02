@@ -2,7 +2,7 @@ from set.helpers.search_pagination import pick_item
 from contextlib import closing
 from data.helpers.open_db import open_database
 from .helpers.session import run_quiz, show_answer_groups
-from set.helpers.app_prompts import read_text, ask_choice, ask_menu_choice
+from set.helpers.app_prompts import read_text, ask_choice
 from data.helpers.find_quizzes import (
     find_quizzes,
     get_quiz_items,
@@ -105,16 +105,19 @@ def review_quiz(db, quiz, messages):
         if choice == "":
             return "search"
 
-        if choose_retry_scope(db, quiz, items, messages):
-            return "started"
+        action = choose_retry_scope(db, quiz, items, messages)
+
+        if action != "review":
+            return action
 
 
 def choose_retry_scope(db, quiz, items, messages):
-    """Return True after starting a retry, or False to review the original."""
+    """Choose a retry scope or return to the record, results or search."""
     outcomes = {result for _, result, _ in items}
     if len(outcomes) == 1:
         ids = [card_id for _, _, card_id in items]
-        return run_quiz(messages, db, ids, mode="retry") is not None
+        retry_id = run_quiz(messages, db, ids, mode="retry")
+        return "started" if retry_id is not None else "review"
 
     scopes = (
         ("1", "retry_all", {1, 0, None}),
@@ -143,13 +146,25 @@ def choose_retry_scope(db, quiz, items, messages):
                     number=number, label=messages[key], count=len(card_ids),
                 ))
 
-        print(messages["common_back"])
+        print()
+        print(messages["common_back_results"])
         print()
 
-        choice = ask_menu_choice(available, messages)
-        if choice is None:
-            return False
+        choice = ask_choice(
+            messages["common_choose_option"],
+            (*available, "0", ""),
+            messages,
+        )
 
-        retry_id = run_quiz(messages, db, available[choice], mode="retry")
+        if choice == "0":
+            return "results"
+
+        if choice == "":
+            return "search"
+
+        retry_id = run_quiz(
+            messages, db, available[choice], mode="retry"
+        )
+
         if retry_id is not None:
-            return True
+            return "started"
