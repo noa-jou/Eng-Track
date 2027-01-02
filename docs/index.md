@@ -1,4 +1,4 @@
-<p align="center">
+<p align="left">
   <img src="./pic/11.png"
        width="150"
        height="150"
@@ -7,13 +7,21 @@
 
 ## For Users
 
-| English | 繁體中文 |
-| --- | --- |
-| [Installation](use/en/Installation.md) | [安裝說明](use/zh/Installation.md) |
-| [User Guide](use/en/UserGuide.md) | [使用手冊](use/zh/UserGuide.md) |
-| [Google API Setup](use/en/GoogleAPISetUp.md) | [Google 翻譯設定](use/zh/GoogleAPISetUp.md) |
-| [Card Hints](use/en/CardHints.md) | [提示與筆記](use/zh/CardHints.md) |
-| [Quiz Design](use/en/QuizDesign.md) | [小考設計](use/zh/QuizDesign.md) |
+### English 
+
+- [Installation](use/en/Installation.md) 
+- [User Guide](use/en/UserGuide.md) 
+- [Google API Setup](use/en/GoogleAPISetUp.md) 
+- [Card Hints](use/en/CardHints.md) 
+- [Quiz Design](use/en/QuizDesign.md) 
+
+### 繁體中文 
+
+- [安裝說明](use/zh/Installation.md) 
+- [使用手冊](use/zh/UserGuide.md) 
+- [Google 翻譯設定](use/zh/GoogleAPISetUp.md) 
+- [提示與筆記](use/zh/CardHints.md) 
+- [小考設計](use/zh/QuizDesign.md) 
 
 ## For Developers
 
