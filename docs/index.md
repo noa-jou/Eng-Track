@@ -4,9 +4,8 @@
        height="150"
        alt="logo">
 </p>
-# Eng-Track
 
-## For User
+## For Users
 
 | English | 繁體中文 |
 | --- | --- |
@@ -16,7 +15,7 @@
 | [Card Hints](use/en/CardHints.md) | [提示與筆記](use/zh/CardHints.md) |
 | [Quiz Design](use/en/QuizDesign.md) | [小考設計](use/zh/QuizDesign.md) |
 
-## For Developer
+## For Developers
 
 - [Developer Guide](dev/DeveloperGuide.md)
 - [Development Tools](dev/DevTools.md)
@@ -24,5 +23,7 @@
 - [Module Dependencies](dev/ModuleDependencies.md)
 - [Desktop vs Terminal](Desktop-vs-Terminal.md)
 - [Development Journal](DevelopmentJournal.md)
+
+---
 
 [Back to GitHub](https://github.com/noa-jou/Eng-Track)
