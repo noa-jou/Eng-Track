@@ -4,6 +4,7 @@ from collections import Counter
 from ..helpers.session import run_quiz
 from set.helpers.app_prompts import ask_choice
 from ..helpers.prompts import ask_number
+from data.helpers.find_quizzes import has_quizzes
 
 
 def adjust_quotas(wanted, available):
@@ -199,12 +200,13 @@ def run_priority(db, cards, messages):
 
     prompt = messages["common_choose_option"]
 
-    simple = len(cards) <= 2
-    one_level = len(totals) == 1
+    # Show only applicable preferences.
+    show_date = len(cards) > 1
+    show_usage = has_quizzes(db)
 
     print(f"\n---\n{messages['menus_quiz_priority']}")
 
-    if not simple:
+    if show_date or show_usage:
         print()
         print(messages["quiz_rules"])
 
@@ -224,19 +226,18 @@ def run_priority(db, cards, messages):
             if count is None:
                 return None
 
-            if simple or count == len(cards):
-                ids = random.sample(
-                    [c["id"] for c in cards],
-                    count,
-                )
+            use_quotas = (
+                count < len(cards)
+                and len(totals) > 1
+            )
 
-                return run_quiz(messages, db, ids)
-
-            if one_level:
-                quotas = tuple(count if n else 0 for n in available)
-                step = "date"
-            else:
+            if use_quotas:
                 step = "quota"
+            else:
+                quotas = tuple(
+                    min(n, count) for n in available
+                )
+                step = "date"
 
         # Step 2: Difficulty quotas.
         elif step == "quota":
@@ -248,37 +249,44 @@ def run_priority(db, cards, messages):
 
         # Step 3: Creation date.
         elif step == "date":
-            print(messages["quiz_date"])
-            print(messages["common_no_preference"])
-            print(messages["common_back_zero"])
-            print()
+            date = ""
 
-            date = ask_choice(
-                prompt,
-                ("F", "N", "", "0"),
-                messages,
-            )
+            if show_date:
+                print(messages["quiz_date"])
+                print(messages["common_no_preference"])
+                print(messages["common_back_zero"])
+                print()
+
+                date = ask_choice(
+                    prompt,
+                    ("F", "N", "", "0"),
+                    messages,
+                )
 
             if date == "0":
-                step = "count" if one_level else "quota"
-            else:
-                step = "usage"
+                step = "quota" if use_quotas else "count"
+                continue
+
+            step = "usage"
 
         # Step 4: Answer count.
         elif step == "usage":
-            print(messages["quiz_usage"])
-            print(messages["common_no_preference"])
-            print(messages["common_back_zero"])
-            print()
+            usage = ""
 
-            usage = ask_choice(
-                prompt,
-                ("M", "L", "", "0"),
-                messages,
-            )
+            if show_usage:
+                print(messages["quiz_usage"])
+                print(messages["common_no_preference"])
+                print(messages["common_back_zero"])
+                print()
+
+                usage = ask_choice(
+                    prompt,
+                    ("M", "L", "", "0"),
+                    messages,
+                )
 
             if usage == "0":
-                step = "date"
+                step = "date" if show_date else "count"
                 continue
 
             ids = select_cards(

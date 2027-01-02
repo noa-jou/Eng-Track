@@ -25,7 +25,7 @@ and which features may need testing.
 | Application Python files | 45 |
 | Development tools | 6 |
 | Total Python files | 51 |
-| Direct internal imports | 175 |
+| Direct internal imports | 176 |
 | Dependency levels | 10 |
 
 The totals cover the application and Python files
@@ -146,14 +146,15 @@ card/add/helpers/batch/report.py [3]
   -> card/add/helpers/batch/txt.py
   -> dev_tools/preview.py
 
+data/helpers/find_quizzes.py [3]
+  -> quiz/helpers/session.py
+  -> quiz/new/priority.py
+  -> quiz/retry.py
+
 data/helpers/quiz_selection.py [3]
   -> dev_tools/preview.py
   -> quiz/new/menu.py
   -> quiz/new/review.py
-
-data/helpers/find_quizzes.py [2]
-  -> quiz/helpers/session.py
-  -> quiz/retry.py
 
 data/helpers/app_statistics.py [1]
   -> stats/view.py

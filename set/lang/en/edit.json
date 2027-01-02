@@ -17,7 +17,7 @@
   "edit_new_value": "{common_back}\n\nNew value: ",
   "edit_not_related": "This word is not on the list.",
   "edit_note": "Post-answer note",
-  "edit_parts": "\nChoose a number to edit a part.\nA = Add a part",
+  "edit_parts": "\nNumber = Replace that part\nA = Add a part",
   "edit_related": "Related words",
   "edit_remove_confirm": "\nDelete this part?\n{part}\nY = Delete\n{common_cancel_confirm}\n\n{common_choose_option}",
   "edit_remove_number": "\n{common_back}\n\nNumber of the part to delete: ",

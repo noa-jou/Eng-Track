@@ -60,66 +60,80 @@ def pick_cards(db, limit, messages):
             continue
 
         # Browse matching cards.
-        _, card = pick_item(
-            rows, messages, render_card,
-            title=messages["quiz_pick_number"],
-            line="----",
-            finish=messages["quiz_pick_finish"].format(
-                count=len(chosen)
-            ) if chosen else None,
-        )
+        page = 1
 
-        # Return to search without losing selected cards.
-        if card is None:
-            continue
-
-        # Finish with the cards already selected.
-        if card == "Y":
-            return chosen
-
-        # Add the selected card.
-        card_id, word, _ = card
-        chosen[card_id] = word
-
-        print("----\n")
-        print(
-            messages["quiz_pick_added"].format(
-                word=word,
-                n=len(chosen),
+        while rows:
+            page, card = pick_item(
+                rows, messages, render_card,
+                title=messages["quiz_pick_number"],
+                page=page,
+                line="----",
+                finish=messages["quiz_pick_finish"].format(
+                    count=len(chosen)
+                ) if chosen else None,
             )
-        )
 
-        # A full selection goes directly to confirmation.
-        if len(chosen) == limit:
-            return chosen
+            if card is None:
+                break
 
-        print()
-        print(messages["quiz_pick_done"])
-        print(messages["quiz_pick_again"])
-        print(messages["quiz_pick_list"].format(key="0"))
-        print()
+            if card == "Y":
+                return chosen
 
-        prompt = messages["common_choose_option"]
+            # Add the card and remove it from these results.
+            card_id, word, _ = card
+            chosen[card_id] = word
+            rows.remove(card)
 
-        action = ask_choice(
-            prompt,
-            ("Y", "", "0"),
-            messages,
-        )
+            print("----\n")
+            print(
+                messages["quiz_pick_added"].format(
+                    word=word,
+                    n=len(chosen),
+                )
+            )
 
-        # Show the selected words once.
-        if action == "0":
-            show_selected(messages, chosen)
+            # A full selection goes directly to confirmation.
+            if len(chosen) == limit:
+                return chosen
 
-            print(messages["quiz_pick_done"])
-            print(messages["common_last_page_back"])
+            prompt = messages["common_choose_option"]
+            done = messages["quiz_pick_done"]
+
+            back = (
+                messages["common_back_results"]
+                if rows
+                else messages["common_last_page_back"]
+            )
+
             print()
+            print(
+                done,
+                messages["quiz_pick_list"],
+                back,
+                "",
+                sep="\n",
+            )
 
             action = ask_choice(
                 prompt,
-                ("Y", "", "0"),
+                ("Y", "L", "0", ""),
                 messages,
             )
 
-        if action == "Y":
-            return chosen
+            # Show the selected words once.
+            if action == "L":
+                show_selected(messages, chosen)
+
+                print(done, back, "", sep="\n")
+
+                action = ask_choice(
+                    prompt,
+                    ("Y", "0", ""),
+                    messages,
+                )
+
+            if action == "Y":
+                return chosen
+
+            if action == "":
+                break

@@ -95,7 +95,7 @@ class QuizTests(TestCase):
         self.assertIsNone(self.db.execute("SELECT id FROM quizzes").fetchone())
 
     def test_list_keeps_selected_cards(self):
-        keys = ["pear", "1", "0", "", "tea", "1", "y", "Y", "0"]
+        keys = ["pear", "1", "L", "", "tea", "1", "y", "Y", "0"]
 
         with patch("builtins.input", side_effect=keys):
             q = run_manual(self.db, quiz_candidates(self.db), self.m)
@@ -106,7 +106,7 @@ class QuizTests(TestCase):
         )
 
     def test_full_list_cannot_repeat_or_start_on_enter(self):
-        keys = ["", "1", "", "", "1", "", "", "1", "", "", "0"]
+        keys = ["", "1", "", "", "1", "", "", "1", "", "L", "L", "", "0"]
 
         with patch("builtins.input", side_effect=keys):
             self.assertIsNone(
@@ -118,13 +118,15 @@ class QuizTests(TestCase):
         self.assertEqual(self.out.getvalue().count(title), 1)
         self.assertFalse(find_quizzes(self.db))
 
-    def test_two_cards_skip_criteria(self):
+    def test_two_cards_offer_date_without_history(self):
         cards = quiz_candidates(self.db)[:2]
 
-        with patch("builtins.input", side_effect=["1", "y", "0"]):
+        with patch("builtins.input", side_effect=["1", "N", "y", "0"]):
             q = run_priority(self.db, cards, self.m)
 
         self.assertEqual(len(get_quiz_items(self.db, q)), 1)
+        self.assertIn(self.m["quiz_date"], self.out.getvalue())
+        self.assertNotIn(self.m["quiz_usage"], self.out.getvalue())
         self.assertNotIn(self.m["quiz_stock"], self.out.getvalue())
 
     def test_start_requires_y(self):

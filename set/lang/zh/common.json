@@ -1,7 +1,7 @@
 {
   "common_api_setup": "如需更詳細的說明，請參閱 https://noa-jou.github.io/Eng-Track/use/zh/GoogleAPISetUp.html\n\n從 Google Cloud 複製 API 金鑰，再貼到 Eng-Track。",
   "common_back": "0 \\ Enter = 返回",
-  "common_back_results": "0 \\ Enter = 返回搜尋結果",
+  "common_back_results": "0 = 返回搜尋結果\nEnter = 返回搜尋",
   "common_back_to_search": "0 = 返回搜尋",
   "common_back_zero": "0 = 返回",
   "common_cancel_back": "0 = 返回並取消",
@@ -52,7 +52,7 @@
   "common_related_word": "關聯字：",
   "common_remaining": "本月剩餘翻譯額度 = {count} 個單字",
   "common_saved": "已儲存「{word}」的字卡。",
-  "common_search_prompt": "Enter = 瀏覽\n0 = 放棄並返回\n\n搜尋：",
+  "common_search_prompt": "Enter = 開始\n0 = 放棄並返回\n\n搜尋：",
   "common_self_link": "字卡不能連到自己。",
   "common_settings_error": "無法讀取或儲存設定。\n請檢查 .env 的內容和權限。",
   "common_slashes": "請移除正斜線（/）和反斜線（\\）。",

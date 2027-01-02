@@ -70,7 +70,8 @@ def show_results(db, query, messages):
         if card is None:
             return
 
-        show_card(db, card[0], messages)
+        if show_card(db, card[0], messages) == "search":
+            return
 
         rows = find_cards(db, query)
         
@@ -106,7 +107,10 @@ def show_card(db, card_id, messages):
             messages,
         )
 
-        if choice in ("0", ""):
+        if choice == "":
+            return "search"
+
+        if choice == "0":
             return
 
         # Edit a standard field.
@@ -307,4 +311,9 @@ def edit_related(db, card_id, messages):
         if word in ("", "0"):
             continue
 
-        print(messages[change_relation(db, card_id, action, word)])
+        status = change_relation(db, card_id, action, word)
+
+        print(messages[status])
+
+        if status == "common_changes_saved":
+            return

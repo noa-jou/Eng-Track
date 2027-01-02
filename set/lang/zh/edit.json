@@ -17,7 +17,7 @@
   "edit_new_value": "{common_back}\n\n新內容：",
   "edit_not_related": "清單裡沒有這個關聯字。",
   "edit_note": "作答後筆記",
-  "edit_parts": "\n輸入編號修改其中一段。\nA = 新增一段",
+  "edit_parts": "\n輸入編號 = 取代該段\nA = 新增一段",
   "edit_related": "關聯字",
   "edit_remove_confirm": "\n確定刪除「{part}」嗎？\nY = 刪除\n{common_cancel_confirm}\n\n{common_choose_option}",
   "edit_remove_number": "\n{common_back}\n\n要刪除哪一段？請輸入編號：",

@@ -46,8 +46,10 @@ def ask_question(db, quiz_id, card, messages, *, last=False):
     print(messages["quiz_level_choices"])
     print(messages["quiz_level_last" if last else "quiz_level_back"])
 
+    print()
+
     choice = ask_choice(
-        messages["common_level_prompt"],
+        messages["common_choose_option"],
         ("1", "2", "3", "0", ""),
         messages,
     )
@@ -120,7 +122,7 @@ def confirm_start(messages, cards, mode, full_selection):
 
         print(
             start,
-            messages["quiz_pick_list"].format(key="Enter"),
+            messages["quiz_pick_list"],
             cancel,
             "",
             sep="\n",
@@ -128,11 +130,11 @@ def confirm_start(messages, cards, mode, full_selection):
 
         action = ask_choice(
             prompt,
-            ("Y", "", "0"),
+            ("Y", "L", "0"),
             messages,
         )
 
-        if action:
+        if action != "L":
             return action == "Y"
 
         show_selected(messages, full_selection)
