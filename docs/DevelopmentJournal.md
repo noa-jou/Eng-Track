@@ -569,3 +569,38 @@
    contributions clearer.
 
 ---
+
+## 2 January 2027
+
+1. **Publishing the documentation.** I decided to publish the
+   documentation through GitHub Pages so readers could navigate
+   the guides more easily. With guidance from ChatGPT, I renamed
+   `doc/` to `docs/`, prepared the landing page and updated
+   the images and links.
+
+2. **Reconsidering quiz selection.** During manual testing, I
+   realised that even a collection of two flashcards could
+   benefit from selection preferences. I revised the rules
+   so that creation date preferences become available with
+   two or more cards, and answer count preferences become
+   available once quiz history contains a question.
+
+3. **Making navigation predictable.** I distinguished returning
+   to search results from starting a new search. I also chose
+   `L` for listing selected words throughout manual quiz
+   selection. An explicit `Y` remains necessary to start
+   a quiz.
+
+4. **Keeping the interface simple.** I adjusted the wording and
+   layout of several prompts and made related-word editing
+   return to the updated flashcard after saving. When ChatGPT
+   suggested adding another language key, I questioned whether
+   an existing shared message could serve the same purpose.
+   We reused it and removed another unnecessary key.
+
+5. **Verification.** I applied the changes and updated the
+   existing regression tests. ChatGPT reviewed the submitted
+   code and verified the revised behaviour in both interface
+   languages, including small collections, interrupted quizzes,
+   pagination and the 50-card selection limit. All 35 automated
+   tests passed. Manual acceptance testing is still in progress.

@@ -65,32 +65,48 @@ def browse_results(db, quizzes, messages):
         )
         if quiz is None:
             return False
-        if review_quiz(db, quiz, messages):
-            return True
+        action = review_quiz(db, quiz, messages)
+
+        if action == "results":
+            continue
+
+        return action == "started"
 
 
 def review_quiz(db, quiz, messages):
-    """Show results for the remaining cards before offering any retry options."""
+    """Review a quiz and choose where to go next."""
+
     while True:
         items = get_quiz_items(db, quiz.quiz_id)
 
         print("\n----")
-        print(messages["retry_review_title"].format(code=quiz.quiz_code))
+        print(messages["retry_review_title"].format(
+            code=quiz.quiz_code
+        ))
         print()
 
-        show_answer_groups(items, messages, empty=messages["common_none"])
+        show_answer_groups(
+            items,
+            messages,
+            empty=messages["common_none"],
+        )
 
         print()
+
         choice = ask_choice(
             messages["retry_confirm_prompt"],
-            {"", "0"},
+            ("Y", "0", ""),
             messages,
         )
+
         if choice == "0":
-            return False
+            return "results"
+
+        if choice == "":
+            return "search"
 
         if choose_retry_scope(db, quiz, items, messages):
-            return True
+            return "started"
 
 
 def choose_retry_scope(db, quiz, items, messages):

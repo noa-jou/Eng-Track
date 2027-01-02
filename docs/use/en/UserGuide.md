@@ -91,6 +91,8 @@ Search ignores case.
 Use `YYYY`, `YYYYMM` or `YYYYMMDD` for dates.
 
 Open a card and choose a field.
+After saving, the updated card is displayed.
+Press `0` to return to the results or Enter to search again.
 
 See [Pre-quiz clues and post-answer notes](CardHints.md).
 
@@ -120,8 +122,8 @@ the current and remaining questions unanswered.
 Press Enter to browse past quizzes or search by year,
 month, date or full quiz ID, such as `20261226-03`.
 
-Press Enter to confirm the quiz. If prompted, choose all questions,
-mistakes, unanswered questions or both groups. Press `Y` to start.
+Press `Y` to confirm the quiz, `0` to return to the results,
+or Enter to search again.
 
 Each retry gets a new ID and preserves your earlier results.
 

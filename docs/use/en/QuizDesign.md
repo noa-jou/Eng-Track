@@ -58,10 +58,19 @@ with a specific word list or practising words you have just learnt.
 - The number of selected cards determines the quiz size.
 - Selected cards are excluded from subsequent search results.
 
-You can review your selection as you go.
+After adding a card, press `L` to list your selected words.
 
-With a full selection, `Y` starts immediately and Enter shows the list.
-At the preview, `0` discards the selection.
+While you can still add cards, press `0` to return to the
+remaining results or Enter to search again.
+
+Press `Y` to finish selecting and preview the quiz.
+
+Once you select all cards or reach 50,
+you go straight to the start prompt.
+You can still press `L` to see the list.
+
+At the start prompt, press `Y` to begin
+or `0` to discard your selection.
 
 ### Why shuffle the questions?
 
@@ -253,15 +262,18 @@ For example, you might want to
 
 ### Selection criteria
 
-With one or two cards, choose only the quiz size. If you request one of two cards, the choice is random.
-Selecting all cards takes you straight to the preview.
-
-| Criterion | Required |
+| Criterion | When it appears |
 | --- | --- |
-| Quiz size | Yes |
-| Difficulty quotas | Only with multiple levels |
-| Creation date preference | No |
-| Answer count preference | No |
+| Quiz size | Always required |
+| Difficulty quotas | When selecting a subset from a collection with multiple levels |
+| Creation date | Optional with at least two cards |
+| Answer count | Optional when at least one question remains in quiz history |
+
+Even an unanswered question makes the answer count
+preference available.
+
+When you select all cards, applicable preferences still appear
+and the question order is shuffled as usual.
 
 ### Difficulty quotas
 
@@ -389,7 +401,7 @@ it may be the second question.
 | Creation date preference | — | — | ✓ |
 | Answer count preference | — | — | ✓ |
 | Schedule reviews based on performance | — | ✓ | — |
-| Preview words by default | ✓ | — | ✓ |
+| Preview words by default | When you can still add cards | — | ✓ |
 | Shuffle question order | ✓ | ✓ | ✓ |
 
 ---

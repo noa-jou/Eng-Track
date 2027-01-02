@@ -152,7 +152,7 @@ def screens(db=None):
                 retry.open_retry_menu, "",
             ),
             "retry-review": (
-                retry.open_retry_menu, "", "1", "",
+                retry.open_retry_menu, "", "1", "Y",
             ),
         },
 

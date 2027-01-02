@@ -48,7 +48,7 @@ class QuizTests(TestCase):
         first, code = start_quiz(self.db, self.ids)
         record_answer(self.db, first, self.ids[2], correct=False)
         before = get_quiz_items(self.db, first)
-        keys = ["", "4", "Y", "tea", ""]
+        keys = ["Y", "4", "Y", "tea", ""]
         with patch("builtins.input", side_effect=keys):
             review_quiz(self.db, find_quizzes(self.db, code)[0], self.m)
         retry, original = find_quizzes(self.db)

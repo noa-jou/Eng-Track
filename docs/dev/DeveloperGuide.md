@@ -108,6 +108,11 @@ to search on the last page.
 
 `0` returns to search from any page.
 
+When viewing a flashcard or continuing manual selection,
+`0` returns to the remaining results and Enter starts a new search.
+
+After a successful edit, display the updated flashcard.
+
 ---
 
 ## How the rules work in practice
@@ -207,11 +212,16 @@ separate decisions.**
 
 Only `Y` at the start prompt begins a quiz or retry.
 
-| Manual selection | `Y` | Enter | `0` |
-| --- | --- | --- | --- |
-| Just added a card, room for more | Finish selection | Search again | List selected words |
-| All cards selected or limit reached | Start quiz | List selected words | Discard selection |
-| Final preview | Start quiz | Ask again | Discard selection |
+| Manual selection | `Y` | `L` | `0` | Enter |
+| --- | --- | --- | --- | --- |
+| Card added, room for more | Finish selection | List words | Back to results | New search |
+| List open, room for more | Finish selection | — | Back to results | New search |
+| All cards selected or 50 reached | Start quiz | List words | Discard selection | — |
+| Full list open or final preview | Start quiz | — | Discard selection | — |
+
+If no matches remain, both `0` and Enter return to search.
+
+A dash means the key is unavailable.
 
 At the spelling prompt, a blank answer counts as incorrect.
 
