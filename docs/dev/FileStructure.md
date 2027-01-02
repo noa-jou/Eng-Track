@@ -114,7 +114,8 @@ Eng-Track/
 │       ├── test_translation.py     Allowance, Google replies and errors
 │       └── test_words.py           Spelling and related word validation
 │
-└── doc/
+└── docs/
+    ├── index.md
     ├── pic/                        Logo and guide illustrations
     ├── Desktop-vs-Terminal.md
     ├── DevelopmentJournal.md
@@ -168,8 +169,8 @@ are excluded from version control.
 
 ## Database
 
-[`open_db.py`](../../data/helpers/open_db.py) creates `data/eng-track.sqlite`
-from [`schema.sql`](../../data/schema.sql) on first use.
+[`open_db.py`](https://github.com/noa-jou/Eng-Track/blob/main/data/helpers/open_db.py) creates `data/eng-track.sqlite`
+from [`schema.sql`](https://github.com/noa-jou/Eng-Track/blob/main/data/schema.sql) on first use.
 
 Opening a v3 database upgrades it to v4 in one transaction.
 Only questions that still reference a card carry over.
@@ -218,5 +219,5 @@ They exclude quiz history and personal settings.
 
 [Module Dependencies](ModuleDependencies.md)
 
-[Return to README](../../README.md) |
-[返回繁體中文首頁](../../README.zh-TW.md)
+[Return to README](https://github.com/noa-jou/Eng-Track/blob/main/README.md) |
+[返回繁體中文首頁](https://github.com/noa-jou/Eng-Track/blob/main/README.zh-TW.md)

@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-DOC = ROOT / "doc"
+DOC = ROOT / "docs"
 
 LINK = re.compile(
     r"""(?:\]\(\s*|^ {0,3}\[[^\]]+\]:\s*)(?:<([^>]+)>|([^\s)>]+))"""
@@ -148,7 +148,7 @@ def main():
     ]
 
     if not any(names):
-        raise SystemExit("No guides found in doc/use/en or doc/use/zh.")
+        raise SystemExit("No guides found in docs/use/en or docs/use/zh.")
 
     errors = [
         f"Unpaired guide: {n}"

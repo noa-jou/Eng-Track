@@ -9,7 +9,7 @@ from importlib.util import resolve_name
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DOC = ROOT / "doc/dev/ModuleDependencies.md"
+DOC = ROOT / "docs/dev/ModuleDependencies.md"
 
 
 def imports(path, module, modules):

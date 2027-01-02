@@ -253,16 +253,16 @@ Avoid nesting shared labels.
 
 | Task | Start here |
 | --- | --- |
-| Tables, triggers and upgrades | [schema.sql](../../data/schema.sql), [open_db.py](../../data/helpers/open_db.py) |
-| Input and pagination | [app_prompts.py](../../set/helpers/app_prompts.py), [search_pagination.py](../../set/helpers/search_pagination.py) |
-| Card forms and searches | [card_form.py](../../card/add/helpers/card_form.py), [manage_cards.py](../../data/helpers/manage_cards.py) |
-| Validation and hint formatting | [card_validation.py](../../data/helpers/card_validation.py), [card_hints.py](../../data/helpers/card_hints.py) |
-| Saving cards and JSON transfers | [create_card.py](../../data/helpers/create_card.py), [card_transfer.py](../../data/helpers/card_transfer.py) |
-| TXT inspection and batch processing | [txt.py](../../card/add/helpers/batch/txt.py), [run.py](../../card/add/helpers/batch/run.py) |
-| Translation and usage | [prepare_web.py](../../card/add/helpers/prepare_web.py), [monthly_usage.py](../../set/helpers/monthly_usage.py) |
-| Quiz selection | [manual.py](../../quiz/new/manual.py), [review.py](../../quiz/new/review.py), [priority.py](../../quiz/new/priority.py) |
-| Grading, history and retries | [session.py](../../quiz/helpers/session.py), [quiz_history.py](../../data/helpers/quiz_history.py), [retry.py](../../quiz/retry.py) |
-| Interface messages | [ui_language.py](../../set/helpers/ui_language.py), [English](../../set/lang/en/), [繁體中文](../../set/lang/zh/) |
+| Tables, triggers and upgrades | [schema.sql](https://github.com/noa-jou/Eng-Track/blob/main/data/schema.sql), [open_db.py](https://github.com/noa-jou/Eng-Track/blob/main/data/helpers/open_db.py) |
+| Input and pagination | [app_prompts.py](https://github.com/noa-jou/Eng-Track/blob/main/set/helpers/app_prompts.py), [search_pagination.py](https://github.com/noa-jou/Eng-Track/blob/main/set/helpers/search_pagination.py) |
+| Card forms and searches | [card_form.py](https://github.com/noa-jou/Eng-Track/blob/main/card/add/helpers/card_form.py), [manage_cards.py](https://github.com/noa-jou/Eng-Track/blob/main/data/helpers/manage_cards.py) |
+| Validation and hint formatting | [card_validation.py](https://github.com/noa-jou/Eng-Track/blob/main/data/helpers/card_validation.py), [card_hints.py](https://github.com/noa-jou/Eng-Track/blob/main/data/helpers/card_hints.py) |
+| Saving cards and JSON transfers | [create_card.py](https://github.com/noa-jou/Eng-Track/blob/main/data/helpers/create_card.py), [card_transfer.py](https://github.com/noa-jou/Eng-Track/blob/main/data/helpers/card_transfer.py) |
+| TXT inspection and batch processing | [txt.py](https://github.com/noa-jou/Eng-Track/blob/main/card/add/helpers/batch/txt.py), [run.py](https://github.com/noa-jou/Eng-Track/blob/main/card/add/helpers/batch/run.py) |
+| Translation and usage | [prepare_web.py](https://github.com/noa-jou/Eng-Track/blob/main/card/add/helpers/prepare_web.py), [monthly_usage.py](https://github.com/noa-jou/Eng-Track/blob/main/set/helpers/monthly_usage.py) |
+| Quiz selection | [manual.py](https://github.com/noa-jou/Eng-Track/blob/main/quiz/new/manual.py), [review.py](https://github.com/noa-jou/Eng-Track/blob/main/quiz/new/review.py), [priority.py](https://github.com/noa-jou/Eng-Track/blob/main/quiz/new/priority.py) |
+| Grading, history and retries | [session.py](https://github.com/noa-jou/Eng-Track/blob/main/quiz/helpers/session.py), [quiz_history.py](https://github.com/noa-jou/Eng-Track/blob/main/data/helpers/quiz_history.py), [retry.py](https://github.com/noa-jou/Eng-Track/blob/main/quiz/retry.py) |
+| Interface messages | [ui_language.py](https://github.com/noa-jou/Eng-Track/blob/main/set/helpers/ui_language.py), [English](https://github.com/noa-jou/Eng-Track/tree/main/set/lang/en/), [繁體中文](https://github.com/noa-jou/Eng-Track/tree/main/set/lang/zh/) |
 
 For the complete project tree,
 see [File Structure](FileStructure.md).
@@ -274,5 +274,5 @@ see [Module Dependencies](ModuleDependencies.md).
 
 [Back to contents](#contents) |
 [Development Journal](../DevelopmentJournal.md) |
-[Return to README](../../README.md) |
-[返回繁體中文首頁](../../README.zh-TW.md)
+[Return to README](https://github.com/noa-jou/Eng-Track/blob/main/README.md) |
+[返回繁體中文首頁](https://github.com/noa-jou/Eng-Track/blob/main/README.zh-TW.md)

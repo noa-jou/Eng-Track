@@ -118,7 +118,7 @@ If the map is outdated, regenerate it and review the changes.
 
 ```bash
 python3 dev_tools/dependencies.py --write
-git diff -- doc/dev/ModuleDependencies.md
+git diff -- docs/dev/ModuleDependencies.md
 ```
 
 The `--write` option updates the generated sections

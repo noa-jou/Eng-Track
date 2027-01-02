@@ -441,5 +441,5 @@ with the code changes.
 
 [Return to File Structure](FileStructure.md)
 
-[Return to README](../../README.md) |
-[返回繁體中文首頁](../../README.zh-TW.md)
+[Return to README](https://github.com/noa-jou/Eng-Track/blob/main/README.md) |
+[返回繁體中文首頁](https://github.com/noa-jou/Eng-Track/blob/main/README.zh-TW.md)

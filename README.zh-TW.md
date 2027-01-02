@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="doc/pic/eng-track-logo.png"
+  <img src="docs/pic/eng-track-logo.png"
        width="150"
        height="150"
        alt="logo">
@@ -17,13 +17,13 @@ Eng-Track 是我在 GitHub 上的第一個專案，也是第一個讓我覺得�
 
 ## 我為什麼重新開發 Eng-Track
 
-[比較舊版桌面系統與新版終端系統（英文）](doc/Desktop-vs-Terminal.md)
+[比較舊版桌面系統與新版終端系統（英文）](docs/Desktop-vs-Terminal.md)
 
-[目前專案的檔案結構（英文）](doc/dev/FileStructure.md)
+[目前專案的檔案結構（英文）](docs/dev/FileStructure.md)
 
 這次重建的過程中，我也在 ChatGPT 的協助下寫開發日誌，記下我做了哪些決定、試過哪些做法，以及怎麼確認每個部分都能正常運作。
 
-[開發日誌與資料庫建置里程碑（英文）](doc/DevelopmentJournal.md)
+[開發日誌與資料庫建置里程碑（英文）](docs/DevelopmentJournal.md)
 
 
 ## 功能
@@ -44,8 +44,8 @@ Eng-Track 是我在 GitHub 上的第一個專案，也是第一個讓我覺得�
 
 ## 使用與開發指南
 
-- [使用者指南](doc/use/zh/UserGuide.md) — 了解如何使用 Eng-Track。
-- [開發者指南（英文）](doc/dev/DeveloperGuide.md) — 了解及修改 Eng-Track。
+- [使用者指南](docs/use/zh/UserGuide.md) — 了解如何使用 Eng-Track。
+- [開發者指南（英文）](docs/dev/DeveloperGuide.md) — 了解及修改 Eng-Track。
 
 ## 著作權與授權條款
 

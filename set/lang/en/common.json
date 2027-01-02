@@ -1,5 +1,5 @@
 {
-  "common_api_setup": "For more details, see doc/use/en/GoogleAPISetUp.md.\n\nCopy your API key from Google Cloud and paste it into Eng-Track.",
+  "common_api_setup": "For more details, see docs/use/en/GoogleAPISetUp.md.\n\nCopy your API key from Google Cloud and paste it into Eng-Track.",
   "common_back": "0 \\ Enter = Back",
   "common_back_results": "0 \\ Enter = Back to results",
   "common_back_to_search": "0 = Back to search",

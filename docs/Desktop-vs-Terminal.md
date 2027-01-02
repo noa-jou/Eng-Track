@@ -31,4 +31,4 @@ In the original project, I used web scraping. For the rebuild, I want to use tra
 
 ---
 
-[Return to README](../README.md) | [返回繁體中文首頁](../README.zh-TW.md)
+[Return to README](https://github.com/noa-jou/Eng-Track/blob/main/README.md) | [返回繁體中文首頁](https://github.com/noa-jou/Eng-Track/blob/main/README.zh-TW.md)

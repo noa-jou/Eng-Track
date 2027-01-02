@@ -1,5 +1,5 @@
 {
-  "settings_add_key": "新增金鑰",
+  "settings_add_key": "貼上金鑰",
   "settings_api_guide_lines": [
     "Eng-Track 會將單字傳送至 Google 進行翻譯。",
     "你也可以離線建卡，自行撰寫提示。",

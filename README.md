@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="doc/pic/eng-track-logo.png"
+  <img src="docs/pic/eng-track-logo.png"
        width="150"
        height="150"
        alt="logo">
@@ -17,13 +17,13 @@ When I came back to Eng-Track years later, I could see how much I could improve.
 
 ## Why I’m rebuilding Eng-Track
 
-[Compare the original desktop edition with the new terminal edition](doc/Desktop-vs-Terminal.md)
+[Compare the original desktop edition with the new terminal edition](docs/Desktop-vs-Terminal.md)
 
-[Current File Structure of this project](doc/dev/FileStructure.md)
+[Current File Structure of this project](docs/dev/FileStructure.md)
 
 With help from ChatGPT, I’m keeping a development journal as I rebuild Eng-Track. It records what I decided, what I tried, and how I checked that each part worked.
 
-[Development journal and database milestones](doc/DevelopmentJournal.md)
+[Development journal and database milestones](docs/DevelopmentJournal.md)
 
 ## Features
 
@@ -50,8 +50,8 @@ Export your flashcards and related words together as a JSON file and import them
 
 ## Documentation
 
-- [User Guide](doc/use/en/UserGuide.md) — Learn how to use Eng-Track.
-- [Developer Guide](doc/dev/DeveloperGuide.md) — Explore and modify Eng-Track.
+- [User Guide](docs/use/en/UserGuide.md) — Learn how to use Eng-Track.
+- [Developer Guide](docs/dev/DeveloperGuide.md) — Explore and modify Eng-Track.
 
 ## Copyright and Licensing
 

@@ -129,4 +129,4 @@ JSON 不含原始建卡時間、小考紀錄或個人設定。
 
 ---
 
-[返回繁體中文首頁](../../../README.zh-TW.md)
+[返回繁體中文首頁](https://github.com/noa-jou/Eng-Track/blob/main/README.zh-TW.md)
